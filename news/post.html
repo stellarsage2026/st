@@ -589,13 +589,16 @@ if (!articleId){
   var REPO_OWNER = 'stellarsage2026';
   var REPO_NAME = 'st';
   var apiUrl = 'https://api.github.com/repos/' + REPO_OWNER + '/' + REPO_NAME + '/issues/' + articleId;
+  var DATA_BASE = '../data/';
+  var safeJson = function(url){ return fetch(url, { cache: 'no-store' }).then(function(r){ return r.ok ? r.json() : []; }).catch(function(){ return []; }); };
 
-  fetch(apiUrl, { cache: 'no-store' })
-    .then(function(res){
-      if (!res.ok) throw new Error('HTTP ' + res.status);
-      return res.json();
+  Promise.all([fetch(apiUrl, { cache: 'no-store' }), safeJson(DATA_BASE + 'members.json'), safeJson(DATA_BASE + 'maps.json')])
+    .then(function(all){
+      if (!all[0].ok) throw new Error('HTTP ' + all[0].status);
+      return all[0].json().then(function(issue){ return [issue, all[1], all[2]]; });
     })
-    .then(function(issue){
+    .then(function(data){
+      var issue = data[0], members = data[1] || [], works = data[2] || [];
       var titleMatch = issue.title.match(/^(\d{4}-\d{2}-\d{2})[- ]?(.*)/);
       var dateStr = titleMatch ? titleMatch[1] : (issue.created_at || '').slice(0, 10);
       var displayTitle = titleMatch ? (titleMatch[2] || issue.title) : issue.title;
@@ -609,7 +612,13 @@ if (!articleId){
       var mapLink = meta.map;
 
       var authorName = customAuthor || ((issue.user && issue.user.login) || '星宸学社');
-      var authorAvatar = customAvatar || ((issue.user && issue.user.avatar_url) || '');
+      var member = null;
+      for (var mi = 0; mi < members.length; mi++){ if (members[mi] && members[mi].name === authorName){ member = members[mi]; break; } }
+      var authorAvatar = customAvatar || (member && member.avatar) || ((issue.user && issue.user.avatar_url) || '');
+      if (authorAvatar && /^[0-9]{5,11}$/.test(authorAvatar)){
+        authorAvatar = 'https://q2.qlogo.cn/headimg_dl?dst_uin=' + authorAvatar + '&spec=100';
+      }
+      var authorWorks = works.filter(function(w){ return w && w.author === authorName; }).slice(0, 6);
 
       var isOnlyEmbed = false;
       var trimmed = cleanBody.trim();
@@ -640,6 +649,16 @@ if (!articleId){
       html += '</div>';
 
       html += '<div class="post-body">' + htmlContent + '</div>';
+
+      if (authorWorks.length){
+        html += '<div class="post-map-link">';
+        html += '<i class="fas fa-folder-open" style="margin-right:6px;"></i> 作者作品：';
+        authorWorks.forEach(function(w, wi){
+          var href = w.link || ('https://stellarsage2026.github.io/st/#1');
+          html += (wi ? ' · ' : '') + '<a href="' + href + '" target="_blank">' + (w.title || '作品') + '</a>';
+        });
+        html += '</div>';
+      }
 
       if (mapLink){
         var mapUrl = 'https://github.com/' + REPO_OWNER + '/' + REPO_NAME + '/issues/' + mapLink;
