@@ -217,7 +217,8 @@ td .s{color:var(--muted2);font-size:9px;margin-top:3px}
 <script>
 const $ = (s) => document.querySelector(s);
 const $$ = (s) => [...document.querySelectorAll(s)];
-let token = localStorage.getItem('xc_creator_token') || '';
+const API='https://xingchuang-fixed-2026.serveousercontent.com';
+let token = localStorage.getItem('xc_token') || localStorage.getItem('xc_creator_token') || '';
 let me = null;
 let myPosts = [];
 let selectedType = '图片';
@@ -244,7 +245,7 @@ async function api(path, opts={}){
   const headers = Object.assign({'X-Client-Mode':'native'}, opts.headers||{});
   if(token) headers.Authorization='Bearer '+token;
   if(opts.json){headers['Content-Type']='application/json';opts.body=JSON.stringify(opts.json);}
-  const res=await fetch(path,{...opts,headers});
+  const res=await fetch(API+path,{...opts,headers});
   const text=await res.text();
   let data={};try{data=JSON.parse(text)}catch(e){}
   if(!res.ok) throw new Error(data?.error?.message||`请求失败（${res.status}）`);
@@ -269,7 +270,7 @@ async function login(){
   try{
     const data=await api('/api/auth/email/login',{method:'POST',json:{email,code}});
     if(!data.sessionToken) throw new Error('登录失败，请重试');
-    token=data.sessionToken;localStorage.setItem('xc_creator_token',token);
+    token=data.sessionToken;localStorage.setItem('xc_creator_token',token);localStorage.setItem('xc_token',token);
     await boot();
   }catch(e){showLoginErr(e.message)}finally{$('#loginBtn').disabled=false}
 }
@@ -337,7 +338,7 @@ async function publish(){
     let mediaId=null;
     if(selectedFile){
       const fd=new FormData();fd.append('file',selectedFile);
-      const r=await fetch('/api/media',{method:'POST',headers:{Authorization:'Bearer '+token,'X-Client-Mode':'native'},body:fd});
+      const r=await fetch(API+'/api/media',{method:'POST',headers:{Authorization:'Bearer '+token,'X-Client-Mode':'native'},body:fd});
       const d=await r.json();if(!r.ok)throw new Error(d?.error?.message||'上传失败');mediaId=d.media.id;
     }
     const map=TYPE_MAP[selectedType];

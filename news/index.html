@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>星创学社 · 动态站</title>
-<link rel="icon" type="image/png" href="../stsg/logo-xingchuangxueshe.png">
+<link rel="icon" type="image/png" href="../stsg/logo-xingchuangxueshe.png"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.5.2/css/all.min.css">
 <style>
 :root{--blue:#5B9EFF;--deep:#3B7CD6;--ink:#162033;--muted:#6B7A90;--line:#E5EDF9;--paper:#F7FAFF;--warm:#FF8A65;--ok:#22A06B;--r:14px}
 *{box-sizing:border-box}html,body{margin:0;min-height:100%;overflow-x:hidden}body{background:var(--paper);color:var(--ink);font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;line-height:1.6}
@@ -59,13 +59,46 @@ a{color:inherit;text-decoration:none}button,input,textarea,select{font:inherit}
 @media(max-width:1000px){.bili-main{grid-template-columns:1fr}.bili-aside{position:static;display:grid;grid-template-columns:1fr 1fr}}
 @media(max-width:620px){.bili-hero{height:210px}.bili-hero .hero-copy{left:16px;bottom:18px;max-width:82%}.bili-hero h2{font-size:18px}.bili-hero p{font-size:11px}.bili-quick{padding:10px 12px;gap:12px}.bili-aside{grid-template-columns:1fr}}
 
+
+/* Bilibili-style login modal */
+.bili-login{display:grid;grid-template-columns:300px minmax(0,1fr);gap:0;padding:0;min-height:420px}
+.bili-login .qrside{padding:26px 24px;border-right:1px solid #eef2f8;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px}
+.bili-login .qrside h3{margin:0;font-size:15px;color:#17212b}.bili-login .qrside p{margin:0;font-size:11.5px;color:#7a8798}
+.bili-login .qrside img{width:200px;height:200px;border:1px solid #e6ecf5;border-radius:8px;display:none}.bili-login .qrcode{font-size:24px;letter-spacing:.22em;font-weight:900;color:#3778e5;min-height:30px}
+.bili-login .qrside button{border:0;background:#f1f6fd;color:#3778e5;border-radius:8px;padding:7px 14px;font-size:12px;cursor:pointer}
+.bili-login .formside{padding:24px 26px}.bili-login .tabsline{display:flex;gap:22px;border-bottom:1px solid #eef2f8;padding-bottom:10px;margin-bottom:16px}.bili-login .tabsline button{border:0;background:transparent;font-size:14px;color:#8b98a8;cursor:pointer;padding:0}.bili-login .tabsline button.on{color:#17212b;font-weight:800;border-bottom:2px solid #3778e5;padding-bottom:10px;margin-bottom:-11px}
+.bili-login .pane{display:none}.bili-login .pane.on{display:block}.bili-login .field{margin-bottom:10px}.bili-login .field input{width:100%;border:1px solid #e6ecf5;border-radius:7px;padding:11px;font-size:13px;outline:0}.bili-login .field input:focus{border-color:#9dc3ff}
+.bili-login .loginbtn{width:100%;border:0;background:#3778e5;color:#fff;border-radius:7px;padding:11px;font-size:14px;font-weight:800;cursor:pointer}.bili-login .row{display:flex;gap:8px}.bili-login .row input{flex:1}.bili-login .row button{white-space:nowrap;border:1px solid #e6ecf5;background:#fff;color:#3778e5;border-radius:7px;padding:0 11px;font-size:12px;cursor:pointer}
+.bili-login .err{color:#d43b4f;font-size:11.5px;min-height:17px;margin-top:6px}.bili-login .note{font-size:10.5px;color:#8b98a8;line-height:1.7;margin-top:12px}.bili-login .demo{font-size:10.5px;color:#a0adbd;margin-top:8px}
+.bili-login .qrside .status{font-size:11px;color:#8b98a8;text-align:center;min-height:16px}
+@media(max-width:700px){.bili-login{grid-template-columns:1fr}.bili-login .qrside{border-right:0;border-bottom:1px solid #eef2f8;padding:18px}.bili-login .qrside img{width:150px;height:150px}.bili-login .formside{padding:18px}}
+
+
+/* full-bleed home hero with transparent nav */
+body.home .top{position:fixed;left:0;right:0;top:0;background:transparent;border-bottom:0;backdrop-filter:none}
+body.home .top-inner{height:68px}
+body.home .logo img{filter:brightness(0) invert(1) drop-shadow(0 2px 8px rgba(0,0,0,.35))}
+body.home .tabs a{color:rgba(255,255,255,.86)}
+body.home .tabs a.active,body.home .tabs a:hover{background:rgba(255,255,255,.18);color:#fff}
+body.home .search{background:rgba(255,255,255,.2);border-color:rgba(255,255,255,.3)}
+body.home .search input{color:#fff}body.home .search input::placeholder{color:rgba(255,255,255,.72)}body.home .search span{color:#fff}
+body.home .btn.ghost{background:rgba(255,255,255,.18);color:#fff}body.home #loginBtn{background:rgba(255,255,255,.18);color:#fff}
+body.home .wrap{padding-top:0}
+body.home .bili-hero{margin:0 calc(50% - 50vw);width:100vw;height:30vh;min-height:210px;max-height:330px;border-radius:0;background:url('../stsg/home-hero-owl.jpg') center 38%/cover no-repeat}
+body.home .bili-hero .slide{background:transparent!important}
+body.home .bili-hero .slide::after{background:linear-gradient(90deg,rgba(7,20,38,.72),rgba(7,20,38,.12) 58%,rgba(7,20,38,.34))}
+body.home .bili-hero .hero-copy{left:max(24px,calc((100vw - 1400px)/2 + 22px));bottom:30px}
+body.home .bili-hero .dots{right:max(20px,calc((100vw - 1400px)/2 + 22px))}
+body.home .bili-quick{margin-top:16px}
+@media(max-width:620px){body.home .top-inner{height:56px}body.home .bili-hero{height:24vh;min-height:170px}body.home .bili-hero .hero-copy{bottom:16px}body.home .bili-hero h2{font-size:16px}}
+
 </style>
 </head>
 <body>
 <header class="top"><div class="top-inner">
 <a class="logo" href="#/home"><img src="../stsg/logo-xingchuangxueshe.png" alt="星创学社"></a>
 <nav class="tabs" id="tabs"><a href="#/home">首页</a><a href="#/feed">动态</a><a href="#/forum">论坛</a><a href="#/messages">消息</a><a href="#/me">我的</a><a href="#/music">音乐</a><a href="#/birthday">生日会</a></nav>
-<form class="search" id="searchForm"><span>⌕</span><input id="q" placeholder="搜作品、圈子、同学" autocomplete="off"></form>
+<form class="search" id="searchForm"><i class="fa-solid fa-magnifying-glass" style="font-size:12px"></i><input id="q" placeholder="搜作品、圈子、同学" autocomplete="off"></form>
 <button class="btn blue" id="composeBtn">投稿</button>
 <button class="btn ghost" id="loginBtn">登录</button>
 <div class="avatar" id="meAvatar" style="display:none;cursor:pointer"></div>
@@ -111,7 +144,7 @@ function closeModal(){modal.classList.remove('show');modalBody.innerHTML=''}
 function needLogin(){toast('请先登录星创学社账号');showLogin();return false}
 function bindPosts(root){root.querySelectorAll('[data-post]').forEach(function(e){e.onclick=function(){location.hash='#/post/'+e.getAttribute('data-post')}})}
 function route(){
-  var h=location.hash||'#/home';var parts=h.replace(/^#\/?/,'').split('/');var page=parts[0]||'home';
+  var h=location.hash||'#/home';var parts=h.replace(/^#\/?/,'').split('/');var page=parts[0]||'home';document.body.classList.toggle('home',page==='home');
   setActive('#/'+page);window.scrollTo(0,0);
   if(page==='home')return renderHome();
   if(page==='feed')return renderFeed(parts[1]||'');
@@ -139,7 +172,7 @@ function renderHome(){
       return '<a class="slide '+(i===0?'on':'')+'" data-post="'+esc(p.id)+'" style="background:linear-gradient(135deg,'+(p.coverVariant==='warm'?'#7c3a2d,#e07a5f':'#102b55,#3b7cd6')+')">'+bg+'<div class="hero-copy"><span class="hero-tag">'+esc(p.channel&&p.channel.name||'精选')+'</span><h2>'+esc(p.title||p.excerpt||p.body||'星创学社')+'</h2><p>'+esc(p.excerpt||p.body||'')+'</p></div></a>';
     }).join('');
     h+='<div class="dots">'+slides.map(function(_,i){return '<i class="'+(i===0?'on':'')+'" data-slide="'+i+'"></i>'}).join('')+'</div></div>';
-    h+='<div class="bili-quick"><a href="#/feed"><b>◉</b>动态</a><a href="#/forum"><b>▤</b>论坛</a><a href="#/messages"><b>✉</b>消息</a><a href="#/music"><b>♪</b>音乐</a><a href="#/birthday"><b>♙</b>生日会</a><a href="#/compose"><b>＋</b>投稿</a><a href="#/me"><b>人</b>我的</a></div>';
+    h+='<div class="bili-quick"><a href="#/feed"><b><i class="fa-solid fa-house"></i></b>动态</a><a href="#/forum"><b><i class="fa-solid fa-comments"></i></b>论坛</a><a href="#/messages"><b><i class="fa-solid fa-envelope"></i></b>消息</a><a href="#/music"><b><i class="fa-solid fa-music"></i></b>音乐</a><a href="#/birthday"><b><i class="fa-solid fa-cake-candles"></i></b>生日会</a><a href="#/compose"><b><i class="fa-solid fa-plus"></i></b>投稿</a><a href="#/me"><b><i class="fa-solid fa-user"></i></b>我的</a></div>';
     h+='<div class="bili-main"><section><div class="section-head"><h2>最新动态</h2><a class="more" href="#/feed">查看全部</a></div><div class="bili-grid">'+feedGrid(l.slice(0,10))+'</div></section>';
     h+='<aside class="bili-aside"><div class="panel"><h3>热门动态 <span style="font-size:11px;color:#9aa9be">HOT</span></h3>'+f.slice(0,7).map(function(p,i){return '<div class="rank-item" data-post="'+esc(p.id)+'"><span class="n '+(i<3?'top':'')+'">'+(i+1)+'</span><span class="ell">'+esc(p.title||p.excerpt||p.body||'动态')+'</span></div>'}).join('')+'</div><div class="panel"><h3>学社公告</h3><div style="font-size:12px;color:#6b7a90;line-height:1.9">首页、动态、圈子、消息、个人主页与投稿都已在动态站开放。<br><br><a href="login.html" style="color:#3b7cd6">登录同步账号 →</a></div></div></aside></div>';
     app.innerHTML=h;
@@ -174,9 +207,9 @@ function renderPost(id){
       h+='<div class="media"><video controls preload="metadata" src="'+esc(abs(p.media.url))+'" style="width:100%;max-height:56vh;display:block"></video></div>';
     }
     h+='<div class="body">'+esc(p.body||p.excerpt||'')+'</div>';
-    h+='<div class="actions"><button id="like" class="'+((p.viewer&&p.viewer.liked)?'on':'')+'">♡ 点赞 '+((p.counts&&p.counts.likes)||0)+'</button>';
-    h+='<button id="coin">投币 '+((p.counts&&p.counts.coins)||0)+'</button>';
-    h+='<button id="fav" class="'+((p.viewer&&p.viewer.favorited)?'on':'')+'">收藏 '+((p.counts&&p.counts.favorites)||0)+'</button>';
+    h+='<div class="actions"><button id="like" class="'+((p.viewer&&p.viewer.liked)?'on':'')+'"><i class="fa-regular fa-heart"></i> 点赞 '+((p.counts&&p.counts.likes)||0)+'</button>';
+    h+='<button id="coin"><i class="fa-solid fa-coins"></i> 投币 '+((p.counts&&p.counts.coins)||0)+'</button>';
+    h+='<button id="fav" class="'+((p.viewer&&p.viewer.favorited)?'on':'')+'"><i class="fa-regular fa-star"></i> 收藏 '+((p.counts&&p.counts.favorites)||0)+'</button>';
     h+='<button id="follow">'+(p.author&&p.author.handle?'关注作者':'')+'</button></div>';
     h+='<div class="section-head"><h2>评论 '+cs.length+'</h2></div><div class="panel">'+(cs.length?cs.map(function(c){
       return '<div class="comment">'+av(c.author&&c.author.avatar,c.author&&c.author.nickname,'sm')+'<div class="cbody"><b>'+esc(c.author&&c.author.nickname||'星友')+'</b><p>'+esc(c.body)+'</p></div></div>';
@@ -216,9 +249,21 @@ function renderUser(handle){app.innerHTML='<div class="empty">加载主页…</d
 function renderSearch(q){if(!q){app.innerHTML='<div class="empty">输入关键词搜索</div>';return}app.innerHTML='<div class="empty">搜索中…</div>';api('/api/search?q='+encodeURIComponent(q)).then(function(j){var posts=j.posts||[],users=j.users||[];var h='<div class="section-head"><h2>搜索：'+esc(q)+'</h2></div>';if(users.length)h+='<div class="section-head"><h2>成员</h2></div><div class="grid3">'+users.map(function(u){return '<div class="panel circle" data-user="'+esc(u.handle)+'"><div class="ico">'+esc((u.nickname||'星').slice(0,1))+'</div><div><b>'+esc(u.nickname)+'</b><p>'+esc(u.handle)+'</p></div></div>'}).join('')+'</div>';h+='<div class="section-head"><h2>作品</h2></div><div class="feed">'+feedGrid(posts)+'</div>';app.innerHTML=h;bindPosts(app);bindUsers(app)}).catch(function(e){app.innerHTML='<div class="empty">搜索失败：'+esc(e.message)+'</div>'})}
 function bindUsers(root){root.querySelectorAll('[data-user]').forEach(function(e){e.onclick=function(){location.hash='#/user/'+e.getAttribute('data-user')}})}
 function renderCompose(){if(!TOKEN){app.innerHTML='<div class="empty">登录后才能投稿<br><button class="btn blue" style="margin-top:12px" onclick="document.getElementById(\'loginBtn\').click()">登录</button></div>';return}app.innerHTML='<div class="panel form"><h2>发布作品</h2><div class="field"><label>类型</label><select id="kind"><option value="post">动态</option><option value="article">长文</option><option value="video">视频（需创作者）</option></select></div><div class="field"><label>频道</label><select id="channel"></select></div><div class="field"><label>标题（长文必填）</label><input id="title" maxlength="80"></div><div class="field"><label>正文</label><textarea id="body" placeholder="写点什么…"></textarea></div><div class="field"><label>标签（逗号分隔）</label><input id="tags" placeholder="校园,手绘"></div><div class="field"><label>媒体（可选）</label><input id="file" type="file" accept="image/*,video/*"></div><button class="btn blue" id="submitPost">发布</button><div class="err" id="composeErr"></div><div class="hint">和客户端相同的发布接口、AI 审核与频道规则。</div></div>';api('/api/channels').then(function(j){$('#channel').innerHTML=(j.channels||[]).filter(function(c){return c.slug!=='bot'}).map(function(c){return '<option value="'+esc(c.slug)+'">'+esc(c.name)+'</option>'}).join('')});$('#submitPost').onclick=async function(){var err=$('#composeErr');err.textContent='';var body=$('#body').value.trim(),title=$('#title').value.trim(),kind=$('#kind').value;if(!body){err.textContent='正文不能为空';return}try{var mediaId=null,f=$('#file').files[0];if(f){var fd=new FormData();fd.append('file',f);var up=await api('/api/media',{method:'POST',body:fd});mediaId=up.media&&up.media.id}var res=await api('/api/posts',{method:'POST',body:{title:title,body:body,kind:kind,channelSlug:$('#channel').value,mediaId:mediaId,tags:$('#tags').value.split(/[,，]/).map(function(s){return s.trim()}).filter(Boolean)}});toast(res.message||'已提交');location.hash='#/post/'+res.post.id}catch(e){err.textContent=e.message}}}
-function showLogin(){location.href='login.html?next='+encodeURIComponent(location.hash||'#/home');return;openModal('<div class="form"><h2>登录星创学社</h2><div class="field"><label>账号 / 邮箱</label><input id="lid" autocomplete="username"></div><div class="field"><label>密码</label><input id="lpw" type="password" autocomplete="current-password"></div><button class="btn blue" id="doLogin">登录</button><div class="err" id="lerr"></div><div class="hint">与客户端使用同一账号。登录令牌只保存在本机浏览器。</div></div>',true);$('#doLogin').onclick=function(){var id=$('#lid').value.trim(),pw=$('#lpw').value;if(!id||!pw){$('#lerr').textContent='请输入账号和密码';return}fetch(API+'/api/auth/login',{method:'POST',headers:{'Content-Type':'application/json','X-Client-Mode':'native'},body:JSON.stringify({identifier:id,password:pw})}).then(function(r){return r.json().then(function(j){if(!r.ok)throw new Error((j.error&&j.error.message)||('HTTP '+r.status));return j})}).then(function(j){TOKEN=j.sessionToken||j.token||'';localStorage.setItem('xc_token',TOKEN);closeModal();updateMe();toast('登录成功');route()}).catch(function(e){$('#lerr').textContent=e.message})}}
+function showLogin(){
+  if(TOKEN){location.hash='#/me';return}
+  openModal('<div class="bili-login"><div class="qrside"><h3>扫描二维码登录</h3><p>使用星创学社客户端扫码</p><img id="qrImg" alt="二维码"><div class="qrcode" id="qrCode"></div><div class="status" id="qrStatus">点击下方按钮刷新</div><button id="qrBtn">刷新二维码</button></div><div class="formside"><div class="tabsline"><button data-login-tab="pw" class="on">密码登录</button><button data-login-tab="email">邮箱验证码</button><button data-login-tab="qr">扫码状态</button></div><div class="pane on" id="login-pw"><div class="field"><input id="lid" placeholder="账号 / 邮箱" autocomplete="username"></div><div class="field"><input id="lpw" type="password" placeholder="密码" autocomplete="current-password"></div><button class="loginbtn" id="doLogin">登录</button><div class="err" id="lerr"></div><div class="note">登录后可点赞、收藏、评论、投稿和看消息。</div></div><div class="pane" id="login-email"><div class="field"><input id="lemail" type="email" placeholder="邮箱地址"></div><div class="field"><div class="row"><input id="lcode" inputmode="numeric" maxlength="6" placeholder="6 位验证码"><button id="lsend">发送验证码</button></div></div><button class="loginbtn" id="doEmailLogin">登录</button><div class="err" id="eerr"></div><div class="note">未注册邮箱会自动创建学社账号。</div></div><div class="pane" id="login-qr" style="text-align:center;padding:20px 0"><p style="font-size:13px;color:#53637a">扫码后在客户端确认，本页会自动登录。</p><div class="qrcode" id="qrCode2"></div><p class="note">二维码 2 分钟内有效。</p></div></div></div>',false);
+  var tab=function(t){document.querySelectorAll('[data-login-tab]').forEach(function(b){b.classList.toggle('on',b.getAttribute('data-login-tab')===t)});document.querySelectorAll('#login-pw,#login-email,#login-qr').forEach(function(x){x.classList.remove('on')});$('#login-'+t).classList.add('on')};
+  document.querySelectorAll('[data-login-tab]').forEach(function(b){b.onclick=function(){tab(b.getAttribute('data-login-tab'))}});
+  function done(j){var t=j.sessionToken||j.token;if(!t)throw new Error('登录返回缺少令牌');TOKEN=t;localStorage.setItem('xc_token',t);toast('登录成功');setTimeout(function(){location.reload()},350)}
+  $('#doLogin').onclick=function(){var id=$('#lid').value.trim(),pw=$('#lpw').value;if(!id||!pw){$('#lerr').textContent='请输入账号和密码';return}fetch(API+'/api/auth/login',{method:'POST',headers:{'Content-Type':'application/json','X-Client-Mode':'native'},body:JSON.stringify({identifier:id,password:pw})}).then(function(r){return r.json().then(function(j){if(!r.ok)throw new Error((j.error&&j.error.message)||('HTTP '+r.status));return j})}).then(done).catch(function(e){$('#lerr').textContent=e.message})};
+  $('#lsend').onclick=function(){var em=$('#lemail').value.trim();if(!em){$('#eerr').textContent='请输入邮箱';return}this.disabled=true;fetch(API+'/api/auth/email/send',{method:'POST',headers:{'Content-Type':'application/json','X-Client-Mode':'native'},body:JSON.stringify({email:em})}).then(function(r){return r.json().then(function(j){if(!r.ok)throw new Error((j.error&&j.error.message)||('HTTP '+r.status));return j})}).then(function(){toast('验证码已发送');setTimeout(function(){$('#lsend').disabled=false},60000)}).catch(function(e){$('#eerr').textContent=e.message;$('#lsend').disabled=false})};
+  $('#doEmailLogin').onclick=function(){var em=$('#lemail').value.trim(),code=$('#lcode').value.replace(/\D/g,'');if(!em||code.length!==6){$('#eerr').textContent='请输入邮箱和 6 位验证码';return}fetch(API+'/api/auth/email/login',{method:'POST',headers:{'Content-Type':'application/json','X-Client-Mode':'native'},body:JSON.stringify({email:em,code:code})}).then(function(r){return r.json().then(function(j){if(!r.ok)throw new Error((j.error&&j.error.message)||('HTTP '+r.status));return j})}).then(done).catch(function(e){$('#eerr').textContent=e.message})};
+  var timer=null,ticket='';
+  function qrStart(){if(timer)clearInterval(timer);$('#qrStatus').textContent='生成中…';fetch(API+'/api/auth/qr/create',{method:'POST',headers:{'Content-Type':'application/json','X-Client-Mode':'native'},body:'{}'}).then(function(r){return r.json().then(function(j){if(!r.ok)throw new Error((j.error&&j.error.message)||('HTTP '+r.status));return j})}).then(function(j){ticket=j.ticket;$('#qrImg').src=API+j.imageUrl;$('#qrImg').style.display='block';$('#qrCode').textContent=j.code;$('#qrCode2').textContent=j.code;$('#qrStatus').textContent='等待客户端确认…';timer=setInterval(function(){fetch(API+'/api/auth/qr/poll',{method:'POST',headers:{'Content-Type':'application/json','X-Client-Mode':'native'},body:JSON.stringify({ticket:ticket})}).then(function(r){return r.json().then(function(j){if(!r.ok)throw new Error((j.error&&j.error.message)||('HTTP '+r.status));return j})}).then(function(j){if(j.status==='approved'&&j.sessionToken){clearInterval(timer);done(j)}else{$('#qrStatus').textContent='等待客户端确认…'}}).catch(function(e){clearInterval(timer);$('#qrStatus').textContent=e.message})},2500)}).catch(function(e){$('#qrStatus').textContent=e.message})}
+  $('#qrBtn').onclick=qrStart;qrStart();
+}
 function updateMe(){if(!TOKEN){$('#loginBtn').style.display='';$('#meAvatar').style.display='none';return}$('#loginBtn').style.display='none';var a=$('#meAvatar');a.style.display='grid';api('/api/auth/me').then(function(j){me=j.user;a.innerHTML=j.user&&j.user.avatar?'<img src="'+esc(abs(j.user.avatar)+'?variant=thumb')+'" alt="">':esc((j.user&&j.user.nickname||'星').slice(0,1));a.title=j.user&&j.user.nickname||'';a.onclick=function(){location.hash='#/me'}}).catch(function(){TOKEN='';localStorage.removeItem('xc_token');updateMe()})}
-$('#loginBtn').onclick=showLogin;$('#composeBtn').onclick=function(){location.hash='#/compose'};$('#modalClose').onclick=closeModal;modal.onclick=function(e){if(e.target===modal)closeModal()};$('#searchForm').addEventListener('submit',function(e){e.preventDefault();var q=$('#q').value.trim();if(q)location.hash='#/search/'+encodeURIComponent(q)});window.addEventListener('hashchange',route);updateMe();route();
+$('#loginBtn').onclick=showLogin;$('#composeBtn').onclick=function(){location.hash='#/compose'};$('#modalClose').onclick=closeModal;modal.onclick=function(e){if(e.target===modal)closeModal()};$('#searchForm').addEventListener('submit',function(e){e.preventDefault();var q=$('#q').value.trim();if(q)location.hash='#/search/'+encodeURIComponent(q)});window.addEventListener('hashchange',route);updateMe();route();if(new URLSearchParams(location.search).get('login')==='1')setTimeout(showLogin,200);
 })();
 </script>
 </body>
