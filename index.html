@@ -967,6 +967,7 @@ body.is-home .page-indicator{opacity:0;pointer-events:none;}
     <a href="#" data-index="2">学社信息<span class="nav-line"></span></a>
     <a href="#" data-index="3">加入我们<span class="nav-line"></span></a>
     <a href="#" data-index="4">学社动态<span class="nav-line"></span></a>
+    <a href="app/" target="_blank" rel="noopener">网页版平台<span class="nav-line"></span></a>
   </nav>
   <button class="nav-burger" id="burger" type="button" aria-label="菜单"><span></span><span></span><span></span></button>
 </header>
@@ -977,6 +978,7 @@ body.is-home .page-indicator{opacity:0;pointer-events:none;}
   <a href="#" data-index="2">学社信息 <span>ABOUT</span></a>
   <a href="#" data-index="3">加入我们 <span>JOIN</span></a>
   <a href="#" data-index="4">学社动态 <span>NEWS</span></a>
+  <a href="app/" target="_blank" rel="noopener">网页版平台 <span>APP</span></a>
 </div>
 
 <div class="swiper main-swiper" id="mainSwiper">
@@ -2974,12 +2976,12 @@ var NEWS_GRADS = [
 var GITHUB_OWNER = 'stellarsage2026';
 var GITHUB_REPO = 'st';
 var GITHUB_NEWS_LABEL = 'news';
-var NEWS_API_URL = 'https://xingchuang-fixed-2026.serveousercontent.com/api/news';
+var NEWS_API_URL = 'https://api.github.com/repos/' + GITHUB_OWNER + '/' + GITHUB_REPO + '/issues?labels=' + GITHUB_NEWS_LABEL + '&state=all&per_page=100&sort=created&direction=desc';
 
 function fetchNewsFromIssues(){
   var url = NEWS_API_URL;
   return fetch(url, {
-    headers: { 'Accept': 'application/json' },
+    headers: { 'Accept': 'application/vnd.github+json' },
     cache: 'no-store'
   }).then(function(res){
     if (!res.ok) throw new Error('Issues API HTTP ' + res.status);
