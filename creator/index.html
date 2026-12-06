@@ -1,0 +1,373 @@
+﻿<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>星创社 · 创作者服务中心</title>
+<style>
+:root{--blue:#ff5c7a;--deep:#17141f;--ink:#17141f;--muted:#6b6572;--muted2:#9a94a3;--paper:#f7f6f3;--line:#ede9e4;--orange:#ffb020;--pink:#ff9eb5;--mint:#19bfa3}
+*{box-sizing:border-box}html,body{margin:0;height:100%}body{font-family:"Microsoft YaHei","Noto Sans SC",sans-serif;background:var(--paper);color:var(--ink)}
+button,input,textarea,select{font-family:inherit}button{cursor:pointer}
+.hidden{display:none!important}
+.login{position:fixed;inset:0;display:grid;grid-template-columns:1.05fr .95fr;background:var(--deep);z-index:50}
+.login-left{position:relative;overflow:hidden;padding:56px;display:flex;flex-direction:column;justify-content:center}
+.login-left:before{content:"";position:absolute;inset:0;background:url('/assets/creator-school.jpg') center/cover;opacity:.25}
+.login-left:after{content:"";position:absolute;inset:0;background:linear-gradient(160deg,rgba(11,42,143,.9),rgba(11,42,143,.6))}
+.login-left>*{position:relative;z-index:2}
+.login-left .logo{height:54px;width:auto;align-self:flex-start}
+.login-left h1{font-size:58px;line-height:1.12;letter-spacing:-3px;color:#fff;margin:70px 0 18px;font-weight:900}
+.login-left h1 em{font-style:normal;color:var(--orange)}
+.login-left p{color:#cfdcff;font-size:15px;line-height:1.9;max-width:560px}
+.login-left .tags{display:flex;gap:8px;margin-top:26px}.login-left .tags span{font-size:11px;color:#e4ecff;border:1px solid rgba(255,255,255,.25);border-radius:999px;padding:7px 12px}
+.login-right{display:flex;align-items:center;justify-content:center;background:var(--paper);padding:30px}
+.login-card{width:430px;background:#fff;border-radius:24px;padding:34px;box-shadow:0 30px 80px rgba(10,30,80,.18);border:1px solid var(--line)}
+.login-card .kick{font-size:10px;letter-spacing:.18em;color:var(--blue);font-weight:800}
+.login-card h2{font-size:30px;letter-spacing:-1px;margin:8px 0 6px}
+.login-card .sub{font-size:12px;color:var(--muted2);margin-bottom:22px}
+.field{margin-bottom:12px}.field label{display:block;font-size:11px;font-weight:700;color:var(--muted);margin-bottom:6px}
+.field input,.field textarea,.field select{width:100%;border:1px solid #dfe6f2;border-radius:11px;padding:12px 13px;font-size:13px;outline:none;background:#fbfcff;color:var(--ink)}
+.field input:focus,.field textarea:focus{border-color:var(--blue)}
+.row2{display:flex;gap:8px}.row2 .field{flex:1}
+.btn{height:44px;border:0;border-radius:11px;background:var(--blue);color:#fff;font-size:13px;font-weight:800;padding:0 18px}
+.btn.ghost{background:#fff;color:var(--blue);border:1px solid #cbdcff}
+.btn.orange{background:var(--orange)}
+.btn.small{height:34px;font-size:11px;padding:0 12px;border-radius:8px}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.error{color:#b3263a;background:#ffeef0;border-radius:9px;padding:10px 12px;font-size:11px;margin-top:12px}
+.tip{font-size:10px;color:var(--muted2);line-height:1.7;margin-top:14px}
+/* shell */
+.shell{display:grid;grid-template-columns:240px 1fr;min-height:100vh}
+.side{background:#0b1b3a;color:#fff;padding:22px 16px;display:flex;flex-direction:column;position:sticky;top:0;height:100vh}
+.side .brand{display:flex;align-items:center;gap:10px;padding:6px 8px 22px;border-bottom:1px solid rgba(255,255,255,.1)}
+.side .brand img{height:24px;filter:brightness(0) invert(1)}
+.side .brand span{font-size:10px;letter-spacing:.14em;color:#9fb4ea}
+.nav{margin-top:18px;display:flex;flex-direction:column;gap:5px}
+.nav button{display:flex;align-items:center;gap:10px;background:transparent;border:0;color:#b9c8e8;text-align:left;padding:11px 12px;border-radius:10px;font-size:12px;font-weight:700}
+.nav button.on{background:#1c3263;color:#fff}.nav button:hover{background:#16294f;color:#fff}
+.nav .ic{width:20px;text-align:center}
+.side .me{margin-top:auto;border-top:1px solid rgba(255,255,255,.1);padding:16px 8px 4px;display:flex;align-items:center;gap:10px}
+.side .me .av{width:36px;height:36px;border-radius:11px;background:var(--blue);display:flex;align-items:center;justify-content:center;font-weight:900}
+.side .me b{display:block;font-size:11px}.side .me span{font-size:9px;color:#9fb4ea}
+.side .me button{margin-left:auto;background:transparent;border:0;color:#9fb4ea;font-size:10px}
+.main{padding:26px 34px 60px;max-width:1280px;width:100%}
+.topbar{display:flex;align-items:center;gap:14px;margin-bottom:22px}
+.topbar h1{font-size:30px;letter-spacing:-1px;margin:0}.topbar p{margin:3px 0 0;font-size:11px;color:var(--muted2)}
+.topbar .spacer{flex:1}
+.pill{display:inline-flex;align-items:center;gap:6px;font-size:10px;font-weight:700;padding:7px 11px;border-radius:999px;background:#fff;border:1px solid var(--line);color:var(--muted)}
+.pill .dot{width:6px;height:6px;border-radius:50%;background:var(--mint)}
+.card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:20px}
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:16px}
+.stat b{display:block;font-size:26px;letter-spacing:-.8px}.stat span{font-size:10px;color:var(--muted2)}
+.stat .trend{margin-top:8px;font-size:9px;color:var(--mint)}
+.grid2{display:grid;grid-template-columns:1.3fr .7fr;gap:14px}
+.section-title{display:flex;align-items:center;justify-content:space-between;margin:22px 0 10px}
+.section-title h2{font-size:17px;margin:0}.section-title span{font-size:10px;color:var(--muted2)}
+table{width:100%;border-collapse:collapse}th{text-align:left;font-size:9px;letter-spacing:.06em;color:var(--muted2);font-weight:700;padding:8px 10px;border-bottom:1px solid var(--line)}
+td{padding:11px 10px;border-bottom:1px solid #f0f3f9;font-size:11px;vertical-align:middle}
+td .t{font-weight:700;max-width:300px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+td .s{color:var(--muted2);font-size:9px;margin-top:3px}
+.badge{display:inline-block;font-size:8px;font-weight:800;padding:4px 7px;border-radius:5px}
+.badge.published{background:#e9f9f4;color:#128a6f}.badge.pending{background:#fff3df;color:#a45a00}.badge.rejected{background:#ffeef0;color:#b3263a}.badge.draft{background:#eef2fa;color:#5c6a85}
+.cover{width:52px;height:38px;border-radius:7px;object-fit:cover;background:#e9eef9}
+.empty{padding:38px;text-align:center;color:var(--muted2);font-size:12px}
+.publish-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.chips{display:flex;gap:7px;flex-wrap:wrap}.chip{border:1px solid var(--line);background:#fff;color:var(--muted);border-radius:999px;padding:7px 12px;font-size:11px;font-weight:700}
+.chip.on{background:var(--blue);border-color:var(--blue);color:#fff}
+.drop{border:1.5px dashed #c9d7ef;border-radius:14px;padding:22px;text-align:center;background:#fbfdff;color:var(--muted2);font-size:11px}
+.drop b{display:block;color:var(--blue);font-size:12px;margin-bottom:4px}
+.preview{width:100%;height:170px;object-fit:cover;border-radius:12px;margin-top:10px;background:#eef2fa}
+.analytics{display:flex;flex-direction:column;gap:12px}
+.bar{height:8px;border-radius:999px;background:#eef2fa;overflow:hidden}.bar i{display:block;height:100%;background:var(--blue);border-radius:999px}
+.kv{display:flex;justify-content:space-between;font-size:11px;color:var(--muted);margin-bottom:5px}
+.note{font-size:10px;color:var(--muted2);line-height:1.7;background:#f7f9fe;padding:12px;border-radius:11px}
+@media(max-width:920px){.login{grid-template-columns:1fr}.login-left{display:none}.shell{grid-template-columns:1fr}.side{position:static;height:auto;flex-direction:row;align-items:center;padding:12px;gap:10px;flex-wrap:wrap}.side .brand{border:0;padding:0}.nav{flex-direction:row;margin:0;overflow:auto}.nav button{white-space:nowrap;padding:8px 10px}.side .me{display:none}.main{padding:18px}.grid4{grid-template-columns:1fr 1fr}.grid2,.publish-grid{grid-template-columns:1fr}.login-left{display:none}.login-right{min-height:100vh}}
+</style>
+</head>
+<body>
+
+<div class="login" id="login">
+  <div class="login-left">
+    <img class="logo" src="/assets/creator-logo.png" alt="星创社">
+    <h1>把作品<br>放到<em>该被看见</em>的地方。</h1>
+    <p>创作者服务中心：上传、编辑、查看审核状态和数据。这里不只是一个投稿入口，它是你的作品档案。</p>
+    <div class="tags"><span>图片</span><span>视频</span><span>小说</span><span>手绘</span><span>二创</span><span>摄影</span></div>
+  </div>
+  <div class="login-right">
+    <div class="login-card">
+      <div class="kick">CREATOR CENTER · 创作者服务中心</div>
+      <h2>登录你的创作台</h2>
+      <div class="sub">用星创社绑定邮箱接收验证码</div>
+      <div class="field"><label>邮箱</label><input id="email" type="email" placeholder="name@example.com"></div>
+      <div class="row2">
+        <div class="field"><label>验证码</label><input id="code" maxlength="6" inputmode="numeric" placeholder="6 位数字"></div>
+        <button class="btn ghost" id="send" style="margin-top:22px;white-space:nowrap">获取验证码</button>
+      </div>
+      <button class="btn" id="loginBtn" style="width:100%">登录 / 注册</button>
+      <div class="error hidden" id="loginErr"></div>
+      <div class="tip">登录即代表同意《星创社用户协议》。未成年人请在监护人指导下使用。管理员也可在左侧使用邮箱登录后进入工作台。</div>
+    </div>
+  </div>
+</div>
+
+<div class="shell hidden" id="shell">
+  <aside class="side">
+    <div class="brand"><img src="/assets/creator-logo.png" alt=""><span>CREATOR CENTER</span></div>
+    <nav class="nav">
+      <button class="on" data-view="overview"><span class="ic">▦</span>总览</button>
+      <button data-view="works"><span class="ic">▤</span>我的作品</button>
+      <button data-view="publish"><span class="ic">＋</span>发布作品</button>
+      <button data-view="analytics"><span class="ic">◔</span>数据分析</button>
+      <button data-view="settings"><span class="ic">⚙</span>账号设置</button>
+    </nav>
+    <div class="me">
+      <div class="av" id="sideAv">星</div>
+      <div><b id="sideName">星友</b><span id="sideHandle">@</span></div>
+      <button id="logout">退出</button>
+    </div>
+  </aside>
+  <main class="main">
+    <div class="topbar">
+      <div><h1 id="pageTitle">总览</h1><p id="pageSub">你的作品、数据和下一步</p></div>
+      <div class="spacer"></div>
+      <span class="pill"><span class="dot"></span><span id="serverState">服务已连接</span></span>
+      <button class="btn small" id="goPublish">＋ 发布作品</button>
+    </div>
+
+    <section id="view-overview">
+      <div class="grid4">
+        <div class="card stat"><b id="sWorks">0</b><span>已发布作品</span><div class="trend">在社区里被看见</div></div>
+        <div class="card stat"><b id="sViews">0</b><span>总浏览</span><div class="trend">来自星图与圈子</div></div>
+        <div class="card stat"><b id="sLikes">0</b><span>总点赞</span><div class="trend">每一次都是回应</div></div>
+        <div class="card stat"><b id="sLevel">LV0</b><span>创作者等级</span><div class="trend" id="sLevelNext">完成问卷激活 LV1</div></div>
+      </div>
+      <div class="grid2">
+        <div class="card">
+          <div class="section-title" style="margin-top:0"><h2>最近作品</h2><span id="recentCount">0 件</span></div>
+          <div id="recentList"></div>
+        </div>
+        <div class="card">
+          <div class="section-title" style="margin-top:0"><h2>下一步</h2></div>
+          <div class="analytics">
+            <div class="note"><b>本周目标</b><br>发布 1 件新作品，并给 3 位同学写一条具体的星评。</div>
+            <div class="note"><b>清晰度建议</b><br>默认 720P 发布，重要作品可手动切换 1080P。带宽有限时优先保证封面和首屏。</div>
+            <div class="note"><b>审核状态</b><br>作品提交后会进入工作台审核，通常在 1 个工作日内处理。被退回时会附整改原因。</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="view-works" class="hidden">
+      <div class="card" style="padding:0;overflow:hidden">
+        <table><thead><tr><th>作品</th><th>状态</th><th>浏览</th><th>点赞</th><th>评论</th><th>发布时间</th></tr></thead><tbody id="worksBody"></tbody></table>
+      </div>
+      <div class="empty hidden" id="worksEmpty">还没有作品。去发布第一件吧。</div>
+    </section>
+
+    <section id="view-publish" class="hidden">
+      <div class="publish-grid">
+        <div class="card">
+          <div class="section-title" style="margin-top:0"><h2>发布作品</h2><span>先做出来，再做好</span></div>
+          <div class="field"><label>类型</label><div class="chips" id="typeChips"></div></div>
+          <div class="field"><label>标题</label><input id="pTitle" maxlength="80" placeholder="给作品起一个名字"></div>
+          <div class="field"><label>正文 / 作品说明</label><textarea id="pBody" rows="7" placeholder="它是什么？为什么想做？哪里最值得别人停下来看一眼？"></textarea></div>
+          <div class="field"><label>标签（逗号分隔，最多 5 个）</label><input id="pTags" placeholder="校园, 摄影, 夜晚"></div>
+          <div class="field"><label>清晰度</label><div class="chips"><button class="chip on" data-res="720P">720P（默认）</button><button class="chip" data-res="1080P">1080P</button></div></div>
+          <button class="btn" id="publishBtn" style="width:100%">提交作品</button>
+          <div class="error hidden" id="publishErr"></div>
+        </div>
+        <div class="card">
+          <div class="section-title" style="margin-top:0"><h2>作品文件</h2><span>图片 / 视频</span></div>
+          <div class="drop" id="drop"><b>点击选择文件</b>支持 JPG、PNG、WebP、MP4、WebM<br>图片会在服务端压缩，头像与背景同样处理</div>
+          <input type="file" id="file" class="hidden" accept="image/*,video/*">
+          <img class="preview hidden" id="preview" alt="">
+          <div class="note" style="margin-top:12px">视频默认转 720P 预览；游客仅能试看 30 秒，登录后可观看完整版本。图片游客仅获得低清缩略图。</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="view-analytics" class="hidden">
+      <div class="grid4">
+        <div class="card stat"><b id="aWorks">0</b><span>作品</span></div>
+        <div class="card stat"><b id="aViews">0</b><span>浏览</span></div>
+        <div class="card stat"><b id="aLikes">0</b><span>点赞</span></div>
+        <div class="card stat"><b id="aFans">0</b><span>关注者</span></div>
+      </div>
+      <div class="grid2">
+        <div class="card"><div class="section-title" style="margin-top:0"><h2>作品表现</h2><span>按浏览量</span></div><div id="perfList"></div></div>
+        <div class="card"><div class="section-title" style="margin-top:0"><h2>成长建议</h2></div><div class="analytics">
+          <div class="note"><b>封面决定第一眼</b><br>把最有信息量的画面放在封面中央，标题控制在 12 字以内。</div>
+          <div class="note"><b>前 3 秒决定去留</b><br>视频作品在第一屏就给一个明确的动作或悬念。</div>
+          <div class="note"><b>回应比流量重要</b><br>认真回复 3 条评论，比再刷 30 次数据更有用。</div>
+        </div></div>
+      </div>
+    </section>
+
+    <section id="view-settings" class="hidden">
+      <div class="card" style="max-width:720px">
+        <div class="section-title" style="margin-top:0"><h2>账号设置</h2></div>
+        <div class="field"><label>昵称</label><input id="setName" maxlength="20"></div>
+        <div class="field"><label>简介</label><textarea id="setBio" rows="4" maxlength="120"></textarea></div>
+        <button class="btn" id="saveProfile">保存资料</button>
+        <div class="note" style="margin-top:14px">头像与背景上传会自动压缩为 WebP，节省存储与带宽。当前版本先开放昵称和简介编辑。</div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<script>
+const $ = (s) => document.querySelector(s);
+const $$ = (s) => [...document.querySelectorAll(s)];
+let token = localStorage.getItem('xc_creator_token') || '';
+let me = null;
+let myPosts = [];
+let selectedType = '图片';
+let selectedRes = '720P';
+let selectedFile = null;
+
+const TYPE_MAP = {
+  '图片': {kind:'post', channel:'create'},
+  '视频': {kind:'video', channel:'create'},
+  '动态': {kind:'post', channel:'daily'},
+  '小说': {kind:'article', channel:'create'},
+  '手绘': {kind:'post', channel:'create'},
+  '二创': {kind:'post', channel:'create'},
+  '漫画': {kind:'post', channel:'create'},
+  '校园': {kind:'post', channel:'daily'},
+  '摄影': {kind:'post', channel:'create'},
+};
+
+function esc(s){return String(s ?? '').replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]))}
+function fmt(n){n=Number(n||0);return n>=10000?(n/10000).toFixed(1)+'w':n>=1000?(n/1000).toFixed(1)+'k':String(n)}
+function date(s){if(!s)return '';return s.slice(5,10).replace('-','/')}
+function statusText(s){return {published:'已发布',pending:'审核中',rejected:'需整改',draft:'草稿',removed:'已移除'}[s]||s}
+async function api(path, opts={}){
+  const headers = Object.assign({'X-Client-Mode':'native'}, opts.headers||{});
+  if(token) headers.Authorization='Bearer '+token;
+  if(opts.json){headers['Content-Type']='application/json';opts.body=JSON.stringify(opts.json);}
+  const res=await fetch(path,{...opts,headers});
+  const text=await res.text();
+  let data={};try{data=JSON.parse(text)}catch(e){}
+  if(!res.ok) throw new Error(data?.error?.message||`请求失败（${res.status}）`);
+  return data;
+}
+
+async function sendCode(){
+  const email=$('#email').value.trim();
+  if(!email.includes('@')) return showLoginErr('请输入邮箱');
+  $('#send').disabled=true;
+  try{
+    await api('/api/auth/email/send',{method:'POST',json:{email}});
+    let n=60;$('#send').textContent=n+'s';
+    const timer=setInterval(()=>{n--;if(n<=0){clearInterval(timer);$('#send').disabled=false;$('#send').textContent='获取验证码'}else $('#send').textContent=n+'s'},1000);
+  }catch(e){showLoginErr(e.message);$('#send').disabled=false}
+}
+function showLoginErr(msg){const el=$('#loginErr');el.textContent=msg;el.classList.remove('hidden')}
+async function login(){
+  const email=$('#email').value.trim(), code=$('#code').value.trim();
+  if(!email||code.length!==6) return showLoginErr('请输入邮箱与 6 位验证码');
+  $('#loginBtn').disabled=true;
+  try{
+    const data=await api('/api/auth/email/login',{method:'POST',json:{email,code}});
+    if(!data.sessionToken) throw new Error('登录失败，请重试');
+    token=data.sessionToken;localStorage.setItem('xc_creator_token',token);
+    await boot();
+  }catch(e){showLoginErr(e.message)}finally{$('#loginBtn').disabled=false}
+}
+async function boot(){
+  try{
+    const data=await api('/api/auth/me');
+    if(!data.user){logout();return}
+    me=data.user;
+    $('#login').classList.add('hidden');$('#shell').classList.remove('hidden');
+    $('#sideName').textContent=me.nickname;$('#sideHandle').textContent='@'+me.handle;$('#sideAv').textContent=me.nickname.slice(0,1);
+    $('#sLevel').textContent=me.levelName||('LV'+me.level);$('#sLevelNext').textContent=me.level<1?'完成问卷激活 LV1':'继续留下作品，向下一级前进';
+    await loadPosts();await loadProfile();renderOverview();
+  }catch(e){console.error(e);logout()}
+}
+async function loadPosts(){
+  if(!me)return;
+  try{const data=await api('/api/posts?author='+encodeURIComponent(me.handle)+'&limit=60');myPosts=data.posts||[]}catch(e){myPosts=[]}
+}
+async function loadProfile(){
+  if(!me)return;
+  try{const data=await api('/api/users/'+encodeURIComponent(me.handle));if(data.user){me={...me,...data.user}}}catch(e){}
+}
+function renderOverview(){
+  const published=myPosts.filter(p=>p.status==='published');
+  $('#sWorks').textContent=published.length;
+  $('#sViews').textContent=fmt(published.reduce((a,p)=>a+(p.counts?.views||0),0));
+  $('#sLikes').textContent=fmt(published.reduce((a,p)=>a+(p.counts?.likes||0),0));
+  $('#recentCount').textContent=myPosts.length+' 件';
+  $('#recentList').innerHTML=myPosts.slice(0,4).map(p=>`
+    <div style="display:flex;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid #f0f3f9">
+      <div style="width:56px;height:40px;border-radius:7px;background:linear-gradient(135deg,#ff5c7a,#e84363);flex:none"></div>
+      <div style="flex:1;min-width:0"><div style="font-size:11px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(p.title||p.excerpt)}</div><div style="font-size:9px;color:#8c97ab;margin-top:3px">${statusText(p.status)} · ${date(p.createdAt)}</div></div>
+      <span class="badge ${p.status}">${statusText(p.status)}</span>
+    </div>`).join('')||'<div class="empty">还没有作品，去发布第一件。</div>';
+  $('#worksBody').innerHTML=myPosts.map(p=>`
+    <tr><td><div style="display:flex;gap:9px;align-items:center"><div class="cover" style="background:linear-gradient(135deg,#ff5c7a,#e84363)"></div><div><div class="t">${esc(p.title||p.excerpt)}</div><div class="s">${esc(p.channel?.name||'作品')} · ${esc((p.tags||[]).join(' / '))}</div></div></div></td>
+    <td><span class="badge ${p.status}">${statusText(p.status)}</span></td><td>${fmt(p.counts?.views)}</td><td>${fmt(p.counts?.likes)}</td><td>${fmt(p.counts?.comments)}</td><td>${date(p.createdAt)}</td></tr>`).join('');
+  $('#worksEmpty').classList.toggle('hidden',myPosts.length>0);
+  $('#aWorks').textContent=published.length;
+  $('#aViews').textContent=fmt(published.reduce((a,p)=>a+(p.counts?.views||0),0));
+  $('#aLikes').textContent=fmt(published.reduce((a,p)=>a+(p.counts?.likes||0),0));
+  $('#aFans').textContent=fmt(me.stats?.followers||0);
+  const max=Math.max(1,...published.map(p=>p.counts?.views||0));
+  $('#perfList').innerHTML=published.slice(0,6).map(p=>`<div style="margin-bottom:14px"><div class="kv"><span style="max-width:70%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(p.title||p.excerpt)}</span><b>${fmt(p.counts?.views)}</b></div><div class="bar"><i style="width:${Math.max(4,(p.counts?.views||0)/max*100)}%"></i></div></div>`).join('')||'<div class="empty">发布作品后，这里会出现数据。</div>';
+  if(me){$('#setName').value=me.nickname||'';$('#setBio').value=me.bio||''}
+}
+
+function switchView(v){
+  $$('.nav button').forEach(b=>b.classList.toggle('on',b.dataset.view===v));
+  ['overview','works','publish','analytics','settings'].forEach(x=>$('#view-'+x).classList.toggle('hidden',x!==v));
+  const title={overview:'总览',works:'我的作品',publish:'发布作品',analytics:'数据分析',settings:'账号设置'}[v];
+  $('#pageTitle').textContent=title;
+  $('#pageSub').textContent={overview:'你的作品、数据和下一步',works:'所有投稿与审核状态',publish:'先做出来，再做好',analytics:'哪些作品真正被看见',settings:'账号与展示信息'}[v];
+}
+function initChips(){
+  $('#typeChips').innerHTML=Object.keys(TYPE_MAP).map((t,i)=>`<button class="chip${i===0?' on':''}" data-type="${t}">${t}</button>`).join('');
+  $$('#typeChips .chip').forEach(b=>b.onclick=()=>{selectedType=b.dataset.type;$$('#typeChips .chip').forEach(x=>x.classList.toggle('on',x===b))});
+  $$('[data-res]').forEach(b=>b.onclick=()=>{selectedRes=b.dataset.res;$$('[data-res]').forEach(x=>x.classList.toggle('on',x===b))});
+}
+async function publish(){
+  const body=$('#pBody').value.trim();
+  if(!body) return showPublishErr('写点正文再发布');
+  $('#publishBtn').disabled=true;
+  try{
+    let mediaId=null;
+    if(selectedFile){
+      const fd=new FormData();fd.append('file',selectedFile);
+      const r=await fetch('/api/media',{method:'POST',headers:{Authorization:'Bearer '+token,'X-Client-Mode':'native'},body:fd});
+      const d=await r.json();if(!r.ok)throw new Error(d?.error?.message||'上传失败');mediaId=d.media.id;
+    }
+    const map=TYPE_MAP[selectedType];
+    const tags=$('#pTags').value.split(/[,， ]+/).map(x=>x.trim().replace(/^#/,'')).filter(Boolean).slice(0,5);
+    await api('/api/posts',{method:'POST',json:{title:$('#pTitle').value.trim(),body,kind:map.kind,channelSlug:map.channel,tags,mediaId}});
+    $('#pTitle').value='';$('#pBody').value='';$('#pTags').value='';$('#preview').classList.add('hidden');selectedFile=null;
+    await loadPosts();renderOverview();switchView('works');
+  }catch(e){showPublishErr(e.message)}finally{$('#publishBtn').disabled=false}
+}
+function showPublishErr(msg){const el=$('#publishErr');el.textContent=msg;el.classList.remove('hidden')}
+async function saveProfile(){
+  try{
+    await api('/api/auth/profile',{method:'PATCH',json:{nickname:$('#setName').value.trim(),bio:$('#setBio').value.trim()}});
+    await boot();switchView('settings');
+  }catch(e){alert(e.message)}
+}
+function logout(){token='';localStorage.removeItem('xc_creator_token');me=null;$('#shell').classList.add('hidden');$('#login').classList.remove('hidden')}
+
+$('#send').onclick=sendCode;
+$('#loginBtn').onclick=login;
+$('#code').addEventListener('keydown',e=>{if(e.key==='Enter')login()});
+$('#logout').onclick=logout;
+$('#goPublish').onclick=()=>switchView('publish');
+$$('.nav button').forEach(b=>b.onclick=()=>switchView(b.dataset.view));
+$('#drop').onclick=()=>$('#file').click();
+$('#file').onchange=e=>{const f=e.target.files[0];if(!f)return;selectedFile=f;const p=$('#preview');p.src=URL.createObjectURL(f);p.classList.remove('hidden')};
+$('#publishBtn').onclick=publish;
+$('#saveProfile').onclick=saveProfile;
+initChips();
+if(token)boot();else{$('#login').classList.remove('hidden')}
+</script>
+</body>
+</html>
