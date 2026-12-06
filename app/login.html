@@ -6,9 +6,9 @@
 <style>
 :root{--blue:#5B9EFF;--deep:#3B7CD6;--ink:#162033;--muted:#6B7A90;--line:#E5EDF9;--paper:#F7FAFF}
 *{box-sizing:border-box}html,body{overflow-x:hidden}body{margin:0;min-height:100vh;background:radial-gradient(1000px 600px at 10% 0%,#EAF3FF,transparent 60%),var(--paper);color:var(--ink);font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif}
-a{color:var(--blue);text-decoration:none}.sitenav{height:58px;display:flex;align-items:center;gap:18px;padding:0 22px;background:rgba(255,255,255,.9);backdrop-filter:blur(14px);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:9}.sitenav .brand{font-size:15px}.sitenav .brand img{width:34px;height:34px}.sitenav nav{margin-left:auto;display:flex;gap:16px;font-size:12.5px}.sitenav nav a{color:var(--muted)}.sitenav nav a:hover{color:var(--deep)}.wrap{min-height:calc(100vh - 58px);display:flex;align-items:center;justify-content:center;padding:24px}
+a{color:var(--blue);text-decoration:none}.sitenav{height:58px;display:flex;align-items:center;gap:18px;padding:0 22px;background:rgba(255,255,255,.9);backdrop-filter:blur(14px);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:9}.sitenav .brand{font-size:15px}.sitenav .brand img{height:36px;width:auto}.sitenav nav{margin-left:auto;display:flex;gap:16px;font-size:12.5px}.sitenav nav a{color:var(--muted)}.sitenav nav a:hover{color:var(--deep)}.wrap{min-height:calc(100vh - 58px);display:flex;align-items:center;justify-content:center;padding:24px}
 .card{width:min(460px,calc(100vw - 24px));background:#fff;border:1px solid var(--line);border-radius:20px;padding:26px;box-shadow:0 24px 70px rgba(30,70,140,.12)}
-.brand{display:flex;align-items:center;gap:10px;font-weight:900;font-size:18px}.brand img{width:42px;height:42px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:900;font-size:18px}.brand img{height:44px;width:auto;object-fit:contain}
 h1{margin:18px 0 5px;font-size:23px}p.sub{margin:0 0 18px;color:var(--muted);font-size:12px}
 .tabs{display:flex;gap:5px;background:#F1F6FD;border-radius:11px;padding:4px;margin-bottom:16px}.tabs button{flex:1;border:0;background:transparent;border-radius:8px;padding:8px;font-size:12px;color:var(--muted);cursor:pointer}.tabs button.on{background:#fff;color:var(--deep);font-weight:800;box-shadow:0 2px 6px rgba(30,70,140,.08)}
 .pane{display:none}.pane.on{display:block}.field{display:flex;flex-direction:column;gap:5px;margin-bottom:11px}.field label{font-size:11.5px;color:var(--muted)}.field input{border:1px solid var(--line);border-radius:10px;padding:11px;font-size:14px;outline:0}.field input:focus{border-color:#BBD6FF}
@@ -18,9 +18,9 @@ h1{margin:18px 0 5px;font-size:23px}p.sub{margin:0 0 18px;color:var(--muted);fon
 .qrbox{display:flex;flex-direction:column;align-items:center;gap:10px;padding:8px 0}.qrbox img{width:210px;height:210px;border:1px solid var(--line);border-radius:12px;background:#fff}.qrtext{font-size:11px;color:var(--muted);text-align:center}.code{font-size:26px;letter-spacing:.25em;font-weight:900;color:var(--deep)}
 .back{display:block;text-align:center;margin-top:14px;font-size:12px;color:var(--muted)}.note{font-size:11px;color:var(--muted);line-height:1.7;margin-top:16px;border-top:1px solid var(--line);padding-top:12px}
 @media(max-width:620px){.sitenav{padding:0 12px}.sitenav nav{display:none}.wrap{padding:12px}.card{padding:20px}.tabs button{font-size:11px}.row .btn{padding:0 9px}}</style></head><body>
-<header class="sitenav"><a class="brand" href="../index.html"><img src="../stsg/logo-xingchuangxueshe.png" alt="星创学社">星创学社</a><nav><a href="../index.html">主站</a><a href="../index.html#1">学社作品</a><a href="../index.html#2">学社信息</a><a href="../index.html#3">加入我们</a></nav></header>
+<header class="sitenav"><a class="brand" href="../index.html"><img src="../stsg/logo-xingchuangxueshe.png" alt="星创学社"></a><nav><a href="../index.html">主站</a><a href="../index.html#1">学社作品</a><a href="../index.html#2">学社信息</a><a href="../index.html#3">加入我们</a></nav></header>
 <div class="wrap"><div class="card">
-<a class="brand" href="index.html"><img src="../stsg/logo-xingchuangxueshe.png" alt="星创学社">星创学社</a>
+<a class="brand" href="index.html"><img src="../stsg/logo-xingchuangxueshe.png" alt="星创学社"></a>
 <h1>登录网页版</h1><p class="sub">与客户端使用同一个学社账号，登录后回到网页版。</p>
 <div class="tabs"><button data-tab="pw" class="on">密码登录</button><button data-tab="email">邮箱验证码</button><button data-tab="qr">扫码登录</button></div>
 <div class="pane on" id="pane-pw">

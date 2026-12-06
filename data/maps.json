@@ -1,4 +1,4 @@
-[
+﻿[
   {
     "id": 101,
     "title": "星创学社网页版",
@@ -12,8 +12,8 @@
       "平台",
       "置顶"
     ],
-    "cover": "https://stellarsage2026.github.io/st/stsg/webapp-cover-desktop.png",
-    "pano": "https://stellarsage2026.github.io/st/stsg/webapp-cover-desktop.png",
+    "cover": "https://stellarsage2026.github.io/st/stsg/webapp-cover-web.png",
+    "pano": "https://stellarsage2026.github.io/st/stsg/webapp-cover-web.png",
     "link": "https://stellarsage2026.github.io/st/app/",
     "group": "",
     "copyText": "",
@@ -43,7 +43,7 @@
       "下载",
       "置顶"
     ],
-    "cover": "https://stellarsage2026.github.io/st/stsg/webapp-cover-mobile.png",
+    "cover": "https://stellarsage2026.github.io/st/stsg/webapp-cover-client.png",
     "pano": "",
     "link": "https://stellarsage2026.github.io/st/download/",
     "group": "",
@@ -94,7 +94,7 @@
       "管理",
       "下载"
     ],
-    "cover": "https://stellarsage2026.github.io/st/stsg/webapp-cover-mobile.png",
+    "cover": "https://stellarsage2026.github.io/st/stsg/webapp-cover-client.png",
     "pano": "",
     "link": "https://stellarsage2026.github.io/st/download/",
     "group": "",

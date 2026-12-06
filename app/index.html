@@ -10,7 +10,7 @@
 a{color:inherit;text-decoration:none}button,input,textarea,select{font:inherit}
 .top{position:sticky;top:0;z-index:60;background:rgba(255,255,255,.93);backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
 .top-inner{max-width:1300px;margin:0 auto;height:62px;padding:0 18px;display:flex;align-items:center;gap:14px}
-.logo{display:flex;align-items:center;gap:9px;font-weight:900;font-size:16px;white-space:nowrap}.logo img{width:36px;height:36px}
+.logo{display:flex;align-items:center;gap:9px;font-weight:900;font-size:16px;white-space:nowrap}.logo img{height:38px;width:auto;object-fit:contain}
 .tabs{display:flex;gap:4px;margin-left:4px;overflow:auto;scrollbar-width:none}.tabs a{padding:8px 12px;border-radius:9px;font-size:13px;color:var(--muted);white-space:nowrap}.tabs a.active,.tabs a:hover{background:#EEF5FF;color:var(--deep)}
 .search{margin-left:auto;display:flex;align-items:center;background:#F0F5FD;border:1px solid transparent;border-radius:11px;height:36px;padding:0 11px;gap:7px;flex:1;max-width:330px}.search:focus-within{background:#fff;border-color:#BBD6FF}.search input{border:0;background:transparent;outline:0;flex:1;min-width:0;font-size:13px}
 .btn{border:0;border-radius:9px;padding:8px 13px;font-size:12.5px;font-weight:700;cursor:pointer;white-space:nowrap}.btn.blue{background:var(--blue);color:#fff}.btn.ghost{background:#EEF5FF;color:var(--deep)}.btn.line{background:#fff;border:1px solid var(--line);color:#53637A}
@@ -42,7 +42,7 @@ a{color:inherit;text-decoration:none}button,input,textarea,select{font:inherit}
 </head>
 <body>
 <header class="top"><div class="top-inner">
-<a class="logo" href="#/home"><img src="../stsg/logo-xingchuangxueshe.png" alt="星创学社"><span>星创学社</span></a>
+<a class="logo" href="#/home"><img src="../stsg/logo-xingchuangxueshe.png" alt="星创学社"></a>
 <nav class="tabs" id="tabs"><a href="#/home">首页</a><a href="#/feed">动态</a><a href="#/forum">论坛</a><a href="#/messages">消息</a><a href="#/me">我的</a><a href="#/music">音乐</a><a href="#/birthday">生日会</a></nav>
 <form class="search" id="searchForm"><span>⌕</span><input id="q" placeholder="搜作品、圈子、同学" autocomplete="off"></form>
 <button class="btn blue" id="composeBtn">投稿</button>
