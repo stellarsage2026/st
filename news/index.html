@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8">
@@ -518,9 +518,10 @@ ul{list-style:none;}
    配置
    ============================================================ */
 var GITHUB_OWNER = 'stellarsage2026';
+var SERVER_API = 'https://xingchuang-fixed-2026.serveousercontent.com';
 var GITHUB_REPO = 'st';
 var GITHUB_NEWS_LABEL = 'news';
-var POST_PAGE = 'https://stellarsage2026.github.io/st/post.html';
+var POST_PAGE = 'https://stellarsage2026.github.io/st/news/post.html';
 var PAGE_SIZE = 12;
 var DATA_PATH = '../data/';
 
@@ -556,7 +557,7 @@ var GRADIENTS = [
 function pickGradient(i){ return GRADIENTS[i % GRADIENTS.length]; }
 
 function isArticleLinkable(id){
-  return typeof id === 'number' || (typeof id === 'string' && /^\d+$/.test(id));
+  return typeof id === 'number' || (typeof id === 'string' && /^[A-Za-z0-9_]+$/.test(id));
 }
 function openArticle(id){
   if (isArticleLinkable(id)){
@@ -596,10 +597,9 @@ function showToast(msg){
    数据加载
    ============================================================ */
 function fetchNewsFromIssues(){
-  var url = 'https://api.github.com/repos/' + GITHUB_OWNER + '/' + GITHUB_REPO +
-    '/issues?labels=' + GITHUB_NEWS_LABEL + '&state=all&per_page=100&sort=created&direction=desc';
+  var url = SERVER_API + '/api/news';
   return fetch(url, {
-    headers: { 'Accept': 'application/vnd.github+json' },
+    headers: { 'Accept': 'application/json' },
     cache: 'no-store'
   }).then(function(res){
     if (!res.ok) throw new Error('Issues API HTTP ' + res.status);
