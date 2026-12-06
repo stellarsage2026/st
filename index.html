@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8">
@@ -953,7 +953,7 @@ body.is-home .page-indicator{opacity:0;pointer-events:none;}
 .hv-box iframe{position:absolute;left:50%;top:50%;width:100%!important;height:100%!important;border:0;transform:translate(-50%,-50%) scale(1.18)!important;transform-origin:center center;display:block;}
 </style>
   <link rel="icon" type="image/png" href="https://stellarsage2026.github.io/st/stsg/logo-xingchuangxueshe.png">
-</head>
+<noscript><style>[data-anim]{opacity:1!important;transform:none!important;filter:none!important}</style></noscript></head>
 <body class="is-home">
 
 <header class="nav">
@@ -4017,7 +4017,7 @@ document.addEventListener('click', function (e) {
     })
     .catch(function (err) { alert('下载失败：' + err.message + '\n请在新窗口打开：' + href); window.open(href, '_blank'); });
 });
-</script></body>
+</script><script>/* 页面兜底：CDN 或脚本加载失败时仍显示内容 */setTimeout(function(){if(!document.querySelector("[data-anim].anim-in")){document.querySelectorAll("[data-anim]").forEach(function(el){el.classList.add("anim-in")});}},2600);</script></body>
 </html>
 .nav-logo-text{font-size:18px;font-weight:800;letter-spacing:.08em;color:var(--text);white-space:nowrap;margin-left:4px}
 body.is-home .nav-logo-text{color:var(--text)}

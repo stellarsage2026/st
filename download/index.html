@@ -1,27 +1,39 @@
-﻿<!doctype html>
-<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>下载 · 星创社</title>
+<!DOCTYPE html>
+<html lang="zh-CN"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>下载 · 星创学社</title>
+<link rel="icon" type="image/png" href="../stsg/logo-xingchuangxueshe.png">
 <style>
-:root{--blue:#165DFF;--deep:#0B2A8F;--ink:#0B1B3A;--muted:#5C6A85;--line:#E5EAF4;--paper:#F6F7FB}*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:-apple-system,"Microsoft YaHei",sans-serif}a{color:inherit;text-decoration:none}
-.hero{background:linear-gradient(135deg,var(--deep),var(--blue));color:#fff;padding:28px 22px 38px}.nav{max-width:980px;margin:auto;display:flex;align-items:center;gap:10px;font-size:12px;flex-wrap:wrap}.nav img{width:34px;height:34px;border-radius:9px}.nav b{font-size:16px}.nav a{margin-left:14px;color:#D5E2FF}.hero h1{max-width:980px;margin:32px auto 6px;font-size:32px;letter-spacing:-1px}.hero p{max-width:980px;margin:0 auto;color:#D5E2FF;font-size:13px}
-.wrap{max-width:980px;margin:-20px auto 40px;padding:0 18px}.card{background:#fff;border-radius:16px;padding:20px;box-shadow:0 12px 36px rgba(11,27,58,.08);margin-bottom:14px}.card h2{margin:0 0 4px;font-size:18px}.card>p{margin:0;color:var(--muted);font-size:12px;line-height:1.8}
-.app{display:flex;align-items:center;gap:14px;padding:14px 0;border-bottom:1px solid var(--line)}.app:last-child{border:0}.app img{width:52px;height:52px;border-radius:14px;border:1px solid var(--line)}.app .g{flex:1}.app .g b{font-size:14px}.app .g span{display:block;color:var(--muted);font-size:11px;margin-top:3px}.btn{background:var(--blue);color:#fff;border-radius:9px;padding:10px 14px;font-size:11px;font-weight:700;white-space:nowrap}.btn.ghost{background:var(--paper);color:var(--blue)}
-.legal-links{display:flex;gap:12px;flex-wrap:wrap;font-size:11px;color:var(--muted);margin-top:12px}.legal-links a{color:var(--blue)}.note{font-size:10px;color:var(--muted);line-height:1.8}
-@media(max-width:520px){.hero h1{font-size:24px}.app{flex-wrap:wrap}.app .btn{width:100%;text-align:center}}
+:root{--blue:#3778e5;--deep:#2f6ad9;--ink:#0f1726;--text:#2c3a50;--muted:#6d7c91;--line:#e3eaf4;--bg:#f7f9fd}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;line-height:1.7}
+a{color:var(--blue);text-decoration:none}.top{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+.top-inner{max-width:1080px;margin:0 auto;height:62px;padding:0 20px;display:flex;align-items:center;gap:18px}.brand img{height:38px;width:auto;display:block}.top nav{margin-left:auto;display:flex;gap:20px;font-size:13px;flex-wrap:wrap}.top nav a{color:var(--muted)}
+.hero{background:linear-gradient(135deg,#2f6ad9,#5B9EFF);color:#fff;padding:40px 20px 46px}.hero-inner{max-width:1080px;margin:auto}.hero h1{margin:0 0 8px;font-size:clamp(26px,4vw,38px)}.hero p{margin:0;color:#dbe8ff;font-size:13.5px}
+.wrap{max-width:1080px;margin:auto;padding:24px 20px 60px}.section{margin-bottom:24px}.section h2{font-size:19px;margin:0 0 12px;color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}.app{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px;display:flex;gap:12px;align-items:center}.app img{height:48px;width:auto;flex:none}.app .g{flex:1;min-width:0}.app b{display:block;font-size:14px}.app span{display:block;color:var(--muted);font-size:11.5px;margin-top:3px}.btn{display:inline-flex;align-items:center;justify-content:center;background:var(--blue);color:#fff;border-radius:9px;padding:8px 13px;font-size:12px;font-weight:700;white-space:nowrap}.btn.ghost{background:#eef5ff;color:var(--deep)}
+.note{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 16px;font-size:12px;color:var(--muted);line-height:1.9}.note b{color:var(--text)}
+@media(max-width:700px){.grid{grid-template-columns:1fr}.top nav{display:none}.hero{padding:28px 16px}.app{flex-wrap:wrap}.btn{width:100%;margin-top:4px}}
 </style></head><body>
-<div class="hero"><div class="nav"><img src="/site/icon.png" alt=""><b>星创社</b><a href="/site/">官网</a><a href="/site/terms.html">用户协议</a><a href="/site/privacy.html">隐私政策</a></div><h1>下载星创社</h1><p>原生 Windows / Android 客户端。不是网页套壳，不是 Electron。</p></div>
-<div class="wrap">
-<div class="card"><h2>Windows</h2><p>当前用户安装，不需要管理员权限；自带卸载程序。</p>
-<div class="app"><img src="/site/icon.png"><div class="g"><b>星创社 1.0.0</b><span>用户端 · 约 130 MB · Windows 10/11</span></div><a class="btn" href="/downloads/xingchuang-setup.exe" download>下载 EXE</a></div>
-<div class="app"><img src="/site/icon.png"><div class="g"><b>星创社工作台 1.0.0</b><span>工作人员专用 · 审核 / 问卷 / 官方 / 审计</span></div><a class="btn ghost" href="/downloads/xingchuang-work-setup.exe" download>下载工作台</a></div></div>
-
-<div class="card"><h2>班级背景播放器</h2><p>在桌面图标后方播放班级视频/动态壁纸，默认静音，可改班级名、标语、主题色。</p>
-<div class="app"><img src="/site/icon.png"><div class="g"><b>星创社班级壁纸 1.0.0</b><span>班级背景播放器 · 约 100 MB · Windows 10/11</span></div><a class="btn" href="/downloads/xingchuang-class-wallpaper-setup.exe" download>下载安装程序</a></div></div>
-<div class="card"><h2>Android</h2><p>已签名 APK，minSdk 26（Android 8.0+）。安装前允许“安装未知应用”。</p>
-<div class="app"><img src="/site/icon.png"><div class="g"><b>星创社 1.0.0</b><span>用户端 · 约 22 MB</span></div><a class="btn" href="/downloads/xingchuang.apk" download>下载 APK</a></div>
-<div class="app"><img src="/site/icon.png"><div class="g"><b>星创社工作台 1.0.0</b><span>独立包名 com.xingchuang.app.work</span></div><a class="btn ghost" href="/downloads/xingchuang-work.apk" download>下载工作台</a></div></div>
-<div class="card"><h2>网页端</h2><p>创作者服务中心与社区入口使用同一套账号体系。</p>
-<div class="app"><div class="g"><b>创作者服务中心</b><span>/creator/ · 投稿、作品状态、数据</span></div><a class="btn ghost" href="/creator/">打开</a></div>
-<div class="app"><div class="g"><b>社区官网</b><span>/site/ · 官网、下载与法律信息</span></div><a class="btn ghost" href="/site/">打开</a></div></div>
-<div class="legal-links"><a href="/site/terms.html">用户协议</a><a href="/site/privacy.html">隐私政策</a><span>© 2026 星创社 STSG</span></div>
-<p class="note">Windows 视频播放会在首次播放前缓存整段文件；1080P 取决于原片。</p>
-</div></body></html>
+<header class="top"><div class="top-inner"><a class="brand" href="../index.html"><img src="../stsg/logo-xingchuangxueshe.png" alt="星创学社"></a><nav><a href="../index.html">主站</a><a href="../index.html#1">学社作品</a><a href="../index.html#2">学社信息</a><a href="../index.html#3">加入我们</a><a href="../news/index.html">学社动态</a></nav></div></header>
+<section class="hero"><div class="hero-inner"><h1>下载星创学社</h1><p>客户端暂时保留；日常使用与完整功能以网页版动态站为主。</p></div></section>
+<main class="wrap">
+<div class="section"><h2>网页版</h2><div class="grid">
+<div class="app"><img src="../stsg/webapp-cover-web.png" alt=""><div class="g"><b>星创学社动态站</b><span>登录、动态、圈子、消息、主页、音乐、生日会</span></div><a class="btn" href="../news/index.html">打开网页版</a></div>
+<div class="app"><img src="../stsg/logo-xingchuangxueshe.png" alt=""><div class="g"><b>登录页</b><span>密码 / 邮箱验证码 / 扫码登录</span></div><a class="btn ghost" href="../news/login.html">前往登录</a></div>
+</div></div>
+<div class="section"><h2>Windows 客户端</h2><div class="grid">
+<div class="app"><img src="../stsg/icon.png" alt=""><div class="g"><b>星创学社客户端</b><span>Windows 10/11 · 在线安装器 22 MB</span></div><a class="btn" href="../stsg/xingchuang-setup.exe" download>下载 EXE</a></div>
+<div class="app"><img src="../stsg/icon.png" alt=""><div class="g"><b>星创学社工作台</b><span>审核 / 成员 / 圈子 / 生日会管理</span></div><a class="btn ghost" href="../stsg/xingchuang-work-setup.exe" download>下载工作台</a></div>
+</div></div>
+<div class="section"><h2>Android 客户端</h2><div class="grid">
+<div class="app"><img src="../stsg/icon.png" alt=""><div class="g"><b>星创学社客户端</b><span>Android · 约 23 MB</span></div><a class="btn" href="../stsg/xingchuang.apk" download>下载 APK</a></div>
+<div class="app"><img src="../stsg/icon.png" alt=""><div class="g"><b>星创学社工作台</b><span>独立包名 · 工作人员专用</span></div><a class="btn ghost" href="../stsg/xingchuang-work.apk" download>下载工作台</a></div>
+</div></div>
+<div class="section"><h2>其他</h2><div class="grid">
+<div class="app"><img src="../stsg/webapp-cover-client.png" alt=""><div class="g"><b>星创学社班级壁纸</b><span>Windows 班级背景播放器</span></div><a class="btn ghost" href="https://github.com/stellarsage2026/st/releases/download/v1.0.0/xingchuang-class-wallpaper-setup.exe">下载安装程序</a></div>
+<div class="app"><img src="../stsg/logo-xingchuangxueshe.png" alt=""><div class="g"><b>创作者服务中心</b><span>投稿、作品状态与数据</span></div><a class="btn ghost" href="../creator/">打开</a></div>
+</div></div>
+<div class="note"><b>安装说明：</b>Windows 安装器首次打开会从学社服务器下载运行库；Android 安装需允许安装未知来源应用。网页版无需安装，登录后即可使用。</div>
+</main>
+<footer style="max-width:1080px;margin:auto;padding:0 20px 30px;font-size:12px;color:var(--muted)">© 2026 StellarSage · 星创学社</footer>
+</body></html>

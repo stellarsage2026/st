@@ -1,7 +1,7 @@
 ﻿[
   {
     "id": 101,
-    "title": "星创学社网页版",
+    "title": "星创学社动态站",
     "desc": "星创学社完整网页平台：首页、动态、论坛圈子、消息、个人主页、音乐站、生日会、投稿、登录与扫码登录。与客户端使用同一套账号与动态数据，浏览器打开即用。",
     "author": "星小蓝",
     "cat": "WEB APP",
@@ -14,7 +14,7 @@
     ],
     "cover": "https://stellarsage2026.github.io/st/stsg/webapp-cover-web.png",
     "pano": "https://stellarsage2026.github.io/st/stsg/webapp-cover-web.png",
-    "link": "https://stellarsage2026.github.io/st/app/",
+    "link": "https://stellarsage2026.github.io/st/news/",
     "group": "",
     "copyText": "",
     "badge": "置顶",
@@ -22,7 +22,7 @@
     "grad": "linear-gradient(135deg,#2f6ad9,#3778e5 45%,#6FA8FF)",
     "isPano": true,
     "isVideo": false,
-    "linkText": "打开网页版",
+    "linkText": "打开动态站",
     "downloads": [],
     "labels": [
       "map",
