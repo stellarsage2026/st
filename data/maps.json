@@ -1,5 +1,128 @@
 [
   {
+    "id": 101,
+    "title": "星创学社网页版",
+    "desc": "星创学社完整网页平台：首页、动态、论坛圈子、消息、个人主页、音乐站、生日会、投稿、登录与扫码登录。与客户端使用同一套账号与动态数据，浏览器打开即用。",
+    "author": "星小蓝",
+    "cat": "WEB APP",
+    "year": "2026-12",
+    "date": "2026-12-06",
+    "tags": [
+      "网页版",
+      "平台",
+      "置顶"
+    ],
+    "cover": "https://stellarsage2026.github.io/st/stsg/webapp-cover-desktop.png",
+    "pano": "https://stellarsage2026.github.io/st/stsg/webapp-cover-desktop.png",
+    "link": "https://stellarsage2026.github.io/st/app/",
+    "group": "",
+    "copyText": "",
+    "badge": "置顶",
+    "badgeStyle": "blue",
+    "grad": "linear-gradient(135deg,#2f6ad9,#3778e5 45%,#6FA8FF)",
+    "isPano": true,
+    "isVideo": false,
+    "linkText": "打开网页版",
+    "downloads": [],
+    "labels": [
+      "map",
+      "app",
+      "web"
+    ]
+  },
+  {
+    "id": 102,
+    "title": "星创学社客户端",
+    "desc": "星创学社 Windows / Android 客户端下载。软件端暂时保留，后续以网页版为主，不再做深度优化。",
+    "author": "星小蓝",
+    "cat": "APP",
+    "year": "2026-12",
+    "date": "2026-12-06",
+    "tags": [
+      "客户端",
+      "下载",
+      "置顶"
+    ],
+    "cover": "https://stellarsage2026.github.io/st/stsg/webapp-cover-mobile.png",
+    "pano": "",
+    "link": "https://stellarsage2026.github.io/st/download/",
+    "group": "",
+    "copyText": "",
+    "badge": "下载",
+    "badgeStyle": "white",
+    "grad": "linear-gradient(135deg,#2d3748,#4A5568 50%,#9AA4B2)",
+    "isPano": false,
+    "isVideo": false,
+    "linkText": "查看下载",
+    "downloads": [
+      {
+        "name": "Windows 客户端",
+        "url": "https://raw.githubusercontent.com/stellarsage2026/st/main/stsg/xingchuang-setup.exe",
+        "save": "星创学社-客户端.exe"
+      },
+      {
+        "name": "Android 客户端",
+        "url": "https://raw.githubusercontent.com/stellarsage2026/st/main/stsg/xingchuang.apk",
+        "save": "星创学社-客户端.apk"
+      },
+      {
+        "name": "Windows 工作台",
+        "url": "https://raw.githubusercontent.com/stellarsage2026/st/main/stsg/xingchuang-work-setup.exe",
+        "save": "星创学社-工作台.exe"
+      },
+      {
+        "name": "Android 工作台",
+        "url": "https://raw.githubusercontent.com/stellarsage2026/st/main/stsg/xingchuang-work.apk",
+        "save": "星创学社-工作台.apk"
+      }
+    ],
+    "labels": [
+      "map",
+      "app"
+    ]
+  },
+  {
+    "id": 103,
+    "title": "星创学社工作台",
+    "desc": "学社内部管理工作台：审核、成员、圈子、生日会与内容管理。与客户端共用账号权限。",
+    "author": "陈梓骁",
+    "cat": "WORKBENCH",
+    "year": "2026-12",
+    "date": "2026-12-06",
+    "tags": [
+      "工作台",
+      "管理",
+      "下载"
+    ],
+    "cover": "https://stellarsage2026.github.io/st/stsg/webapp-cover-mobile.png",
+    "pano": "",
+    "link": "https://stellarsage2026.github.io/st/download/",
+    "group": "",
+    "copyText": "",
+    "badge": "内部",
+    "badgeStyle": "white",
+    "grad": "linear-gradient(135deg,#0f9e8e,#10B981 50%,#5EEAD4)",
+    "isPano": false,
+    "isVideo": false,
+    "linkText": "查看下载",
+    "downloads": [
+      {
+        "name": "Windows 工作台",
+        "url": "https://raw.githubusercontent.com/stellarsage2026/st/main/stsg/xingchuang-work-setup.exe",
+        "save": "星创学社-工作台.exe"
+      },
+      {
+        "name": "Android 工作台",
+        "url": "https://raw.githubusercontent.com/stellarsage2026/st/main/stsg/xingchuang-work.apk",
+        "save": "星创学社-工作台.apk"
+      }
+    ],
+    "labels": [
+      "map",
+      "workbench"
+    ]
+  },
+  {
     "id": 1,
     "title": "建宸全景网",
     "desc": "以全景视角重新打开建宸高级中学。我们用全景照片和网页交互，把校园的每一处角落都装进浏览器里——走廊、操场、天台，转动屏幕就能走一遍。学社第一个真正上线的网页作品，从素材采集到代码搭建都由成员与线上伙伴共同完成，过程中借助 AI 辅助，代码托管在 GitHub 上。",
@@ -7,7 +130,11 @@
     "cat": "WEB",
     "year": "2026-09-12",
     "date": "2026-09-12",
-    "tags": ["网页", "全景", "校园"],
+    "tags": [
+      "网页",
+      "全景",
+      "校园"
+    ],
     "cover": "",
     "pano": "https://raw.githubusercontent.com/stellarsage2023/JCGZ/refs/heads/main/dji_fly_20251129_134936_558_1764404326078_pano_op.jpg",
     "link": "https://stellarsage2026.github.io/jc",
@@ -20,7 +147,9 @@
     "isVideo": false,
     "linkText": "查看作品",
     "downloads": [],
-    "labels": ["map"]
+    "labels": [
+      "map"
+    ]
   },
   {
     "id": 2,
@@ -30,7 +159,11 @@
     "cat": "WEB",
     "year": "2026-09-19",
     "date": "2026-09-19",
-    "tags": ["官网", "前端", "自研"],
+    "tags": [
+      "官网",
+      "前端",
+      "自研"
+    ],
     "cover": "https://user-assets.sxlcdn.com/images/1138507/Fn4d5i0P-7771F9gtm98TB5DEH2_.jpg?imageMogr2/strip/auto-orient/thumbnail/1200x9000%3E/quality/90!/interlace/1/format/jpg",
     "pano": "",
     "link": "https://stellarcn2020.github.io/st/",
@@ -43,7 +176,9 @@
     "isVideo": false,
     "linkText": "查看作品",
     "downloads": [],
-    "labels": ["map"]
+    "labels": [
+      "map"
+    ]
   },
   {
     "id": 3,
@@ -53,7 +188,11 @@
     "cat": "WEB",
     "year": "2026",
     "date": "2026-01-01",
-    "tags": ["网页", "工作室", "官方"],
+    "tags": [
+      "网页",
+      "工作室",
+      "官方"
+    ],
     "cover": "https://user-assets.sxlcdn.com/images/1138507/lhV8Cy5wdFbyP-odo9ehitOrvWdv.png?imageMogr2/strip/auto-orient/thumbnail/1200x9000%3E/quality/90!/format/png",
     "pano": "",
     "link": "https://stellarcn2020.github.io/st/",
@@ -66,7 +205,9 @@
     "isVideo": false,
     "linkText": "查看作品",
     "downloads": [],
-    "labels": ["map"]
+    "labels": [
+      "map"
+    ]
   },
   {
     "id": 4,
@@ -76,7 +217,11 @@
     "cat": "WEB",
     "year": "2026",
     "date": "2026-01-01",
-    "tags": ["网页", "前端", "合作"],
+    "tags": [
+      "网页",
+      "前端",
+      "合作"
+    ],
     "cover": "https://user-assets.sxlcdn.com/images/1138507/FlLofIlpGqi0ycU_yLoGcVCB3s3E.png?imageMogr2/strip/auto-orient/thumbnail/1200x9000%3E/quality/90!/format/png",
     "pano": "",
     "link": "https://jgcgzs.github.io/acns/",
@@ -89,7 +234,9 @@
     "isVideo": false,
     "linkText": "查看作品",
     "downloads": [],
-    "labels": ["map"]
+    "labels": [
+      "map"
+    ]
   },
   {
     "id": 5,
@@ -99,7 +246,11 @@
     "cat": "WEB",
     "year": "2026",
     "date": "2026-01-01",
-    "tags": ["网页", "概念", "艺术"],
+    "tags": [
+      "网页",
+      "概念",
+      "艺术"
+    ],
     "cover": "https://iloveplanet.oss-cn-hangzhou.aliyuncs.com/video%2F1703122393214-734833856-%25E3%2580%258A%25E5%258D%258E%25E5%25A4%258F%25E5%25B1%25B1%25E6%25B0%25B4%25E3%2580%258B%25E8%25A7%2586%25E9%25A2%2591%25E5%258F%25B71080.mp4",
     "pano": "",
     "link": "https://stellarcn2020.github.io/Earth-Online/",
@@ -112,7 +263,9 @@
     "isVideo": true,
     "linkText": "查看作品",
     "downloads": [],
-    "labels": ["map"]
+    "labels": [
+      "map"
+    ]
   },
   {
     "id": 6,
@@ -122,7 +275,11 @@
     "cat": "WEB",
     "year": "2024",
     "date": "2024-01-01",
-    "tags": ["网页", "前身", "小白建站"],
+    "tags": [
+      "网页",
+      "前身",
+      "小白建站"
+    ],
     "cover": "https://user-assets.sxlcdn.com/images/1138507/Fli_Cn5C9Br17-oOYrVTvhdc8JTd.png?imageMogr2/strip/auto-orient/thumbnail/1200x9000%3E/quality/90!/format/png",
     "pano": "",
     "link": "https://chaoxiong.mysxl.cn/",
@@ -135,7 +292,9 @@
     "isVideo": false,
     "linkText": "查看作品",
     "downloads": [],
-    "labels": ["map"]
+    "labels": [
+      "map"
+    ]
   },
   {
     "id": 7,
@@ -145,7 +304,11 @@
     "cat": "SHORT VIDEO",
     "year": "2026",
     "date": "2026-01-01",
-    "tags": ["短片", "策划中", "校园"],
+    "tags": [
+      "短片",
+      "策划中",
+      "校园"
+    ],
     "cover": "https://user-assets.sxlcdn.com/images/1138507/FmCzNFEsghmhcM_Qe7amhHSHRl3L.png?imageMogr2/strip/auto-orient/thumbnail/1200x9000%3E/quality/90!/format/png",
     "pano": "",
     "link": "https://stellarcn2020.github.io/st/Script1",
@@ -158,13 +321,35 @@
     "isVideo": false,
     "linkText": "查看剧本",
     "downloads": [
-      { "name": "剧本", "url": "https://stellarcn2020.github.io/st/01_剧本_《青春不偏航》.md", "save": "01_剧本_青春不偏航.md" },
-      { "name": "拍摄执行单", "url": "https://stellarcn2020.github.io/st/02_拍摄执行单_《青春不偏航》.md", "save": "02_拍摄执行单_青春不偏航.md" },
-      { "name": "后期脚本", "url": "https://stellarcn2020.github.io/st/03_后期脚本_《青春不偏航》.md", "save": "03_后期脚本_青春不偏航.md" },
-      { "name": "动作指导", "url": "https://stellarcn2020.github.io/st/04_动作指导_《青春不偏航》.md", "save": "04_动作指导_青春不偏航.md" },
-      { "name": "台词本", "url": "https://stellarcn2020.github.io/st/05_台词本_《青春不偏航》.md", "save": "05_台词本_青春不偏航.md" }
+      {
+        "name": "剧本",
+        "url": "https://stellarcn2020.github.io/st/01_剧本_《青春不偏航》.md",
+        "save": "01_剧本_青春不偏航.md"
+      },
+      {
+        "name": "拍摄执行单",
+        "url": "https://stellarcn2020.github.io/st/02_拍摄执行单_《青春不偏航》.md",
+        "save": "02_拍摄执行单_青春不偏航.md"
+      },
+      {
+        "name": "后期脚本",
+        "url": "https://stellarcn2020.github.io/st/03_后期脚本_《青春不偏航》.md",
+        "save": "03_后期脚本_青春不偏航.md"
+      },
+      {
+        "name": "动作指导",
+        "url": "https://stellarcn2020.github.io/st/04_动作指导_《青春不偏航》.md",
+        "save": "04_动作指导_青春不偏航.md"
+      },
+      {
+        "name": "台词本",
+        "url": "https://stellarcn2020.github.io/st/05_台词本_《青春不偏航》.md",
+        "save": "05_台词本_青春不偏航.md"
+      }
     ],
-    "labels": ["map"]
+    "labels": [
+      "map"
+    ]
   },
   {
     "id": 8,
@@ -174,7 +359,12 @@
     "cat": "GAME",
     "year": "2026",
     "date": "2026-09-30",
-    "tags": ["Minecraft", "服务器", "联机", "长期"],
+    "tags": [
+      "Minecraft",
+      "服务器",
+      "联机",
+      "长期"
+    ],
     "cover": "",
     "pano": "",
     "link": "",
@@ -187,7 +377,9 @@
     "isVideo": false,
     "linkText": "复制群号",
     "downloads": [],
-    "labels": ["map"]
+    "labels": [
+      "map"
+    ]
   },
   {
     "id": 9,
@@ -197,7 +389,11 @@
     "cat": "SHORT VIDEO",
     "year": "2026",
     "date": "2026-10-11",
-    "tags": ["短片", "校园", "实拍"],
+    "tags": [
+      "短片",
+      "校园",
+      "实拍"
+    ],
     "cover": "",
     "pano": "",
     "link": "https://www.bilibili.com/video/BV1hLp363E6o/",
@@ -212,6 +408,8 @@
     "isVideo": false,
     "linkText": "在 B 站观看",
     "downloads": [],
-    "labels": ["map"]
+    "labels": [
+      "map"
+    ]
   }
 ]
