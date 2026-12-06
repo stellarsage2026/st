@@ -78,18 +78,18 @@ a{color:inherit;text-decoration:none}button,input{font-family:inherit}
       <div class="panel"><h3>热门动态</h3><div id="hot"></div></div>
       <div class="panel"><h3>音乐站</h3><div id="musicSide"></div></div>
       <div class="panel"><h3>生日会</h3><div id="birthdaySide"></div></div>
-      <div class="panel"><h3>关于</h3><div style="font-size:12px;color:var(--muted);line-height:1.8">星创学社网页版直接连接学社服务器，不是另一个站。动态与客户端同源。<br><br><a href="../policies/" style="color:var(--blue-deep)">学社政策（虚构）</a></div></div>
+      <div class="panel"><h3>关于</h3><div style="font-size:12px;color:var(--muted);line-height:1.8">星创学社网页版，动态与客户端同源。<br><br><a href="../policies/" style="color:var(--blue-deep)">学社政策（虚构）</a></div></div>
     </aside>
   </div>
 </main>
 <div class="mask" id="detailMask"><div class="modal"><button class="close" id="detailClose">✕</button><div id="detailBody"></div></div></div>
-<div class="mask" id="loginMask"><div class="modal" style="width:min(420px,94vw)"><button class="close" id="loginClose">✕</button><div class="login"><h2>登录星创学社</h2><p>与客户端使用同一个学社账号。</p><div class="field"><label>账号 / 邮箱</label><input id="loginId" autocomplete="username" placeholder="xingchuang"></div><div class="field"><label>密码</label><input id="loginPw" type="password" autocomplete="current-password" placeholder="••••••••"></div><div class="field"><label>服务器</label><input id="loginApi" placeholder="https://xingchuang-fixed-2026.serveousercontent.com"></div><button class="btn blue" id="doLogin">登录</button><div class="err" id="loginErr"></div><div class="hint">网页版只保存登录令牌到本机浏览器，不保存密码。校外访问使用公网地址；校内可改成局域网地址。</div></div></div></div>
+<div class="mask" id="loginMask"><div class="modal" style="width:min(420px,94vw)"><button class="close" id="loginClose">✕</button><div class="login"><h2>登录星创学社</h2><p>与客户端使用同一个学社账号。</p><div class="field"><label>账号 / 邮箱</label><input id="loginId" autocomplete="username" placeholder="xingchuang"></div><div class="field"><label>密码</label><input id="loginPw" type="password" autocomplete="current-password" placeholder="••••••••"></div><button class="btn blue" id="doLogin">登录</button><div class="err" id="loginErr"></div><div class="hint">登录令牌只保存在本机浏览器，不保存密码，也不显示或允许修改服务器地址。</div></div></div></div>
 <div class="toast" id="toast"></div>
 <script>
 (function(){
 'use strict';
 var DEFAULT_API='https://xingchuang-fixed-2026.serveousercontent.com';
-var API=(localStorage.getItem('xc_api')||DEFAULT_API).replace(/\/$/,'');
+var API=DEFAULT_API;
 var TOKEN=localStorage.getItem('xc_token')||'';
 var state={posts:[],page:1,hasMore:true,loading:false,channel:'',me:null,query:''};
 function $(s){return document.querySelector(s)}
@@ -154,12 +154,12 @@ function openPost(id){
 }
 function toggle(path,btn){if(!TOKEN){showLogin();return}api(path,{method:'POST'}).then(function(j){if(j.liked!==undefined){btn.classList.toggle('on',!!j.liked)}else if(j.favorited!==undefined){btn.classList.toggle('on',!!j.favorited)}toast('操作成功')}).catch(function(e){toast(e.message)})}
 function closeDetail(){$('#detailMask').classList.remove('show')}
-function showLogin(){$('#loginApi').value=API;$('#loginMask').classList.add('show')}
+function showLogin(){$('#loginMask').classList.add('show')}
 function doLogin(){
-  var id=$('#loginId').value.trim(),pw=$('#loginPw').value;var apiBase=$('#loginApi').value.trim().replace(/\/$/,'')||DEFAULT_API;
+  var id=$('#loginId').value.trim(),pw=$('#loginPw').value;var apiBase=DEFAULT_API;
   $('#loginErr').textContent='';if(!id||!pw){$('#loginErr').textContent='请输入账号和密码';return}
   fetch(apiBase+'/api/auth/login',{method:'POST',headers:{'Content-Type':'application/json','X-Client-Mode':'native'},body:JSON.stringify({identifier:id,password:pw})}).then(function(r){return r.json().then(function(j){if(!r.ok)throw new Error((j.error&&j.error.message)||('HTTP '+r.status));return j})}).then(function(j){
-    TOKEN=j.sessionToken||j.token||'';API=apiBase;localStorage.setItem('xc_token',TOKEN);localStorage.setItem('xc_api',API);$('#loginMask').classList.remove('show');loadMe();toast('登录成功');loadFeed(true)
+    TOKEN=j.sessionToken||j.token||'';API=apiBase;localStorage.setItem('xc_token',TOKEN);$('#loginMask').classList.remove('show');loadMe();toast('登录成功');loadFeed(true)
   }).catch(function(e){$('#loginErr').textContent=e.message})
 }
 function loadMe(){if(!TOKEN){$('#loginBtn').style.display='';$('#meAvatar').style.display='none';return}api('/api/auth/me').then(function(j){state.me=j.user;$('#loginBtn').style.display='none';var a=$('#meAvatar');a.style.display='grid';a.innerHTML=j.user&&j.user.avatar?'<img src="'+esc(abs(j.user.avatar)+'?variant=thumb')+'" style="width:100%;height:100%;object-fit:cover" onerror="this.parentNode.textContent=\''+esc((j.user.nickname||'星').slice(0,1))+'\'">':esc((j.user&&j.user.nickname||'星').slice(0,1));a.title=j.user&&j.user.nickname||'';a.onclick=function(){loadFeed(true);toast('已回到首页')}}).catch(function(){TOKEN='';localStorage.removeItem('xc_token');loadMe()})}
