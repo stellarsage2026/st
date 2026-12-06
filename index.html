@@ -2977,12 +2977,12 @@ var NEWS_GRADS = [
 var GITHUB_OWNER = 'stellarsage2026';
 var GITHUB_REPO = 'st';
 var GITHUB_NEWS_LABEL = 'news';
-var NEWS_API_URL = 'https://api.github.com/repos/' + GITHUB_OWNER + '/' + GITHUB_REPO + '/issues?labels=' + GITHUB_NEWS_LABEL + '&state=all&per_page=100&sort=created&direction=desc';
+var NEWS_API_URL = 'https://xingchuang-fixed-2026.serveousercontent.com/api/news';
 
 function fetchNewsFromIssues(){
   var url = NEWS_API_URL;
   return fetch(url, {
-    headers: { 'Accept': 'application/vnd.github+json' },
+    headers: { 'Accept': 'application/json' },
     cache: 'no-store'
   }).then(function(res){
     if (!res.ok) throw new Error('Issues API HTTP ' + res.status);
