@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>加入我们 · 星创学社</title>
+<link rel="icon" type="image/png" href="../stsg/logo-xingchuangxueshe.png">
+<style>
+:root{--ink:#111417;--text:#30343a;--muted:#6d7178;--line:#d9dce1;--paper:#fff;--soft:#f3f3f3;--dark:#17191c;--blue:#3f4650}
+*{box-sizing:border-box}html,body{margin:0;background:#f3f3f3;color:var(--text);font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;line-height:1.8}
+a{color:inherit;text-decoration:none}button,input,select,textarea{font:inherit}
+.top{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.96);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.top-inner{max-width:1180px;margin:0 auto;height:62px;padding:0 22px;display:flex;align-items:center;gap:22px}
+.logo img{height:38px;width:auto;display:block}
+.nav{margin-left:auto;display:flex;gap:22px;font-size:13px}.nav a{color:var(--muted)}.nav a:hover,.nav a.on{color:var(--ink);font-weight:700}
+.memorial{background:var(--dark);color:#c8cacd;text-align:center;padding:9px 14px;font-size:11.5px;letter-spacing:.04em}.memorial b{color:#fff}
+.hero{background:linear-gradient(120deg,#1b1e22,#34383d 55%,#5a5f66);color:#fff;padding:54px 22px 60px;position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px);background-size:48px 48px;mask-image:radial-gradient(ellipse at 50% 40%,#000 30%,transparent 100%)}
+.hero-inner{max-width:1180px;margin:0 auto;position:relative;z-index:2}.hero .en{font-family:monospace;font-size:11px;letter-spacing:.26em;color:#b9bdc3}.hero h1{font-size:clamp(32px,6vw,56px);line-height:1.15;margin:12px 0 12px;letter-spacing:-.02em}.hero p{max-width:720px;color:#d4d7db;margin:0;font-size:14px}
+.tags{display:flex;gap:8px;flex-wrap:wrap;margin-top:20px}.tags span{border:1px solid rgba(255,255,255,.3);border-radius:999px;padding:5px 12px;font-size:11.5px;color:#e8eaed}
+.wrap{max-width:1180px;margin:0 auto;padding:32px 22px 70px}.section{margin:34px 0}.section h2{font-size:22px;margin:0 0 6px;color:var(--ink)}.section .sub{color:var(--muted);font-size:12.5px;margin:0 0 16px}
+.roles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.role{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:18px;display:flex;flex-direction:column;gap:8px}.role h3{margin:0;font-size:15px;color:var(--ink)}.role p{margin:0;color:var(--muted);font-size:12.5px;flex:1}.role button{align-self:flex-start;border:1px solid var(--line);background:var(--soft);border-radius:8px;padding:7px 12px;font-size:12px;cursor:pointer;color:var(--ink)}
+.role button:hover{background:var(--ink);color:#fff;border-color:var(--ink)}
+.benefits{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}.benefit{background:#fff;border:1px solid var(--line);border-radius:10px;padding:15px}.benefit b{display:block;font-size:13px;color:var(--ink);margin-bottom:4px}.benefit span{font-size:12px;color:var(--muted)}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;counter-reset:s}.step{background:#fff;border:1px solid var(--line);border-radius:10px;padding:15px}.step:before{counter-increment:s;content:"0" counter(s);font-family:monospace;color:#9aa0a7;font-size:11px;letter-spacing:.15em}.step b{display:block;margin:5px 0 3px;font-size:13px}.step span{font-size:11.5px;color:var(--muted)}
+.apply{background:#fff;border:1px solid var(--line);border-radius:14px;padding:clamp(20px,3vw,30px)}.apply-head{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:flex-end;margin-bottom:16px}.apply h2{margin:0;font-size:22px}.apply p{margin:0;color:var(--muted);font-size:12px}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.field{display:flex;flex-direction:column;gap:5px}.field.full{grid-column:1/-1}.field label{font-size:11.5px;color:var(--muted)}.field input,.field select,.field textarea{border:1px solid var(--line);border-radius:8px;padding:10px 11px;font-size:13px;outline:0;background:#fff}.field textarea{min-height:110px;resize:vertical}.field input:focus,.field select:focus,.field textarea:focus{border-color:#9aa0a7}
+.form-foot{display:flex;align-items:center;gap:12px;margin-top:16px;flex-wrap:wrap}.submit{border:0;background:var(--ink);color:#fff;border-radius:9px;padding:11px 20px;font-size:13px;font-weight:700;cursor:pointer}.submit:disabled{opacity:.55;cursor:default}.form-msg{font-size:12px;color:var(--muted);min-height:18px}
+.faq{display:flex;flex-direction:column;gap:8px}.faq details{background:#fff;border:1px solid var(--line);border-radius:9px;padding:12px 14px}.faq summary{cursor:pointer;font-size:13px;font-weight:700;color:var(--ink)}.faq p{margin:8px 0 0;font-size:12.5px;color:var(--muted)}
+.footer{border-top:1px solid var(--line);padding:22px;text-align:center;color:var(--muted);font-size:11.5px}
+@media(max-width:900px){.nav{display:none}.roles{grid-template-columns:repeat(2,1fr)}.benefits,.steps{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:620px){.hero{padding:38px 16px 42px}.wrap{padding:22px 14px 50px}.roles{grid-template-columns:1fr}.form-grid{grid-template-columns:1fr}.benefits,.steps{grid-template-columns:1fr 1fr}.apply-head{align-items:flex-start}}
+</style>
+<script src="../config.js?v=20261213"></script>
+</head>
+<body>
+<div class="memorial"><b>1937.12.13</b> · 南京大屠杀死难者国家公祭日 · 铭记历史，珍爱和平</div>
+<header class="top"><div class="top-inner"><a class="logo" href="../index.html"><img src="../stsg/logo-xingchuangxueshe.png" alt="星创学社"></a><nav class="nav"><a href="../index.html">主站</a><a href="../index.html#1">学社作品</a><a href="../index.html#2">学社信息</a><a href="index.html" class="on">加入我们</a><a href="../news/index.html">学社动态</a></nav></div></header>
+<section class="hero"><div class="hero-inner"><div class="en">JOIN STELLARSAGE · 2026 RECRUITMENT</div><h1>一起把想法<br>做成真的东西</h1><p>星创学社在找愿意动手的人。拍片、做图、写代码、剪音频、做策划、按快门，只要你愿意把一件事做完，这里就有一个位置。</p><div class="tags"><span>视频</span><span>设计</span><span>开发</span><span>音乐</span><span>策划</span><span>摄影</span></div></div></section>
+<main class="wrap">
+<section class="section"><h2>我们在找什么人</h2><p class="sub">不限年级，不限基础，只看你愿不愿意学、愿不愿意交付。</p><div class="roles">
+<div class="role"><h3>视频 / 剪辑</h3><p>会拍、会剪、会调色，或者愿意从零学。能接受反复修改，对成片有要求。</p><button data-role="视频 / 剪辑">报名这个方向</button></div>
+<div class="role"><h3>视觉 / 设计</h3><p>做海报、封面、排版、UI。会用 PS/Figma/Illustrator 中至少一个，审美在线。</p><button data-role="视觉 / 设计">报名这个方向</button></div>
+<div class="role"><h3>开发 / 技术</h3><p>前端、后端、小程序、自动化都行。能读文档、能调试、能把自己的代码跑起来。</p><button data-role="开发 / 技术">报名这个方向</button></div>
+<div class="role"><h3>音乐 / 音频</h3><p>作曲、编曲、混音、配音、音效。有作品最好，没有就从简单的开始。</p><button data-role="音乐 / 音频">报名这个方向</button></div>
+<div class="role"><h3>策划 / 运营</h3><p>活动策划、内容运营、社群维护。能把一件事拆成步骤，并跟到最后。</p><button data-role="策划 / 运营">报名这个方向</button></div>
+<div class="role"><h3>摄影 / 记录</h3><p>校园、活动、人像、纪实。有自己的相机或手机也可以，重要的是愿意记录。</p><button data-role="摄影 / 记录">报名这个方向</button></div>
+</div></section>
+<section class="section"><h2>你能得到什么</h2><p class="sub">不是画饼，是能带走的东西。</p><div class="benefits"><div class="benefit"><b>真实作品</b><span>参与的项目会署名，能放进自己的作品集。</span></div><div class="benefit"><b>协作经验</b><span>和不同方向的人一起把项目从 0 推到 1。</span></div><div class="benefit"><b>学社资源</b><span>设备、软件、素材库和学长学姐的经验。</span></div><div class="benefit"><b>活动机会</b><span>校园活动、比赛、展映和跨校合作。</span></div></div></section>
+<section class="section"><h2>加入流程</h2><p class="sub">简单透明，不设奇怪的关卡。</p><div class="steps"><div class="step"><b>填报名表</b><span>留下方向、联系方式和作品。</span></div><div class="step"><b>作品/聊天</b><span>看看你做过什么，想做什么。</span></div><div class="step"><b>试用参与</b><span>跟一个小项目，感受真实节奏。</span></div><div class="step"><b>正式加入</b><span>确认方向，进入学社群组。</span></div></div></section>
+<section class="section"><div class="apply"><div class="apply-head"><div><h2>报名加入</h2><p>提交后会进入学社审核，结果通过站内消息或你留下的联系方式通知。</p></div></div><form id="joinForm"><div class="form-grid">
+<div class="field"><label>昵称 / 姓名</label><input id="name" maxlength="40" required placeholder="怎么称呼你"></div>
+<div class="field"><label>学校 / 年级</label><input id="school" maxlength="60" placeholder="例如：建宸高中 高一"></div>
+<div class="field"><label>想加入的方向</label><select id="role"><option>视频 / 剪辑</option><option>视觉 / 设计</option><option>开发 / 技术</option><option>音乐 / 音频</option><option>策划 / 运营</option><option>摄影 / 记录</option><option>其他</option></select></div>
+<div class="field"><label>联系方式</label><input id="contact" maxlength="80" required placeholder="QQ / 微信 / 邮箱"></div>
+<div class="field full"><label>作品链接或经历</label><textarea id="portfolio" maxlength="1200" placeholder="B站/网盘/作品集链接，或写你做过什么"></textarea></div>
+<div class="field full"><label>想说的话</label><textarea id="reason" maxlength="1200" required placeholder="为什么想加入、想做什么、能投入多少时间"></textarea></div>
+</div><div class="form-foot"><button class="submit" id="submitBtn" type="submit">提交报名</button><span class="form-msg" id="formMsg"></span></div></form></div></section>
+<section class="section"><h2>常见问题</h2><div class="faq"><details><summary>没有基础可以报名吗？</summary><p>可以。我们更看重你愿不愿意学和能不能按时交付，基础可以在项目里补。</p></details><details><summary>需要很多时间吗？</summary><p>项目制，忙的时候可以少接，但接了的任务要跟完。提前说清楚比临时消失更重要。</p></details><details><summary>可以同时报多个方向吗？</summary><p>可以。报名表里选一个主方向，面试时再聊其他方向。</p></details><details><summary>报名后多久有结果？</summary><p>一般 3–7 天，通过站内消息或你留下的联系方式通知。</p></details></div></section>
+</main>
+<footer class="footer">© 2026 StellarSage · 星创学社 · 以星为引，以创为宸</footer>
+<script>
+(function(){
+  var API=(window.XC_CONFIG&&window.XC_CONFIG.API_BASE)||'http://127.0.0.1:3001';
+  var TOKEN=localStorage.getItem('xc_token')||'';
+  var form=document.getElementById('joinForm'), msg=document.getElementById('formMsg'), btn=document.getElementById('submitBtn');
+  function esc(s){return String(s==null?'':s)}
+  function setRole(r){var sel=document.getElementById('role'); for(var i=0;i<sel.options.length;i++){if(sel.options[i].text===r){sel.selectedIndex=i;break}}}
+  document.querySelectorAll('[data-role]').forEach(function(b){b.onclick=function(){setRole(b.getAttribute('data-role'));document.getElementById('joinForm').scrollIntoView({behavior:'smooth',block:'center'});setTimeout(function(){document.getElementById('name').focus()},450)}});
+  form.addEventListener('submit',function(e){
+    e.preventDefault();
+    if(!TOKEN){location.href='../news/login.html?next='+encodeURIComponent('../join/index.html');return}
+    var name=document.getElementById('name').value.trim(),school=document.getElementById('school').value.trim(),role=document.getElementById('role').value,contact=document.getElementById('contact').value.trim(),portfolio=document.getElementById('portfolio').value.trim(),reason=document.getElementById('reason').value.trim();
+    if(!name||!contact||!reason){msg.textContent='请填写昵称、联系方式和想说的话';return}
+    btn.disabled=true;msg.textContent='正在提交…';
+    var body={reason:'【招新报名】\n昵称：'+name+'\n学校/年级：'+school+'\n方向：'+role+'\n联系方式：'+contact+'\n\n'+reason,portfolio:portfolio||('联系方式：'+contact)};
+    fetch(API+'/api/creator/apply',{method:'POST',headers:{'Content-Type':'application/json','X-Client-Mode':'native','Authorization':'Bearer '+TOKEN},body:JSON.stringify(body)}).then(function(r){return r.json().then(function(j){if(!r.ok)throw new Error((j.error&&j.error.message)||('HTTP '+r.status));return j})}).then(function(j){msg.textContent=j.message||'报名已提交，等待学社审核。';btn.textContent='已提交';form.reset()}).catch(function(err){msg.textContent=err.message;btn.disabled=false})
+  });
+})();
+</script>
+</body>
+</html>
