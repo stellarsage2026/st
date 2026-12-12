@@ -1,0 +1,465 @@
+openapi: 3.0.3
+info:
+  title: 星创学社 API
+  version: 1.0.0
+  description: >
+    星创学社社区平台接口摘要。Base URL 由部署配置注入，不要写死在客户端。
+servers:
+  - url: "{BASE_URL}"
+    variables:
+      BASE_URL:
+        default: "https://example.invalid"
+        description: 部署时替换为实际 API 地址
+tags:
+  - name: Auth
+  - name: Posts
+  - name: Users
+  - name: Circles
+  - name: Messages
+  - name: Media
+  - name: Music
+  - name: Birthday
+  - name: Admin
+paths:
+  /api/auth/login:
+    post:
+      tags: [Auth]
+      summary: 密码登录
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [identifier, password]
+              properties:
+                identifier: { type: string }
+                password: { type: string, format: password }
+      responses:
+        "200":
+          description: 登录成功
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  sessionToken: { type: string }
+                  user: { $ref: "#/components/schemas/User" }
+  /api/auth/email/send:
+    post:
+      tags: [Auth]
+      summary: 发送邮箱验证码
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [email]
+              properties:
+                email: { type: string, format: email }
+      responses:
+        "200": { description: 已发送 }
+  /api/auth/email/login:
+    post:
+      tags: [Auth]
+      summary: 邮箱验证码登录/注册
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [email, code]
+              properties:
+                email: { type: string, format: email }
+                code: { type: string }
+      responses:
+        "200": { description: 登录成功 }
+  /api/auth/qr/create:
+    post:
+      tags: [Auth]
+      summary: 创建扫码登录票据
+      responses:
+        "200":
+          description: 二维码信息
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  ticket: { type: string }
+                  code: { type: string }
+                  expiresAt: { type: string, format: date-time }
+                  imageUrl: { type: string }
+  /api/auth/qr/poll:
+    post:
+      tags: [Auth]
+      summary: 轮询扫码状态
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [ticket]
+              properties:
+                ticket: { type: string }
+      responses:
+        "200": { description: pending 或 approved }
+  /api/auth/me:
+    get:
+      tags: [Auth]
+      summary: 当前登录用户
+      security: [{ bearerAuth: [] }]
+      responses:
+        "200":
+          description: 用户信息
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  user: { $ref: "#/components/schemas/User" }
+  /api/home:
+    get:
+      summary: 首页聚合
+      responses:
+        "200": { description: 首页数据 }
+  /api/posts:
+    get:
+      tags: [Posts]
+      summary: 动态列表
+      parameters:
+        - in: query
+          name: page
+          schema: { type: integer, default: 1 }
+        - in: query
+          name: limit
+          schema: { type: integer, default: 20 }
+        - in: query
+          name: channel
+          schema: { type: string }
+        - in: query
+          name: q
+          schema: { type: string }
+      responses:
+        "200":
+          description: 动态列表
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  posts:
+                    type: array
+                    items: { $ref: "#/components/schemas/Post" }
+                  page: { type: integer }
+                  total: { type: integer }
+                  hasMore: { type: boolean }
+    post:
+      tags: [Posts]
+      summary: 发布动态
+      security: [{ bearerAuth: [] }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [body, kind, channelSlug]
+              properties:
+                title: { type: string }
+                body: { type: string }
+                kind: { type: string, enum: [post, article, video] }
+                channelSlug: { type: string }
+                mediaId: { type: string, nullable: true }
+                tags:
+                  type: array
+                  items: { type: string }
+                linkUrl: { type: string, nullable: true }
+      responses:
+        "200": { description: 发布结果 }
+  /api/posts/{id}:
+    get:
+      tags: [Posts]
+      summary: 动态详情
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema: { type: string }
+      responses:
+        "200":
+          description: 详情
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  post: { $ref: "#/components/schemas/Post" }
+  /api/posts/{id}/comments:
+    get:
+      tags: [Posts]
+      summary: 评论列表
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema: { type: string }
+      responses:
+        "200": { description: 评论列表 }
+    post:
+      tags: [Posts]
+      summary: 发表评论
+      security: [{ bearerAuth: [] }]
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema: { type: string }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [body]
+              properties:
+                body: { type: string }
+                parentId: { type: string, nullable: true }
+      responses:
+        "200": { description: 评论结果 }
+  /api/posts/{id}/like:
+    post:
+      tags: [Posts]
+      summary: 点赞/取消点赞
+      security: [{ bearerAuth: [] }]
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema: { type: string }
+      responses:
+        "200": { description: 状态 }
+  /api/posts/{id}/favorite:
+    post:
+      tags: [Posts]
+      summary: 收藏/取消收藏
+      security: [{ bearerAuth: [] }]
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema: { type: string }
+      responses:
+        "200": { description: 状态 }
+  /api/users/{handle}:
+    get:
+      tags: [Users]
+      summary: 用户主页
+      parameters:
+        - in: path
+          name: handle
+          required: true
+          schema: { type: string }
+      responses:
+        "200": { description: 用户与作品 }
+  /api/users/{handle}/follow:
+    post:
+      tags: [Users]
+      summary: 关注/取关
+      security: [{ bearerAuth: [] }]
+      parameters:
+        - in: path
+          name: handle
+          required: true
+          schema: { type: string }
+      responses:
+        "200": { description: 关注状态 }
+  /api/circles:
+    get:
+      tags: [Circles]
+      summary: 圈子列表
+      responses:
+        "200": { description: 圈子列表 }
+  /api/circles/{id}:
+    get:
+      tags: [Circles]
+      summary: 圈子详情
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema: { type: string }
+      responses:
+        "200": { description: 圈子与帖子 }
+  /api/notifications:
+    get:
+      tags: [Messages]
+      summary: 通知列表
+      security: [{ bearerAuth: [] }]
+      responses:
+        "200": { description: 通知 }
+  /api/chats:
+    get:
+      tags: [Messages]
+      summary: 群聊列表
+      security: [{ bearerAuth: [] }]
+      responses:
+        "200": { description: 群聊 }
+  /api/chats/{id}/messages:
+    get:
+      tags: [Messages]
+      summary: 群聊消息
+      security: [{ bearerAuth: [] }]
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema: { type: string }
+      responses:
+        "200": { description: 消息列表 }
+    post:
+      tags: [Messages]
+      summary: 发送消息
+      security: [{ bearerAuth: [] }]
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema: { type: string }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [body]
+              properties:
+                body: { type: string }
+      responses:
+        "200": { description: 发送结果 }
+  /api/media:
+    post:
+      tags: [Media]
+      summary: 上传媒体
+      security: [{ bearerAuth: [] }]
+      requestBody:
+        required: true
+        content:
+          multipart/form-data:
+            schema:
+              type: object
+              properties:
+                file:
+                  type: string
+                  format: binary
+      responses:
+        "200": { description: 媒体信息 }
+  /api/media/{id}:
+    get:
+      tags: [Media]
+      summary: 读取媒体
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema: { type: string }
+        - in: query
+          name: variant
+          schema: { type: string, enum: [thumb] }
+      responses:
+        "200": { description: 文件流 }
+  /api/music:
+    get:
+      tags: [Music]
+      summary: 音乐列表
+      responses:
+        "200": { description: 曲库 }
+  /api/birthday/submissions:
+    get:
+      tags: [Birthday]
+      summary: 生日会作品
+      responses:
+        "200": { description: 作品列表 }
+  /api/birthday/submissions:
+    post:
+      tags: [Birthday]
+      summary: 提交生日会作品
+      security: [{ bearerAuth: [] }]
+      responses:
+        "200": { description: 提交结果 }
+  /api/news:
+    get:
+      summary: 学社公告/动态新闻
+      responses:
+        "200": { description: 新闻列表 }
+  /api/admin/summary:
+    get:
+      tags: [Admin]
+      summary: 管理概览
+      security: [{ bearerAuth: [] }]
+      responses:
+        "200": { description: 概览 }
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: sessionToken
+  schemas:
+    User:
+      type: object
+      properties:
+        id: { type: string }
+        handle: { type: string }
+        nickname: { type: string }
+        avatar: { type: string }
+        level: { type: integer }
+        levelName: { type: string }
+        role: { type: string }
+        bio: { type: string }
+        following: { type: boolean }
+    Post:
+      type: object
+      properties:
+        id: { type: string }
+        title: { type: string }
+        body: { type: string }
+        excerpt: { type: string }
+        kind: { type: string }
+        channel:
+          type: object
+          properties:
+            name: { type: string }
+            slug: { type: string }
+        media:
+          type: object
+          nullable: true
+          properties:
+            id: { type: string }
+            kind: { type: string }
+            mime: { type: string }
+            url: { type: string }
+            thumbUrl: { type: string }
+        author: { $ref: "#/components/schemas/User" }
+        counts:
+          type: object
+          properties:
+            likes: { type: integer }
+            comments: { type: integer }
+            favorites: { type: integer }
+            coins: { type: integer }
+            views: { type: integer }
+        viewer:
+          type: object
+          properties:
+            liked: { type: boolean }
+            favorited: { type: boolean }
+            coined: { type: boolean }
+        tags:
+          type: array
+          items: { type: string }
+        createdAt: { type: string, format: date-time }
+        updatedAt: { type: string, format: date-time }
