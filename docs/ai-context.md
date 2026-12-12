@@ -57,6 +57,8 @@
   - `#/compose`
 - 登录态保存在 `localStorage.xc_token`
 - 创作者中心也读取 `xc_token`，实现与动态站互通
+- 前端服务器地址只允许来自根目录 `config.js` 的 `window.XC_CONFIG.API_BASE`
+- 页面里不要新增第二套 API 常量；换服务器只改 `config.js` 和后端 `.env` 的 `PUBLIC_ORIGIN`
 
 ## 4. 重要约束
 

@@ -8,6 +8,7 @@
 | [design-spec.md](./design-spec.md) | 官网、动态站、详情页、登录弹窗、创作者中心的视觉与交互规范 |
 | [api-reference.md](./api-reference.md) | 学社服务器接口说明、鉴权、数据结构与调用示例 |
 | [openapi.yaml](./openapi.yaml) | 机器可读的 OpenAPI 3.0 摘要，便于 AI 生成客户端或接口代码 |
+| [interface-config.md](./interface-config.md) | 服务器接入、config.js、.env、接口升版与回滚规范 |
 | [ai-context.md](./ai-context.md) | 给后续 AI 的项目上下文、目录、约束和常用任务提示 |
 
 ## 使用原则
