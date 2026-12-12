@@ -4,6 +4,7 @@
 
 | 文件 | 用途 |
 | --- | --- |
+| [development-standards.md](./development-standards.md) | 前端、后端、接口、数据、测试、Git、部署的开发规范 |
 | [editing-software-policy.md](./editing-software-policy.md) | 剪辑、图片、音频、三维等编辑软件的使用规范、授权与素材政策 |
 | [design-spec.md](./design-spec.md) | 官网、动态站、详情页、登录弹窗、创作者中心的视觉与交互规范 |
 | [api-reference.md](./api-reference.md) | 学社服务器接口说明、鉴权、数据结构与调用示例 |
