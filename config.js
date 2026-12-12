@@ -1,4 +1,4 @@
-/*
+﻿/*
  * 星创学社前端运行配置
  *
  * 以后切换服务器、迁移公网入口、改接口版本，只改这一个文件。
@@ -8,7 +8,7 @@
  * API_VERSION：接口契约版本，用于和 docs/api-reference.md 对照。
  */
 window.XC_CONFIG = Object.freeze({
-  API_BASE: 'https://goals-audience-approve-greensboro.trycloudflare.com',
+  API_BASE: 'https://booking-mass-afford-marriage.trycloudflare.com',
   API_VERSION: 'v1',
   CLIENT_NAME: 'xingchuang-web',
   CLIENT_MODE: 'native'
