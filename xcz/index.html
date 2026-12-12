@@ -961,6 +961,7 @@ function pageSettings(){
     <div class="card"><div class="card-h mb12">班级显示</div>
       <div class="grid g2"><div class="field"><label class="label">倒计时名称</label><input id="st-count-label" class="input" value="${esc(s.countdownLabel||'距高考')}" maxlength="12"></div><div class="field"><label class="label">目标日期</label><input id="st-count-date" class="input" type="date" value="${esc(s.countdownDate||'')}"></div></div>
       <div class="field"><label class="label">桌面常驻文字 / 今日背诵</label><textarea id="st-quote" class="input" maxlength="80" placeholder="例如：今日需背诵《赤壁赋》全文">${esc(s.quote||'')}</textarea></div>
+      <div class="field"><label class="label">通知模板（每行：标题|内容）</label><textarea id="st-templates" class="input" placeholder="到办公室|请到办公室。">${esc((s.noticeTemplates||[]).map(t=>(t.title||'')+'|'+(t.body||'')).join('\n'))}</textarea></div>
       <div class="field"><label class="label">噪音阈值（dB）</label><div class="row"><input id="st-noise" type="range" min="50" max="95" value="${s.noiseThreshold||72}" oninput="$('#noise-val').textContent=this.value"><b id="noise-val" style="color:var(--blue)">${s.noiseThreshold||72}</b><span class="tiny muted">超过即提示安静</span></div></div>
       <button class="btn" onclick="saveSettings()">保存设置</button>
     </div>
@@ -979,7 +980,8 @@ function pageSettings(){
   </div></div>`;
 }
 async function saveSettings(){
-  const payload={countdownLabel:$('#st-count-label').value.trim(),countdownDate:$('#st-count-date').value,quote:$('#st-quote').value.trim(),noiseThreshold:Number($('#st-noise').value),dutyReminder:$('#st-duty').checked,endNotice:$('#st-end').checked,autoWhiteboard:$('#st-whiteboard').checked,noiseEnabled:$('#st-noise-on').checked,voiceEnabled:$('#st-voice').checked,autoStart:$('#st-autostart').checked};
+  const templates=($('#st-templates').value||'').split('\n').map(x=>x.trim()).filter(Boolean).map(line=>{const p=line.split('|');return {title:(p[0]||'').trim(),body:(p[1]||p[0]||'').trim(),voice:true};});
+  const payload={countdownLabel:$('#st-count-label').value.trim(),countdownDate:$('#st-count-date').value,quote:$('#st-quote').value.trim(),noticeTemplates:templates,noiseThreshold:Number($('#st-noise').value),dutyReminder:$('#st-duty').checked,endNotice:$('#st-end').checked,autoWhiteboard:$('#st-whiteboard').checked,noiseEnabled:$('#st-noise-on').checked,voiceEnabled:$('#st-voice').checked,autoStart:$('#st-autostart').checked};
   try{ await api('/api/classes/'+state.cls.id+'/settings',{method:'PUT',body:payload}); toast('设置已保存'); await pickClass(state.cls.id,true);}catch(e){toast(e.message,'err');}
 }
 
