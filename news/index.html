@@ -92,18 +92,30 @@ body.home .bili-hero .dots{right:max(20px,calc((100vw - 1400px)/2 + 22px))}
 body.home .bili-quick{margin-top:16px}
 @media(max-width:620px){body.home .top-inner{height:56px}body.home .bili-hero{height:24vh;min-height:170px}body.home .bili-hero .hero-copy{bottom:16px}body.home .bili-hero h2{font-size:16px}}
 
+
+.top-actions{display:flex;align-items:center;gap:4px;margin-left:4px}.top-icon{width:32px;height:32px;display:grid;place-items:center;border-radius:8px;color:var(--muted);font-size:13px}.top-icon:hover{background:#EEF5FF;color:var(--deep)}
+body.home .top-icon{color:rgba(255,255,255,.86)}body.home .top-icon:hover{background:rgba(255,255,255,.18);color:#fff}
+body.home.scrolled .top{background:rgba(255,255,255,.96)!important;border-bottom:1px solid var(--line);backdrop-filter:blur(14px)}
+body.home.scrolled .logo img{filter:none}
+body.home.scrolled .tabs a{color:var(--muted)}body.home.scrolled .tabs a.active,body.home.scrolled .tabs a:hover{background:#EEF5FF;color:var(--deep)}
+body.home.scrolled .top-icon{color:var(--muted)}body.home.scrolled .top-icon:hover{background:#EEF5FF;color:var(--deep)}
+body.home.scrolled .search{background:#F0F5FD;border-color:var(--line)}body.home.scrolled .search input{color:var(--ink)}body.home.scrolled .search input::placeholder{color:var(--muted)}body.home.scrolled .search i{color:var(--muted)}
+body.home.scrolled #loginBtn{background:#EEF5FF;color:var(--deep)}
+.comment-head{display:flex;align-items:center;gap:8px}.comment-head b{font-size:12px}.comment-head .lv{font-size:10px;color:#3778e5;background:#eef5ff;border-radius:4px;padding:1px 5px}.comments-actions{margin-left:auto;display:flex;gap:10px;color:#9aa9be;font-size:11px}.comments-actions button{border:0;background:none;color:inherit;cursor:pointer;font-size:11px}.comments-actions button:hover{color:#3778e5}
+@media(max-width:900px){.top-actions{display:none}}
+
 </style>
 <script src="../config.js"></script></head>
 <body>
 <header class="top"><div class="top-inner">
 <a class="logo" href="#/home"><img src="../stsg/logo-xingchuangxueshe.png" alt="星创学社"></a>
-<nav class="tabs" id="tabs"><a href="#/home">首页</a><a href="#/feed">动态</a><a href="#/forum">论坛</a><a href="#/messages">消息</a><a href="#/me">我的</a><a href="#/music">音乐</a><a href="#/birthday">生日会</a></nav>
-<form class="search" id="searchForm"><i class="fa-solid fa-magnifying-glass" style="font-size:12px"></i><input id="q" placeholder="搜作品、圈子、同学" autocomplete="off"></form>
+<nav class="tabs" id="tabs"><a href="#/home">首页</a><a href="#/feed">动态</a><a href="#/messages">消息</a><a href="#/forum">论坛</a><a href="#/me">我的</a></nav>
+<div class="top-actions"><a class="top-icon" href="#/me" title="收藏"><i class="fa-regular fa-star"></i></a><a class="top-icon" href="#/me" title="历史"><i class="fa-solid fa-clock-rotate-left"></i></a><a class="top-icon" href="#/me" title="草稿"><i class="fa-regular fa-file-lines"></i></a></div><form class="search" id="searchForm"><i class="fa-solid fa-magnifying-glass" style="font-size:12px"></i><input id="q" placeholder="搜作品、圈子、同学" autocomplete="off"></form>
 <button class="btn blue" id="composeBtn">投稿</button>
 <button class="btn ghost" id="loginBtn">登录</button>
 <div class="avatar" id="meAvatar" style="display:none;cursor:pointer"></div>
 </div>
-<div class="mobile" id="mobileNav"><a href="#/home">首页</a><a href="#/feed">动态</a><a href="#/forum">论坛</a><a href="#/messages">消息</a><a href="#/me">我的</a><a href="#/music">音乐</a><a href="#/birthday">生日会</a></div>
+<div class="mobile" id="mobileNav"><a href="#/home">首页</a><a href="#/feed">动态</a><a href="#/messages">消息</a><a href="#/forum">论坛</a><a href="#/me">我的</a><a href="#/music">音乐</a><a href="#/birthday">生日会</a></div>
 </header>
 <main class="wrap" id="app"><div class="empty">正在加载…</div></main>
 <div class="mask" id="modal"><div class="modal" id="modalBox"><button class="x" id="modalClose">✕</button><div id="modalBody"></div></div></div>
@@ -192,7 +204,24 @@ function renderMusic(){app.innerHTML='<div class="section-head"><h2>星创音乐
 function loadMusic(sel,all){api('/api/music').then(function(j){var ts=j.tracks||[];if(!all)ts=ts.slice(0,5);var root=$(sel);if(!root)return;root.innerHTML=ts.length?ts.map(function(t,i){return '<div class="music"><span class="rank">'+(i+1)+'</span><span class="ell">'+esc(t.title)+' · '+esc(t.artist)+'</span><button data-track="'+esc(t.id)+'">播放</button></div>'}).join(''):'<div class="empty">暂无音乐</div>';root.querySelectorAll('[data-track]').forEach(function(b){b.onclick=function(){playTrack(b.getAttribute('data-track'),ts,b)}})})}
 function playTrack(id,ts,btn){var t=ts.filter(function(x){return x.id===id})[0];if(!t)return;var a=document.querySelector('#playerAudio');if(!a){a=document.createElement('audio');a.id='playerAudio';a.controls=true;a.style.cssText='position:fixed;left:12px;right:12px;bottom:12px;z-index:200;width:calc(100% - 24px)';document.body.appendChild(a)}a.src=abs(t.url);a.play().catch(function(){});toast('正在播放：'+t.title)}
 function renderBirthday(){app.innerHTML='<div class="section-head"><h2>生日会展览</h2><span class="more">客户端同源数据</span></div><div class="grid3" id="bday"><div class="empty">加载中…</div></div>';loadBirthday('#bday',true)}
-function loadBirthday(sel,all){api('/api/birthday/submissions').then(function(j){var s=j.submissions||j.works||[];var root=$(sel);if(!root)return;if(!all)s=s.slice(0,4);root.innerHTML=s.length?s.map(function(x){return '<div class="card" data-bday="'+esc(x.id)+'"><div class="cover">'+(x.mediaKind==='video'?'<div class="play">▶</div>':((x.media&&x.media.url)?'<img src="'+esc(abs(x.media.url))+'?variant=thumb" alt="">':''))+'</div><div class="card-body"><div class="title">'+esc(x.title||'生日会投稿')+'</div><div class="excerpt">'+esc(x.body||'')+'</div><div class="meta"><span class="name">'+esc(x.studentName||x.className||'星友')+'</span></div></div></div>'}).join(''):'<div class="empty">暂无作品</div>';root.querySelectorAll('[data-bday]').forEach(function(e){e.onclick=function(){toast('生日会作品来自服务器展览数据')}})})}
+function loadBirthday(sel,all){
+  api('/api/birthday/submissions').then(function(j){
+    var s=j.submissions||j.works||[];var root=$(sel);if(!root)return;if(!all)s=s.slice(0,4);
+    root.innerHTML=s.length?s.map(function(x){
+      var m=x.media;var kind=(m&&m.kind)||x.mediaKind||'video';var url=m&&m.url?abs(m.url):'';
+      var cover=url&&kind!=='video'?'<img src="'+esc(url)+'?variant=thumb" alt="">':'';
+      return '<div class="card" data-bday="'+esc(x.id)+'"><div class="cover">'+cover+'<div class="play">▶</div><span class="badge">生日会</span></div><div class="card-body"><div class="title">'+esc(x.title||'生日会投稿')+'</div><div class="excerpt">'+esc(x.body||'')+'</div><div class="meta"><span class="name">'+esc(x.studentName||x.className||'星友')+'</span><span class="stats">'+((x.media&&x.media.duration)?Math.ceil(x.media.duration/60)+' 分钟':'视频')+'</span></div></div></div>';
+    }).join(''):'<div class="empty">暂无作品</div>';
+    root.querySelectorAll('[data-bday]').forEach(function(e){
+      e.onclick=function(){
+        var x=s.filter(function(y){return y.id===e.getAttribute('data-bday')})[0];if(!x)return;
+        var m=x.media;var url=m&&m.url?abs(m.url):x.videoUrl;
+        if(!url){toast('这个作品没有可播放的视频');return}
+        openModal('<div class="form"><h2>'+esc(x.title||'生日会')+'</h2><p style="color:#6b7a90;font-size:12px">'+esc(x.body||'')+'</p><video controls autoplay playsinline preload="metadata" src="'+esc(url)+'" style="width:100%;max-height:65vh;border-radius:10px;background:#000"></video><div class="hint">星创学社生日会 · '+esc(x.studentName||x.className||'')+'</div></div>',false);
+      };
+    });
+  });
+}
 function renderPost(id){
   app.innerHTML='<div class="empty">加载动态…</div>';
   Promise.all([
@@ -212,7 +241,7 @@ function renderPost(id){
     h+='<button id="fav" class="'+((p.viewer&&p.viewer.favorited)?'on':'')+'"><i class="fa-regular fa-star"></i> 收藏 '+((p.counts&&p.counts.favorites)||0)+'</button>';
     h+='<button id="follow">'+(p.author&&p.author.handle?'关注作者':'')+'</button></div>';
     h+='<div class="section-head"><h2>评论 '+cs.length+'</h2></div><div class="panel">'+(cs.length?cs.map(function(c){
-      return '<div class="comment">'+av(c.author&&c.author.avatar,c.author&&c.author.nickname,'sm')+'<div class="cbody"><b>'+esc(c.author&&c.author.nickname||'星友')+'</b><p>'+esc(c.body)+'</p></div></div>';
+      return '<div class="comment" data-cid="'+esc(c.id)+'">'+av(c.author&&c.author.avatar,c.author&&c.author.nickname,'sm')+'<div class="cbody"><div class="comment-head"><b>'+esc((c.author&&c.author.nickname||'星友').slice(0,7))+'</b><span class="lv">'+esc(c.author&&c.author.levelName||'LV1')+'</span><span class="comments-actions"><button data-clike="'+esc(c.id)+'"><i class="fa-regular fa-thumbs-up"></i> '+((c.likeCount)||0)+'</button><button data-creply="'+esc(c.id)+'">回复</button><button data-creport="'+esc(c.id)+'">举报</button></span></div><p>'+esc(c.body)+'</p></div></div>';
     }).join(''):'<div class="empty">还没有评论</div>')+'</div>';
     if(TOKEN){
       h+='<div class="panel" style="margin-top:10px;display:flex;gap:8px"><input id="newComment" placeholder="写评论…" style="flex:1;border:1px solid var(--line);border-radius:9px;padding:9px"><button class="btn blue" id="sendComment">发送</button></div>';
@@ -220,6 +249,15 @@ function renderPost(id){
     h+='</div>';
     app.innerHTML=h;
     bindReact(p);
+    app.querySelectorAll('[data-clike]').forEach(function(b){b.onclick=function(){
+      if(!TOKEN)return needLogin();
+      api('/api/comments/'+b.getAttribute('data-clike')+'/like',{method:'POST'}).then(function(j){var n=j.likeCount;if(n!==undefined)b.innerHTML='<i class="fa-regular fa-thumbs-up"></i> '+n;else b.classList.toggle('on')}).catch(function(e){toast(e.message)});
+    }});
+    app.querySelectorAll('[data-creply]').forEach(function(b){b.onclick=function(){var i=$('#newComment');if(i){i.focus();i.scrollIntoView({block:'center'})}else needLogin()}});
+    app.querySelectorAll('[data-creport]').forEach(function(b){b.onclick=function(){
+      if(!TOKEN)return needLogin();
+      api('/api/reports',{method:'POST',body:{targetType:'comment',targetId:b.getAttribute('data-creport'),reason:'评论举报'}}).then(function(){toast('已提交举报')}).catch(function(e){toast(e.message)});
+    }});
     if(p.author&&p.author.handle){
       api('/api/users/'+p.author.handle).then(function(u){
         var f=u.user&&u.user.following;
@@ -263,7 +301,7 @@ function showLogin(){
   $('#qrBtn').onclick=qrStart;qrStart();
 }
 function updateMe(){if(!TOKEN){$('#loginBtn').style.display='';$('#meAvatar').style.display='none';return}$('#loginBtn').style.display='none';var a=$('#meAvatar');a.style.display='grid';api('/api/auth/me').then(function(j){me=j.user;a.innerHTML=j.user&&j.user.avatar?'<img src="'+esc(abs(j.user.avatar)+'?variant=thumb')+'" alt="">':esc((j.user&&j.user.nickname||'星').slice(0,1));a.title=j.user&&j.user.nickname||'';a.onclick=function(){location.hash='#/me'}}).catch(function(){TOKEN='';localStorage.removeItem('xc_token');updateMe()})}
-$('#loginBtn').onclick=showLogin;$('#composeBtn').onclick=function(){location.hash='#/compose'};$('#modalClose').onclick=closeModal;modal.onclick=function(e){if(e.target===modal)closeModal()};$('#searchForm').addEventListener('submit',function(e){e.preventDefault();var q=$('#q').value.trim();if(q)location.hash='#/search/'+encodeURIComponent(q)});window.addEventListener('hashchange',route);updateMe();route();if(new URLSearchParams(location.search).get('login')==='1')setTimeout(showLogin,200);
+$('#loginBtn').onclick=showLogin;$('#composeBtn').onclick=function(){location.hash='#/compose'};$('#modalClose').onclick=closeModal;modal.onclick=function(e){if(e.target===modal)closeModal()};$('#searchForm').addEventListener('submit',function(e){e.preventDefault();var q=$('#q').value.trim();if(q)location.hash='#/search/'+encodeURIComponent(q)});window.addEventListener('hashchange',route);window.addEventListener('scroll',function(){document.body.classList.toggle('scrolled',window.scrollY>40)});updateMe();route();if(new URLSearchParams(location.search).get('login')==='1')setTimeout(showLogin,200);
 })();
 </script>
 </body>
