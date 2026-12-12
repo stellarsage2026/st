@@ -1,0 +1,1014 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#3778E5">
+<title>星创智管 · 班级控制台</title>
+<link rel="icon" href="logo.png" type="image/png">
+<script src="config.js"></script>
+<style>
+:root{
+  --blue:#3778E5; --blue-2:#5B9EFF; --blue-soft:#EEF5FF; --blue-soft-2:#E3EFFF;
+  --ink:#101827; --body:#243249; --muted:#6B7A90; --line:#E5EDF9;
+  --bg:#F7FAFD; --white:#fff; --coral:#FF8A65; --green:#23A26D; --amber:#D98A1C;
+  --navy:#0B1424; --shadow:0 10px 30px rgba(24,52,98,.08); --shadow-sm:0 4px 14px rgba(24,52,98,.06);
+  --r:16px; --r-sm:12px;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei UI","Microsoft YaHei",sans-serif;background:var(--bg);color:var(--body);font-size:14px;line-height:1.65;-webkit-font-smoothing:antialiased}
+button,input,select,textarea{font-family:inherit;font-size:14px;color:inherit}
+button{cursor:pointer}
+a{color:var(--blue);text-decoration:none}
+::selection{background:#CFE2FF}
+.hide{display:none!important}
+.muted{color:var(--muted)}
+.tiny{font-size:12px}
+.small{font-size:13px}
+.b{font-weight:800}
+.row{display:flex;align-items:center;gap:10px}
+.between{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.wrap{flex-wrap:wrap}
+.grow{flex:1;min-width:0}
+.center{display:flex;align-items:center;justify-content:center}
+.grid{display:grid;gap:16px}
+.g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.g4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.mt8{margin-top:8px}.mt12{margin-top:12px}.mt16{margin-top:16px}.mt24{margin-top:24px}
+.mb8{margin-bottom:8px}.mb12{margin-bottom:12px}.mb16{margin-bottom:16px}
+.card{background:var(--white);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow-sm);padding:20px}
+.card.pad0{padding:0;overflow:hidden}
+.card-h{font-size:16px;font-weight:800;color:var(--ink);margin:0 0 4px}
+.card-sub{color:var(--muted);font-size:12px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;height:38px;padding:0 16px;border-radius:10px;border:1px solid transparent;background:var(--blue);color:#fff;font-weight:700;white-space:nowrap;transition:.18s ease;box-shadow:0 4px 12px rgba(55,120,229,.18)}
+.btn:hover{background:#2E6AD2;transform:translateY(-1px)}
+.btn:active{transform:translateY(0)}
+.btn[disabled]{opacity:.55;cursor:not-allowed;transform:none}
+.btn.ghost{background:#fff;border-color:var(--line);color:var(--body);box-shadow:none}
+.btn.ghost:hover{background:var(--blue-soft);border-color:#CFE2FF}
+.btn.soft{background:var(--blue-soft);color:var(--blue);box-shadow:none}
+.btn.soft:hover{background:var(--blue-soft-2)}
+.btn.coral{background:var(--coral)}
+.btn.danger{background:#fff;color:#C43D3D;border-color:#F1C9C9;box-shadow:none}
+.btn.sm{height:32px;padding:0 11px;font-size:12px;border-radius:8px}
+.btn.lg{height:44px;padding:0 22px;border-radius:12px}
+.btn.block{width:100%}
+.icon{width:18px;height:18px;display:inline-block;vertical-align:-3px;flex:none}
+.input,select.input,textarea.input{width:100%;height:40px;border:1px solid var(--line);border-radius:10px;background:#FBFDFF;padding:0 12px;outline:none;transition:.16s;color:var(--ink)}
+textarea.input{height:auto;min-height:92px;padding:10px 12px;resize:vertical;line-height:1.7}
+.input:focus,select.input:focus,textarea.input:focus{border-color:var(--blue-2);background:#fff;box-shadow:0 0 0 3px rgba(91,158,255,.14)}
+.input::placeholder{color:#9AA8BA}
+.label{font-size:12px;font-weight:700;color:var(--muted);margin-bottom:6px;display:block}
+.field{margin-bottom:14px}
+.switch{position:relative;display:inline-flex;align-items:center;gap:10px;cursor:pointer;user-select:none}
+.switch input{display:none}
+.switch .track{width:42px;height:24px;background:#D9E4F2;border-radius:99px;transition:.2s;position:relative;flex:none}
+.switch .track:after{content:"";position:absolute;width:18px;height:18px;border-radius:50%;background:#fff;top:3px;left:3px;transition:.2s;box-shadow:0 1px 3px rgba(0,0,0,.18)}
+.switch input:checked + .track{background:var(--blue)}
+.switch input:checked + .track:after{left:21px}
+.badge{display:inline-flex;align-items:center;gap:5px;height:23px;padding:0 8px;border-radius:7px;background:var(--blue-soft);color:var(--blue);font-size:11px;font-weight:700}
+.badge.green{background:#EAF8F1;color:var(--green)}
+.badge.amber{background:#FFF6E6;color:var(--amber)}
+.badge.gray{background:#F1F4F8;color:var(--muted)}
+.badge.coral{background:#FFF0EB;color:#D9653E}
+.dot{width:7px;height:7px;border-radius:50%;background:var(--green);display:inline-block}
+.dot.off{background:#B9C5D6}
+.empty{padding:40px 20px;text-align:center;color:var(--muted)}
+.empty .big{font-size:30px;margin-bottom:8px}
+
+/* ---------------- 登录 ---------------- */
+.auth{min-height:100vh;display:grid;grid-template-columns:1.05fr .95fr;background:var(--bg)}
+.auth-left{position:relative;overflow:hidden;background:#0B1A2F;color:#fff;padding:48px 54px;display:flex;flex-direction:column;justify-content:space-between}
+.auth-left:before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);background-size:46px 46px;mask-image:linear-gradient(180deg,rgba(0,0,0,.9),transparent 80%)}
+.orb{position:absolute;border-radius:50%;filter:blur(2px);opacity:.55}
+.orb.a{width:420px;height:420px;right:-120px;top:-120px;background:radial-gradient(circle at 30% 30%,rgba(91,158,255,.55),rgba(55,120,229,0) 65%)}
+.orb.b{width:360px;height:360px;left:-120px;bottom:-100px;background:radial-gradient(circle at 60% 40%,rgba(255,138,101,.24),rgba(255,138,101,0) 65%)}
+.auth-brand{display:flex;align-items:center;gap:12px;position:relative;z-index:2}
+.auth-brand .name{font-size:21px;font-weight:900;letter-spacing:.5px}
+.auth-brand .sub{font-size:11px;color:#9FB6D8;letter-spacing:2px;margin-top:2px}
+.auth-copy{position:relative;z-index:2;max-width:470px;margin-top:20px}
+.auth-copy h1{font-size:40px;line-height:1.25;margin:0 0 14px;font-weight:900;letter-spacing:-.5px}
+.auth-copy h1 em{font-style:normal;color:#8EC0FF}
+.auth-copy p{color:#AFC3DE;font-size:14px;line-height:1.9;margin:0}
+.auth-feats{display:flex;gap:8px;flex-wrap:wrap;margin-top:22px}
+.auth-feats span{font-size:11px;color:#C9D9EF;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.06);padding:5px 10px;border-radius:99px}
+.auth-preview{position:relative;z-index:2;margin-top:28px;display:flex;gap:14px;align-items:flex-end}
+.glass{background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.16);backdrop-filter:blur(12px);border-radius:16px;padding:16px;color:#fff;box-shadow:0 18px 40px rgba(0,0,0,.24)}
+.glass .gh{font-size:11px;color:#A9C3E4;letter-spacing:1px;margin-bottom:10px}
+.pv-row{display:flex;justify-content:space-between;gap:18px;padding:7px 0;border-bottom:1px solid rgba(255,255,255,.08);font-size:12px}
+.pv-row:last-child{border-bottom:0}
+.pv-row b{color:#fff}
+.pv-row .on{color:#8EC0FF}
+.pv-stars{font-size:20px;letter-spacing:2px;color:#FFC46B;margin:8px 0 2px}
+.auth-foot{position:relative;z-index:2;color:#7E96B6;font-size:11px}
+.auth-right{display:flex;align-items:center;justify-content:center;padding:34px;background:linear-gradient(180deg,#F9FBFF,#F3F8FF)}
+.login-card{width:100%;max-width:420px;background:#fff;border:1px solid var(--line);border-radius:24px;padding:34px;box-shadow:0 24px 60px rgba(23,55,108,.12)}
+.login-card h2{font-size:25px;color:var(--ink);margin:0 0 6px;font-weight:900;letter-spacing:-.3px}
+.login-card .lead{color:var(--muted);font-size:12px;margin-bottom:22px}
+.tabs{display:flex;gap:4px;background:#F1F6FC;padding:4px;border-radius:10px;margin-bottom:20px}
+.tabs button{flex:1;height:32px;border:0;background:transparent;border-radius:8px;color:var(--muted);font-size:12px;font-weight:700}
+.tabs button.on{background:#fff;color:var(--blue);box-shadow:0 2px 8px rgba(24,52,98,.09)}
+.tabpane{display:none}.tabpane.on{display:block}
+.qr-box{width:206px;height:206px;margin:6px auto 12px;border:1px solid var(--line);border-radius:16px;padding:8px;background:#fff;position:relative}
+.qr-box img{width:100%;height:100%;display:block;border-radius:9px}
+.qr-box .qr-mask{position:absolute;inset:8px;background:rgba(255,255,255,.94);border-radius:9px;display:none;flex-direction:column;align-items:center;justify-content:center;gap:8px;font-size:12px;color:var(--muted)}
+.qr-tip{text-align:center;color:var(--muted);font-size:12px;line-height:1.8}
+.auth-note{display:flex;gap:8px;align-items:flex-start;background:var(--blue-soft);border-radius:10px;padding:10px 12px;font-size:11px;color:#4B6B99;line-height:1.7;margin-top:14px}
+.auth-legal{text-align:center;color:#93A3B8;font-size:11px;margin-top:18px;line-height:1.7}
+.linkbtn{border:0;background:none;color:var(--blue);font-size:12px;font-weight:700;padding:0}
+
+/* ---------------- 应用骨架 ---------------- */
+.app{display:grid;grid-template-columns:236px minmax(0,1fr);min-height:100vh}
+.sidebar{background:#fff;border-right:1px solid var(--line);padding:20px 14px;display:flex;flex-direction:column;position:sticky;top:0;height:100vh;z-index:40}
+.side-brand{display:flex;align-items:center;gap:10px;padding:2px 8px 18px}
+.side-brand .name{font-weight:900;color:var(--ink);font-size:17px;letter-spacing:.2px}
+.side-brand .sub{font-size:10px;color:#93A3B8;letter-spacing:1.4px}
+.nav{display:flex;flex-direction:column;gap:3px;margin-top:6px}
+.nav .sect{font-size:10px;color:#A5B4C6;letter-spacing:1.4px;font-weight:800;padding:14px 12px 6px}
+.nav a{display:flex;align-items:center;gap:10px;height:40px;padding:0 12px;border-radius:9px;color:var(--body);font-size:13px;font-weight:600;transition:.15s}
+.nav a .icon{color:#8A9BAF;width:17px;height:17px}
+.nav a:hover{background:#F4F8FE}
+.nav a.on{background:var(--blue-soft);color:var(--blue);font-weight:800}
+.nav a.on .icon{color:var(--blue)}
+.side-class{margin-top:auto;background:linear-gradient(160deg,#F4F8FF,#ECF4FF);border:1px solid #DFEBFC;border-radius:14px;padding:12px;position:relative;overflow:hidden}
+.side-class:after{content:"";position:absolute;right:-18px;bottom:-22px;width:76px;height:76px;border-radius:50%;background:rgba(91,158,255,.13)}
+.side-class .n{font-weight:900;color:var(--ink);font-size:14px;position:relative}
+.side-class .c{font-size:11px;color:var(--muted);margin-top:2px;position:relative}
+.side-class .code{font-family:ui-monospace,Consolas,monospace;color:var(--blue);font-weight:800;letter-spacing:1px}
+.side-user{display:flex;align-items:center;gap:9px;padding:14px 8px 2px;margin-top:8px;border-top:1px solid var(--line)}
+.avatar{width:34px;height:34px;border-radius:10px;background:linear-gradient(145deg,#5B9EFF,#3778E5);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:13px;flex:none}
+.main{min-width:0;display:flex;flex-direction:column}
+.topbar{height:64px;display:flex;align-items:center;gap:12px;padding:0 28px;background:rgba(247,250,253,.86);backdrop-filter:blur(14px);border-bottom:1px solid rgba(229,237,249,.8);position:sticky;top:0;z-index:30}
+.topbar .menu-btn{display:none}
+.crumb{font-size:12px;color:var(--muted)}
+.crumb b{color:var(--ink);font-size:14px;margin-left:6px}
+.class-pick{height:34px;border:1px solid var(--line);background:#fff;border-radius:9px;padding:0 10px;font-weight:700;font-size:12px;color:var(--ink);outline:none}
+.conn{display:flex;align-items:center;gap:6px;font-size:11px;color:var(--muted);background:#fff;border:1px solid var(--line);height:30px;padding:0 10px;border-radius:99px;white-space:nowrap}
+.conn .dot{width:6px;height:6px}
+.content{padding:26px 28px 50px;max-width:1460px;width:100%;margin:0 auto}
+.page-h{display:flex;align-items:flex-end;justify-content:space-between;gap:14px;margin-bottom:18px;flex-wrap:wrap}
+.page-h h1{margin:0;font-size:26px;line-height:1.2;color:var(--ink);font-weight:900;letter-spacing:-.4px}
+.page-h p{margin:4px 0 0;color:var(--muted);font-size:12px}
+.mobile-nav{display:none}
+.overlay{position:fixed;inset:0;background:rgba(11,20,36,.42);backdrop-filter:blur(2px);z-index:90;display:none}
+.overlay.on{display:block}
+
+/* 首页 */
+.hero{display:grid;grid-template-columns:1.45fr .55fr;gap:18px;background:
+  radial-gradient(700px 240px at 100% 0,rgba(91,158,255,.18),transparent 60%),
+  linear-gradient(135deg,#F4F9FF 0%,#EEF5FF 48%,#F9FBFF 100%);
+  border:1px solid #DCEAFB;border-radius:20px;padding:24px 26px;position:relative;overflow:hidden}
+.hero:after{content:"";position:absolute;right:-60px;top:-80px;width:260px;height:260px;border-radius:50%;border:34px solid rgba(91,158,255,.08)}
+.hero .hello{font-size:12px;color:var(--blue);font-weight:800;letter-spacing:1px;margin-bottom:6px}
+.hero h2{margin:0;font-size:28px;font-weight:900;color:var(--ink);letter-spacing:-.5px}
+.hero .sub{color:#5A7291;font-size:13px;margin-top:6px}
+.hero .now{margin-top:18px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.now-pill{display:inline-flex;align-items:center;gap:8px;background:#fff;border:1px solid #DCEAFB;border-radius:10px;padding:8px 12px;box-shadow:0 4px 12px rgba(41,84,150,.06);font-size:12px}
+.now-pill b{font-size:14px;color:var(--ink)}
+.now-pill .state{width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 0 4px rgba(35,162,109,.12)}
+.count-card{background:#fff;border:1px solid #DCEAFB;border-radius:16px;padding:16px 18px;display:flex;flex-direction:column;justify-content:center;align-items:center;position:relative;z-index:2;box-shadow:0 10px 26px rgba(41,84,150,.07)}
+.count-card .lb{font-size:11px;color:var(--muted);font-weight:700;letter-spacing:1px}
+.count-card .num{font-size:46px;font-weight:900;color:var(--blue);line-height:1.05;font-variant-numeric:tabular-nums;letter-spacing:-2px}
+.count-card .num small{font-size:13px;font-weight:800;color:var(--muted);letter-spacing:0;margin-left:4px}
+.count-card .date{font-size:11px;color:#8A9BAF;margin-top:3px}
+.stat{padding:16px 18px;display:flex;align-items:center;gap:13px}
+.stat .ic{width:42px;height:42px;border-radius:12px;background:var(--blue-soft);color:var(--blue);display:flex;align-items:center;justify-content:center;flex:none}
+.stat .v{font-size:22px;font-weight:900;color:var(--ink);line-height:1.2;font-variant-numeric:tabular-nums}
+.stat .l{font-size:11px;color:var(--muted)}
+.quick{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.qbtn{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px;display:flex;align-items:center;gap:9px;text-align:left;transition:.16s;font-size:12px;font-weight:700;color:var(--ink)}
+.qbtn:hover{transform:translateY(-2px);border-color:#CFE2FF;box-shadow:var(--shadow-sm)}
+.qbtn .qi{width:30px;height:30px;border-radius:9px;background:var(--blue-soft);color:var(--blue);display:flex;align-items:center;justify-content:center;flex:none}
+.timeline{display:flex;flex-direction:column}
+.tl{display:grid;grid-template-columns:64px 12px 1fr;gap:10px;align-items:stretch;min-height:46px}
+.tl .t{font-size:11px;color:var(--muted);text-align:right;padding-top:3px;font-variant-numeric:tabular-nums}
+.tl .rail{position:relative;display:flex;justify-content:center}
+.tl .rail:before{content:"";position:absolute;top:12px;bottom:-4px;width:1px;background:var(--line)}
+.tl:last-child .rail:before{display:none}
+.tl .knob{width:9px;height:9px;border-radius:50%;background:#C9D7E8;margin-top:4px;z-index:1;border:2px solid #fff;box-shadow:0 0 0 1px #C9D7E8}
+.tl.now .knob{background:var(--blue);box-shadow:0 0 0 4px rgba(55,120,229,.14)}
+.tl .info{padding:0 0 12px}
+.tl .nm{font-size:13px;font-weight:800;color:var(--ink);display:flex;gap:8px;align-items:center}
+.tl.now .nm{color:var(--blue)}
+.tl.past .nm{color:#9AA8BA;font-weight:600}
+.tl .rm{font-size:11px;color:var(--muted)}
+.rank-row{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px dashed var(--line)}
+.rank-row:last-child{border-bottom:0}
+.rank-no{width:22px;height:22px;border-radius:7px;background:#F1F5FA;color:var(--muted);font-size:11px;font-weight:900;display:flex;align-items:center;justify-content:center;flex:none}
+.rank-row:nth-child(1) .rank-no{background:#FFF4D9;color:#C58A13}
+.rank-row:nth-child(2) .rank-no{background:#EFF3F8;color:#6B7A90}
+.rank-row:nth-child(3) .rank-no{background:#FBEDE4;color:#B96F43}
+.rank-name{font-size:12px;font-weight:700;color:var(--ink);flex:1}
+.rank-pt{font-size:13px;font-weight:900;color:var(--blue);font-variant-numeric:tabular-nums}
+.eval-mini{display:flex;gap:10px;align-items:flex-start;padding:9px 0;border-bottom:1px dashed var(--line)}
+.eval-mini:last-child{border-bottom:0}
+.eval-mini .ea{width:30px;height:30px;border-radius:9px;background:#F4F8FE;color:var(--blue);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:900;flex:none}
+.stars{color:#F3A93B;letter-spacing:1px;font-size:12px}
+
+/* 表格 */
+.table-wrap{overflow:auto;border-radius:var(--r)}
+table.tb{width:100%;border-collapse:collapse;min-width:560px}
+.tb th{font-size:11px;color:var(--muted);font-weight:800;text-align:left;padding:11px 14px;background:#FAFCFF;border-bottom:1px solid var(--line);white-space:nowrap}
+.tb td{padding:11px 14px;border-bottom:1px solid #F0F5FC;font-size:12px;vertical-align:middle}
+.tb tr:last-child td{border-bottom:0}
+.tb tr:hover td{background:#FBFDFF}
+.tb .nm{font-weight:800;color:var(--ink)}
+.check{width:16px;height:16px;accent-color:var(--blue);cursor:pointer}
+.pt{font-weight:900;color:var(--blue);font-variant-numeric:tabular-nums}
+.pt.neg{color:#C43D3D}
+.avatar-sm{width:28px;height:28px;border-radius:8px;background:#EAF3FF;color:var(--blue);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:900;flex:none}
+
+/* 课表编辑 */
+.day-tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}
+.day-tabs button{height:32px;min-width:56px;border:1px solid var(--line);background:#fff;border-radius:8px;font-size:12px;font-weight:700;color:var(--muted)}
+.day-tabs button.on{background:var(--blue);border-color:var(--blue);color:#fff;box-shadow:0 4px 10px rgba(55,120,229,.18)}
+.period-row{display:grid;grid-template-columns:34px 1.1fr .8fr .8fr .9fr 34px;gap:8px;align-items:center;padding:7px 0;border-bottom:1px dashed var(--line)}
+.period-row .idx{font-size:11px;color:var(--muted);text-align:center;font-weight:800}
+.period-row input,.period-row select{height:34px;font-size:12px;border-radius:8px}
+.period-row .del{width:28px;height:28px;border-radius:7px;border:1px solid var(--line);background:#fff;color:#C43D3D}
+.sched-actions{display:flex;gap:8px;justify-content:flex-end;margin-top:14px;flex-wrap:wrap}
+
+/* 通知 */
+.tpl-row{display:flex;gap:6px;flex-wrap:wrap;margin:2px 0 10px}
+.tpl{border:1px dashed #C9DAF0;background:#F9FCFF;color:#456183;border-radius:8px;padding:5px 9px;font-size:11px}
+.tpl:hover{border-color:var(--blue-2);color:var(--blue);background:var(--blue-soft)}
+.notice-item{padding:13px 0;border-bottom:1px solid #F0F5FC}
+.notice-item:last-child{border-bottom:0}
+.notice-item .nt{font-size:13px;font-weight:800;color:var(--ink);display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.notice-item .nb{font-size:12px;color:#4A5C73;margin-top:3px;line-height:1.7}
+.notice-item .nm{font-size:11px;color:var(--muted);margin-top:5px;display:flex;gap:12px;flex-wrap:wrap}
+.star-pick{display:flex;gap:6px}
+.star-pick button{border:0;background:none;font-size:28px;line-height:1;color:#D7E1EE;padding:0;transition:.15s}
+.star-pick button.on{color:#F3A93B;transform:scale(1.06)}
+
+/* 抽奖 */
+.pool{display:grid;grid-template-columns:repeat(auto-fill,minmax(116px,1fr));gap:8px;max-height:260px;overflow:auto}
+.pool-item{display:flex;align-items:center;gap:7px;border:1px solid var(--line);border-radius:9px;padding:8px 9px;background:#fff;font-size:12px;cursor:pointer;user-select:none}
+.pool-item.off{opacity:.45;background:#F6F8FB;text-decoration:line-through}
+.pool-item input{accent-color:var(--blue)}
+.draw-stage{background:linear-gradient(150deg,#0B1B35,#12305C);border-radius:16px;color:#fff;padding:26px;text-align:center;position:relative;overflow:hidden;min-height:190px;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.draw-stage:before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.12) 1px,transparent 1px);background-size:22px 22px;opacity:.4}
+.draw-stage .lbl{font-size:11px;color:#9FB6D8;letter-spacing:3px;position:relative}
+.draw-stage .winner{font-size:38px;font-weight:900;letter-spacing:3px;margin:8px 0;position:relative;min-height:48px}
+.draw-stage .hint{font-size:11px;color:#8FA9CB;position:relative}
+.draw-stage .btn{position:relative;margin-top:12px;background:#5B9EFF}
+.draw-stage.rolling .winner{animation:pulse .18s linear infinite alternate}
+@keyframes pulse{from{opacity:.45;transform:translateY(1px)}to{opacity:1;transform:translateY(-1px)}}
+
+/* 设置 */
+.set-row{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:14px 0;border-bottom:1px dashed var(--line)}
+.set-row:last-child{border-bottom:0}
+.set-row .sl{font-size:13px;font-weight:700;color:var(--ink)}
+.set-row .sd{font-size:11px;color:var(--muted);margin-top:2px;max-width:520px}
+input[type=range]{accent-color:var(--blue);width:190px}
+
+/* Toast / Modal */
+.toasts{position:fixed;right:22px;bottom:22px;z-index:200;display:flex;flex-direction:column;gap:8px;max-width:340px}
+.toast{background:#101827;color:#fff;border-radius:11px;padding:11px 14px;font-size:12px;box-shadow:0 14px 36px rgba(8,18,34,.28);display:flex;gap:9px;align-items:flex-start;animation:tin .22s ease}
+.toast.ok:before{content:"";width:7px;height:7px;border-radius:50%;background:#4ADE80;margin-top:6px;flex:none}
+.toast.err:before{content:"";width:7px;height:7px;border-radius:50%;background:#FB7185;margin-top:6px;flex:none}
+@keyframes tin{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.modal-mask{position:fixed;inset:0;background:rgba(11,20,36,.45);z-index:150;display:none;align-items:center;justify-content:center;padding:20px;backdrop-filter:blur(3px)}
+.modal-mask.on{display:flex}
+.modal{background:#fff;border-radius:18px;max-width:480px;width:100%;padding:24px;box-shadow:0 30px 80px rgba(7,20,40,.3);animation:min .2s ease}
+@keyframes min{from{opacity:0;transform:scale(.97) translateY(6px)}to{opacity:1;transform:none}}
+.modal h3{margin:0 0 6px;font-size:18px;font-weight:900;color:var(--ink)}
+.modal p{margin:0 0 16px;font-size:12px;color:var(--muted)}
+.modal .acts{display:flex;justify-content:flex-end;gap:8px;margin-top:18px}
+
+@media (max-width:1200px){.g4{grid-template-columns:repeat(2,minmax(0,1fr))}.hero{grid-template-columns:1.3fr .7fr}}
+@media (max-width:980px){
+  .app{grid-template-columns:1fr}
+  .sidebar{position:fixed;left:0;top:0;width:250px;transform:translateX(-102%);transition:.24s ease;box-shadow:0 0 50px rgba(8,18,34,.2)}
+  .sidebar.open{transform:none}
+  .topbar{padding:0 16px;height:58px}
+  .topbar .menu-btn{display:flex}
+  .content{padding:18px 16px 90px}
+  .page-h h1{font-size:22px}
+  .g3,.g4{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .hero{grid-template-columns:1fr;padding:20px}
+  .count-card{flex-direction:row;justify-content:flex-start;gap:8px;padding:12px 16px}
+  .count-card .num{font-size:30px}
+  .quick{grid-template-columns:repeat(2,1fr)}
+  .mobile-nav{display:flex;position:fixed;left:0;right:0;bottom:0;height:64px;background:rgba(255,255,255,.96);backdrop-filter:blur(14px);border-top:1px solid var(--line);z-index:80;padding:0 6px}
+  .mobile-nav a{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:10px;color:var(--muted);font-weight:700}
+  .mobile-nav a.on{color:var(--blue)}
+  .mobile-nav a .icon{width:20px;height:20px}
+  .login-card{padding:26px}
+  .auth{grid-template-columns:1fr}
+  .auth-left{display:none}
+  .auth-right{min-height:100vh;padding:20px}
+  .toasts{right:14px;left:14px;bottom:80px;max-width:none}
+}
+@media (max-width:680px){
+  .g2,.g3,.g4{grid-template-columns:1fr}
+  .hero h2{font-size:23px}
+  .quick{grid-template-columns:1fr 1fr}
+  .period-row{grid-template-columns:26px 1fr 1fr;gap:6px}
+  .period-row .type,.period-row .del{grid-column:auto}
+  .period-row select.type{grid-column:2/3}
+  .period-row .del{justify-self:end}
+  .card{padding:16px}
+  .page-h h1{font-size:20px}
+}
+/* 手机端强约束：避免任何横向溢出 */
+@media (max-width:680px){
+  html,body{overflow-x:hidden;max-width:100vw}
+  .app,.main,.content{max-width:100vw;min-width:0;overflow-x:hidden}
+  .hero{display:flex!important;flex-direction:column!important;gap:12px!important;width:100%!important}
+  .hero>div{width:100%!important;min-width:0!important}
+  .hero h2{font-size:22px;line-height:1.35;word-break:break-word}
+  .hero .now{gap:8px}
+  .now-pill{max-width:100%}
+  .count-card{width:100%!important;flex-direction:row!important;justify-content:space-between!important;align-items:center!important;gap:8px!important}
+  .count-card .num{font-size:30px}
+  .page-h{display:block}
+  .page-h .row{width:100%;margin-top:10px;display:flex;gap:8px}
+  .page-h .row .btn{flex:1;padding:0 10px;min-width:0}
+  .topbar .conn{display:none}
+  .topbar .btn.ghost.sm:not(.menu-btn){display:none}
+  .topbar .menu-btn{display:flex!important}
+  .class-pick{max-width:112px;min-width:0;font-size:11px}
+  .crumb{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:120px}
+  .crumb b{display:none}
+  .g4,.g3,.g2{grid-template-columns:1fr!important}
+  .card,.hero,.grid,.app{min-width:0}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+/* 登录页只用一张表单，不做背景宣传区 */
+.auth{display:block;background:#F3F5F8}
+.auth-left{display:none!important}
+.auth-right{min-height:100vh;display:flex;align-items:center;justify-content:center;background:#F3F5F8;padding:24px}
+</style>
+</head>
+<body>
+<div id="auth" class="auth hide">
+  <div class="auth-left">
+    <div class="auth-brand">
+      <svg width="40" height="40" viewBox="0 0 64 64" fill="none"><rect x="7" y="13" width="35" height="35" rx="10" fill="#5B9EFF"/><rect x="23" y="24" width="34" height="34" rx="10" fill="#fff" fill-opacity=".92"/><rect x="30" y="31" width="20" height="20" rx="7" fill="#3778E5"/><circle cx="51" cy="15" r="4" fill="#FF8A65"/></svg>
+      <div><div class="name">星创智管</div><div class="sub">班级教学管理</div></div>
+    </div>
+    <div class="auth-copy">
+      <h1>班级教学<br>管理平台</h1>
+    </div>
+    <div class="auth-foot">星创学社 · 教育技术组 / 仅用于班级教学管理</div>
+  </div>
+  <div class="auth-right">
+    <div class="login-card">
+      <div class="row" style="margin-bottom:18px">
+        <svg width="34" height="34" viewBox="0 0 64 64" fill="none"><rect x="7" y="13" width="35" height="35" rx="10" fill="#5B9EFF"/><rect x="23" y="24" width="34" height="34" rx="10" fill="#3778E5" fill-opacity=".2"/><rect x="30" y="31" width="20" height="20" rx="7" fill="#3778E5"/><circle cx="51" cy="15" r="4" fill="#FF8A65"/></svg>
+        <div><div style="font-weight:900;color:var(--ink);font-size:14px">星创智管 · 控制台</div><div class="tiny muted">教师 / 班级管理员登录</div></div>
+      </div>
+      <h2>登录</h2>
+      <div class="tabs">
+        <button class="on" onclick="authTab('pwd',this)">账号密码</button>
+        <button onclick="authTab('code',this)">邮箱验证码</button>
+        <button onclick="authTab('qr',this)">扫码登录</button>
+      </div>
+      <div id="tab-pwd" class="tabpane on">
+        <div class="field"><label class="label">账号 / 邮箱</label><input id="login-id" class="input" placeholder="teacher 或邮箱" autocomplete="username"></div>
+        <div class="field"><label class="label">密码</label><input id="login-pw" class="input" type="password" placeholder="至少 6 位" autocomplete="current-password"></div>
+        <button class="btn block lg" onclick="doLogin()">登 录</button>
+        <div class="between mt12">
+          <button class="linkbtn" onclick="ssoLogin()">星创学社账号</button>
+          <button class="linkbtn" onclick="switchTab('code')">忘记密码？</button>
+        </div>
+      </div>
+      <div id="tab-code" class="tabpane">
+        <div class="field"><label class="label">邮箱</label><input id="email-addr" class="input" placeholder="name@example.com"></div>
+        <div class="field"><label class="label">验证码</label>
+          <div class="row"><input id="email-code" class="input" placeholder="6 位验证码" maxlength="6"><button class="btn ghost" style="flex:none" onclick="sendCode()">获取验证码</button></div>
+        </div>
+        <button class="btn block lg" onclick="doEmailLogin()">登录 / 自动注册</button>
+        <div class="auth-note">首次使用邮箱登录会自动创建教师账号。验证码发送到邮箱，10 分钟内有效。</div>
+      </div>
+      <div id="tab-qr" class="tabpane">
+        <div class="qr-box"><img id="qr-img" alt="登录二维码"><div class="qr-mask" id="qr-mask"><span>二维码加载中…</span></div></div>
+        <div class="qr-tip">用手机扫码，在已登录的控制台确认<br><button class="linkbtn" onclick="refreshQR()">刷新二维码</button></div>
+      </div>
+      <div class="auth-legal">星创学社 · 星创智管 v1.0</div>
+    </div>
+  </div>
+</div>
+
+<div id="app" class="app hide">
+  <aside class="sidebar" id="sidebar">
+    <div class="side-brand">
+      <svg width="32" height="32" viewBox="0 0 64 64" fill="none"><rect x="7" y="13" width="35" height="35" rx="10" fill="#5B9EFF"/><rect x="23" y="24" width="34" height="34" rx="10" fill="#3778E5" fill-opacity=".16"/><rect x="30" y="31" width="20" height="20" rx="7" fill="#3778E5"/><circle cx="51" cy="15" r="4" fill="#FF8A65"/></svg>
+      <div><div class="name">星创智管</div><div class="sub">班级管理</div></div>
+    </div>
+    <nav class="nav" id="nav"></nav>
+    <div class="side-class" id="side-class"></div>
+    <div class="side-user">
+      <div class="avatar" id="side-avatar">陈</div>
+      <div class="grow"><div style="font-size:12px;font-weight:800;color:var(--ink)" id="side-name">陈老师</div><div class="tiny muted" id="side-role">班级管理员</div></div>
+      <button class="linkbtn" onclick="logout()" title="退出登录">退出</button>
+    </div>
+  </aside>
+  <div class="main">
+    <header class="topbar">
+      <button class="menu-btn btn ghost sm" onclick="toggleSidebar()" aria-label="菜单">☰</button>
+      <div class="crumb"><span id="crumb-page">总览</span><b id="crumb-class">班级</b></div>
+      <div class="grow"></div>
+      <select class="class-pick" id="class-pick" onchange="pickClass(this.value)"></select>
+      <div class="conn"><span class="dot" id="conn-dot"></span><span id="conn-text">已连接</span></div>
+      <button class="btn ghost sm" onclick="refreshAll(true)" title="刷新">刷新</button>
+    </header>
+    <main class="content" id="content"></main>
+  </div>
+</div>
+
+<div class="mobile-nav" id="mobile-nav"></div>
+<div class="overlay" id="overlay" onclick="toggleSidebar(false)"></div>
+<div class="toasts" id="toasts"></div>
+<div class="modal-mask" id="modal-mask" onclick="if(event.target===this)closeModal()"><div class="modal" id="modal"></div></div>
+<script>
+/* ============ 基础 ============ */
+const $ = (s) => document.querySelector(s);
+const $$ = (s) => Array.from(document.querySelectorAll(s));
+const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const LS = { token:'xcz_token', user:'xcz_user', cls:'xcz_class' };
+const state = { token: localStorage.getItem(LS.token)||'', user: null, classes: [], cls: null, data: null, page: 'dashboard', editDay: 1, selected: new Set(), summary: null, qrTimer: null, clockTimer: null, refreshTimer: null, busy: false };
+
+const ICONS = {
+  home:'<path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M9 21v-6h6v6"/>',
+  bell:'<path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"/><path d="M10 21h4"/>',
+  cal:'<rect x="3" y="5" width="18" height="16" rx="3"/><path d="M16 3v4M8 3v4M3 11h18"/>',
+  star:'<path d="m12 3 2.7 5.7 6.3.9-4.6 4.4 1.1 6.2-5.5-3-5.5 3 1.1-6.2L3 9.6l6.3-.9z"/>',
+  users:'<circle cx="9" cy="8" r="3"/><path d="M2 21c0-4 3-7 7-7s7 3 7 7"/><path d="M16 4a3 3 0 0 1 0 6"/><path d="M18 14c2.5.6 4 2.7 4 5"/>',
+  gift:'<rect x="3" y="8" width="18" height="13" rx="2"/><path d="M12 8v13M3 12h18"/><path d="M12 8S9 3 6.5 5.5 8 8 12 8zM12 8s3-5 5.5-2.5S16 8 12 8z"/>',
+  set:'<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-2.9 1.2 2 2 0 1 1-4 0 1.7 1.7 0 0 0-2.9-1.2l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1A1.7 1.7 0 0 0 3 15a2 2 0 1 1 0-4 1.7 1.7 0 0 0 1.2-2.9l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1A1.7 1.7 0 0 0 10 4.3a2 2 0 1 1 4 0 1.7 1.7 0 0 0 2.9 1.2l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1A1.7 1.7 0 0 0 21 11a2 2 0 1 1 0 4z"/>',
+  board:'<rect x="3" y="4" width="18" height="14" rx="2"/><path d="M8 21h8M12 18v3M7 9h6M7 12h4"/>',
+  chart:'<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',
+  plus:'<path d="M12 5v14M5 12h14"/>',
+  refresh:'<path d="M21 12a9 9 0 1 1-2.6-6.4"/><path d="M21 3v6h-6"/>',
+  send:'<path d="m22 2-7 20-4-9-9-4z"/><path d="M22 2 11 13"/>',
+  sparkle:'<path d="m12 3 1.7 5.3L19 10l-5.3 1.7L12 17l-1.7-5.3L5 10l5.3-1.7z"/><path d="M19 16l.8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8z"/>',
+  check:'<path d="m4 12 5 5L20 6"/>',
+  qr:'<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM20 14v3M14 20h3M20 20h1"/>'
+};
+const icon = (name, cls='icon') => `<svg class="${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">${ICONS[name]||''}</svg>`;
+
+function toast(msg, type='ok', ms=3200){
+  const el = document.createElement('div');
+  el.className = 'toast ' + type;
+  el.textContent = msg;
+  $('#toasts').appendChild(el);
+  setTimeout(()=>{ el.style.opacity='0'; el.style.transform='translateY(6px)'; setTimeout(()=>el.remove(),220); }, ms);
+}
+async function api(path, opts={}){
+  const base = (window.XCZ_API_BASE || '').replace(/\/+$/,'');
+  const headers = Object.assign({ 'X-Client-Mode':'native' }, opts.headers||{});
+  if (state.token) headers.Authorization = 'Bearer ' + state.token;
+  if (opts.body && !(opts.body instanceof FormData)) { headers['Content-Type']='application/json'; opts.body = JSON.stringify(opts.body); }
+  const res = await fetch(base + path, Object.assign({}, opts, { headers }));
+  let j = null;
+  try { j = await res.json(); } catch(_) {}
+  if (!res.ok || (j && j.error)) {
+    if (res.status === 401) { clearSession(); showAuth(); }
+    throw new Error((j && j.error && j.error.message) || ('请求失败 ' + res.status));
+  }
+  return j;
+}
+function apiUrl(path){
+  if (!path) return '';
+  if (/^https?:\/\//i.test(path)) return path;
+  return (window.XCZ_API_BASE || '').replace(/\/+$/,'') + path;
+}
+
+/* ============ 登录 ============ */
+function showAuth(){ $('#auth').classList.remove('hide'); $('#app').classList.add('hide'); if ($('#tab-qr').classList.contains('on')) refreshQR(); }
+function showApp(){ $('#auth').classList.add('hide'); $('#app').classList.remove('hide'); }
+function clearSession(){ state.token=''; state.user=null; localStorage.removeItem(LS.token); localStorage.removeItem(LS.user); }
+function setSession(token,user){
+  state.token=token; state.user=user; localStorage.setItem(LS.token,token); localStorage.setItem(LS.user,JSON.stringify(user));
+}
+function switchTab(t){ const btn = $$('.tabs button')[['pwd','code','qr'].indexOf(t)]; authTab(t,btn); }
+function authTab(t, btn){
+  $$('.tabs button').forEach(b=>b.classList.toggle('on', b===btn));
+  $$('.tabpane').forEach(p=>p.classList.remove('on'));
+  $('#tab-'+t).classList.add('on');
+  if (t==='qr') refreshQR();
+}
+async function doLogin(){
+  const identifier = $('#login-id').value.trim(), password = $('#login-pw').value;
+  if (!identifier || !password) return toast('请填写账号和密码','err');
+  try {
+    const j = await api('/api/auth/login',{method:'POST',body:{identifier,password}});
+    await afterLogin(j);
+  } catch(e){ toast(e.message,'err'); }
+}
+async function doEmailLogin(){
+  const email = $('#email-addr').value.trim(), code = $('#email-code').value.trim();
+  if (!email || !code) return toast('请填写邮箱和验证码','err');
+  try { const j = await api('/api/auth/email/login',{method:'POST',body:{email,code}}); await afterLogin(j); }
+  catch(e){ toast(e.message,'err'); }
+}
+async function sendCode(){
+  const email = $('#email-addr').value.trim();
+  if (!email) return toast('请先填写邮箱','err');
+  try { const j = await api('/api/auth/email/send',{method:'POST',body:{email}}); toast(j.devCode ? ('验证码已发送：' + j.devCode) : '验证码已发送','ok',6000); if (j.devCode) $('#email-code').value = j.devCode; }
+  catch(e){ toast(e.message,'err'); }
+}
+async function ssoLogin(){
+  const t = localStorage.getItem('xc_token');
+  if (!t) return toast('未发现星创学社登录状态，请先用账号密码登录','err');
+  try { const j = await api('/api/auth/sso',{method:'POST',body:{token:t}}); await afterLogin(j); toast('已联通星创学社账号'); }
+  catch(e){ toast(e.message,'err'); }
+}
+async function afterLogin(j){
+  setSession(j.sessionToken, j.user);
+  await enterApp();
+}
+async function enterApp(){
+  try {
+    const me = await api('/api/auth/me'); state.user = me.user; localStorage.setItem(LS.user, JSON.stringify(me.user));
+  } catch(e){ clearSession(); showAuth(); return; }
+  showApp();
+  await loadClasses();
+  const saved = localStorage.getItem(LS.cls);
+  const pick = state.classes.find(c=>c.id===saved) || state.classes[0];
+  if (pick) await pickClass(pick.id, true); else renderNoClass();
+  renderNav();
+  clearInterval(state.refreshTimer);
+  state.refreshTimer = setInterval(()=>{ if(state.cls && !document.hidden) silentRefresh(); }, 9000);
+  clearInterval(state.clockTimer);
+  state.clockTimer = setInterval(()=>{ const el=$('#live-clock'); if(el){ const d=new Date(); el.textContent = d.toLocaleTimeString('zh-CN',{hour:'2-digit',minute:'2-digit'}); } },1000);
+  if (!state.clockTimer2) state.clockTimer2 = setInterval(updateLiveUI, 1000);
+  if (!state.pendingQr) { const m = location.hash.match(/^#\/qr\?ticket=([^&]+)/); if (m) state.pendingQr = decodeURIComponent(m[1]); }
+  if (state.pendingQr) {
+    try { await api('/api/auth/qr/approve',{method:'POST',body:{ticket:state.pendingQr}}); toast('已确认大屏登录'); }
+    catch(e){ toast(e.message,'err'); }
+    state.pendingQr = null; location.hash = '#/dashboard';
+  }
+}
+async function refreshQR(){
+  clearInterval(state.qrTimer);
+  try {
+    const j = await api('/api/auth/qr/create',{method:'POST'});
+    $('#qr-img').src = apiUrl(j.imageUrl);
+    $('#qr-mask').style.display='none';
+    state.qrTicket = j.ticket;
+    state.qrTimer = setInterval(async()=>{
+      try {
+        const p = await api('/api/auth/qr/poll',{method:'POST',body:{ticket:state.qrTicket}});
+        if (p.status==='approved') { clearInterval(state.qrTimer); await afterLogin(p); }
+      } catch(e){ clearInterval(state.qrTimer); $('#qr-mask').style.display='flex'; $('#qr-mask').innerHTML='<span>二维码已过期</span><button class="btn sm soft" onclick="refreshQR()">刷新</button>'; }
+    },2000);
+  } catch(e){ $('#qr-mask').style.display='flex'; $('#qr-mask').innerHTML='<span>服务未连接</span>'; }
+}
+
+/* ============ 应用 ============ */
+const PAGES = {
+  dashboard:{label:'总览',icon:'home'}, notices:{label:'班级通知',icon:'bell'}, schedule:{label:'课表',icon:'cal'},
+  points:{label:'积分管理',icon:'star'}, lottery:{label:'随机抽选',icon:'gift'}, evaluations:{label:'课堂评价',icon:'chart'},
+  members:{label:'成员与权限',icon:'users'}, settings:{label:'大屏设置',icon:'set'}
+};
+function renderNav(){
+  const groups = [
+    ['教学',['dashboard','schedule','notices']],
+    ['班级',['points','lottery','evaluations']],
+    ['管理',['members','settings']]
+  ];
+  let h='';
+  for (const [g,keys] of groups){
+    h += `<div class="sect">${g}</div>`;
+    for (const k of keys) h += `<a href="#/${k}" class="${state.page===k?'on':''}" onclick="nav('${k}');return false">${icon(PAGES[k].icon)}<span>${PAGES[k].label}</span></a>`;
+  }
+  $('#nav').innerHTML = h;
+  $('#mobile-nav').innerHTML = ['dashboard','notices','schedule','points'].map(k=>`<a href="#/${k}" class="${state.page===k?'on':''}" onclick="nav('${k}');return false">${icon(PAGES[k].icon)}<span>${PAGES[k].label.replace('管理','')}</span></a>`).join('') + `<a href="#/more" onclick="openMore();return false">${icon('set')}<span>更多</span></a>`;
+  $('#crumb-page').textContent = (PAGES[state.page]||{}).label || '总览';
+  if (state.cls) { $('#crumb-class').textContent = state.cls.name; $('#side-class').innerHTML = `<div class="n">${esc(state.cls.name)}</div><div class="c">班级号 <span class="code">${esc(state.cls.code)}</span> · ${state.cls.roster.length} 人</div><div class="c" style="margin-top:6px">${esc(state.user?.nickname||'')} · ${roleName(state.cls.myRole)}</div>`; }
+  if (state.user) { $('#side-avatar').textContent = (state.user.nickname||'星').slice(0,1); $('#side-name').textContent = state.user.nickname; $('#side-role').textContent = roleName(state.cls?.myRole || state.user.role); }
+}
+function roleName(r){ return r==='admin'?'班级管理员':r==='teacher'?'科任教师':r==='student'?'学生':'成员'; }
+function nav(page){ state.page = page; state.selected.clear(); location.hash = '#/'+page; if(page==='evaluations') loadSummary(); render(); renderNav(); closeSidebar(); }
+function openMore(){ openModal(`<h3>更多功能</h3><p>班级管理的其他工具</p><div class="grid g2">${['lottery','evaluations','members','settings'].map(k=>`<button class="qbtn" onclick="closeModal();nav('${k}')"><span class="qi">${icon(PAGES[k].icon)}</span>${PAGES[k].label}</button>`).join('')}</div>`); }
+function toggleSidebar(force){ const s=$('#sidebar'); const on = force===undefined ? !s.classList.contains('open') : force; s.classList.toggle('open',on); $('#overlay').classList.toggle('on',on); }
+function closeSidebar(){ toggleSidebar(false); }
+
+async function enterApp(){
+  try {
+    const me = await api('/api/auth/me'); state.user = me.user; localStorage.setItem(LS.user, JSON.stringify(me.user));
+  } catch(e){ clearSession(); showAuth(); return; }
+  showApp();
+  await loadClasses();
+  const saved = localStorage.getItem(LS.cls);
+  const pick = state.classes.find(c=>c.id===saved) || state.classes[0];
+  if (pick) await pickClass(pick.id, true); else renderNoClass();
+  renderNav();
+  clearInterval(state.refreshTimer);
+  state.refreshTimer = setInterval(()=>{ if(state.cls && !document.hidden) silentRefresh(); }, 9000);
+  clearInterval(state.clockTimer);
+  state.clockTimer = setInterval(()=>{ const el=$('#live-clock'); if(el){ const d=new Date(); el.textContent = d.toLocaleTimeString('zh-CN',{hour:'2-digit',minute:'2-digit'}); } },1000);
+  if (!state.clockTimer2) state.clockTimer2 = setInterval(updateLiveUI, 1000);
+  const m = location.hash.match(/^#\/qr\?ticket=([^&]+)/);
+  if (m) state.pendingQr = decodeURIComponent(m[1]);
+}
+async function loadClasses(){
+  const j = await api('/api/classes');
+  state.classes = j.classes || [];
+  const pending = (j.pending||[]).length;
+  $('#class-pick').innerHTML = state.classes.map(c=>`<option value="${c.id}">${esc(c.name)}</option>`).join('') + (pending?`<option disabled>有 ${pending} 条加入申请待处理</option>`:'');
+  if (state.cls) $('#class-pick').value = state.cls.id;
+}
+async function pickClass(id, silent){
+  if (!id) return;
+  localStorage.setItem(LS.cls,id);
+  try {
+    const j = await api('/api/classes/'+id);
+    state.cls = j.class; state.data = j;
+    state.selected.clear();
+    $('#class-pick').value = id;
+    renderNav();
+    render();
+    if(!silent) toast('已切换到 ' + state.cls.name);
+  } catch(e){ if(!silent) toast(e.message,'err'); renderNoClass(); }
+}
+async function refreshAll(showToast){
+  if (showToast && state.cls) { try { await loadClasses(); await pickClass(state.cls.id,true); toast('已刷新'); } catch(e){ toast(e.message,'err'); } }
+}
+async function silentRefresh(){
+  if (!state.cls || state.busy) return;
+  if (['schedule','settings','notices'].includes(state.page)) return; // 编辑中不打断输入
+  try {
+    const j = await api('/api/classes/'+state.cls.id);
+    state.cls = j.class; state.data = j;
+    $('#conn-dot').classList.remove('off'); $('#conn-text').textContent='已连接';
+    if (['dashboard','points','lottery','evaluations','members'].includes(state.page)) render();
+  } catch(e){ $('#conn-dot').classList.add('off'); $('#conn-text').textContent='连接中断'; }
+}
+function renderNoClass(){
+  $('#content').innerHTML = `<div class="page-h"><div><h1>创建或加入班级</h1><p>星创智管以班级为单位管理大屏。</p></div></div>
+  <div class="grid g2">
+    <div class="card"><h3 class="card-h">创建班级</h3><p class="card-sub mb12">创建者默认为班级管理员，可编辑课表、成员与通知。</p>
+      <div class="field"><label class="label">班级名称</label><input id="new-class-name" class="input" placeholder="例如 2602 编程"></div>
+      <button class="btn" onclick="createClass()">创建班级</button></div>
+    <div class="card"><h3 class="card-h">加入已有班级</h3><p class="card-sub mb12">输入管理员提供的 6 位班级号，等待管理员同意。</p>
+      <div class="field"><label class="label">班级号</label><input id="join-code" class="input" placeholder="6 位数字" maxlength="6" inputmode="numeric"></div>
+      <button class="btn soft" onclick="joinClass()">提交加入申请</button></div>
+  </div>`;
+}
+async function createClass(){
+  const name = $('#new-class-name').value.trim(); if(!name) return toast('请填写班级名称','err');
+  try { const j = await api('/api/classes',{method:'POST',body:{name}}); toast('班级已创建'); await loadClasses(); await pickClass(j.class.id); } catch(e){ toast(e.message,'err'); }
+}
+async function joinClass(){
+  const code = $('#join-code').value.trim(); if(!/^\d{6}$/.test(code)) return toast('请输入 6 位班级号','err');
+  try { const j = await api('/api/classes/join',{method:'POST',body:{code}}); toast(j.message||'申请已提交'); await loadClasses(); } catch(e){ toast(e.message,'err'); }
+}
+function logout(){ clearSession(); state.cls=null; state.data=null; closeSidebar(); showAuth(); toast('已退出登录'); }
+function navClass(){ const el=$('#class-pick'); if(el && el.value) pickClass(el.value); }
+
+/* ============ 时间 / 课表工具 ============ */
+function todayKey(d=new Date()){ const p=n=>String(n).padStart(2,'0'); return `${d.getFullYear()}-${p(d.getMonth()+1)}-${p(d.getDate())}`; }
+function weekdayKey(d=new Date()){ return d.getDay()===0?'7':String(d.getDay()); }
+function weekdayName(d=new Date()){ return ['星期日','星期一','星期二','星期三','星期四','星期五','星期六'][d.getDay()]; }
+function dateCn(d=new Date()){ return `${d.getFullYear()}年${String(d.getMonth()+1).padStart(2,'0')}月${String(d.getDate()).padStart(2,'0')}日`; }
+function mins(hhmm){ const [h,m]=String(hhmm||'00:00').split(':').map(Number); return h*60+(m||0); }
+function periodsFor(cls,d=new Date()){
+  if(!cls) return [];
+  const ov = cls.overrides && cls.overrides[todayKey(d)];
+  if (ov && Array.isArray(ov.periods)) return ov.periods;
+  return (cls.schedule?.days?.[weekdayKey(d)]) || [];
+}
+function nowPeriod(cls,d=new Date()){
+  const list = periodsFor(cls,d); const n = d.getHours()*60+d.getMinutes();
+  let cur=null,next=null;
+  for(const p of list){ if(n>=mins(p.start)&&n<mins(p.end)) cur=p; else if(n<mins(p.start)&&(!next||mins(p.start)<mins(next.start))) next=p; }
+  return {cur,next,list};
+}
+function stars(n){ return '★★★★★'.slice(0,Math.max(0,Math.min(5,n)))+'☆☆☆☆☆'.slice(0,5-Math.max(0,Math.min(5,n))); }
+function daysTo(date){ if(!date) return 0; const d=new Date(date+'T00:00:00'); return Math.ceil((d-new Date(new Date().toDateString()))/864e5); }
+function fmtTime(iso){ if(!iso) return ''; const d=new Date(iso); return `${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')} ${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}`; }
+function updateLiveUI(){
+  const d=new Date(); const el=$('#live-clock'); if(el) el.textContent=`${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}`;
+  const c=$('#hero-now'); if(c && state.cls){ const {cur,next}=nowPeriod(state.cls); c.innerHTML = cur ? `<span class="state"></span><span>进行中</span><b>${esc(cur.name)}</b><span class="muted">${cur.start} – ${cur.end}</span>` : next ? `<span class="state" style="background:#D98A1C"></span><span>下一节</span><b>${esc(next.name)}</b><span class="muted">${next.start} 开始</span>` : `<span class="state" style="background:#9AA8BA"></span><span>今天没有更多课程</span>`; }
+}
+
+/* ============ 渲染分发 ============ */
+function render(){
+  if(!state.cls){ renderNoClass(); return; }
+  const f = {dashboard:pageDashboard,notices:pageNotices,schedule:pageSchedule,points:pagePoints,lottery:pageLottery,evaluations:pageEvaluations,members:pageMembers,settings:pageSettings}[state.page]||pageDashboard;
+  $('#content').innerHTML = f();
+  updateLiveUI();
+}
+function pageHead(title,sub,actions=''){ return `<div class="page-h"><div><h1>${title}</h1><p>${sub}</p></div><div class="row wrap">${actions}</div></div>`; }
+
+/* ============ 总览 ============ */
+function pageDashboard(){
+  const cls=state.cls, d=state.data||{}, {cur,next,list}=nowPeriod(cls);
+  const total=cls.roster.reduce((a,s)=>a+(s.points||0),0);
+  const myEval=(d.evaluations||[]).filter(e=>e.role==='student');
+  const avg=myEval.length?(myEval.reduce((a,e)=>a+e.stars,0)/myEval.length).toFixed(1):'—';
+  const pending=(d.requests||[]).length;
+  const rank=cls.roster.slice().sort((a,b)=>b.points-a.points).slice(0,5);
+  const noticeCount=(d.notices||[]).filter(n=>n.status==='sent').length;
+  const days=daysTo(cls.settings.countdownDate);
+  const todayOv=cls.overrides?.[todayKey()];
+  return pageHead('总览',`${dateCn()} · ${weekdayName()}${todayOv?' · 今日为临时课表':''}`,`<button class="btn soft" onclick="nav('notices')">${icon('bell')}发通知</button><button class="btn" onclick="nav('schedule')">${icon('cal')}调课表</button>`)+
+  `<div class="hero">
+    <div>
+      <div class="hello">${greet()} · ${esc(cls.name)}</div>
+      <h2>${esc(cls.name)} · 班级概览</h2>
+      <div class="sub">课堂数据、通知与课表状态集中在这里。</div>
+      <div class="now"><div class="now-pill" id="hero-now">${cur?`<span class="state"></span><span>进行中</span><b>${esc(cur.name)}</b><span class="muted">${cur.start} – ${cur.end}</span>`:next?`<span class="state" style="background:#D98A1C"></span><span>下一节</span><b>${esc(next.name)}</b><span class="muted">${next.start} 开始</span>`:`<span class="state" style="background:#9AA8BA"></span><span>今天没有更多课程</span>`}</div>
+      <div class="now-pill"><span class="state" style="background:${(d.devices||[]).some(x=>x.role==='screen')?'var(--green)':'#B9C5D6'}"></span><span>${(d.devices||[]).some(x=>x.role==='screen')?'大屏在线':'大屏离线'}</span></div>
+      <div class="now-pill"><span class="muted">大屏时间</span><b id="live-clock">--:--</b></div></div>
+    </div>
+    <div class="count-card"><div class="lb">${esc(cls.settings.countdownLabel||'倒计时')}</div><div class="num">${Math.max(0,days)}<small>天</small></div><div class="date">${esc(cls.settings.countdownDate||'')}</div></div>
+  </div>
+  <div class="grid g4 mt16">
+    ${statCard('users','班级人数',cls.roster.length+' 人','含 '+cls.members.filter(m=>m.status==='active').length+' 位教师账号')}
+    ${statCard('star','累计积分',total,'人均 '+(cls.roster.length?Math.round(total/cls.roster.length):0)+' 分')}
+    ${statCard('chart','课堂评价',avg,'共 '+myEval.length+' 条学生评价')}
+    ${statCard('bell','已发通知',noticeCount+' 条',pending?`${pending} 条加入申请待处理`:'无待处理申请')}
+  </div>
+  <div class="grid mt16" style="grid-template-columns:1.55fr .9fr">
+    <div class="card">
+      <div class="between mb12"><div><div class="card-h">今日课表</div><div class="card-sub">${list.length?'共 '+list.length+' 个节次':'今天没有排课'}</div></div><button class="btn ghost sm" onclick="nav('schedule')">编辑</button></div>
+      ${list.length?`<div class="timeline">${list.map(p=>{
+        const n=new Date(); const nm=n.getHours()*60+n.getMinutes(); const isNow=nm>=mins(p.start)&&nm<mins(p.end); const past=nm>=mins(p.end);
+        return `<div class="tl ${isNow?'now':''} ${past?'past':''}"><div class="t">${p.start}<br>${p.end}</div><div class="rail"><div class="knob"></div></div><div class="info"><div class="nm">${esc(p.name)} ${isNow?'<span class="badge">进行中</span>':''}</div><div class="rm">${p.kind==='rest'?'休息 / 就餐':p.kind==='study'?'自习 / 早读':'课程'}</div></div></div>`;
+      }).join('')}</div>`:'<div class="empty"><div class="big">☀</div>今天没有排课，去课表里添加吧</div>'}
+    </div>
+    <div class="grid" style="align-content:start">
+      <div class="card"><div class="between mb8"><div class="card-h">积分榜</div><button class="linkbtn" onclick="nav('points')">全部</button></div>${rank.length?rank.map((s,i)=>`<div class="rank-row"><div class="rank-no">${i+1}</div><div class="rank-name">${esc(s.name)}</div><div class="rank-pt">${s.points}</div></div>`).join(''):'<div class="empty">暂无积分</div>'}</div>
+      <div class="card"><div class="between mb8"><div class="card-h">最近评价</div><button class="linkbtn" onclick="nav('evaluations')">详情</button></div>${(myEval.slice(-3).reverse()).length?myEval.slice(-3).reverse().map(e=>`<div class="eval-mini"><div class="ea">${esc(e.teacherName||'师').slice(0,1)}</div><div class="grow"><div class="small b" style="color:var(--ink)">${esc(e.teacherName||'本班教师')} <span class="stars">${stars(e.stars)}</span></div><div class="tiny muted">${esc(e.comment||'课堂效果评价')} · ${fmtTime(e.createdAt)}</div></div></div>`).join(''):'<div class="empty">暂无评价</div>'}</div>
+    </div>
+  </div>
+  <div class="grid mt16" style="grid-template-columns:1.55fr .9fr">
+    <div class="card"><div class="card-h mb12">快捷操作</div><div class="quick">
+      ${quickBtn('bell','发通知',"nav('notices')")}${quickBtn('cal','编辑课表',"nav('schedule')")}${quickBtn('star','加减分',"nav('points')")}
+      ${quickBtn('gift','随机抽人',"nav('lottery')")}${quickBtn('chart','课堂评价',"command('evaluation')")}${quickBtn('board','打开绘板',"command('whiteboard')")}
+    </div></div>
+    <div class="card"><div class="card-h mb8">大屏指令</div><div class="grid" style="gap:8px">
+      <button class="btn ghost" onclick="command('whiteboard')">${icon('board')} 打开星创绘板</button>
+      <button class="btn ghost" onclick="command('evaluation')">${icon('star')} 发起课堂评价</button>
+      <button class="btn ghost" onclick="command('panel-open')">${icon('cal')} 弹出课表侧栏</button>
+    </div><div class="tiny muted mt12">指令会立即发送到教室大屏，若大屏离线则保留在消息队列。</div></div>
+  </div>`;
+}
+function greet(){ const h=new Date().getHours(); return h<6?'夜深了':h<11?'早上好':h<14?'中午好':h<18?'下午好':'晚上好'; }
+function statCard(ic,v,l,s){ return `<div class="card stat"><div class="ic">${icon(ic)}</div><div><div class="v">${v}</div><div class="l">${l}</div><div class="tiny muted" style="margin-top:1px">${s||''}</div></div></div>`; }
+function quickBtn(ic,label,fn){ return `<button class="qbtn" onclick="${fn}"><span class="qi">${icon(ic)}</span>${label}</button>`; }
+
+/* ============ 通知 ============ */
+function pageNotices(){
+  const templates=[['值日生擦黑板','请值日生下课后擦黑板、整理讲台。'],['请到办公室','请 xxx 同学下课后到 307 办公室。'],['安静自习','晚自习期间请保持安静，专注完成作业。'],['明天带材料','明天请携带练习册与错题本。'],['课堂展示','下节课进行小组展示，请提前准备。']];
+  const list=(state.data.notices||[]).slice().sort((a,b)=>b.createdAt.localeCompare(a.createdAt));
+  const rules=(state.data.rules||[]);
+  return pageHead('班级通知','大屏弹窗 + 语音播报，可定时或立即发送。')+
+  `<div class="grid" style="grid-template-columns:1.05fr .95fr">
+    <div class="card">
+      <div class="card-h">新建通知</div><div class="card-sub mb12">通知会置顶显示在教室大屏，学生点击“我知道了”后关闭。</div>
+      <div class="tabs" style="max-width:280px"><button class="on" id="nt-immediate" onclick="noticeKind('immediate',this)">立刻通知</button><button id="nt-scheduled" onclick="noticeKind('scheduled',this)">定时通知</button></div>
+      <div class="field"><label class="label">标题</label><input id="nt-title" class="input" value="在老师的通知" maxlength="30"></div>
+      <div class="field"><label class="label">内容</label><textarea id="nt-body" class="input" maxlength="160" placeholder="例如：请陈星野同学到 307 办公室。"></textarea>
+        <div class="tpl-row">${templates.map(t=>`<button class="tpl" onclick="fillNotice('${esc(t[0])}','${esc(t[1])}')">${esc(t[0])}</button>`).join('')}</div>
+      </div>
+      <div id="nt-schedule-fields" class="hide">
+        <div class="grid g2">
+          <div class="field"><label class="label">重复方式</label><select id="nt-repeat" class="input" onchange="repeatChange()"><option value="once">单次</option><option value="daily">每天</option><option value="weekly">每周</option></select></div>
+          <div class="field" id="nt-date-wrap"><label class="label">日期</label><input id="nt-date" class="input" type="date"></div>
+          <div class="field hide" id="nt-week-wrap"><label class="label">星期</label><select id="nt-week" class="input"><option value="1">周一</option><option value="2">周二</option><option value="3">周三</option><option value="4">周四</option><option value="5">周五</option><option value="6">周六</option><option value="7">周日</option></select></div>
+          <div class="field"><label class="label">时间</label><input id="nt-time" class="input" type="time" value="20:00"></div>
+        </div>
+      </div>
+      <div class="row wrap mb12" style="gap:16px">
+        <label class="switch"><input type="checkbox" id="nt-voice" checked><span class="track"></span><span class="small">语音播报</span></label>
+        <label class="switch"><input type="checkbox" id="nt-ack" checked><span class="track"></span><span class="small">需要确认</span></label>
+      </div>
+      <button class="btn block lg" onclick="sendNotice()">${icon('send')} 发送到大屏</button>
+      <div class="tiny muted mt12">语音使用大屏本机中文语音；若大屏静音则仅显示文字。</div>
+    </div>
+    <div class="card">
+      <div class="between mb12"><div><div class="card-h">通知记录</div><div class="card-sub">最近 ${list.length} 条 · ${rules.length} 条定时规则</div></div><button class="btn ghost sm" onclick="refreshAll(true)">刷新</button></div>
+      ${rules.length?`<div style="margin-bottom:10px">${rules.map(r=>`<div class="notice-item"><div class="nt"><span class="badge amber">定时</span>${esc(r.title)} <span class="tiny muted">${r.recurrence==='daily'?'每天':r.recurrence==='weekly'?'每周':'单次'} ${r.time} · 下次 ${fmtTime(r.publishAt)}</span></div><div class="nb">${esc(r.body)}</div></div>`).join('')}</div>`:''}
+      ${list.length?list.map(n=>`<div class="notice-item"><div class="nt">${n.requireAck?'<span class="badge">需确认</span>':'<span class="badge gray">自动收起</span>'}${esc(n.title)}<span class="tiny muted">${fmtTime(n.sentAt||n.createdAt)}</span></div><div class="nb">${esc(n.body)}</div><div class="nm"><span>${n.voice?'🔊 语音':'🔇 静音'}</span><span>已确认 ${n.acks?.length||0} 台设备</span><span>${esc(n.by||'')}</span><button class="linkbtn" style="margin-left:auto" onclick="delNotice('${n.id}')">撤回</button></div></div>`).join(''):'<div class="empty"><div class="big">🔔</div>还没有发过通知</div>'}
+    </div>
+  </div>`;
+}
+let noticeMode='immediate';
+function noticeKind(k,btn){ noticeMode=k; $('#nt-immediate').classList.toggle('on',k==='immediate'); $('#nt-scheduled').classList.toggle('on',k==='scheduled'); $('#nt-schedule-fields').classList.toggle('hide',k==='immediate'); if(k==='scheduled'&&!$('#nt-date').value) $('#nt-date').value=todayKey(); }
+function repeatChange(){ const v=$('#nt-repeat').value; $('#nt-date-wrap').classList.toggle('hide',v!=='once'); $('#nt-week-wrap').classList.toggle('hide',v!=='weekly'); }
+function fillNotice(title,body){ $('#nt-title').value=title; $('#nt-body').value=body; $('#nt-body').focus(); }
+async function sendNotice(){
+  const body=$('#nt-body').value.trim(); if(!body) return toast('请填写通知内容','err');
+  const payload={ title:$('#nt-title').value.trim()||'在老师的通知', body, voice:$('#nt-voice').checked, requireAck:$('#nt-ack').checked, kind:noticeMode };
+  if(noticeMode==='scheduled'){ const r=$('#nt-repeat').value; payload.kind=r; payload.time=$('#nt-time').value; if(r==='once') payload.date=$('#nt-date').value; if(r==='weekly'){payload.weekday=Number($('#nt-week').value);payload.kind='weekly';} if(r==='daily') payload.kind='daily'; }
+  try { await api('/api/classes/'+state.cls.id+'/notices',{method:'POST',body:payload}); toast('通知已发送'); $('#nt-body').value=''; await pickClass(state.cls.id,true); }
+  catch(e){ toast(e.message,'err'); }
+}
+async function delNotice(id){ if(!confirm('撤回这条通知？')) return; try{ await api('/api/classes/'+state.cls.id+'/notices/'+id,{method:'DELETE'}); toast('已撤回'); await pickClass(state.cls.id,true);}catch(e){toast(e.message,'err');} }
+
+/* ============ 课表 ============ */
+function pageSchedule(){
+  const cls=state.cls; const day=state.editDay; const list=(cls.schedule.days[day]||[]);
+  const days=['周一','周二','周三','周四','周五','周六','周日'];
+  return pageHead('课表管理','每节课的时间、名称与类型都可编辑，保存后同步到大屏右侧抽拉面板。',
+    `<button class="btn ghost" onclick="openOverride()">${icon('cal')} 今日临时调整</button><button class="btn" onclick="saveSchedule()">保存课表</button>`)+
+  `<div class="grid" style="grid-template-columns:1.55fr .75fr">
+    <div class="card">
+      <div class="between mb12"><div><div class="card-h">周课表</div><div class="card-sub">${esc(cls.name)} · ${list.length} 个节次</div></div><span class="badge">${days[day-1]}</span></div>
+      <div class="day-tabs">${days.map((n,i)=>`<button class="${state.editDay===i+1?'on':''}" onclick="editDay(${i+1})">${n}</button>`).join('')}</div>
+      <div id="period-list" class="period-list">
+        ${list.length?list.map((p,i)=>periodRow(p,i)).join(''):'<div class="empty"><div class="big">🗓</div>当天没有课程，点击“添加节次”</div>'}
+      </div>
+      <div class="sched-actions"><button class="btn ghost" onclick="addPeriod()">${icon('plus')} 添加节次</button><button class="btn" onclick="saveSchedule()">保存周课表</button></div>
+    </div>
+    <div class="grid" style="align-content:start">
+      <div class="card"><div class="card-h mb12">作息时间</div>
+        <div class="field"><label class="label">到校时间</label><input id="sch-arrival" class="input" type="time" value="${esc(cls.schedule.arrival||'06:30')}"></div>
+        <div class="field"><label class="label">放学时间</label><input id="sch-dismissal" class="input" type="time" value="${esc(cls.schedule.dismissal||'21:30')}"></div>
+        <div class="grid g2"><div class="field"><label class="label">午餐开始</label><input id="sch-lunch-s" class="input" type="time" value="${esc(cls.schedule.lunch?.start||'11:30')}"></div><div class="field"><label class="label">午餐结束</label><input id="sch-lunch-e" class="input" type="time" value="${esc(cls.schedule.lunch?.end||'12:20')}"></div></div>
+        <div class="grid g2"><div class="field"><label class="label">晚餐开始</label><input id="sch-dinner-s" class="input" type="time" value="${esc(cls.schedule.dinner?.start||'17:00')}"></div><div class="field"><label class="label">晚餐结束</label><input id="sch-dinner-e" class="input" type="time" value="${esc(cls.schedule.dinner?.end||'18:00')}"></div></div>
+      </div>
+      <div class="card"><div class="card-h mb8">大屏显示规则</div><div class="small" style="line-height:2;color:#4A5C73">· 上课自动收起侧栏<br>· 下课自动弹出课表<br>· 当堂节次显示“进行中”<br>· 下一节提前 1 分钟高亮<br>· 支持每天不同的节次名称</div></div>
+    </div>
+  </div>`;
+}
+function periodRow(p,i){ return `<div class="period-row"><div class="idx">${i+1}</div><input class="input" data-f="name" value="${esc(p.name)}" maxlength="20" placeholder="节次名称"><input class="input" data-f="start" type="time" value="${esc(p.start)}"><input class="input" data-f="end" type="time" value="${esc(p.end)}"><select class="input type" data-f="kind"><option value="class" ${p.kind==='class'?'selected':''}>课程</option><option value="study" ${p.kind==='study'?'selected':''}>自习</option><option value="rest" ${p.kind==='rest'?'selected':''}>休息</option></select><button class="del" onclick="this.closest('.period-row').remove()">×</button></div>`; }
+function editDay(d){ state.editDay=d; render(); }
+function addPeriod(){
+  const list=$('#period-list'); const empty=list.querySelector('.empty'); if(empty) empty.remove();
+  const div=document.createElement('div'); div.innerHTML=periodRow({id:'',name:'',start:'08:00',end:'08:40',kind:'class'},list.children.length);
+  list.appendChild(div.firstElementChild);
+}
+async function saveSchedule(){
+  const rows=$$('#period-list .period-row'); const day=state.editDay; const days={}; days[day]=rows.map((r,i)=>({id:'',name:r.querySelector('[data-f=name]').value.trim()||`第${i+1}节`,start:r.querySelector('[data-f=start]').value,end:r.querySelector('[data-f=end]').value,kind:r.querySelector('[data-f=kind]').value}));
+  for(let d=1;d<=7;d++) if(d!==day) days[d]=state.cls.schedule.days[d]||[];
+  const schedule={arrival:$('#sch-arrival').value,dismissal:$('#sch-dismissal').value,lunch:{start:$('#sch-lunch-s').value,end:$('#sch-lunch-e').value},dinner:{start:$('#sch-dinner-s').value,end:$('#sch-dinner-e').value},days};
+  try{ await api('/api/classes/'+state.cls.id+'/schedule',{method:'PUT',body:{schedule}}); toast('课表已保存'); await pickClass(state.cls.id,true); }catch(e){toast(e.message,'err');}
+}
+function openOverride(){
+  const list=periodsFor(state.cls);
+  openModal(`<h3>今日临时调整</h3><p>只影响 ${dateCn()}，保存后会自动恢复原课表。</p><div id="ov-list">${list.map((p,i)=>periodRow(p,i)).join('')}</div><div class="acts"><button class="btn ghost" onclick="closeModal()">取消</button><button class="btn" onclick="saveOverride()">保存临时课表</button></div>`);
+}
+async function saveOverride(){
+  const rows=$$('#modal .period-row'); const periods=rows.map((r,i)=>({id:'',name:r.querySelector('[data-f=name]').value.trim(),start:r.querySelector('[data-f=start]').value,end:r.querySelector('[data-f=end]').value,kind:r.querySelector('[data-f=kind]').value}));
+  try{ await api('/api/classes/'+state.cls.id+'/overrides',{method:'PUT',body:{date:todayKey(),periods,note:'教师临时调整'}}); closeModal(); toast('今日课表已临时调整'); await pickClass(state.cls.id,true); }catch(e){toast(e.message,'err');}
+}
+async function clearOverride(){
+  try{ await api('/api/classes/'+state.cls.id+'/overrides/'+todayKey(),{method:'DELETE'}); toast('已恢复原课表'); await pickClass(state.cls.id,true);}catch(e){toast(e.message,'err');}
+}
+
+/* ============ 积分 ============ */
+function pagePoints(){
+  const roster=state.cls.roster.slice().sort((a,b)=>a.no.localeCompare(b.no,'zh'));
+  const sel=state.selected; const total=roster.reduce((a,s)=>a+(s.points||0),0);
+  return pageHead('积分管理','课堂表现加减分，学生可在大屏查看自己的积分与排名。',`<button class="btn danger" onclick="clearPoints()">清零</button>`)+
+  `<div class="grid g4">
+    ${statCard('star','班级总积分',total,'人均 '+(roster.length?Math.round(total/roster.length):0)+' 分')}
+    ${statCard('users','成员数',roster.length,'已选 '+sel.size+' 人')}
+    ${statCard('chart','最高积分',roster.length?Math.max(...roster.map(s=>s.points||0)):0,(roster.slice().sort((a,b)=>b.points-a.points)[0]||{}).name||'—')}
+    ${statCard('gift','不参与抽选',roster.filter(s=>s.excluded).length,'可在抽选页调整')}
+  </div>
+  <div class="grid mt16" style="grid-template-columns:1.6fr .7fr">
+    <div class="card pad0">
+      <div class="between" style="padding:16px 18px;border-bottom:1px solid var(--line)"><div><div class="card-h">班级成员</div><div class="card-sub">勾选后可批量加减分</div></div><div class="row"><button class="btn ghost sm" onclick="selectAll()">全选</button><button class="btn ghost sm" onclick="openAddStudent()">＋ 添加</button></div></div>
+      <div style="padding:12px 18px;border-bottom:1px solid var(--line)" class="row wrap">
+        <span class="badge">已选 ${sel.size} 人</span>
+        <button class="btn sm soft" onclick="applyPoints(1)">+1</button><button class="btn sm soft" onclick="applyPoints(2)">+2</button><button class="btn sm soft" onclick="applyPoints(5)">+5</button>
+        <button class="btn sm ghost" onclick="applyPoints(-1)">-1</button><button class="btn sm ghost" onclick="applyPoints(-2)">-2</button>
+        <input id="pt-reason" class="input" style="height:32px;max-width:180px" placeholder="原因（可选）">
+      </div>
+      <div class="table-wrap"><table class="tb"><thead><tr><th style="width:36px"></th><th>学号</th><th>姓名</th><th>积分</th><th>状态</th><th style="width:90px">操作</th></tr></thead><tbody>
+      ${roster.map(s=>`<tr><td><input class="check" type="checkbox" ${sel.has(s.id)?'checked':''} onchange="toggleSel('${s.id}',this.checked)"></td><td class="muted">${esc(s.no)}</td><td class="nm">${esc(s.name)}</td><td class="pt">${s.points||0}</td><td>${s.excluded?'<span class="badge gray">不抽选</span>':'<span class="badge green">正常</span>'}</td><td><button class="linkbtn" onclick="quickPoint('${s.id}',1)">+1</button> <button class="linkbtn" style="color:#C43D3D" onclick="quickPoint('${s.id}',-1)">-1</button></td></tr>`).join('')||'<tr><td colspan="6"><div class="empty">还没有成员，点击“添加”录入</div></td></tr>'}
+      </tbody></table></div>
+    </div>
+    <div class="card"><div class="card-h mb8">积分排名</div>${roster.slice().sort((a,b)=>b.points-a.points).map((s,i)=>`<div class="rank-row"><div class="rank-no">${i+1}</div><div class="rank-name">${esc(s.name)}</div><div class="rank-pt">${s.points||0}</div></div>`).join('')||'<div class="empty">暂无数据</div>'}<div class="tiny muted mt12">积分由控制端手动录入，清零需要管理员二次确认。</div></div>
+  </div>`;
+}
+function toggleSel(id,on){ on?state.selected.add(id):state.selected.delete(id); render(); }
+function selectAll(){ const roster=state.cls.roster; if(state.selected.size===roster.length) state.selected.clear(); else roster.forEach(s=>state.selected.add(s.id)); render(); }
+async function applyPoints(delta){
+  if(!state.selected.size) return toast('请先勾选成员','err');
+  const reason=$('#pt-reason')?.value.trim()||'';
+  try{ await api('/api/classes/'+state.cls.id+'/points',{method:'POST',body:{studentIds:[...state.selected],delta,reason}}); toast(`已${delta>0?'加':'扣'} ${Math.abs(delta)} 分`); state.selected.clear(); await pickClass(state.cls.id,true);}catch(e){toast(e.message,'err');}
+}
+async function quickPoint(id,delta){ try{ await api('/api/classes/'+state.cls.id+'/points',{method:'POST',body:{studentIds:[id],delta,reason:'课堂表现'}}); await pickClass(state.cls.id,true);}catch(e){toast(e.message,'err');} }
+function openAddStudent(){ openModal(`<h3>添加班级成员</h3><p>录入实名，用于积分与随机抽选。</p><div class="field"><label class="label">姓名</label><input id="stu-name" class="input" placeholder="学生姓名"></div><div class="field"><label class="label">学号</label><input id="stu-no" class="input" placeholder="例如 17"></div><div class="acts"><button class="btn ghost" onclick="closeModal()">取消</button><button class="btn" onclick="addStudent()">添加</button></div>`); }
+async function addStudent(){ const name=$('#stu-name').value.trim(); const no=$('#stu-no').value.trim(); if(!name)return toast('请填写姓名','err'); try{ await api('/api/classes/'+state.cls.id+'/roster',{method:'POST',body:{name,no}}); closeModal(); toast('已添加'); await pickClass(state.cls.id,true);}catch(e){toast(e.message,'err');} }
+function clearPoints(){ openModal(`<h3>清零全部积分</h3><p>此操作不可撤销。请输入 <b>CLEAR</b> 确认。</p><div class="field"><input id="clear-confirm" class="input" placeholder="输入 CLEAR"></div><div class="acts"><button class="btn ghost" onclick="closeModal()">取消</button><button class="btn danger" onclick="doClearPoints()">确认清零</button></div>`); }
+async function doClearPoints(){ if($('#clear-confirm').value.trim()!=='CLEAR') return toast('请输入 CLEAR','err'); try{ await api('/api/classes/'+state.cls.id+'/points/clear',{method:'POST',body:{confirm:'CLEAR'}}); closeModal(); toast('积分已清零'); await pickClass(state.cls.id,true);}catch(e){toast(e.message,'err');} }
+
+/* ============ 抽奖 ============ */
+function pageLottery(){
+  const roster=state.cls.roster; const logs=(state.data.lotteryLogs||[]).slice().reverse();
+  return pageHead('随机抽选','从班级名单中随机抽人，可设置不参与抽选的名单。',`<button class="btn ghost" onclick="nav('points')">管理名单</button>`)+
+  `<div class="grid" style="grid-template-columns:1.15fr .85fr">
+    <div class="card"><div class="card-h">抽选池</div><div class="card-sub mb12">点击成员可切换是否参与抽选</div>
+      <div class="pool">${roster.map(s=>`<label class="pool-item ${s.excluded?'off':''}"><input type="checkbox" ${s.excluded?'':'checked'} onchange="toggleExclude('${s.id}',!this.checked)"><span>${esc(s.name)}</span></label>`).join('')||'<div class="empty">暂无成员</div>'}</div>
+      <div class="row mt16"><span class="small muted">抽选人数</span><select id="lot-count" class="input" style="width:90px"><option>1</option><option>2</option><option>3</option><option>5</option></select><button class="btn grow" onclick="drawLottery()">${icon('gift')} 开始随机抽取</button></div>
+      <div class="tiny muted mt8">抽取结果会同步显示在教室大屏，并记录到抽选历史。</div>
+    </div>
+    <div class="card pad0" style="padding:18px"><div class="draw-stage" id="draw-stage"><div class="lbl">随机抽选</div><div class="winner" id="draw-winner">准备好了吗</div><div class="hint">点击下方按钮，从名单中随机抽选</div><button class="btn" onclick="drawLottery()">抽 一 位</button></div>
+      <div class="card-h mt16">抽选历史</div>${logs.length?logs.slice(0,8).map(l=>`<div class="notice-item"><div class="nt">${l.students.map(s=>esc(s.name)).join('、')}<span class="tiny muted">${fmtTime(l.at)}</span></div><div class="nm">${esc(l.by)} · ${l.students.length} 人</div></div>`).join(''):'<div class="empty">暂无记录</div>'}
+    </div>
+  </div>`;
+}
+async function toggleExclude(id,excluded){ try{ await api('/api/classes/'+state.cls.id+'/roster/'+id,{method:'PATCH',body:{excluded}}); await pickClass(state.cls.id,true);}catch(e){toast(e.message,'err');} }
+async function drawLottery(){
+  const count=Number($('#lot-count')?.value||1); const stage=$('#draw-stage'), winner=$('#draw-winner');
+  if(!stage) return;
+  const names=state.cls.roster.filter(s=>!s.excluded).map(s=>s.name); if(!names.length) return toast('抽选池为空','err');
+  stage.classList.add('rolling'); let ticks=0;
+  const timer=setInterval(()=>{ winner.textContent=names[Math.floor(Math.random()*names.length)]; if(++ticks>14){ clearInterval(timer); stage.classList.remove('rolling'); } },80);
+  try{ const j=await api('/api/classes/'+state.cls.id+'/lottery',{method:'POST',body:{count}}); setTimeout(()=>{winner.textContent=j.students.map(s=>s.name).join(' · '); stage.classList.remove('rolling');},1200); toast('抽选完成：'+j.students.map(s=>s.name).join('、')); await pickClass(state.cls.id,true);}catch(e){clearInterval(timer);stage.classList.remove('rolling');toast(e.message,'err');}
+}
+
+/* ============ 评价 ============ */
+function pageEvaluations(){
+  const s=state.summary; const evals=(state.data.evaluations||[]);
+  return pageHead('课堂评价','学生评课堂效果，教师评课堂积极性；大屏当场打分，不用登录。',`<button class="btn" onclick="command('evaluation')">${icon('star')} 让大屏发起评价</button>`)+
+  (s?`<div class="grid g3">
+    ${statCard('star','平均评分',s.avg||'—','共 '+s.total+' 条评价')}
+    ${statCard('chart','本周评价',s.weekTotal,'近 7 天')}
+    ${statCard('users','最受欢迎',(s.teachers[0]||{}).teacher||'—',(s.teachers[0]?('本周均分 '+s.teachers[0].weekAvg):'暂无数据'))}
+  </div>
+  <div class="grid mt16" style="grid-template-columns:1.1fr .9fr">
+    <div class="card"><div class="card-h mb12">教师评分榜</div>${s.teachers.length?s.teachers.map(t=>`<div style="margin-bottom:14px"><div class="between mb8"><div class="row"><div class="avatar-sm">${esc(t.teacher).slice(0,1)}</div><div><div class="small b" style="color:var(--ink)">${esc(t.teacher)}</div><div class="tiny muted">${t.count} 条评价 · 本周 ${t.weekCount} 条</div></div></div><div class="b" style="color:var(--blue)">${t.avg}</div></div><div style="height:8px;background:#EEF3FA;border-radius:99px;overflow:hidden"><div style="height:100%;width:${Math.max(4,(t.avg/5)*100)}%;background:linear-gradient(90deg,#5B9EFF,#3778E5);border-radius:99px"></div></div></div>`).join(''):'<div class="empty">暂无评价</div>'}</div>
+    <div class="card"><div class="card-h mb12">最近评价</div><div style="max-height:430px;overflow:auto">${evals.slice(0,20).map(e=>`<div class="eval-mini"><div class="ea">${esc(e.teacherName||'师').slice(0,1)}</div><div class="grow"><div class="small b" style="color:var(--ink)">${esc(e.teacherName||'本班教师')} <span class="stars">${stars(e.stars)}</span> <span class="badge ${e.role==='teacher'?'coral':'green'}">${e.role==='teacher'?'教师评':'学生评'}</span></div><div class="tiny muted">${esc(e.comment||'课堂效果评价')} · ${fmtTime(e.createdAt)}</div></div></div>`).join('')||'<div class="empty">暂无评价</div>'}</div></div>
+  </div>`:'<div class="card"><div class="empty">正在加载评价数据…</div></div>');
+}
+
+/* ============ 成员 ============ */
+function pageMembers(){
+  const d=state.data||{}; const reqs=d.requests||[]; const members=(state.cls.members||[]).filter(m=>m.status==='active');
+  return pageHead('成员与权限','创建者默认为管理员；科任教师扫码申请加入，管理员同意后可管理班级。','')+
+  `<div class="grid" style="grid-template-columns:1.1fr .9fr">
+    <div class="card"><div class="card-h mb12">教师与管理员</div>
+      ${members.map(m=>`<div class="between" style="padding:12px 0;border-bottom:1px dashed var(--line)"><div class="row"><div class="avatar-sm">${esc(m.user?.nickname||'?').slice(0,1)}</div><div><div class="small b" style="color:var(--ink)">${esc(m.user?.nickname||'未知')} ${m.userId===state.cls.ownerId?'<span class="badge amber">创建者</span>':''}</div><div class="tiny muted">@${esc(m.user?.handle||'')} · ${roleName(m.role)}</div></div></div><div class="row">${m.userId===state.cls.ownerId?'<span class="tiny muted">不可修改</span>':`<select class="input" style="height:30px;width:102px;font-size:12px" onchange="setRole('${m.userId}',this.value)"><option value="admin" ${m.role==='admin'?'selected':''}>管理员</option><option value="teacher" ${m.role==='teacher'?'selected':''}>教师</option><option value="student" ${m.role==='student'?'selected':''}>学生（只读）</option></select>`}</div></div>`).join('')}
+      <div class="card-sub mt12">学生账号只能查看，可通过“建议”向管理员反馈班级问题。</div>
+    </div>
+    <div class="card"><div class="card-h mb8">加入申请</div>${reqs.length?reqs.map(r=>`<div class="notice-item"><div class="nt">${esc(r.user?.nickname||'未知')} <span class="badge">${roleName(r.role)}</span><span class="tiny muted">${fmtTime(r.createdAt)}</span></div><div class="nm">@${esc(r.user?.handle||'')}<span style="margin-left:auto"></span><button class="btn sm soft" onclick="approveReq('${r.id}',true)">同意</button><button class="btn sm ghost" onclick="approveReq('${r.id}',false)">拒绝</button></div></div>`).join(''):'<div class="empty"><div class="big">✓</div>没有待处理的申请</div>'}
+      <div class="card-h mt16 mb8">学生建议</div>${(d.suggestions||[]).length?d.suggestions.slice(0,6).map(s=>`<div class="notice-item"><div class="nt">${esc(s.user?.nickname||'学生')}<span class="tiny muted">${fmtTime(s.createdAt)}</span></div><div class="nb">${esc(s.body)}</div></div>`).join(''):'<div class="empty">暂无建议</div>'}
+    </div>
+  </div>`;
+}
+async function setRole(userId,role){ try{ await api('/api/classes/'+state.cls.id+'/members/'+userId,{method:'PATCH',body:{role}}); toast('权限已更新'); await pickClass(state.cls.id,true);}catch(e){toast(e.message,'err');} }
+async function approveReq(id,ok){ try{ await api('/api/classes/'+state.cls.id+'/approve',{method:'POST',body:{requestId:id,approve:ok}}); toast(ok?'已同意加入':'已拒绝'); await pickClass(state.cls.id,true);}catch(e){toast(e.message,'err');} }
+
+/* ============ 设置 ============ */
+function pageSettings(){
+  const s=state.cls.settings;
+  const sw=(id,on,label,desc)=>`<div class="set-row"><div><div class="sl">${label}</div><div class="sd">${desc}</div></div><label class="switch"><input type="checkbox" id="${id}" ${on?'checked':''}><span class="track"></span></label></div>`;
+  return pageHead('大屏设置','倒计时、语音、噪音监测与自动化开关，保存后立即同步到大屏。')+
+  `<div class="grid" style="grid-template-columns:1.05fr .95fr">
+    <div class="card"><div class="card-h mb12">班级显示</div>
+      <div class="grid g2"><div class="field"><label class="label">倒计时名称</label><input id="st-count-label" class="input" value="${esc(s.countdownLabel||'距高考')}" maxlength="12"></div><div class="field"><label class="label">目标日期</label><input id="st-count-date" class="input" type="date" value="${esc(s.countdownDate||'')}"></div></div>
+      <div class="field"><label class="label">桌面常驻文字 / 今日背诵</label><textarea id="st-quote" class="input" maxlength="80" placeholder="例如：今日需背诵《赤壁赋》全文">${esc(s.quote||'')}</textarea></div>
+      <div class="field"><label class="label">噪音阈值（dB）</label><div class="row"><input id="st-noise" type="range" min="50" max="95" value="${s.noiseThreshold||72}" oninput="$('#noise-val').textContent=this.value"><b id="noise-val" style="color:var(--blue)">${s.noiseThreshold||72}</b><span class="tiny muted">超过即提示安静</span></div></div>
+      <button class="btn" onclick="saveSettings()">保存设置</button>
+    </div>
+    <div class="card"><div class="card-h mb12">自动化</div>
+      ${sw('st-duty',s.dutyReminder!==false,'下课时值日提醒','每节课下课时在大屏提示值日生擦黑板')}
+      ${sw('st-end',s.endNotice!==false,'下课语音通知','下课时播报简短语音，不遮挡希沃白板操作')}
+      ${sw('st-whiteboard',s.autoWhiteboard!==false,'上课前自动打开绘板','上课前 1 分钟自动打开星创绘板')}
+      ${sw('st-noise-on',s.noiseEnabled!==false,'自习噪音监测','监测教室分贝，10 分钟内超 3 次上报管理员')}
+      ${sw('st-voice',s.voiceEnabled!==false,'通知语音播报','关闭后通知只显示文字')}
+      ${sw('st-autostart',s.autoStart!==false,'开机自启动','仅在管理员同意后写入系统启动项')}
+      <div class="set-row"><div><div class="sl">临时课表</div><div class="sd">今日是否使用了临时调整</div></div>${state.cls.overrides?.[todayKey()]?`<button class="btn ghost sm" onclick="clearOverride()">恢复原课表</button>`:'<span class="badge gray">未调整</span>'}</div>
+    </div>
+  </div>
+  <div class="card mt16"><div class="card-h mb8">大屏端信息</div><div class="grid g4">
+    <div><div class="tiny muted">设备模式</div><div class="b" style="color:var(--ink)">被控端 / 希沃一体机</div></div><div><div class="tiny muted">通信方式</div><div class="b" style="color:var(--ink)">长轮询 · 1s 内到达</div></div><div><div class="tiny muted">启动方式</div><div class="b" style="color:var(--ink)">开机自启（需同意）</div></div><div><div class="tiny muted">服务状态</div><div class="b" style="color:var(--green)">正常</div></div>
+  </div></div>`;
+}
+async function saveSettings(){
+  const payload={countdownLabel:$('#st-count-label').value.trim(),countdownDate:$('#st-count-date').value,quote:$('#st-quote').value.trim(),noiseThreshold:Number($('#st-noise').value),dutyReminder:$('#st-duty').checked,endNotice:$('#st-end').checked,autoWhiteboard:$('#st-whiteboard').checked,noiseEnabled:$('#st-noise-on').checked,voiceEnabled:$('#st-voice').checked,autoStart:$('#st-autostart').checked};
+  try{ await api('/api/classes/'+state.cls.id+'/settings',{method:'PUT',body:payload}); toast('设置已保存'); await pickClass(state.cls.id,true);}catch(e){toast(e.message,'err');}
+}
+
+/* ============ 大屏指令 ============ */
+async function command(type){
+  try{ await api('/api/classes/'+state.cls.id+'/command',{method:'POST',body:{type}}); toast(type==='evaluation'?'已让大屏发起评价':type==='whiteboard'?'已打开大屏绘板':'指令已发送'); }catch(e){toast(e.message,'err');}
+}
+
+/* ============ 弹窗 / 启动 ============ */
+function openModal(html){ $('#modal').innerHTML=html; $('#modal-mask').classList.add('on'); }
+function closeModal(){ $('#modal-mask').classList.remove('on'); }
+async function loadSummary(){ if(!state.cls) return; try{ state.summary=await api('/api/classes/'+state.cls.id+'/evaluations/summary'); if(state.page==='evaluations') render(); }catch(_){} }
+
+window.addEventListener('hashchange',()=>{
+  const h=location.hash.replace(/^#\//,'')||'dashboard';
+  if(PAGES[h]){ state.page=h; if(state.cls){render();renderNav();} }
+});
+document.addEventListener('keydown',e=>{ if(e.key==='Escape') closeModal(); });
+
+(async function boot(){
+  const hm=location.hash.replace(/^#\//,''); if(PAGES[hm]) state.page=hm;
+  const qm=location.hash.match(/^#\/qr\?ticket=([^&]+)/); if(qm) state.pendingQr=decodeURIComponent(qm[1]);
+  if(!state.token) return showAuth();
+  try {
+    const me=await api('/api/auth/me'); state.user=me.user;
+    await enterApp();
+  } catch(e){ clearSession(); showAuth(); }
+})();
+setInterval(()=>{ if(state.cls && state.page==='evaluations' && !document.hidden) loadSummary(); }, 20000);
+</script>
+</body>
+</html>
