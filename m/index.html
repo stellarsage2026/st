@@ -1,0 +1,265 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="format-detection" content="telephone=no">
+<meta name="theme-color" content="#3778e5">
+<title>星创学社 · B站风格移动站</title>
+<link rel="icon" type="image/png" href="../stsg/logo-xingchuangxueshe.png">
+<style>
+/* 老版 Android WebView 兼容：不用 grid/flex，不用 CSS 变量，不用现代 JS */
+* { -webkit-box-sizing: border-box; box-sizing: border-box; }
+html, body { margin: 0; padding: 0; background: #f4f6f9; color: #222; font-family: "Microsoft YaHei", "PingFang SC", Arial, sans-serif; font-size: 14px; line-height: 1.5; -webkit-text-size-adjust: 100%; }
+a { color: inherit; text-decoration: none; }
+img { border: 0; display: block; max-width: 100%; }
+button { font-family: inherit; }
+.top { position: fixed; z-index: 99; top: 0; left: 0; right: 0; height: 44px; background: #3778e5; color: #fff; }
+.top-inner { max-width: 640px; margin: 0 auto; height: 44px; padding: 0 10px; position: relative; }
+.top .logo { float: left; height: 34px; width: 64px; margin-top: 5px; overflow: hidden; }
+.top .logo img { height: 30px; width: auto; margin-top: 2px; }
+.top .search { position: absolute; left: 76px; right: 70px; top: 7px; height: 30px; background: rgba(255,255,255,.22); border: 1px solid rgba(255,255,255,.35); border-radius: 15px; padding: 0 10px; }
+.top .search input { width: 100%; height: 28px; border: 0; background: transparent; outline: none; color: #fff; font-size: 12px; }
+.top .search input::-webkit-input-placeholder { color: #dce8ff; }
+.top .go { position: absolute; right: 8px; top: 8px; border: 0; background: #fff; color: #3778e5; border-radius: 14px; padding: 5px 10px; font-size: 12px; }
+.nav { position: fixed; z-index: 98; top: 44px; left: 0; right: 0; height: 40px; background: #fff; border-bottom: 1px solid #e5e9ef; }
+.nav-inner { max-width: 640px; margin: 0 auto; height: 40px; padding: 0 8px; }
+.nav a { float: left; width: 25%; text-align: center; line-height: 40px; font-size: 13px; color: #666; }
+.nav a.on { color: #3778e5; font-weight: bold; border-bottom: 2px solid #3778e5; }
+.wrap { max-width: 640px; margin: 0 auto; padding: 92px 10px 60px; }
+.banner { background: #1c2b44; color: #fff; border-radius: 6px; padding: 16px; margin-bottom: 10px; }
+.banner .tag { display: inline-block; background: #3778e5; color: #fff; font-size: 10px; padding: 2px 6px; border-radius: 3px; margin-bottom: 6px; }
+.banner h1 { margin: 0 0 4px; font-size: 20px; line-height: 1.3; }
+.banner p { margin: 0; color: #c9d6ea; font-size: 12px; }
+.quick { background: #fff; border: 1px solid #e5e9ef; border-radius: 6px; margin-bottom: 10px; overflow: hidden; }
+.quick a { float: left; width: 20%; text-align: center; padding: 10px 0; font-size: 12px; color: #555; }
+.quick a b { display: block; font-size: 16px; color: #3778e5; line-height: 20px; font-weight: normal; }
+.section-title { margin: 12px 0 8px; font-size: 16px; font-weight: bold; color: #222; }
+.section-title span { float: right; font-size: 11px; color: #999; font-weight: normal; line-height: 24px; }
+.list { background: #fff; border: 1px solid #e5e9ef; border-radius: 6px; overflow: hidden; }
+.item { position: relative; display: block; padding: 10px; border-bottom: 1px solid #f0f2f5; overflow: hidden; }
+.item:last-child { border-bottom: 0; }
+.item .pic { float: left; width: 40%; height: 80px; background: #e9eef6; border-radius: 4px; overflow: hidden; position: relative; }
+.item .pic img { width: 100%; height: 80px; object-fit: cover; }
+.item .pic .play { position: absolute; left: 0; right: 0; top: 0; bottom: 0; text-align: center; line-height: 80px; color: #fff; background: rgba(0,0,0,.18); font-size: 26px; }
+.item .info { margin-left: 42%; width: 58%; overflow: hidden; }
+.item .info h3 { margin: 0 0 4px; font-size: 13px; line-height: 1.4; color: #222; max-height: 38px; overflow: hidden; word-wrap: break-word; word-break: break-all; }
+.item .info p { margin: 0; font-size: 11px; color: #888; line-height: 18px; }
+.item .info .meta { margin-top: 4px; font-size: 11px; color: #999; }
+.item .info .meta span { margin-right: 8px; }
+.empty { padding: 40px 10px; text-align: center; color: #999; font-size: 12px; }
+.loading { padding: 30px 10px; text-align: center; color: #999; font-size: 12px; }
+.more { display: block; margin: 10px 0; padding: 10px; text-align: center; background: #fff; border: 1px solid #e5e9ef; border-radius: 6px; color: #3778e5; font-size: 13px; }
+.footer { text-align: center; color: #999; font-size: 11px; padding: 20px 10px; }
+/* 详情 */
+.detail { background: #fff; border: 1px solid #e5e9ef; border-radius: 6px; padding: 12px; }
+.detail h1 { font-size: 18px; margin: 0 0 8px; line-height: 1.4; }
+.detail .meta { font-size: 11px; color: #999; margin-bottom: 10px; }
+.detail .video { width: 100%; background: #000; border-radius: 4px; margin-bottom: 10px; }
+.detail .body { font-size: 14px; color: #333; line-height: 1.8; word-wrap: break-word; }
+.detail .actions { margin: 14px 0 6px; }
+.detail .actions button { border: 1px solid #dce3ec; background: #f7f9fc; color: #555; border-radius: 14px; padding: 6px 12px; font-size: 12px; margin-right: 8px; }
+.detail .actions button.on { background: #eaf2ff; border-color: #b9d2ff; color: #3778e5; }
+.comment { border-top: 1px solid #f0f2f5; padding: 10px 0; }
+.comment .av { float: left; width: 28px; height: 28px; border-radius: 50%; background: #dce8ff; color: #3778e5; text-align: center; line-height: 28px; font-size: 12px; overflow: hidden; }
+.comment .av img { width: 28px; height: 28px; border-radius: 50%; }
+.comment .cc { margin-left: 36px; }
+.comment .cc b { font-size: 12px; color: #333; }
+.comment .cc p { margin: 2px 0 0; font-size: 13px; color: #444; }
+.back { display: inline-block; margin-bottom: 10px; color: #3778e5; font-size: 13px; }
+.login { background: #fff; border: 1px solid #e5e9ef; border-radius: 6px; padding: 16px; }
+.login h2 { font-size: 18px; margin: 0 0 4px; }
+.login p { font-size: 12px; color: #888; margin: 0 0 12px; }
+.login label { display: block; font-size: 12px; color: #666; margin: 8px 0 4px; }
+.login input { width: 100%; height: 38px; border: 1px solid #dce3ec; border-radius: 4px; padding: 0 10px; font-size: 14px; }
+.login button { width: 100%; height: 40px; border: 0; border-radius: 4px; background: #3778e5; color: #fff; font-size: 14px; margin-top: 12px; }
+.login .msg { color: #d43b4f; font-size: 12px; min-height: 18px; margin-top: 8px; }
+@media (max-width: 340px) { .item .info h3 { font-size: 12px; } .top .search { right: 80px; } }
+</style>
+<script src="../config.js"></script>
+</head>
+<body>
+<div class="top"><div class="top-inner">
+  <a class="logo" href="index.html"><img src="../stsg/logo-xingchuangxueshe.png" alt="星创学社"></a>
+  <div class="search"><input id="q" type="search" placeholder="搜视频、动态、同学"></div>
+  <button class="go" id="searchBtn" type="button">搜索</button>
+</div></div>
+<div class="nav"><div class="nav-inner">
+  <a href="#home" id="navHome" class="on">首页</a><a href="#feed" id="navFeed">动态</a><a href="#video" id="navVideo">视频</a><a href="#me" id="navMe">我的</a>
+</div></div>
+<div class="wrap" id="app"><div class="loading">正在加载…</div></div>
+<script>
+(function () {
+  'use strict';
+  var API = (window.XC_CONFIG && window.XC_CONFIG.API_BASE) || 'http://127.0.0.1:3001';
+  var TOKEN = localStorage.getItem('xc_token') || '';
+  var app = document.getElementById('app');
+  var page = 'home', pageNo = 1, hasMore = true, loading = false, q = '';
+
+  function $(id) { return document.getElementById(id); }
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+  }
+  function abs(u) { if (!u) return ''; return /^https?:\/\//.test(u) ? u : API + u; }
+  function thumb(m) { if (!m) return ''; if (m.kind === 'video') return m.thumbUrl ? abs(m.thumbUrl) + '?variant=thumb' : ''; return m.url ? abs(m.url) + '?variant=thumb' : ''; }
+  function xhr(method, path, body, cb) {
+    var x = new XMLHttpRequest();
+    x.open(method, API + path, true);
+    x.setRequestHeader('Accept', 'application/json');
+    x.setRequestHeader('X-Client-Mode', 'native');
+    if (TOKEN) x.setRequestHeader('Authorization', 'Bearer ' + TOKEN);
+    if (body) x.setRequestHeader('Content-Type', 'application/json');
+    x.onreadystatechange = function () {
+      if (x.readyState !== 4) return;
+      var data = {};
+      try { data = JSON.parse(x.responseText); } catch (e) { data = {}; }
+      if (x.status >= 200 && x.status < 300) cb(null, data);
+      else cb(new Error((data.error && data.error.message) || ('HTTP ' + x.status)), data);
+    };
+    x.onerror = function () { cb(new Error('网络连接失败')); };
+    x.send(body ? JSON.stringify(body) : null);
+  }
+  function nav(name) {
+    page = name; pageNo = 1; hasMore = true; q = '';
+    var ids = ['navHome', 'navFeed', 'navVideo', 'navMe'], keys = ['home', 'feed', 'video', 'me'];
+    for (var i = 0; i < ids.length; i++) $(ids[i]).className = (keys[i] === name ? 'on' : '');
+    if (name === 'me') return renderMe();
+    load(true);
+  }
+  function loadingHtml() { app.innerHTML = '<div class="loading">正在加载…</div>'; }
+  function card(p) {
+    var cover = thumb(p.media), title = p.title || p.excerpt || p.body || '无标题';
+    var badge = p.kind === 'video' ? '<div class="play">▶</div>' : '';
+    return '<a class="item" href="#post/' + esc(p.id) + '" data-id="' + esc(p.id) + '">' +
+      '<div class="pic">' + (cover ? '<img src="' + esc(cover) + '" alt="" onerror="this.style.display=\'none\'">' : '') + badge + '</div>' +
+      '<div class="info"><h3>' + esc(title) + '</h3><p>' + esc(p.author && p.author.nickname || '星友') + ' · ' + esc(p.channel && p.channel.name || '动态') + '</p>' +
+      '<div class="meta"><span>▶ ' + ((p.counts && p.counts.views) || 0) + '</span><span>♡ ' + ((p.counts && p.counts.likes) || 0) + '</span></div></div></a>';
+  }
+  function renderHomeList(res) {
+    var h = '';
+    if (pageNo === 1) {
+      h += '<div class="banner"><span class="tag">星创学社</span><h1>今天也有值得看的东西</h1><p>B 站风格移动站 · 适配老版安卓 WebView</p></div>';
+      h += '<div class="quick"><a href="#video"><b>▶</b>视频</a><a href="#feed"><b>≡</b>动态</a><a href="#music"><b>♪</b>音乐</a><a href="#birthday"><b>♙</b>生日会</a><a href="#me"><b>人</b>我的</a></div>';
+      h += '<div class="section-title">推荐 <span>RECOMMEND</span></div>';
+      h += '<div class="list" id="list"></div>';
+    }
+    app.innerHTML = h;
+    var list = $('list');
+    var html = '';
+    for (var i = 0; i < res.length; i++) html += card(res[i]);
+    list.innerHTML = html || '<div class="empty">暂无内容</div>';
+    if (hasMore) {
+      var more = document.createElement('a');
+      more.className = 'more'; more.href = 'javascript:;'; more.innerHTML = '加载更多';
+      more.onclick = function () { if (!loading) load(false); };
+      app.appendChild(more);
+    }
+    app.appendChild(footer());
+  }
+  function footer() { var d = document.createElement('div'); d.className = 'footer'; d.innerHTML = '© 2026 StellarSage · 星创学社 · 老版安卓兼容版'; return d; }
+  function load(reset) {
+    if (loading) return; loading = true;
+    if (reset) { loadingHtml(); pageNo = 1; hasMore = true; }
+    var path = '/api/posts?page=' + pageNo + '&limit=20';
+    if (q) path += '&q=' + encodeURIComponent(q);
+    xhr('GET', path, null, function (err, data) {
+      loading = false;
+      if (err) { app.innerHTML = '<div class="empty">连接失败：' + esc(err.message) + '</div>'; return; }
+      var posts = data.posts || [];
+      hasMore = !!data.hasMore;
+      if (!posts.length && pageNo === 1) { app.innerHTML = '<div class="empty">没有找到内容</div>'; return; }
+      if (pageNo === 1) renderHomeList(posts);
+      else {
+        var list = $('list');
+        var html = '';
+        for (var i = 0; i < posts.length; i++) html += card(posts[i]);
+        if (list) list.innerHTML += html;
+        var old = app.getElementsByClassName('more')[0];
+        if (old) old.parentNode.removeChild(old);
+        if (hasMore) { var m = document.createElement('a'); m.className = 'more'; m.href = 'javascript:;'; m.innerHTML = '加载更多'; m.onclick = function () { if (!loading) load(false); }; app.appendChild(m); }
+      }
+      pageNo++;
+    });
+  }
+  function renderDetail(id) {
+    loadingHtml();
+    xhr('GET', '/api/posts/' + encodeURIComponent(id), null, function (err, data) {
+      if (err) { app.innerHTML = '<div class="empty">加载失败：' + esc(err.message) + '</div>'; return; }
+      var p = data.post;
+      var h = '<a class="back" href="#home" onclick="return false" id="backBtn">← 返回</a><div class="detail">';
+      h += '<h1>' + esc(p.title || '动态') + '</h1>';
+      h += '<div class="meta">' + esc((p.createdAt || '').slice(0, 10)) + ' · ' + esc(p.author && p.author.nickname || '星友') + ' · ' + esc(p.channel && p.channel.name || '') + '</div>';
+      if (p.media && p.media.kind === 'video') h += '<video class="video" controls preload="metadata" src="' + esc(abs(p.media.url)) + '"></video>';
+      else if (p.media && p.media.kind === 'image') h += '<img class="video" style="height:auto" src="' + esc(abs(p.media.url) + '?variant=thumb') + '" alt="">';
+      h += '<div class="body">' + esc(p.body || p.excerpt || '') + '</div>';
+      h += '<div class="actions"><button id="likeBtn" class="' + (p.viewer && p.viewer.liked ? 'on' : '') + '">♡ 点赞 ' + ((p.counts && p.counts.likes) || 0) + '</button><button id="favBtn" class="' + (p.viewer && p.viewer.favorited ? 'on' : '') + '">收藏</button></div>';
+      h += '<div id="comments"><div class="loading">评论加载中…</div></div></div>';
+      app.innerHTML = h;
+      $('backBtn').onclick = function (e) { e.preventDefault(); location.hash = '#home'; };
+      $('likeBtn').onclick = function () { react(p.id, 'like', this); };
+      $('favBtn').onclick = function () { react(p.id, 'favorite', this); };
+      xhr('GET', '/api/posts/' + encodeURIComponent(id) + '/comments?limit=30', null, function (e2, d2) {
+        var cs = (d2 && d2.comments) || [], h2 = '';
+        for (var i = 0; i < cs.length; i++) {
+          var c = cs[i], av = c.author && c.author.avatar ? '<img src="' + esc(abs(c.author.avatar) + '?variant=thumb') + '" alt="">' : esc((c.author && c.author.nickname || '星').slice(0, 1));
+          h2 += '<div class="comment"><div class="av">' + av + '</div><div class="cc"><b>' + esc((c.author && c.author.nickname || '星友').slice(0, 7)) + '</b><p>' + esc(c.body) + '</p></div></div>';
+        }
+        $('comments').innerHTML = cs.length ? h2 : '<div class="empty">还没有评论</div>';
+      });
+    });
+  }
+  function react(id, kind, btn) {
+    if (!TOKEN) { renderLogin(); return; }
+    xhr('POST', '/api/posts/' + id + '/' + kind, null, function (err, data) {
+      if (err) { alert(err.message); return; }
+      var on = kind === 'like' ? data.liked : data.favorited;
+      if (on !== undefined) btn.className = on ? 'on' : '';
+    });
+  }
+  function renderLogin() {
+    app.innerHTML = '<div class="login"><h2>登录星创学社</h2><p>与客户端、网页版同一账号</p><label>账号 / 邮箱</label><input id="li" type="text" autocomplete="username"><label>密码</label><input id="lp" type="password" autocomplete="current-password"><button id="loginBtn" type="button">登录</button><div class="msg" id="lm"></div></div>';
+    $('loginBtn').onclick = function () {
+      var id = $('li').value, pw = $('lp').value;
+      if (!id || !pw) { $('lm').innerHTML = '请输入账号和密码'; return; }
+      xhr('POST', '/api/auth/login', { identifier: id, password: pw }, function (err, data) {
+        if (err) { $('lm').innerHTML = err.message; return; }
+        TOKEN = data.sessionToken;
+        localStorage.setItem('xc_token', TOKEN);
+        $('lm').innerHTML = '登录成功';
+        nav('me');
+      });
+    };
+  }
+  function renderMe() {
+    if (!TOKEN) { renderLogin(); return; }
+    loadingHtml();
+    xhr('GET', '/api/auth/me', null, function (err, data) {
+      if (err) { TOKEN = ''; localStorage.removeItem('xc_token'); renderLogin(); return; }
+      var u = data.user, h = '<div class="detail"><h1>' + esc(u.nickname) + '</h1><div class="meta">' + esc(u.handle) + ' · ' + esc(u.levelName || '') + '</div><div class="actions"><button id="logout">退出登录</button></div><div id="mine" class="loading">作品加载中…</div></div>';
+      app.innerHTML = h;
+      $('logout').onclick = function () { TOKEN = ''; localStorage.removeItem('xc_token'); nav('home'); };
+      xhr('GET', '/api/posts?limit=30&author=' + encodeURIComponent(u.handle), null, function (e2, d2) {
+        var ps = (d2 && d2.posts) || [], hh = '<div class="section-title">我的作品</div><div class="list">';
+        for (var i = 0; i < ps.length; i++) hh += card(ps[i]);
+        hh += '</div>';
+        $('mine').innerHTML = ps.length ? hh : '<div class="empty">还没有作品</div>';
+      });
+    });
+  }
+  function route() {
+    var h = location.hash || '#home';
+    if (h.indexOf('#post/') === 0) return renderDetail(h.replace('#post/', ''));
+    if (h === '#me') return nav('me');
+    if (h === '#feed' || h === '#video') return nav('home');
+    if (h === '#music') { app.innerHTML = '<div class="empty">音乐站请在完整版动态站使用</div>'; return; }
+    if (h === '#birthday') { app.innerHTML = '<div class="empty">生日会请在完整版动态站使用</div>'; return; }
+    return nav('home');
+  }
+  $('searchBtn').onclick = function () { q = $('q').value; if (q) { pageNo = 1; loadingHtml(); load(true); } };
+  $('q').onkeydown = function (e) { if (e.keyCode === 13) { $('searchBtn').onclick(); return false; } };
+  window.onhashchange = route;
+  route();
+})();
+</script>
+</body>
+</html>
