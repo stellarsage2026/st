@@ -6,7 +6,24 @@
 <meta name="theme-color" content="#3778E5">
 <title>星创智管 · 班级控制台</title>
 <link rel="icon" href="logo.png" type="image/png">
-<script>document.write('<script src="config-2.js?v=' + Date.now() + '"><\/script>');</script>
+<script>
+(function () {
+  var fallback = 'https://f0bdedd7177853.app.lhr.life';
+  var base = '';
+  try {
+    var xhr = new XMLHttpRequest();
+    xhr.open('GET', 'https://api.github.com/repos/stellarsage2026/st/contents/xcz/config-2.js?t=' + Date.now(), false);
+    xhr.send(null);
+    if (xhr.status === 200) {
+      var j = JSON.parse(xhr.responseText);
+      var code = atob((j.content || '').replace(/\n/g, ''));
+      var m = code.match(/https:\/\/[a-z0-9.-]+\.[a-z]+/i);
+      if (m) base = m[0];
+    }
+  } catch (e) {}
+  window.XCZ_API_BASE = base || fallback;
+})();
+</script>
 <style>
 :root{
   --blue:#3778E5; --blue-2:#5B9EFF; --blue-soft:#EEF5FF; --blue-soft-2:#E3EFFF;
