@@ -1,0 +1,14 @@
+/* 文章语法渲染样式 */
+.rich-body{white-space:normal;word-break:break-word;font-size:15.5px;line-height:1.95;color:#2d3a4b}
+.rich-body h1,.rich-body h2,.rich-body h3{margin:1.2em 0 .45em;line-height:1.35;color:#12233a;font-weight:800}
+.rich-body h1{font-size:1.55em}.rich-body h2{font-size:1.32em}.rich-body h3{font-size:1.16em}
+.rich-body p{margin:0 0 .85em}
+.rich-body blockquote{margin:1em 0;padding:10px 16px;border-left:3px solid #9cc4df;background:#f3f8fd;color:#4d6275;border-radius:0 8px 8px 0}
+.rich-body ul,.rich-body ol{margin:.4em 0 1em 1.5em;padding:0}.rich-body li{margin:.25em 0}
+.rich-body code{background:#eef4fa;color:#1b5a93;border-radius:4px;padding:1px 5px;font-family:Consolas,monospace;font-size:.9em}
+.rich-body pre{background:#0f1d2e;color:#dceaf6;border-radius:9px;padding:14px 16px;overflow:auto;font-size:13px;line-height:1.7;margin:1em 0}
+.rich-body pre code{background:none;color:inherit;padding:0}
+.rich-body a{color:#1b5a93;text-decoration:underline;text-underline-offset:2px}
+.rich-body img{max-width:100%;height:auto;border-radius:9px;margin:.8em 0;display:block}
+.rich-body hr{border:0;border-top:1px solid #dce7f1;margin:1.4em 0}
+.rich-body strong{color:#12233a}
