@@ -1,1 +1,1 @@
-window.XCZ_API_BASE = 'https://29dcf81d658191.app.lhr.life';
+window.XCZ_API_BASE = 'https://833e26ab1d56be.app.lhr.life';
