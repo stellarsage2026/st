@@ -105,22 +105,10 @@ body.home.scrolled #loginBtn{background:#EEF5FF;color:var(--deep)}
 @media(max-width:900px){.top-actions{display:none}}
 
 
-body.memorial-page{background:#f2f2f2}
-body.memorial-page img,body.memorial-page video,body.memorial-page iframe{filter:grayscale(1)}
-body.memorial-page .bili-hero{background:#202327!important}
-body.memorial-page .bili-hero .slide::after{background:linear-gradient(90deg,rgba(8,10,13,.82),rgba(8,10,13,.28) 60%,rgba(8,10,13,.6))}
-body.memorial-page .bili-hero .hero-tag{background:#3a3d42!important}
-body.memorial-page .bili-quick{background:#fbfbfb;border-color:#d8dadd}
-body.memorial-page .btn.blue,body.memorial-page .bili-login .loginbtn{background:#303338!important;border-color:#303338!important}
-.memorial-strip{background:#17191c;color:#d9dadd;border-radius:8px;padding:18px 22px;margin:14px 0 16px;display:flex;align-items:center;gap:18px;flex-wrap:wrap}
-.memorial-strip .date{font-family:var(--mono,monospace);font-size:11px;letter-spacing:.22em;color:#8d9299}
-.memorial-strip h2{font-size:clamp(16px,2vw,22px);margin:0;color:#fff;letter-spacing:.05em}
-.memorial-strip p{margin:0;color:#aeb3ba;font-size:12px;line-height:1.8;flex:1;min-width:220px}
-.memorial-strip b{color:#fff;font-weight:800}
 
 </style>
 <script src="../config.js?v=20261212"></script><link rel="stylesheet" href="../rich-text.css"><script src="../rich-text.js"></script></head>
-<body class="memorial-page">
+<body>
 <header class="top"><div class="top-inner">
 <a class="logo" href="#/home"><img src="../stsg/logo-xingchuangxueshe.png" alt="星创学社"></a>
 <nav class="tabs" id="tabs"><a href="#/home">首页</a><a href="#/feed">动态</a><a href="#/messages">消息</a><a href="#/forum">论坛</a><a href="#/me">我的</a></nav>
@@ -198,7 +186,7 @@ function renderHome(){
       return '<a class="slide '+(i===0?'on':'')+'" data-post="'+esc(p.id)+'" style="background:linear-gradient(135deg,'+(p.coverVariant==='warm'?'#7c3a2d,#e07a5f':'#102b55,#3b7cd6')+')">'+bg+'<div class="hero-copy"><span class="hero-tag">'+esc(p.channel&&p.channel.name||'精选')+'</span><h2>'+esc(p.title||p.excerpt||p.body||'星创学社')+'</h2><p>'+esc(p.excerpt||p.body||'')+'</p></div></a>';
     }).join('');
     h+='<div class="dots">'+slides.map(function(_,i){return '<i class="'+(i===0?'on':'')+'" data-slide="'+i+'"></i>'}).join('')+'</div></div>';
-    h+='<section class="memorial-strip"><span class="date">1937.12.13</span><h2>铭记历史 · 珍爱和平</h2><p>今天，我们用素色页面向南京大屠杀死难同胞致哀。愿逝者安息，愿和平长存。</p></section>';h+='<div class="bili-quick"><a href="#/feed"><b><i class="fa-solid fa-house"></i></b>动态</a><a href="#/forum"><b><i class="fa-solid fa-comments"></i></b>论坛</a><a href="#/messages"><b><i class="fa-solid fa-envelope"></i></b>消息</a><a href="#/music"><b><i class="fa-solid fa-music"></i></b>音乐</a><a href="#/birthday"><b><i class="fa-solid fa-cake-candles"></i></b>生日会</a><a href="#/compose"><b><i class="fa-solid fa-plus"></i></b>投稿</a><a href="#/me"><b><i class="fa-solid fa-user"></i></b>我的</a></div>';
+    h+='<div class="bili-quick"><a href="#/feed"><b><i class="fa-solid fa-house"></i></b>动态</a><a href="#/forum"><b><i class="fa-solid fa-comments"></i></b>论坛</a><a href="#/messages"><b><i class="fa-solid fa-envelope"></i></b>消息</a><a href="#/music"><b><i class="fa-solid fa-music"></i></b>音乐</a><a href="#/birthday"><b><i class="fa-solid fa-cake-candles"></i></b>生日会</a><a href="#/compose"><b><i class="fa-solid fa-plus"></i></b>投稿</a><a href="#/me"><b><i class="fa-solid fa-user"></i></b>我的</a></div>';
     h+='<div class="bili-main"><section><div class="section-head"><h2>最新动态</h2><a class="more" href="#/feed">查看全部</a></div><div class="bili-grid">'+feedGrid(l.slice(0,10))+'</div></section>';
     h+='<aside class="bili-aside"><div class="panel"><h3>热门动态 <span style="font-size:11px;color:#9aa9be">HOT</span></h3>'+f.slice(0,7).map(function(p,i){return '<div class="rank-item" data-post="'+esc(p.id)+'"><span class="n '+(i<3?'top':'')+'">'+(i+1)+'</span><span class="ell">'+esc(p.title||p.excerpt||p.body||'动态')+'</span></div>'}).join('')+'</div><div class="panel"><h3>学社公告</h3><div style="font-size:12px;color:#6b7a90;line-height:1.9">首页、动态、圈子、消息、个人主页与投稿都已在动态站开放。<br><br><a href="login.html" style="color:#3b7cd6">登录同步账号 →</a></div></div></aside></div>';
     app.innerHTML=h;
