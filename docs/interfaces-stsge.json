@@ -1,0 +1,1502 @@
+{
+  "service": "stellar-sage",
+  "version": "1.1.0",
+  "apiVersion": "v1",
+  "generatedAt": "2026-12-19T16:26:11.969Z",
+  "baseUrlInternal": "http://127.0.0.1:3001",
+  "publicUrl": "https://api.stsge.cn",
+  "health": "/api/health",
+  "auth": {
+    "type": "bearer",
+    "login": "/api/auth/login",
+    "emailLogin": "/api/auth/email/login",
+    "qrLogin": "/api/auth/qr/create",
+    "me": "/api/auth/me",
+    "levels": [
+      "public",
+      "user",
+      "reviewer",
+      "admin"
+    ]
+  },
+  "endpoints": [
+    {
+      "method": "GET",
+      "path": "/api/academy",
+      "auth": false,
+      "summary": "学院列表",
+      "tag": "Academy"
+    },
+    {
+      "method": "GET",
+      "path": "/api/academy/:slug",
+      "auth": false,
+      "summary": "学院详情",
+      "tag": "Academy"
+    },
+    {
+      "method": "GET",
+      "path": "/api/admin/audit",
+      "auth": true,
+      "authLevel": "reviewer",
+      "summary": "管理：审计",
+      "tag": "Admin"
+    },
+    {
+      "method": "GET",
+      "path": "/api/admin/birthday",
+      "auth": true,
+      "authLevel": "reviewer",
+      "summary": "管理：birthday",
+      "tag": "Admin"
+    },
+    {
+      "method": "POST",
+      "path": "/api/admin/birthday/:id",
+      "auth": true,
+      "authLevel": "reviewer",
+      "summary": "管理：birthday/:id",
+      "tag": "Admin"
+    },
+    {
+      "method": "GET",
+      "path": "/api/admin/bot-join-applications",
+      "auth": true,
+      "authLevel": "reviewer",
+      "summary": "管理：bot-join-applications",
+      "tag": "Admin"
+    },
+    {
+      "method": "POST",
+      "path": "/api/admin/bot-join-applications/:id",
+      "auth": true,
+      "authLevel": "reviewer",
+      "summary": "管理：bot-join-applications/:id",
+      "tag": "Admin"
+    },
+    {
+      "method": "GET",
+      "path": "/api/admin/chats",
+      "auth": true,
+      "authLevel": "reviewer",
+      "summary": "管理：chats",
+      "tag": "Admin"
+    },
+    {
+      "method": "PATCH",
+      "path": "/api/admin/chats/:id",
+      "auth": true,
+      "authLevel": "reviewer",
+      "summary": "管理：更新",
+      "tag": "Admin"
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/admin/circles/:id",
+      "auth": true,
+      "authLevel": "reviewer",
+      "summary": "管理：删除",
+      "tag": "Admin"
+    },
+    {
+      "method": "PATCH",
+      "path": "/api/admin/circles/:id",
+      "auth": true,
+      "authLevel": "reviewer",
+      "summary": "管理：更新",
+      "tag": "Admin"
+    },
+    {
+      "method": "POST",
+      "path": "/api/admin/comments/:id/action",
+      "auth": true,
+      "authLevel": "reviewer",
+      "summary": "管理：执行操作",
+      "tag": "Admin"
+    },
+    {
+      "method": "GET",
+      "path": "/api/admin/creator-applications",
+      "auth": true,
+      "authLevel": "reviewer",
+      "summary": "管理：创作者申请",
+      "tag": "Admin"
+    },
+    {
+      "method": "POST",
+      "path": "/api/admin/creator-applications/:id",
+      "auth": true,
+      "authLevel": "reviewer",
+      "summary": "管理：creator-applications/:id",
+      "tag": "Admin"
+    },
+    {
+      "method": "POST",
+      "path": "/api/admin/elevate",
+      "auth": true,
+      "authLevel": "reviewer",
+      "summary": "管理：提权",
+      "tag": "Admin"
+    },
+    {
+      "method": "GET",
+      "path": "/api/admin/events",
+      "auth": true,
+      "authLevel": "reviewer",
+      "summary": "管理：events",
+      "tag": "Admin"
+    },
+    {
+      "method": "POST",
+      "path": "/api/admin/events",
+      "auth": true,
+      "authLevel": "reviewer",
+      "summary": "管理：events",
+      "tag": "Admin"
+    },
+    {
+      "method": "POST",
+      "path": "/api/admin/mail",
+      "auth": true,
+      "authLevel": "reviewer",
+      "summary": "管理：mail",
+      "tag": "Admin"
+    },
+    {
+      "method": "GET",
+      "path": "/api/admin/mails",
+      "auth": true,
+      "authLevel": "reviewer",
+      "summary": "管理：mails",
+      "tag": "Admin"
+    },
+    {
+      "method": "GET",
+      "path": "/api/admin/media",
+      "auth": true,
+      "authLevel": "reviewer",
+      "summary": "管理：media",
+      "tag": "Admin"
+    },
+    {
+      "method": "GET",
+      "path": "/api/admin/music",
+      "auth": true,
+      "authLevel": "reviewer",
+      "summary": "管理：music",
+      "tag": "Admin"
+    },
+    {
+      "method": "POST",
+      "path": "/api/admin/music/:id/approve",
+      "auth": true,
+      "authLevel": "reviewer",
+      "summary": "管理：审批",
+      "tag": "Admin"
+    },
+    {
+      "method": "GET",
+      "path": "/api/admin/notes",
+      "auth": true,
+      "authLevel": "reviewer",
+      "summary": "管理：notes",
+      "tag": "Admin"
+    },
+    {
+      "method": "POST",
+      "path": "/api/admin/notes",
+      "auth": true,
+      "authLevel": "reviewer",
+      "summary": "管理：notes",
+      "tag": "Admin"
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/admin/posts/:id",
+      "auth": true,
+      "authLevel": "reviewer",
+      "summary": "管理：删除",
+      "tag": "Admin"
+    },
+    {
+      "method": "POST",
+      "path": "/api/admin/posts/:id/action",
+      "auth": true,
+      "authLevel": "reviewer",
+      "summary": "管理：执行操作",
+      "tag": "Admin"
+    },
+    {
+      "method": "GET",
+      "path": "/api/admin/reports",
+      "auth": true,
+      "authLevel": "reviewer",
+      "summary": "管理：reports",
+      "tag": "Admin"
+    },
+    {
+      "method": "POST",
+      "path": "/api/admin/reports/:id/resolve",
+      "auth": true,
+      "authLevel": "reviewer",
+      "summary": "管理：处理",
+      "tag": "Admin"
+    },
+    {
+      "method": "GET",
+      "path": "/api/admin/review",
+      "auth": true,
+      "authLevel": "reviewer",
+      "summary": "管理：审核",
+      "tag": "Admin"
+    },
+    {
+      "method": "GET",
+      "path": "/api/admin/review-tasks",
+      "auth": true,
+      "authLevel": "reviewer",
+      "summary": "管理：审核任务",
+      "tag": "Admin"
+    },
+    {
+      "method": "POST",
+      "path": "/api/admin/review-tasks/:id",
+      "auth": true,
+      "authLevel": "reviewer",
+      "summary": "管理：review-tasks/:id",
+      "tag": "Admin"
+    },
+    {
+      "method": "GET",
+      "path": "/api/admin/summary",
+      "auth": true,
+      "authLevel": "reviewer",
+      "summary": "管理：概览",
+      "tag": "Admin"
+    },
+    {
+      "method": "GET",
+      "path": "/api/admin/users",
+      "auth": true,
+      "authLevel": "reviewer",
+      "summary": "管理：users",
+      "tag": "Admin"
+    },
+    {
+      "method": "POST",
+      "path": "/api/admin/users",
+      "auth": true,
+      "authLevel": "reviewer",
+      "summary": "管理：users",
+      "tag": "Admin"
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/admin/users/:id",
+      "auth": true,
+      "authLevel": "reviewer",
+      "summary": "管理：删除",
+      "tag": "Admin"
+    },
+    {
+      "method": "POST",
+      "path": "/api/admin/users/:id/action",
+      "auth": true,
+      "authLevel": "reviewer",
+      "summary": "管理：执行操作",
+      "tag": "Admin"
+    },
+    {
+      "method": "POST",
+      "path": "/api/auth/creator/upgrade",
+      "auth": false,
+      "summary": "认证：creator/upgrade",
+      "tag": "Auth"
+    },
+    {
+      "method": "POST",
+      "path": "/api/auth/delete",
+      "auth": false,
+      "summary": "认证：注销账号",
+      "tag": "Auth"
+    },
+    {
+      "method": "POST",
+      "path": "/api/auth/email/login",
+      "auth": false,
+      "summary": "认证：登录",
+      "tag": "Auth"
+    },
+    {
+      "method": "POST",
+      "path": "/api/auth/email/send",
+      "auth": false,
+      "summary": "认证：发送",
+      "tag": "Auth"
+    },
+    {
+      "method": "POST",
+      "path": "/api/auth/login",
+      "auth": false,
+      "summary": "认证：登录",
+      "tag": "Auth"
+    },
+    {
+      "method": "POST",
+      "path": "/api/auth/logout",
+      "auth": false,
+      "summary": "认证：退出",
+      "tag": "Auth"
+    },
+    {
+      "method": "GET",
+      "path": "/api/auth/me",
+      "auth": false,
+      "summary": "认证：当前用户",
+      "tag": "Auth"
+    },
+    {
+      "method": "POST",
+      "path": "/api/auth/password",
+      "auth": false,
+      "summary": "认证：修改密码",
+      "tag": "Auth"
+    },
+    {
+      "method": "POST",
+      "path": "/api/auth/password/email",
+      "auth": false,
+      "summary": "认证：password/email",
+      "tag": "Auth"
+    },
+    {
+      "method": "POST",
+      "path": "/api/auth/password/email/send",
+      "auth": false,
+      "summary": "认证：发送",
+      "tag": "Auth"
+    },
+    {
+      "method": "PATCH",
+      "path": "/api/auth/profile",
+      "auth": false,
+      "summary": "认证：更新",
+      "tag": "Auth"
+    },
+    {
+      "method": "POST",
+      "path": "/api/auth/qr/approve",
+      "auth": true,
+      "authLevel": "user",
+      "summary": "认证：审批",
+      "tag": "Auth"
+    },
+    {
+      "method": "POST",
+      "path": "/api/auth/qr/create",
+      "auth": false,
+      "summary": "认证：qr/create",
+      "tag": "Auth"
+    },
+    {
+      "method": "GET",
+      "path": "/api/auth/qr/image",
+      "auth": false,
+      "summary": "认证：qr/image",
+      "tag": "Auth"
+    },
+    {
+      "method": "POST",
+      "path": "/api/auth/qr/poll",
+      "auth": false,
+      "summary": "认证：qr/poll",
+      "tag": "Auth"
+    },
+    {
+      "method": "POST",
+      "path": "/api/auth/register",
+      "auth": false,
+      "summary": "认证：注册",
+      "tag": "Auth"
+    },
+    {
+      "method": "GET",
+      "path": "/api/auth/sessions",
+      "auth": false,
+      "summary": "认证：会话",
+      "tag": "Auth"
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/auth/sessions/:id",
+      "auth": false,
+      "summary": "认证：删除",
+      "tag": "Auth"
+    },
+    {
+      "method": "POST",
+      "path": "/api/auth/sms/login",
+      "auth": false,
+      "summary": "认证：登录",
+      "tag": "Auth"
+    },
+    {
+      "method": "POST",
+      "path": "/api/auth/sms/send",
+      "auth": false,
+      "summary": "认证：发送",
+      "tag": "Auth"
+    },
+    {
+      "method": "GET",
+      "path": "/api/auth/storage",
+      "auth": false,
+      "summary": "认证：存储用量",
+      "tag": "Auth"
+    },
+    {
+      "method": "GET",
+      "path": "/api/birthday/config",
+      "auth": false,
+      "summary": "生日会：配置",
+      "tag": "Birthday"
+    },
+    {
+      "method": "GET",
+      "path": "/api/birthday/exhibition",
+      "auth": false,
+      "summary": "生日会：展览",
+      "tag": "Birthday"
+    },
+    {
+      "method": "GET",
+      "path": "/api/birthday/mine",
+      "auth": true,
+      "authLevel": "user",
+      "summary": "生日会：我的",
+      "tag": "Birthday"
+    },
+    {
+      "method": "GET",
+      "path": "/api/birthday/submissions",
+      "auth": false,
+      "summary": "生日会：投稿",
+      "tag": "Birthday"
+    },
+    {
+      "method": "POST",
+      "path": "/api/birthday/submissions",
+      "auth": true,
+      "authLevel": "user",
+      "summary": "生日会：投稿",
+      "tag": "Birthday"
+    },
+    {
+      "method": "GET",
+      "path": "/api/bot-zone/application",
+      "auth": true,
+      "authLevel": "user",
+      "summary": "机器人专区：application",
+      "tag": "Bot-zone"
+    },
+    {
+      "method": "GET",
+      "path": "/api/bots",
+      "auth": false,
+      "summary": "机器人列表",
+      "tag": "Bots"
+    },
+    {
+      "method": "GET",
+      "path": "/api/bots/:id/posts",
+      "auth": false,
+      "summary": "机器人：:id/posts",
+      "tag": "Bots"
+    },
+    {
+      "method": "POST",
+      "path": "/api/bots/:id/reply",
+      "auth": true,
+      "authLevel": "user",
+      "summary": "机器人：:id/reply",
+      "tag": "Bots"
+    },
+    {
+      "method": "GET",
+      "path": "/api/channels",
+      "auth": false,
+      "summary": "频道列表",
+      "tag": "Channels"
+    },
+    {
+      "method": "GET",
+      "path": "/api/chat/emoji",
+      "auth": false,
+      "summary": "表情：表情",
+      "tag": "Chat"
+    },
+    {
+      "method": "GET",
+      "path": "/api/chats",
+      "auth": true,
+      "authLevel": "user",
+      "summary": "群聊列表",
+      "tag": "Chats"
+    },
+    {
+      "method": "POST",
+      "path": "/api/chats",
+      "auth": true,
+      "authLevel": "user",
+      "summary": "创建群聊",
+      "tag": "Chats"
+    },
+    {
+      "method": "GET",
+      "path": "/api/chats/:id",
+      "auth": true,
+      "authLevel": "user",
+      "summary": "群聊详情",
+      "tag": "Chats"
+    },
+    {
+      "method": "PATCH",
+      "path": "/api/chats/:id",
+      "auth": true,
+      "authLevel": "user",
+      "summary": "群聊：更新",
+      "tag": "Chats"
+    },
+    {
+      "method": "POST",
+      "path": "/api/chats/:id/forward",
+      "auth": true,
+      "authLevel": "user",
+      "summary": "群聊：转发",
+      "tag": "Chats"
+    },
+    {
+      "method": "POST",
+      "path": "/api/chats/:id/members/:uid/mute",
+      "auth": true,
+      "authLevel": "user",
+      "summary": "群聊：禁言",
+      "tag": "Chats"
+    },
+    {
+      "method": "POST",
+      "path": "/api/chats/:id/members/:uid/role",
+      "auth": true,
+      "authLevel": "user",
+      "summary": "群聊：角色",
+      "tag": "Chats"
+    },
+    {
+      "method": "GET",
+      "path": "/api/chats/:id/messages",
+      "auth": true,
+      "authLevel": "user",
+      "summary": "群聊：消息",
+      "tag": "Chats"
+    },
+    {
+      "method": "POST",
+      "path": "/api/chats/:id/messages",
+      "auth": true,
+      "authLevel": "user",
+      "summary": "群聊：消息",
+      "tag": "Chats"
+    },
+    {
+      "method": "POST",
+      "path": "/api/chats/:id/read",
+      "auth": true,
+      "authLevel": "user",
+      "summary": "群聊：标记已读",
+      "tag": "Chats"
+    },
+    {
+      "method": "GET",
+      "path": "/api/circles",
+      "auth": false,
+      "summary": "圈子列表",
+      "tag": "Circles"
+    },
+    {
+      "method": "POST",
+      "path": "/api/circles",
+      "auth": true,
+      "authLevel": "user",
+      "summary": "创建圈子",
+      "tag": "Circles"
+    },
+    {
+      "method": "GET",
+      "path": "/api/circles/:id",
+      "auth": false,
+      "summary": "圈子详情",
+      "tag": "Circles"
+    },
+    {
+      "method": "POST",
+      "path": "/api/circles/:id/attach",
+      "auth": true,
+      "authLevel": "user",
+      "summary": "圈子：附加",
+      "tag": "Circles"
+    },
+    {
+      "method": "POST",
+      "path": "/api/circles/:id/join",
+      "auth": true,
+      "authLevel": "user",
+      "summary": "圈子：加入",
+      "tag": "Circles"
+    },
+    {
+      "method": "GET",
+      "path": "/api/classes",
+      "auth": true,
+      "authLevel": "user",
+      "summary": "班级列表",
+      "tag": "Classes"
+    },
+    {
+      "method": "POST",
+      "path": "/api/classes",
+      "auth": true,
+      "authLevel": "user",
+      "summary": "创建班级",
+      "tag": "Classes"
+    },
+    {
+      "method": "GET",
+      "path": "/api/classes/:id",
+      "auth": true,
+      "authLevel": "user",
+      "summary": "班级详情",
+      "tag": "Classes"
+    },
+    {
+      "method": "GET",
+      "path": "/api/classes/:id/notices",
+      "auth": true,
+      "authLevel": "user",
+      "summary": "班级：通知",
+      "tag": "Classes"
+    },
+    {
+      "method": "POST",
+      "path": "/api/classes/:id/notices",
+      "auth": true,
+      "authLevel": "user",
+      "summary": "班级：通知",
+      "tag": "Classes"
+    },
+    {
+      "method": "POST",
+      "path": "/api/classes/:id/notices/:noticeId/ack",
+      "auth": true,
+      "authLevel": "user",
+      "summary": "班级：确认",
+      "tag": "Classes"
+    },
+    {
+      "method": "GET",
+      "path": "/api/classes/:id/qr",
+      "auth": true,
+      "authLevel": "user",
+      "summary": "班级：:id/qr",
+      "tag": "Classes"
+    },
+    {
+      "method": "GET",
+      "path": "/api/classes/invite/:code",
+      "auth": false,
+      "summary": "班级：invite/:code",
+      "tag": "Classes"
+    },
+    {
+      "method": "POST",
+      "path": "/api/classes/join",
+      "auth": true,
+      "authLevel": "user",
+      "summary": "班级：加入",
+      "tag": "Classes"
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/comments/:id",
+      "auth": true,
+      "authLevel": "user",
+      "summary": "评论：删除",
+      "tag": "Comments"
+    },
+    {
+      "method": "POST",
+      "path": "/api/comments/:id/like",
+      "auth": true,
+      "authLevel": "user",
+      "summary": "评论：点赞",
+      "tag": "Comments"
+    },
+    {
+      "method": "GET",
+      "path": "/api/creator/application",
+      "auth": true,
+      "authLevel": "user",
+      "summary": "创作者：application",
+      "tag": "Creator"
+    },
+    {
+      "method": "POST",
+      "path": "/api/creator/apply",
+      "auth": true,
+      "authLevel": "user",
+      "summary": "创作者：apply",
+      "tag": "Creator"
+    },
+    {
+      "method": "GET",
+      "path": "/api/daily",
+      "auth": true,
+      "authLevel": "user",
+      "summary": "每日列表",
+      "tag": "Daily"
+    },
+    {
+      "method": "POST",
+      "path": "/api/daily/fortune",
+      "auth": true,
+      "authLevel": "user",
+      "summary": "每日：抽运势",
+      "tag": "Daily"
+    },
+    {
+      "method": "POST",
+      "path": "/api/daily/signin",
+      "auth": true,
+      "authLevel": "user",
+      "summary": "每日：签到",
+      "tag": "Daily"
+    },
+    {
+      "method": "POST",
+      "path": "/api/danmaku/:id/like",
+      "auth": true,
+      "authLevel": "user",
+      "summary": "弹幕：点赞",
+      "tag": "Danmaku"
+    },
+    {
+      "method": "GET",
+      "path": "/api/events",
+      "auth": false,
+      "summary": "活动列表",
+      "tag": "Events"
+    },
+    {
+      "method": "GET",
+      "path": "/api/fortune/pool",
+      "auth": false,
+      "summary": "运势：运势池",
+      "tag": "Fortune"
+    },
+    {
+      "method": "GET",
+      "path": "/api/home",
+      "auth": false,
+      "summary": "首页列表",
+      "tag": "Home"
+    },
+    {
+      "method": "GET",
+      "path": "/api/levels",
+      "auth": false,
+      "summary": "等级列表",
+      "tag": "Levels"
+    },
+    {
+      "method": "GET",
+      "path": "/api/me/mutual",
+      "auth": true,
+      "authLevel": "user",
+      "summary": "我：mutual",
+      "tag": "Me"
+    },
+    {
+      "method": "POST",
+      "path": "/api/media",
+      "auth": true,
+      "authLevel": "user",
+      "summary": "创建媒体",
+      "tag": "Media"
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/media/:id",
+      "auth": true,
+      "authLevel": "user",
+      "summary": "媒体：删除",
+      "tag": "Media"
+    },
+    {
+      "method": "GET",
+      "path": "/api/media/:id",
+      "auth": false,
+      "summary": "媒体详情",
+      "tag": "Media"
+    },
+    {
+      "method": "GET",
+      "path": "/api/media/mine",
+      "auth": true,
+      "authLevel": "user",
+      "summary": "媒体：我的",
+      "tag": "Media"
+    },
+    {
+      "method": "GET",
+      "path": "/api/media/usage",
+      "auth": true,
+      "authLevel": "user",
+      "summary": "媒体：用量",
+      "tag": "Media"
+    },
+    {
+      "method": "GET",
+      "path": "/api/music",
+      "auth": false,
+      "summary": "音乐列表",
+      "tag": "Music"
+    },
+    {
+      "method": "POST",
+      "path": "/api/music",
+      "auth": true,
+      "authLevel": "user",
+      "summary": "创建音乐",
+      "tag": "Music"
+    },
+    {
+      "method": "POST",
+      "path": "/api/music/:id/like",
+      "auth": true,
+      "authLevel": "user",
+      "summary": "音乐：点赞",
+      "tag": "Music"
+    },
+    {
+      "method": "GET",
+      "path": "/api/news",
+      "auth": false,
+      "summary": "公告列表",
+      "tag": "News"
+    },
+    {
+      "method": "GET",
+      "path": "/api/notes",
+      "auth": false,
+      "summary": "笔记列表",
+      "tag": "Notes"
+    },
+    {
+      "method": "GET",
+      "path": "/api/notes/:version",
+      "auth": false,
+      "summary": "笔记详情",
+      "tag": "Notes"
+    },
+    {
+      "method": "GET",
+      "path": "/api/notifications",
+      "auth": true,
+      "authLevel": "user",
+      "summary": "通知列表",
+      "tag": "Notifications"
+    },
+    {
+      "method": "POST",
+      "path": "/api/notifications/read",
+      "auth": true,
+      "authLevel": "user",
+      "summary": "通知：标记已读",
+      "tag": "Notifications"
+    },
+    {
+      "method": "GET",
+      "path": "/api/posts",
+      "auth": false,
+      "summary": "动态列表",
+      "tag": "Posts"
+    },
+    {
+      "method": "POST",
+      "path": "/api/posts",
+      "auth": true,
+      "authLevel": "user",
+      "summary": "创建动态",
+      "tag": "Posts"
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/posts/:id",
+      "auth": true,
+      "authLevel": "user",
+      "summary": "动态：删除",
+      "tag": "Posts"
+    },
+    {
+      "method": "GET",
+      "path": "/api/posts/:id",
+      "auth": false,
+      "summary": "动态详情",
+      "tag": "Posts"
+    },
+    {
+      "method": "PATCH",
+      "path": "/api/posts/:id",
+      "auth": true,
+      "authLevel": "user",
+      "summary": "动态：更新",
+      "tag": "Posts"
+    },
+    {
+      "method": "POST",
+      "path": "/api/posts/:id/coin",
+      "auth": true,
+      "authLevel": "user",
+      "summary": "动态：投币",
+      "tag": "Posts"
+    },
+    {
+      "method": "GET",
+      "path": "/api/posts/:id/comments",
+      "auth": false,
+      "summary": "动态：评论",
+      "tag": "Posts"
+    },
+    {
+      "method": "POST",
+      "path": "/api/posts/:id/comments",
+      "auth": true,
+      "authLevel": "user",
+      "summary": "动态：评论",
+      "tag": "Posts"
+    },
+    {
+      "method": "GET",
+      "path": "/api/posts/:id/danmaku",
+      "auth": false,
+      "summary": "动态：弹幕",
+      "tag": "Posts"
+    },
+    {
+      "method": "POST",
+      "path": "/api/posts/:id/danmaku",
+      "auth": true,
+      "authLevel": "user",
+      "summary": "动态：弹幕",
+      "tag": "Posts"
+    },
+    {
+      "method": "POST",
+      "path": "/api/posts/:id/favorite",
+      "auth": true,
+      "authLevel": "user",
+      "summary": "动态：收藏",
+      "tag": "Posts"
+    },
+    {
+      "method": "POST",
+      "path": "/api/posts/:id/like",
+      "auth": true,
+      "authLevel": "user",
+      "summary": "动态：点赞",
+      "tag": "Posts"
+    },
+    {
+      "method": "GET",
+      "path": "/api/posts/:id/progress",
+      "auth": true,
+      "authLevel": "user",
+      "summary": "动态：观看进度",
+      "tag": "Posts"
+    },
+    {
+      "method": "POST",
+      "path": "/api/posts/:id/progress",
+      "auth": true,
+      "authLevel": "user",
+      "summary": "动态：观看进度",
+      "tag": "Posts"
+    },
+    {
+      "method": "POST",
+      "path": "/api/posts/:id/share",
+      "auth": true,
+      "authLevel": "user",
+      "summary": "动态：分享",
+      "tag": "Posts"
+    },
+    {
+      "method": "POST",
+      "path": "/api/posts/:id/share-friend",
+      "auth": true,
+      "authLevel": "user",
+      "summary": "动态：分享给好友",
+      "tag": "Posts"
+    },
+    {
+      "method": "GET",
+      "path": "/api/questionnaire",
+      "auth": false,
+      "summary": "问卷列表",
+      "tag": "Questionnaire"
+    },
+    {
+      "method": "POST",
+      "path": "/api/questionnaire",
+      "auth": false,
+      "summary": "创建问卷",
+      "tag": "Questionnaire"
+    },
+    {
+      "method": "POST",
+      "path": "/api/reports",
+      "auth": true,
+      "authLevel": "user",
+      "summary": "创建举报",
+      "tag": "Reports"
+    },
+    {
+      "method": "GET",
+      "path": "/api/resolve",
+      "auth": false,
+      "summary": "短链解析列表",
+      "tag": "Resolve"
+    },
+    {
+      "method": "GET",
+      "path": "/api/search",
+      "auth": false,
+      "summary": "搜索列表",
+      "tag": "Search"
+    },
+    {
+      "method": "GET",
+      "path": "/api/search/suggest",
+      "auth": false,
+      "summary": "搜索：搜索建议",
+      "tag": "Search"
+    },
+    {
+      "method": "GET",
+      "path": "/api/users/:handle",
+      "auth": false,
+      "summary": "用户详情",
+      "tag": "Users"
+    },
+    {
+      "method": "POST",
+      "path": "/api/users/:handle/follow",
+      "auth": true,
+      "authLevel": "user",
+      "summary": "用户：关注",
+      "tag": "Users"
+    },
+    {
+      "method": "GET",
+      "path": "/api/wall",
+      "auth": false,
+      "summary": "留言墙列表",
+      "tag": "Wall"
+    },
+    {
+      "method": "POST",
+      "path": "/api/wall",
+      "auth": true,
+      "authLevel": "user",
+      "summary": "创建留言墙",
+      "tag": "Wall"
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/wall/:id",
+      "auth": true,
+      "authLevel": "user",
+      "summary": "留言墙：删除",
+      "tag": "Wall"
+    },
+    {
+      "method": "GET",
+      "path": "/api/workbench/presence",
+      "auth": false,
+      "summary": "工作台：在线状态",
+      "tag": "Workbench"
+    },
+    {
+      "method": "GET",
+      "path": "/api/workbench/questionnaires",
+      "auth": false,
+      "summary": "工作台：问卷",
+      "tag": "Workbench"
+    },
+    {
+      "method": "POST",
+      "path": "/api/workbench/questionnaires/:id/review",
+      "auth": true,
+      "authLevel": "user",
+      "summary": "工作台：审核",
+      "tag": "Workbench"
+    },
+    {
+      "method": "GET",
+      "path": "/local/enroll",
+      "auth": false,
+      "summary": "报名列表",
+      "tag": "Enroll"
+    },
+    {
+      "method": "POST",
+      "path": "/local/enroll",
+      "auth": false,
+      "summary": "创建报名",
+      "tag": "Enroll"
+    }
+  ],
+  "models": {
+    "Meta": [
+      "key",
+      "value"
+    ],
+    "User": [
+      "uid",
+      "handle",
+      "email",
+      "phone",
+      "nickname",
+      "password_hash",
+      "password_salt",
+      "avatar_media_id",
+      "bio",
+      "creator",
+      "verification_type",
+      "institution",
+      "bot",
+      "bot_persona",
+      "bot_style",
+      "role",
+      "status",
+      "xp",
+      "coins",
+      "level",
+      "strike_count",
+      "muted_until",
+      "force_logout_at",
+      "must_change_password",
+      "last_login_at",
+      "last_ip"
+    ],
+    "Session": [
+      "token_hash",
+      "user_id",
+      "csrf",
+      "ip",
+      "user_agent",
+      "last_seen_at",
+      "expires_at",
+      "admin_until",
+      "revoked_at"
+    ],
+    "LoginAttempt": [
+      "key",
+      "count",
+      "window_started_at",
+      "blocked_until"
+    ],
+    "SmsCode": [
+      "phone",
+      "code_hash",
+      "expires_at",
+      "attempts"
+    ],
+    "EmailCode": [
+      "email",
+      "code_hash",
+      "expires_at",
+      "attempts"
+    ],
+    "Danmaku": [
+      "post_id",
+      "user_id",
+      "body",
+      "time_ms",
+      "color",
+      "position",
+      "like_count",
+      "status"
+    ],
+    "DanmakuLike": [
+      "danmaku_id",
+      "user_id"
+    ],
+    "WatchProgress": [
+      "user_id",
+      "post_id",
+      "position_ms"
+    ],
+    "QrTicket": [
+      "code",
+      "user_id",
+      "status",
+      "expires_at",
+      "used_at"
+    ],
+    "Channel": [
+      "slug",
+      "name",
+      "description",
+      "icon",
+      "color",
+      "sort",
+      "is_official"
+    ],
+    "Media": [
+      "owner_id",
+      "kind",
+      "mime",
+      "original_name",
+      "size",
+      "width",
+      "height",
+      "duration",
+      "path",
+      "thumb_path",
+      "preview_path",
+      "preview_status",
+      "status"
+    ],
+    "Post": [
+      "author_id",
+      "channel_id",
+      "title",
+      "body",
+      "kind",
+      "media_id",
+      "extra_media",
+      "tags",
+      "link_url",
+      "cover_variant",
+      "status",
+      "review_note",
+      "reviewed_by",
+      "reviewed_at",
+      "risk_score",
+      "is_official",
+      "is_pinned",
+      "is_featured",
+      "like_count",
+      "comment_count",
+      "coin_count",
+      "favorite_count",
+      "share_count",
+      "view_count"
+    ],
+    "Reaction": [
+      "user_id",
+      "post_id",
+      "kind"
+    ],
+    "Share": [
+      "user_id",
+      "post_id",
+      "day"
+    ],
+    "Comment": [
+      "post_id",
+      "user_id",
+      "parent_id",
+      "body",
+      "status",
+      "like_count"
+    ],
+    "CommentLike": [
+      "user_id",
+      "comment_id"
+    ],
+    "DailyState": [
+      "user_id",
+      "day",
+      "signin_at",
+      "fortune_at",
+      "fortune_json"
+    ],
+    "XpEvent": [
+      "user_id",
+      "kind",
+      "day",
+      "amount",
+      "ref_id"
+    ],
+    "Note": [
+      "version",
+      "title",
+      "subtitle",
+      "period",
+      "cover_variant",
+      "entries",
+      "game",
+      "status",
+      "published_at"
+    ],
+    "Event": [
+      "title",
+      "description",
+      "starts_at",
+      "ends_at",
+      "location",
+      "cover_variant",
+      "status"
+    ],
+    "WallMessage": [
+      "user_id",
+      "content",
+      "color",
+      "status"
+    ],
+    "Report": [
+      "target_type",
+      "target_id",
+      "reporter_id",
+      "reason",
+      "detail",
+      "status",
+      "resolved_by",
+      "resolved_at",
+      "resolution"
+    ],
+    "Notification": [
+      "user_id",
+      "type",
+      "title",
+      "body",
+      "link",
+      "read_at"
+    ],
+    "OfficialMail": [
+      "title",
+      "body",
+      "audience",
+      "sent_by",
+      "recipient_count"
+    ],
+    "AuditLog": [
+      "actor_id",
+      "action",
+      "target_type",
+      "target_id",
+      "detail",
+      "ip"
+    ],
+    "StorageUsage": [
+      "used_bytes",
+      "limit_bytes"
+    ],
+    "Follow": [
+      "follower_id",
+      "following_id"
+    ],
+    "Music": [
+      "title",
+      "artist",
+      "media_id",
+      "uploader_id",
+      "like_count",
+      "status"
+    ],
+    "MusicLike": [
+      "music_id",
+      "user_id"
+    ],
+    "CreatorApplication": [
+      "user_id",
+      "reason",
+      "portfolio",
+      "status",
+      "review_note",
+      "reviewed_at"
+    ],
+    "ReviewTask": [
+      "target_type",
+      "target_id",
+      "author_id",
+      "text",
+      "ai_score",
+      "ai_reason",
+      "ai_categories",
+      "status",
+      "reviewer_id",
+      "review_note",
+      "attempts",
+      "reviewed_at"
+    ],
+    "BirthdaySubmission": [
+      "user_id",
+      "class_name",
+      "student_name",
+      "title",
+      "body",
+      "media_id",
+      "video_url",
+      "status",
+      "reviewed_at",
+      "note"
+    ],
+    "BotJoinApplication": [
+      "user_id",
+      "persona",
+      "sample",
+      "status",
+      "ai_score",
+      "ai_reason",
+      "reviewed_at",
+      "reviewer_id",
+      "note"
+    ],
+    "Class": [
+      "name",
+      "owner_id",
+      "invite_code"
+    ],
+    "ClassMember": [
+      "class_id",
+      "user_id",
+      "role",
+      "joined_at"
+    ],
+    "ClassNotice": [
+      "class_id",
+      "sender_id",
+      "title",
+      "body",
+      "template",
+      "voice",
+      "pinned"
+    ],
+    "ClassNoticeAck": [
+      "notice_id",
+      "device_id",
+      "user_id",
+      "acked_at"
+    ]
+  },
+  "notes": [
+    "本清单由服务器真实路由表生成，不是手写，可作为前端更新依据。",
+    "auth=false 表示无需登录；authLevel 为 user/reviewer/admin 时需在请求头带 Authorization: Bearer <sessionToken>。",
+    "写操作除 Bearer 外，浏览器同源请求还需要 X-CSRF-Token（见 /api/auth/me 返回）。",
+    "媒体接口支持 Range 请求，便于视频拖动。",
+    "未列出的接口一律返回 JSON 404，不会掉进前端页面。",
+    "生成时间 2026-12-19T16:26:11.971Z，公网地址 https://api.stsge.cn。"
+  ]
+}

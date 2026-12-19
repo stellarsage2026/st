@@ -1,0 +1,1427 @@
+openapi: 3.0.3
+info:
+  title: 星创学社 API
+  version: 1.1.0
+  description: 由服务器真实路由表生成，切换入口请改 config.js 的 API_BASE。
+servers:
+  - url: "https://api.stsge.cn"
+tags:
+  - name: Academy
+  - name: Admin
+  - name: Auth
+  - name: Birthday
+  - name: Bot-zone
+  - name: Bots
+  - name: Channels
+  - name: Chat
+  - name: Chats
+  - name: Circles
+  - name: Classes
+  - name: Comments
+  - name: Creator
+  - name: Daily
+  - name: Danmaku
+  - name: Enroll
+  - name: Events
+  - name: Fortune
+  - name: Home
+  - name: Levels
+  - name: Me
+  - name: Media
+  - name: Music
+  - name: News
+  - name: Notes
+  - name: Notifications
+  - name: Posts
+  - name: Questionnaire
+  - name: Reports
+  - name: Resolve
+  - name: Search
+  - name: Users
+  - name: Wall
+  - name: Workbench
+paths:
+  /api/academy:
+    get:
+      tags: [Academy]
+      summary: "学院列表"
+      responses:
+        "200": { description: OK }
+  /api/academy/{slug}:
+    get:
+      tags: [Academy]
+      summary: "学院详情"
+      parameters:
+        - in: path
+          name: slug
+          required: true
+          schema: { type: string }
+      responses:
+        "200": { description: OK }
+  /api/admin/audit:
+    get:
+      tags: [Admin]
+      summary: "管理：审计"
+      security: [{ bearerAuth: [] }]
+      responses:
+        "200": { description: OK }
+        "401": { description: 未登录 }
+  /api/admin/birthday:
+    get:
+      tags: [Admin]
+      summary: "管理：birthday"
+      security: [{ bearerAuth: [] }]
+      responses:
+        "200": { description: OK }
+        "401": { description: 未登录 }
+  /api/admin/birthday/{id}:
+    post:
+      tags: [Admin]
+      summary: "管理：birthday/:id"
+      security: [{ bearerAuth: [] }]
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema: { type: string }
+      responses:
+        "200": { description: OK }
+        "401": { description: 未登录 }
+  /api/admin/bot-join-applications:
+    get:
+      tags: [Admin]
+      summary: "管理：bot-join-applications"
+      security: [{ bearerAuth: [] }]
+      responses:
+        "200": { description: OK }
+        "401": { description: 未登录 }
+  /api/admin/bot-join-applications/{id}:
+    post:
+      tags: [Admin]
+      summary: "管理：bot-join-applications/:id"
+      security: [{ bearerAuth: [] }]
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema: { type: string }
+      responses:
+        "200": { description: OK }
+        "401": { description: 未登录 }
+  /api/admin/chats:
+    get:
+      tags: [Admin]
+      summary: "管理：chats"
+      security: [{ bearerAuth: [] }]
+      responses:
+        "200": { description: OK }
+        "401": { description: 未登录 }
+  /api/admin/chats/{id}:
+    patch:
+      tags: [Admin]
+      summary: "管理：更新"
+      security: [{ bearerAuth: [] }]
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema: { type: string }
+      responses:
+        "200": { description: OK }
+        "401": { description: 未登录 }
+  /api/admin/circles/{id}:
+    delete:
+      tags: [Admin]
+      summary: "管理：删除"
+      security: [{ bearerAuth: [] }]
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema: { type: string }
+      responses:
+        "200": { description: OK }
+        "401": { description: 未登录 }
+    patch:
+      tags: [Admin]
+      summary: "管理：更新"
+      security: [{ bearerAuth: [] }]
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema: { type: string }
+      responses:
+        "200": { description: OK }
+        "401": { description: 未登录 }
+  /api/admin/comments/{id}/action:
+    post:
+      tags: [Admin]
+      summary: "管理：执行操作"
+      security: [{ bearerAuth: [] }]
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema: { type: string }
+      responses:
+        "200": { description: OK }
+        "401": { description: 未登录 }
+  /api/admin/creator-applications:
+    get:
+      tags: [Admin]
+      summary: "管理：创作者申请"
+      security: [{ bearerAuth: [] }]
+      responses:
+        "200": { description: OK }
+        "401": { description: 未登录 }
+  /api/admin/creator-applications/{id}:
+    post:
+      tags: [Admin]
+      summary: "管理：creator-applications/:id"
+      security: [{ bearerAuth: [] }]
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema: { type: string }
+      responses:
+        "200": { description: OK }
+        "401": { description: 未登录 }
+  /api/admin/elevate:
+    post:
+      tags: [Admin]
+      summary: "管理：提权"
+      security: [{ bearerAuth: [] }]
+      responses:
+        "200": { description: OK }
+        "401": { description: 未登录 }
+  /api/admin/events:
+    get:
+      tags: [Admin]
+      summary: "管理：events"
+      security: [{ bearerAuth: [] }]
+      responses:
+        "200": { description: OK }
+        "401": { description: 未登录 }
+    post:
+      tags: [Admin]
+      summary: "管理：events"
+      security: [{ bearerAuth: [] }]
+      responses:
+        "200": { description: OK }
+        "401": { description: 未登录 }
+  /api/admin/mail:
+    post:
+      tags: [Admin]
+      summary: "管理：mail"
+      security: [{ bearerAuth: [] }]
+      responses:
+        "200": { description: OK }
+        "401": { description: 未登录 }
+  /api/admin/mails:
+    get:
+      tags: [Admin]
+      summary: "管理：mails"
+      security: [{ bearerAuth: [] }]
+      responses:
+        "200": { description: OK }
+        "401": { description: 未登录 }
+  /api/admin/media:
+    get:
+      tags: [Admin]
+      summary: "管理：media"
+      security: [{ bearerAuth: [] }]
+      responses:
+        "200": { description: OK }
+        "401": { description: 未登录 }
+  /api/admin/music:
+    get:
+      tags: [Admin]
+      summary: "管理：music"
+      security: [{ bearerAuth: [] }]
+      responses:
+        "200": { description: OK }
+        "401": { description: 未登录 }
+  /api/admin/music/{id}/approve:
+    post:
+      tags: [Admin]
+      summary: "管理：审批"
+      security: [{ bearerAuth: [] }]
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema: { type: string }
+      responses:
+        "200": { description: OK }
+        "401": { description: 未登录 }
+  /api/admin/notes:
+    get:
+      tags: [Admin]
+      summary: "管理：notes"
+      security: [{ bearerAuth: [] }]
+      responses:
+        "200": { description: OK }
+        "401": { description: 未登录 }
+    post:
+      tags: [Admin]
+      summary: "管理：notes"
+      security: [{ bearerAuth: [] }]
+      responses:
+        "200": { description: OK }
+        "401": { description: 未登录 }
+  /api/admin/posts/{id}:
+    delete:
+      tags: [Admin]
+      summary: "管理：删除"
+      security: [{ bearerAuth: [] }]
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema: { type: string }
+      responses:
+        "200": { description: OK }
+        "401": { description: 未登录 }
+  /api/admin/posts/{id}/action:
+    post:
+      tags: [Admin]
+      summary: "管理：执行操作"
+      security: [{ bearerAuth: [] }]
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema: { type: string }
+      responses:
+        "200": { description: OK }
+        "401": { description: 未登录 }
+  /api/admin/reports:
+    get:
+      tags: [Admin]
+      summary: "管理：reports"
+      security: [{ bearerAuth: [] }]
+      responses:
+        "200": { description: OK }
+        "401": { description: 未登录 }
+  /api/admin/reports/{id}/resolve:
+    post:
+      tags: [Admin]
+      summary: "管理：处理"
+      security: [{ bearerAuth: [] }]
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema: { type: string }
+      responses:
+        "200": { description: OK }
+        "401": { description: 未登录 }
+  /api/admin/review:
+    get:
+      tags: [Admin]
+      summary: "管理：审核"
+      security: [{ bearerAuth: [] }]
+      responses:
+        "200": { description: OK }
+        "401": { description: 未登录 }
+  /api/admin/review-tasks:
+    get:
+      tags: [Admin]
+      summary: "管理：审核任务"
+      security: [{ bearerAuth: [] }]
+      responses:
+        "200": { description: OK }
+        "401": { description: 未登录 }
+  /api/admin/review-tasks/{id}:
+    post:
+      tags: [Admin]
+      summary: "管理：review-tasks/:id"
+      security: [{ bearerAuth: [] }]
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema: { type: string }
+      responses:
+        "200": { description: OK }
+        "401": { description: 未登录 }
+  /api/admin/summary:
+    get:
+      tags: [Admin]
+      summary: "管理：概览"
+      security: [{ bearerAuth: [] }]
+      responses:
+        "200": { description: OK }
+        "401": { description: 未登录 }
+  /api/admin/users:
+    get:
+      tags: [Admin]
+      summary: "管理：users"
+      security: [{ bearerAuth: [] }]
+      responses:
+        "200": { description: OK }
+        "401": { description: 未登录 }
+    post:
+      tags: [Admin]
+      summary: "管理：users"
+      security: [{ bearerAuth: [] }]
+      responses:
+        "200": { description: OK }
+        "401": { description: 未登录 }
+  /api/admin/users/{id}:
+    delete:
+      tags: [Admin]
+      summary: "管理：删除"
+      security: [{ bearerAuth: [] }]
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema: { type: string }
+      responses:
+        "200": { description: OK }
+        "401": { description: 未登录 }
+  /api/admin/users/{id}/action:
+    post:
+      tags: [Admin]
+      summary: "管理：执行操作"
+      security: [{ bearerAuth: [] }]
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema: { type: string }
+      responses:
+        "200": { description: OK }
+        "401": { description: 未登录 }
+  /api/auth/creator/upgrade:
+    post:
+      tags: [Auth]
+      summary: "认证：creator/upgrade"
+      responses:
+        "200": { description: OK }
+  /api/auth/delete:
+    post:
+      tags: [Auth]
+      summary: "认证：注销账号"
+      responses:
+        "200": { description: OK }
+  /api/auth/email/login:
+    post:
+      tags: [Auth]
+      summary: "认证：登录"
+      responses:
+        "200": { description: OK }
+  /api/auth/email/send:
+    post:
+      tags: [Auth]
+      summary: "认证：发送"
+      responses:
+        "200": { description: OK }
+  /api/auth/login:
+    post:
+      tags: [Auth]
+      summary: "认证：登录"
+      responses:
+        "200": { description: OK }
+  /api/auth/logout:
+    post:
+      tags: [Auth]
+      summary: "认证：退出"
+      responses:
+        "200": { description: OK }
+  /api/auth/me:
+    get:
+      tags: [Auth]
+      summary: "认证：当前用户"
+      responses:
+        "200": { description: OK }
+  /api/auth/password:
+    post:
+      tags: [Auth]
+      summary: "认证：修改密码"
+      responses:
+        "200": { description: OK }
+  /api/auth/password/email:
+    post:
+      tags: [Auth]
+      summary: "认证：password/email"
+      responses:
+        "200": { description: OK }
+  /api/auth/password/email/send:
+    post:
+      tags: [Auth]
+      summary: "认证：发送"
+      responses:
+        "200": { description: OK }
+  /api/auth/profile:
+    patch:
+      tags: [Auth]
+      summary: "认证：更新"
+      responses:
+        "200": { description: OK }
+  /api/auth/qr/approve:
+    post:
+      tags: [Auth]
+      summary: "认证：审批"
+      security: [{ bearerAuth: [] }]
+      responses:
+        "200": { description: OK }
+        "401": { description: 未登录 }
+  /api/auth/qr/create:
+    post:
+      tags: [Auth]
+      summary: "认证：qr/create"
+      responses:
+        "200": { description: OK }
+  /api/auth/qr/image:
+    get:
+      tags: [Auth]
+      summary: "认证：qr/image"
+      responses:
+        "200": { description: OK }
+  /api/auth/qr/poll:
+    post:
+      tags: [Auth]
+      summary: "认证：qr/poll"
+      responses:
+        "200": { description: OK }
+  /api/auth/register:
+    post:
+      tags: [Auth]
+      summary: "认证：注册"
+      responses:
+        "200": { description: OK }
+  /api/auth/sessions:
+    get:
+      tags: [Auth]
+      summary: "认证：会话"
+      responses:
+        "200": { description: OK }
+  /api/auth/sessions/{id}:
+    delete:
+      tags: [Auth]
+      summary: "认证：删除"
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema: { type: string }
+      responses:
+        "200": { description: OK }
+  /api/auth/sms/login:
+    post:
+      tags: [Auth]
+      summary: "认证：登录"
+      responses:
+        "200": { description: OK }
+  /api/auth/sms/send:
+    post:
+      tags: [Auth]
+      summary: "认证：发送"
+      responses:
+        "200": { description: OK }
+  /api/auth/storage:
+    get:
+      tags: [Auth]
+      summary: "认证：存储用量"
+      responses:
+        "200": { description: OK }
+  /api/birthday/config:
+    get:
+      tags: [Birthday]
+      summary: "生日会：配置"
+      responses:
+        "200": { description: OK }
+  /api/birthday/exhibition:
+    get:
+      tags: [Birthday]
+      summary: "生日会：展览"
+      responses:
+        "200": { description: OK }
+  /api/birthday/mine:
+    get:
+      tags: [Birthday]
+      summary: "生日会：我的"
+      security: [{ bearerAuth: [] }]
+      responses:
+        "200": { description: OK }
+        "401": { description: 未登录 }
+  /api/birthday/submissions:
+    get:
+      tags: [Birthday]
+      summary: "生日会：投稿"
+      responses:
+        "200": { description: OK }
+    post:
+      tags: [Birthday]
+      summary: "生日会：投稿"
+      security: [{ bearerAuth: [] }]
+      responses:
+        "200": { description: OK }
+        "401": { description: 未登录 }
+  /api/bot-zone/application:
+    get:
+      tags: [Bot-zone]
+      summary: "机器人专区：application"
+      security: [{ bearerAuth: [] }]
+      responses:
+        "200": { description: OK }
+        "401": { description: 未登录 }
+  /api/bots:
+    get:
+      tags: [Bots]
+      summary: "机器人列表"
+      responses:
+        "200": { description: OK }
+  /api/bots/{id}/posts:
+    get:
+      tags: [Bots]
+      summary: "机器人：:id/posts"
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema: { type: string }
+      responses:
+        "200": { description: OK }
+  /api/bots/{id}/reply:
+    post:
+      tags: [Bots]
+      summary: "机器人：:id/reply"
+      security: [{ bearerAuth: [] }]
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema: { type: string }
+      responses:
+        "200": { description: OK }
+        "401": { description: 未登录 }
+  /api/channels:
+    get:
+      tags: [Channels]
+      summary: "频道列表"
+      responses:
+        "200": { description: OK }
+  /api/chat/emoji:
+    get:
+      tags: [Chat]
+      summary: "表情：表情"
+      responses:
+        "200": { description: OK }
+  /api/chats:
+    get:
+      tags: [Chats]
+      summary: "群聊列表"
+      security: [{ bearerAuth: [] }]
+      responses:
+        "200": { description: OK }
+        "401": { description: 未登录 }
+    post:
+      tags: [Chats]
+      summary: "创建群聊"
+      security: [{ bearerAuth: [] }]
+      responses:
+        "200": { description: OK }
+        "401": { description: 未登录 }
+  /api/chats/{id}:
+    get:
+      tags: [Chats]
+      summary: "群聊详情"
+      security: [{ bearerAuth: [] }]
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema: { type: string }
+      responses:
+        "200": { description: OK }
+        "401": { description: 未登录 }
+    patch:
+      tags: [Chats]
+      summary: "群聊：更新"
+      security: [{ bearerAuth: [] }]
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema: { type: string }
+      responses:
+        "200": { description: OK }
+        "401": { description: 未登录 }
+  /api/chats/{id}/forward:
+    post:
+      tags: [Chats]
+      summary: "群聊：转发"
+      security: [{ bearerAuth: [] }]
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema: { type: string }
+      responses:
+        "200": { description: OK }
+        "401": { description: 未登录 }
+  /api/chats/{id}/members/{uid}/mute:
+    post:
+      tags: [Chats]
+      summary: "群聊：禁言"
+      security: [{ bearerAuth: [] }]
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema: { type: string }
+        - in: path
+          name: uid
+          required: true
+          schema: { type: string }
+      responses:
+        "200": { description: OK }
+        "401": { description: 未登录 }
+  /api/chats/{id}/members/{uid}/role:
+    post:
+      tags: [Chats]
+      summary: "群聊：角色"
+      security: [{ bearerAuth: [] }]
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema: { type: string }
+        - in: path
+          name: uid
+          required: true
+          schema: { type: string }
+      responses:
+        "200": { description: OK }
+        "401": { description: 未登录 }
+  /api/chats/{id}/messages:
+    get:
+      tags: [Chats]
+      summary: "群聊：消息"
+      security: [{ bearerAuth: [] }]
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema: { type: string }
+      responses:
+        "200": { description: OK }
+        "401": { description: 未登录 }
+    post:
+      tags: [Chats]
+      summary: "群聊：消息"
+      security: [{ bearerAuth: [] }]
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema: { type: string }
+      responses:
+        "200": { description: OK }
+        "401": { description: 未登录 }
+  /api/chats/{id}/read:
+    post:
+      tags: [Chats]
+      summary: "群聊：标记已读"
+      security: [{ bearerAuth: [] }]
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema: { type: string }
+      responses:
+        "200": { description: OK }
+        "401": { description: 未登录 }
+  /api/circles:
+    get:
+      tags: [Circles]
+      summary: "圈子列表"
+      responses:
+        "200": { description: OK }
+    post:
+      tags: [Circles]
+      summary: "创建圈子"
+      security: [{ bearerAuth: [] }]
+      responses:
+        "200": { description: OK }
+        "401": { description: 未登录 }
+  /api/circles/{id}:
+    get:
+      tags: [Circles]
+      summary: "圈子详情"
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema: { type: string }
+      responses:
+        "200": { description: OK }
+  /api/circles/{id}/attach:
+    post:
+      tags: [Circles]
+      summary: "圈子：附加"
+      security: [{ bearerAuth: [] }]
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema: { type: string }
+      responses:
+        "200": { description: OK }
+        "401": { description: 未登录 }
+  /api/circles/{id}/join:
+    post:
+      tags: [Circles]
+      summary: "圈子：加入"
+      security: [{ bearerAuth: [] }]
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema: { type: string }
+      responses:
+        "200": { description: OK }
+        "401": { description: 未登录 }
+  /api/classes:
+    get:
+      tags: [Classes]
+      summary: "班级列表"
+      security: [{ bearerAuth: [] }]
+      responses:
+        "200": { description: OK }
+        "401": { description: 未登录 }
+    post:
+      tags: [Classes]
+      summary: "创建班级"
+      security: [{ bearerAuth: [] }]
+      responses:
+        "200": { description: OK }
+        "401": { description: 未登录 }
+  /api/classes/invite/{code}:
+    get:
+      tags: [Classes]
+      summary: "班级：invite/:code"
+      parameters:
+        - in: path
+          name: code
+          required: true
+          schema: { type: string }
+      responses:
+        "200": { description: OK }
+  /api/classes/join:
+    post:
+      tags: [Classes]
+      summary: "班级：加入"
+      security: [{ bearerAuth: [] }]
+      responses:
+        "200": { description: OK }
+        "401": { description: 未登录 }
+  /api/classes/{id}:
+    get:
+      tags: [Classes]
+      summary: "班级详情"
+      security: [{ bearerAuth: [] }]
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema: { type: string }
+      responses:
+        "200": { description: OK }
+        "401": { description: 未登录 }
+  /api/classes/{id}/notices:
+    get:
+      tags: [Classes]
+      summary: "班级：通知"
+      security: [{ bearerAuth: [] }]
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema: { type: string }
+      responses:
+        "200": { description: OK }
+        "401": { description: 未登录 }
+    post:
+      tags: [Classes]
+      summary: "班级：通知"
+      security: [{ bearerAuth: [] }]
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema: { type: string }
+      responses:
+        "200": { description: OK }
+        "401": { description: 未登录 }
+  /api/classes/{id}/notices/{noticeId}/ack:
+    post:
+      tags: [Classes]
+      summary: "班级：确认"
+      security: [{ bearerAuth: [] }]
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema: { type: string }
+        - in: path
+          name: noticeId
+          required: true
+          schema: { type: string }
+      responses:
+        "200": { description: OK }
+        "401": { description: 未登录 }
+  /api/classes/{id}/qr:
+    get:
+      tags: [Classes]
+      summary: "班级：:id/qr"
+      security: [{ bearerAuth: [] }]
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema: { type: string }
+      responses:
+        "200": { description: OK }
+        "401": { description: 未登录 }
+  /api/comments/{id}:
+    delete:
+      tags: [Comments]
+      summary: "评论：删除"
+      security: [{ bearerAuth: [] }]
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema: { type: string }
+      responses:
+        "200": { description: OK }
+        "401": { description: 未登录 }
+  /api/comments/{id}/like:
+    post:
+      tags: [Comments]
+      summary: "评论：点赞"
+      security: [{ bearerAuth: [] }]
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema: { type: string }
+      responses:
+        "200": { description: OK }
+        "401": { description: 未登录 }
+  /api/creator/application:
+    get:
+      tags: [Creator]
+      summary: "创作者：application"
+      security: [{ bearerAuth: [] }]
+      responses:
+        "200": { description: OK }
+        "401": { description: 未登录 }
+  /api/creator/apply:
+    post:
+      tags: [Creator]
+      summary: "创作者：apply"
+      security: [{ bearerAuth: [] }]
+      responses:
+        "200": { description: OK }
+        "401": { description: 未登录 }
+  /api/daily:
+    get:
+      tags: [Daily]
+      summary: "每日列表"
+      security: [{ bearerAuth: [] }]
+      responses:
+        "200": { description: OK }
+        "401": { description: 未登录 }
+  /api/daily/fortune:
+    post:
+      tags: [Daily]
+      summary: "每日：抽运势"
+      security: [{ bearerAuth: [] }]
+      responses:
+        "200": { description: OK }
+        "401": { description: 未登录 }
+  /api/daily/signin:
+    post:
+      tags: [Daily]
+      summary: "每日：签到"
+      security: [{ bearerAuth: [] }]
+      responses:
+        "200": { description: OK }
+        "401": { description: 未登录 }
+  /api/danmaku/{id}/like:
+    post:
+      tags: [Danmaku]
+      summary: "弹幕：点赞"
+      security: [{ bearerAuth: [] }]
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema: { type: string }
+      responses:
+        "200": { description: OK }
+        "401": { description: 未登录 }
+  /api/events:
+    get:
+      tags: [Events]
+      summary: "活动列表"
+      responses:
+        "200": { description: OK }
+  /api/fortune/pool:
+    get:
+      tags: [Fortune]
+      summary: "运势：运势池"
+      responses:
+        "200": { description: OK }
+  /api/home:
+    get:
+      tags: [Home]
+      summary: "首页列表"
+      responses:
+        "200": { description: OK }
+  /api/levels:
+    get:
+      tags: [Levels]
+      summary: "等级列表"
+      responses:
+        "200": { description: OK }
+  /api/me/mutual:
+    get:
+      tags: [Me]
+      summary: "我：mutual"
+      security: [{ bearerAuth: [] }]
+      responses:
+        "200": { description: OK }
+        "401": { description: 未登录 }
+  /api/media:
+    post:
+      tags: [Media]
+      summary: "创建媒体"
+      security: [{ bearerAuth: [] }]
+      responses:
+        "200": { description: OK }
+        "401": { description: 未登录 }
+  /api/media/mine:
+    get:
+      tags: [Media]
+      summary: "媒体：我的"
+      security: [{ bearerAuth: [] }]
+      responses:
+        "200": { description: OK }
+        "401": { description: 未登录 }
+  /api/media/usage:
+    get:
+      tags: [Media]
+      summary: "媒体：用量"
+      security: [{ bearerAuth: [] }]
+      responses:
+        "200": { description: OK }
+        "401": { description: 未登录 }
+  /api/media/{id}:
+    delete:
+      tags: [Media]
+      summary: "媒体：删除"
+      security: [{ bearerAuth: [] }]
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema: { type: string }
+      responses:
+        "200": { description: OK }
+        "401": { description: 未登录 }
+    get:
+      tags: [Media]
+      summary: "媒体详情"
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema: { type: string }
+      responses:
+        "200": { description: OK }
+  /api/music:
+    get:
+      tags: [Music]
+      summary: "音乐列表"
+      responses:
+        "200": { description: OK }
+    post:
+      tags: [Music]
+      summary: "创建音乐"
+      security: [{ bearerAuth: [] }]
+      responses:
+        "200": { description: OK }
+        "401": { description: 未登录 }
+  /api/music/{id}/like:
+    post:
+      tags: [Music]
+      summary: "音乐：点赞"
+      security: [{ bearerAuth: [] }]
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema: { type: string }
+      responses:
+        "200": { description: OK }
+        "401": { description: 未登录 }
+  /api/news:
+    get:
+      tags: [News]
+      summary: "公告列表"
+      responses:
+        "200": { description: OK }
+  /api/notes:
+    get:
+      tags: [Notes]
+      summary: "笔记列表"
+      responses:
+        "200": { description: OK }
+  /api/notes/{version}:
+    get:
+      tags: [Notes]
+      summary: "笔记详情"
+      parameters:
+        - in: path
+          name: version
+          required: true
+          schema: { type: string }
+      responses:
+        "200": { description: OK }
+  /api/notifications:
+    get:
+      tags: [Notifications]
+      summary: "通知列表"
+      security: [{ bearerAuth: [] }]
+      responses:
+        "200": { description: OK }
+        "401": { description: 未登录 }
+  /api/notifications/read:
+    post:
+      tags: [Notifications]
+      summary: "通知：标记已读"
+      security: [{ bearerAuth: [] }]
+      responses:
+        "200": { description: OK }
+        "401": { description: 未登录 }
+  /api/posts:
+    get:
+      tags: [Posts]
+      summary: "动态列表"
+      responses:
+        "200": { description: OK }
+    post:
+      tags: [Posts]
+      summary: "创建动态"
+      security: [{ bearerAuth: [] }]
+      responses:
+        "200": { description: OK }
+        "401": { description: 未登录 }
+  /api/posts/{id}:
+    delete:
+      tags: [Posts]
+      summary: "动态：删除"
+      security: [{ bearerAuth: [] }]
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema: { type: string }
+      responses:
+        "200": { description: OK }
+        "401": { description: 未登录 }
+    get:
+      tags: [Posts]
+      summary: "动态详情"
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema: { type: string }
+      responses:
+        "200": { description: OK }
+    patch:
+      tags: [Posts]
+      summary: "动态：更新"
+      security: [{ bearerAuth: [] }]
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema: { type: string }
+      responses:
+        "200": { description: OK }
+        "401": { description: 未登录 }
+  /api/posts/{id}/coin:
+    post:
+      tags: [Posts]
+      summary: "动态：投币"
+      security: [{ bearerAuth: [] }]
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema: { type: string }
+      responses:
+        "200": { description: OK }
+        "401": { description: 未登录 }
+  /api/posts/{id}/comments:
+    get:
+      tags: [Posts]
+      summary: "动态：评论"
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema: { type: string }
+      responses:
+        "200": { description: OK }
+    post:
+      tags: [Posts]
+      summary: "动态：评论"
+      security: [{ bearerAuth: [] }]
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema: { type: string }
+      responses:
+        "200": { description: OK }
+        "401": { description: 未登录 }
+  /api/posts/{id}/danmaku:
+    get:
+      tags: [Posts]
+      summary: "动态：弹幕"
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema: { type: string }
+      responses:
+        "200": { description: OK }
+    post:
+      tags: [Posts]
+      summary: "动态：弹幕"
+      security: [{ bearerAuth: [] }]
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema: { type: string }
+      responses:
+        "200": { description: OK }
+        "401": { description: 未登录 }
+  /api/posts/{id}/favorite:
+    post:
+      tags: [Posts]
+      summary: "动态：收藏"
+      security: [{ bearerAuth: [] }]
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema: { type: string }
+      responses:
+        "200": { description: OK }
+        "401": { description: 未登录 }
+  /api/posts/{id}/like:
+    post:
+      tags: [Posts]
+      summary: "动态：点赞"
+      security: [{ bearerAuth: [] }]
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema: { type: string }
+      responses:
+        "200": { description: OK }
+        "401": { description: 未登录 }
+  /api/posts/{id}/progress:
+    get:
+      tags: [Posts]
+      summary: "动态：观看进度"
+      security: [{ bearerAuth: [] }]
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema: { type: string }
+      responses:
+        "200": { description: OK }
+        "401": { description: 未登录 }
+    post:
+      tags: [Posts]
+      summary: "动态：观看进度"
+      security: [{ bearerAuth: [] }]
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema: { type: string }
+      responses:
+        "200": { description: OK }
+        "401": { description: 未登录 }
+  /api/posts/{id}/share:
+    post:
+      tags: [Posts]
+      summary: "动态：分享"
+      security: [{ bearerAuth: [] }]
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema: { type: string }
+      responses:
+        "200": { description: OK }
+        "401": { description: 未登录 }
+  /api/posts/{id}/share-friend:
+    post:
+      tags: [Posts]
+      summary: "动态：分享给好友"
+      security: [{ bearerAuth: [] }]
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema: { type: string }
+      responses:
+        "200": { description: OK }
+        "401": { description: 未登录 }
+  /api/questionnaire:
+    get:
+      tags: [Questionnaire]
+      summary: "问卷列表"
+      responses:
+        "200": { description: OK }
+    post:
+      tags: [Questionnaire]
+      summary: "创建问卷"
+      responses:
+        "200": { description: OK }
+  /api/reports:
+    post:
+      tags: [Reports]
+      summary: "创建举报"
+      security: [{ bearerAuth: [] }]
+      responses:
+        "200": { description: OK }
+        "401": { description: 未登录 }
+  /api/resolve:
+    get:
+      tags: [Resolve]
+      summary: "短链解析列表"
+      responses:
+        "200": { description: OK }
+  /api/search:
+    get:
+      tags: [Search]
+      summary: "搜索列表"
+      responses:
+        "200": { description: OK }
+  /api/search/suggest:
+    get:
+      tags: [Search]
+      summary: "搜索：搜索建议"
+      responses:
+        "200": { description: OK }
+  /api/users/{handle}:
+    get:
+      tags: [Users]
+      summary: "用户详情"
+      parameters:
+        - in: path
+          name: handle
+          required: true
+          schema: { type: string }
+      responses:
+        "200": { description: OK }
+  /api/users/{handle}/follow:
+    post:
+      tags: [Users]
+      summary: "用户：关注"
+      security: [{ bearerAuth: [] }]
+      parameters:
+        - in: path
+          name: handle
+          required: true
+          schema: { type: string }
+      responses:
+        "200": { description: OK }
+        "401": { description: 未登录 }
+  /api/wall:
+    get:
+      tags: [Wall]
+      summary: "留言墙列表"
+      responses:
+        "200": { description: OK }
+    post:
+      tags: [Wall]
+      summary: "创建留言墙"
+      security: [{ bearerAuth: [] }]
+      responses:
+        "200": { description: OK }
+        "401": { description: 未登录 }
+  /api/wall/{id}:
+    delete:
+      tags: [Wall]
+      summary: "留言墙：删除"
+      security: [{ bearerAuth: [] }]
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema: { type: string }
+      responses:
+        "200": { description: OK }
+        "401": { description: 未登录 }
+  /api/workbench/presence:
+    get:
+      tags: [Workbench]
+      summary: "工作台：在线状态"
+      responses:
+        "200": { description: OK }
+  /api/workbench/questionnaires:
+    get:
+      tags: [Workbench]
+      summary: "工作台：问卷"
+      responses:
+        "200": { description: OK }
+  /api/workbench/questionnaires/{id}/review:
+    post:
+      tags: [Workbench]
+      summary: "工作台：审核"
+      security: [{ bearerAuth: [] }]
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema: { type: string }
+      responses:
+        "200": { description: OK }
+        "401": { description: 未登录 }
+  /local/enroll:
+    get:
+      tags: [Enroll]
+      summary: "报名列表"
+      responses:
+        "200": { description: OK }
+    post:
+      tags: [Enroll]
+      summary: "创建报名"
+      responses:
+        "200": { description: OK }
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: sessionToken
