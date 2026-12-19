@@ -32,7 +32,7 @@ a{color:inherit;text-decoration:none}button,input,textarea,select{font:inherit}
 .savebar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:8px}.savebar .msg{margin:0}
 .footer{text-align:center;color:var(--muted);font-size:11px;padding:18px}
 @media(max-width:700px){.grid2,.grid3{grid-template-columns:1fr}.wrap{padding:14px 12px 46px}.login-wrap{padding:12px}.login-card{padding:22px 18px}}
-</style>
+.img-mask{position:fixed;inset:0;z-index:500;background:rgba(8,20,32,.55);backdrop-filter:blur(4px);display:none;align-items:center;justify-content:center;padding:16px}.img-mask.show{display:flex}.img-box{width:min(860px,96vw);max-height:88vh;overflow:auto;background:#fff;border-radius:14px;padding:16px}.img-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}.img-head b{font-size:16px}.img-tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}.img-tabs button{border:1px solid var(--line);background:#fff;border-radius:8px;padding:7px 12px;font-size:12px;color:#53677b;cursor:pointer}.img-tabs button.on{background:var(--blue);border-color:var(--blue);color:#fff;font-weight:700}.img-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;min-height:120px}.img-item{border:1px solid var(--line);border-radius:8px;overflow:hidden;background:#f4f8fc;cursor:pointer;padding:0;text-align:left}.img-item img{width:100%;height:94px;object-fit:cover;display:block}.img-item span{display:block;font-size:9.5px;color:#53677b;padding:4px 5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.img-empty{grid-column:1/-1;text-align:center;color:var(--muted);padding:30px;font-size:12px}.img-upload{border-top:1px dashed var(--line);margin-top:12px;padding-top:10px;display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:12px;color:var(--muted)}.img-upload input{font-size:12px;max-width:240px}@media(max-width:700px){.img-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}</style>
 <script src="../config.js"></script>
 </head>
 <body>
@@ -60,6 +60,7 @@ a{color:inherit;text-decoration:none}button,input,textarea,select{font:inherit}
 <div class="field"><label>页脚标语</label><input id="siteFooterInput" maxlength="120"></div>
 <div class="savebar"><button class="btn green" id="saveSite" type="button">保存站点信息</button><span class="msg" id="siteMsg"></span></div></div></section>
 </div></div>
+<div class="img-mask" id="imgPicker"><div class="img-box"><div class="img-head"><b>选择图片</b><button class="btn gray" id="imgClose" type="button">关闭</button></div><div class="img-tabs"><button type="button" data-pick-source="site" class="on">站点图片</button><button type="button" data-pick-source="uploads">已上传图片</button><button type="button" data-pick-source="gallery">图库（未使用）</button></div><div class="img-grid" id="imgGrid"><div class="img-empty">加载中…</div></div><div class="img-upload"><label>上传新图片：</label><input type="file" id="imgFile" accept="image/*"><span id="imgMsg"></span></div></div></div>
 <footer class="footer">星创学社管理平台 · 仅授权管理员使用 · <a href="../" style="color:var(--blue)">返回主站</a></footer>
 
 <script>
@@ -135,7 +136,7 @@ a{color:inherit;text-decoration:none}button,input,textarea,select{font:inherit}
       '<div class="grid3"><div class="field"><label>作者</label><input data-wf="author" value="'+esc(w.author||'')+'"></div><div class="field"><label>年份</label><input data-wf="year" value="'+esc(w.year||'')+'"></div><div class="field"><label>日期</label><input data-wf="date" value="'+esc(w.date||'')+'"></div></div>'+
       '<div class="grid3"><div class="field"><label>角标文字</label><input data-wf="badge" value="'+esc(w.badge||'')+'"></div><div class="field"><label>角标样式（blue/white/gold/orange/green）</label><input data-wf="badgeStyle" value="'+esc(w.badgeStyle||'')+'"></div><div class="field"><label>分组</label><input data-wf="group" value="'+esc(w.group||'')+'"></div></div>'+
       '<div class="grid2"><div class="field"><label>封面图 URL</label><input data-wf="cover" value="'+esc(w.cover||'')+'"></div><div class="field"><label>全景图 / 视频封面 URL</label><input data-wf="pano" value="'+esc(w.pano||'')+'"></div></div>'+
-      '<div class="field"><label>上传封面图（可选）</label><input type="file" accept="image/*" data-upload="cover" class="filein"></div>'+
+      '<div class="field"><label>图片选择</label><div style="display:flex;gap:8px;flex-wrap:wrap"><button type="button" class="btn ghost" data-pick="cover">选择封面图</button><button type="button" class="btn ghost" data-pick="pano">选择全景 / 视频图</button></div></div>'+
       '<div class="grid2"><div class="field"><label>跳转链接</label><input data-wf="link" value="'+esc(w.link||'')+'"></div><div class="field"><label>链接文字</label><input data-wf="linkText" value="'+esc(w.linkText||'')+'"></div></div>'+
       '<div class="grid2"><div class="field"><label>复制文本（copyText）</label><input data-wf="copyText" value="'+esc(w.copyText||'')+'"></div><div class="field"><label>渐变背景（grad）</label><input data-wf="grad" value="'+esc(w.grad||'')+'"></div></div>'+
       '<div class="grid2"><div class="field"><label>标签（逗号分隔）</label><input data-wlist="tags" value="'+esc(tags)+'"></div><div class="field"><label>分类标识 labels（逗号分隔）</label><input data-wlist="labels" value="'+esc(labels)+'"></div></div>'+
@@ -176,6 +177,41 @@ a{color:inherit;text-decoration:none}button,input,textarea,select{font:inherit}
   $('#saveWorks').onclick=function(){var b=this;b.disabled=true;saveAll($('#worksMsg'),'作品已保存，首页刷新后生效');setTimeout(function(){b.disabled=false},600)};
   function collectSite(){state.site.siteName=$('#siteNameInput').value.trim();state.site.contactEmail=$('#siteEmailInput').value.trim();state.site.footerText=$('#siteFooterInput').value.trim()}
   $('#saveSite').onclick=function(){collectSite();var b=this;b.disabled=true;saveAll($('#siteMsg'),'站点信息已保存');setTimeout(function(){b.disabled=false},600)};
+
+  var pickTarget=null;
+  function pickerMessage(text,ok){var m=$('#imgMsg');m.style.color=ok?'#178a5b':'#b42335';m.textContent=text}
+  function loadPicker(source){
+    Array.prototype.forEach.call(document.querySelectorAll('[data-pick-source]'),function(b){b.classList.toggle('on',b.getAttribute('data-pick-source')===source)});
+    $('#imgGrid').innerHTML='<div class="img-empty">加载中…</div>';pickerMessage('',true);
+    api('/api/admin/images?source='+encodeURIComponent(source)).then(function(j){
+      var list=j.images||[];
+      $('#imgGrid').innerHTML=list.length?list.map(function(im){return '<button type="button" class="img-item" data-pick-url="'+esc(im.url)+'"><img src="'+esc(im.url)+'" alt="" loading="lazy"><span>'+esc(im.label||'')+'</span></button>'}).join(''):'<div class="img-empty">这个分类还没有图片</div>';
+    }).catch(function(e){$('#imgGrid').innerHTML='<div class="img-empty">加载失败：'+esc(e.message)+'</div>'});
+  }
+  function openPicker(wi,field){pickTarget={wi:wi,field:field};$('#imgPicker').classList.add('show');loadPicker('site')}
+  function closePicker(){$('#imgPicker').classList.remove('show');pickTarget=null}
+  document.addEventListener('click',function(e){
+    var pick=e.target.closest?e.target.closest('[data-pick]'):null;
+    if(pick){var x=findWork(pick);if(x){openPicker(x.i,pick.getAttribute('data-pick'))}return}
+    var src=e.target.closest?e.target.closest('[data-pick-source]'):null;
+    if(src){loadPicker(src.getAttribute('data-pick-source'));return}
+    var item=e.target.closest?e.target.closest('[data-pick-url]'):null;
+    if(item&&pickTarget&&state.works[pickTarget.wi]){state.works[pickTarget.wi][pickTarget.field]=item.getAttribute('data-pick-url');renderWorks();$('#worksMsg').className='msg ok';$('#worksMsg').textContent='已选择图片，记得保存作品';closePicker();return}
+    if(e.target.closest&&e.target.closest('#imgClose'))closePicker();
+  });
+  $('#imgPicker').addEventListener('click',function(e){if(e.target===$('#imgPicker'))closePicker()});
+  $('#imgFile').onchange=function(){
+    var f=this.files&&this.files[0];if(!f||!pickTarget)return;
+    pickerMessage('上传中…',true);var input=this;
+    var fd=new FormData();fd.append('file',f);
+    var h={'X-Client-Mode':'native'};if(token())h.Authorization='Bearer '+token();
+    fetch(API+'/api/media',{method:'POST',headers:h,body:fd}).then(function(r){return r.json().then(function(j){if(!r.ok)throw new Error((j.error&&j.error.message)||('HTTP '+r.status));return j})}).then(function(j){
+      var id=j.media&&j.media.id;if(!id)throw new Error('上传返回缺少媒体 id');
+      var url=API+'/api/media/'+id;
+      if(pickTarget&&state.works[pickTarget.wi])state.works[pickTarget.wi][pickTarget.field]=url;
+      renderWorks();$('#worksMsg').className='msg ok';$('#worksMsg').textContent='图片已上传并选中，记得保存作品';closePicker();input.value='';
+    }).catch(function(e){pickerMessage('上传失败：'+e.message,false)});
+  };
 
   enter();
 })();

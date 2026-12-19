@@ -1,5 +1,5 @@
 .footer-auth{display:inline-flex;align-items:center;flex:none}
-.footer-login{background:none;border:0;cursor:pointer;padding:0;display:inline-flex;align-items:center;gap:6px}
+.footer-login{background:none;border:1px solid rgba(255,255,255,.25);border-radius:6px;cursor:pointer;padding:2px 7px;display:inline-flex;align-items:center;gap:6px;line-height:1.2}
 .footer-user{display:inline-flex;align-items:center;gap:8px;color:#fff;font-size:12px;text-decoration:none;padding:4px 9px;border:1px solid rgba(255,255,255,.22);border-radius:999px;background:rgba(255,255,255,.08)}
 .footer-user img{width:24px;height:24px;border-radius:50%;object-fit:cover;background:#3b7cd6;display:block}
 .footer-user span{max-width:120px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
