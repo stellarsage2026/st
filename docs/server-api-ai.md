@@ -256,6 +256,7 @@ POST /api/reports
 https://stsge.cn
 https://www.stsge.cn
 https://stellarsage2026.github.io
+https://jcgczs.github.io
 ```
 
 外部网站接入前请提供：
