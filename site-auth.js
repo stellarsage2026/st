@@ -105,20 +105,15 @@
   }
 
   function renderUser(u) {
-    var login = $('footerLogin'), user = $('footerUser'), av = $('footerAvatar'), nm = $('footerName');
-    if (!login || !user) return;
+    var box = $('footerAuth');
+    if (!box) return;
     if (!u) {
-      login.hidden = false; user.hidden = true;
-      login.style.display = ''; user.style.display = 'none';
+      box.innerHTML = '<button class="footer-back footer-login" id="footerLogin" type="button">登录</button>';
       return;
     }
-    login.hidden = true; user.hidden = false;
-    login.style.display = 'none'; user.style.display = 'inline-flex';
-    nm.textContent = u.nickname || u.handle || '我的主页';
-    var src = u.avatar ? (API + u.avatar + '?variant=thumb') : '';
-    if (src) { av.src = src; av.style.display = ''; } else { av.style.display = 'none'; }
-    user.href = 'https://stsge.cn/news/#/me';
-    user.title = '进入个人主页';
+    var name = u.nickname || u.handle || '我的主页';
+    var src = u.avatar ? (API + u.avatar + '?variant=thumb') : 'https://stsge.cn/stsg/logo-xingchuangxueshe.png';
+    box.innerHTML = '<a class="footer-user" href="https://stsge.cn/news/#/me" title="进入个人主页"><img src="' + esc(src) + '" alt=""><span>' + esc(name) + '</span></a>';
   }
   function refresh() {
     if (!token()) { renderUser(null); return; }
