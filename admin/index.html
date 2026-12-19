@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>管理平台 · 星创学社</title>
+<link rel="icon" type="image/png" href="../stsg/logo-xingchuangxueshe.png">
+<style>
+:root{--blue:#1b5a93;--deep:#123f68;--cyan:#2aa6b8;--ink:#12233a;--muted:#65788a;--line:#dce7f1;--bg:#f4f8fc;--paper:#fff}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;line-height:1.65}
+a{color:inherit;text-decoration:none}button,input,textarea,select{font:inherit}
+.btn{border:0;border-radius:8px;padding:8px 13px;font-size:12px;font-weight:700;cursor:pointer;background:var(--blue);color:#fff}
+.btn.ghost{background:#fff;border:1px solid var(--line);color:var(--blue)}.btn.gray{background:#eef4fa;color:#53677b}.btn.red{background:#c8384a}.btn.green{background:#178a5b}
+.btn:disabled{opacity:.5;cursor:default}
+.top{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:20}.top-inner{max-width:1180px;margin:auto;height:60px;padding:0 18px;display:flex;align-items:center;gap:14px}.top-inner img{height:34px;width:auto}.top-inner b{font-size:15px}.top-inner .sp{margin-left:auto;font-size:12px;color:var(--muted)}
+.wrap{max-width:1180px;margin:auto;padding:22px 18px 60px}
+.login-wrap{min-height:calc(100vh - 60px);display:flex;align-items:center;justify-content:center;padding:18px}
+.login-card{width:min(430px,96vw);background:#fff;border:1px solid var(--line);border-radius:18px;padding:28px;box-shadow:0 20px 60px rgba(27,90,147,.12)}
+.login-card h1{margin:8px 0 4px;font-size:23px}.login-card .sub{font-size:12px;color:var(--muted);margin:0 0 16px}
+.tabs{display:flex;gap:4px;background:#eff5fb;border-radius:10px;padding:4px;margin-bottom:14px}.tabs button{flex:1;border:0;background:transparent;border-radius:7px;padding:8px;font-size:12px;color:#687b8e;cursor:pointer}.tabs button.on{background:#fff;color:var(--deep);font-weight:800;box-shadow:0 2px 6px rgba(30,70,140,.08)}
+.field{display:flex;flex-direction:column;gap:5px;margin-bottom:10px}.field label{font-size:11.5px;color:var(--muted)}.field input,.field textarea,.field select{border:1px solid var(--line);border-radius:9px;padding:10px;font-size:13px;outline:0;background:#fff;width:100%}.field textarea{min-height:70px;resize:vertical}.field input:focus,.field textarea:focus{border-color:#8fbcff}
+.row{display:flex;gap:8px}.row input{flex:1}
+.msg{font-size:12px;color:#b42335;min-height:18px;margin-top:8px}.msg.ok{color:#178a5b}
+.login-btn{width:100%;border:0;border-radius:9px;padding:11px;background:var(--blue);color:#fff;font-weight:800;font-size:13px;cursor:pointer;margin-top:6px}
+.ptop{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:14px}.ptop h1{font-size:22px;margin:0}.ptop .who{font-size:12px;color:var(--muted)}
+.ptabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:16px}.ptabs button{border:1px solid var(--line);background:#fff;border-radius:9px;padding:8px 14px;font-size:13px;color:#53677b;cursor:pointer}.ptabs button.on{background:var(--blue);border-color:var(--blue);color:#fff;font-weight:700}
+.panel{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px;margin-bottom:14px}.panel h2{font-size:16px;margin:0 0 4px}.panel .hint{font-size:11.5px;color:var(--muted);margin:0 0 12px}
+.card{border:1px solid #e4eef7;border-radius:10px;padding:12px;margin-bottom:10px;background:#fbfdff}.card h3{margin:0 0 4px;font-size:14px}.card .meta{font-size:11px;color:var(--muted);margin-bottom:6px}.card p{margin:0 0 8px;font-size:12.5px;white-space:pre-wrap;word-break:break-word;max-height:160px;overflow:auto}.card .ops{display:flex;gap:7px;flex-wrap:wrap}
+.empty{color:var(--muted);font-size:12.5px;padding:18px;text-align:center}
+.work{border:1px solid #e4eef7;border-radius:10px;padding:12px;margin-bottom:10px;background:#fbfdff}
+.work-head{display:flex;align-items:center;gap:10px;margin-bottom:8px}.work-head img{width:64px;height:40px;object-fit:cover;border-radius:6px;background:#dceaf6}.work-head b{font-size:13px;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:8px}.grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
+.savebar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:8px}.savebar .msg{margin:0}
+.footer{text-align:center;color:var(--muted);font-size:11px;padding:18px}
+@media(max-width:700px){.grid2,.grid3{grid-template-columns:1fr}.wrap{padding:14px 12px 46px}.login-wrap{padding:12px}.login-card{padding:22px 18px}}
+</style>
+<script src="../config.js"></script>
+</head>
+<body>
+<header class="top"><div class="top-inner"><a href="../"><img src="../stsg/logo-xingchuangxueshe.png" alt="星创学社"></a><b>管理平台</b><span class="sp">管理员审核 · 网站内容编辑</span></div></header>
+
+<div id="loginView" class="login-wrap"><div class="login-card"><h1>管理员登录</h1><p class="sub">使用管理员邮箱验证码或账号密码登录；普通账号无法进入。</p><div class="tabs"><button type="button" data-ltab="email" class="on">邮箱验证码</button><button type="button" data-ltab="password">密码登录</button></div>
+<div id="lEmail"><div class="field"><label>管理员邮箱</label><input id="lEmailInput" type="email" autocomplete="email" placeholder="name@example.com"></div><div class="field"><label>验证码</label><div class="row"><input id="lCodeInput" inputmode="numeric" maxlength="6" placeholder="6 位验证码"><button class="btn ghost" id="lSend" type="button">发送验证码</button></div></div><button class="login-btn" id="lEmailLogin" type="button">验证并进入</button></div>
+<div id="lPassword" style="display:none"><div class="field"><label>账号 / 邮箱</label><input id="lIdInput" autocomplete="username"></div><div class="field"><label>密码</label><input id="lPassInput" type="password" autocomplete="current-password"></div><button class="login-btn" id="lPassLogin" type="button">登录</button></div>
+<div class="msg" id="lMsg"></div><p style="font-size:11px;color:var(--muted);line-height:1.8;margin-top:12px">仅管理员账号可进入；登录后可在「待审核」处理动态与留言，在「作品」和「站点信息」中编辑网站展示内容。</p></div></div>
+
+<div id="appView" style="display:none"><div class="wrap">
+<div class="ptop"><h1>星创学社管理平台</h1><div class="who"><span id="whoName"></span> · <button class="btn gray" id="logoutBtn" type="button">退出登录</button></div></div>
+<div class="ptabs"><button type="button" data-tab="review" class="on">待审核</button><button type="button" data-tab="works">作品管理</button><button type="button" data-tab="site">站点信息</button></div>
+
+<section data-pane="review">
+<div class="panel"><h2>待审核动态 <span id="postCount" style="font-size:12px;color:var(--muted);font-weight:400"></span></h2><p class="hint">普通用户发布的动态先进入这里，审核通过后才会出现在动态站和首页。</p><div id="pendingPosts"><div class="empty">加载中…</div></div></div>
+<div class="panel"><h2>待审核留言 <span id="wallCount" style="font-size:12px;color:var(--muted);font-weight:400"></span></h2><p class="hint">留言墙的新留言先进入这里，审核通过后才会公开展示。</p><div id="pendingWall"><div class="empty">加载中…</div></div></div>
+</section>
+
+<section data-pane="works" style="display:none"><div class="panel"><h2>作品管理</h2><p class="hint">编辑首页「学社作品」展示内容；保存后刷新首页即可看到。可新增、删除、调整顺序。</p><div id="worksEditor"><div class="empty">加载中…</div></div><div class="savebar"><button class="btn green" id="saveWorks" type="button">保存作品</button><button class="btn ghost" id="addWork" type="button">＋ 新增作品</button><span class="msg" id="worksMsg"></span></div></div></section>
+
+<section data-pane="site" style="display:none"><div class="panel"><h2>站点信息</h2><p class="hint">这些信息会展示在主站页脚与公告位置。</p>
+<div class="field"><label>站点名称</label><input id="siteNameInput" maxlength="80"></div>
+<div class="field"><label>联系邮箱</label><input id="siteEmailInput" type="email" maxlength="120"></div>
+<div class="field"><label>页脚公告 / 通知（留空则不显示）</label><textarea id="siteAnnouncementInput" maxlength="500"></textarea></div>
+<div class="field"><label>页脚标语</label><input id="siteFooterInput" maxlength="120"></div>
+<div class="savebar"><button class="btn green" id="saveSite" type="button">保存站点信息</button><span class="msg" id="siteMsg"></span></div></div></section>
+</div></div>
+<footer class="footer">星创学社管理平台 · 仅授权管理员使用 · <a href="../" style="color:var(--blue)">返回主站</a></footer>
+
+<script>
+(function(){
+  'use strict';
+  var API=(window.XC_CONFIG&&window.XC_CONFIG.API_BASE)||'https://api.stsge.cn';
+  var TOKEN_KEY='xc_token';
+  function $(s){return document.querySelector(s)}
+  function token(){return localStorage.getItem(TOKEN_KEY)||''}
+  function setToken(t){if(t)localStorage.setItem(TOKEN_KEY,t);else localStorage.removeItem(TOKEN_KEY)}
+  function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+  function abs(u){if(!u)return '';return /^https?:\/\//.test(u)?u:API+u}
+  function api(path,opt){opt=opt||{};var h={Accept:'application/json','X-Client-Mode':'native'};if(token())h.Authorization='Bearer '+token();if(opt.body)h['Content-Type']='application/json';return fetch(API+path,{method:opt.method||'GET',headers:h,body:opt.body?JSON.stringify(opt.body):null}).then(function(r){return r.json().catch(function(){return{}}).then(function(j){if(!r.ok)throw new Error((j.error&&j.error.message)||('HTTP '+r.status));return j})})}
+  var state={works:[],site:{},tab:'review'};
+  var lmsg=$('#lMsg');
+
+  Array.prototype.forEach.call(document.querySelectorAll('[data-ltab]'),function(b){b.onclick=function(){var t=b.getAttribute('data-ltab');Array.prototype.forEach.call(document.querySelectorAll('[data-ltab]'),function(x){x.classList.toggle('on',x===b)});$('#lEmail').style.display=t==='email'?'':'none';$('#lPassword').style.display=t==='password'?'':'none';lmsg.textContent=''}});
+  $('#lSend').onclick=function(){var e=$('#lEmailInput').value.trim();if(!e){lmsg.textContent='请输入管理员邮箱';return}this.disabled=true;var btn=this;api('/api/auth/email/send',{method:'POST',body:{email:e}}).then(function(){lmsg.className='msg ok';lmsg.textContent='验证码已发送，请查收邮箱';setTimeout(function(){btn.disabled=false},60000)}).catch(function(x){lmsg.className='msg';lmsg.textContent=x.message;btn.disabled=false})};
+  function onLogin(j){var t=j.sessionToken||j.token;if(!t)throw new Error('登录返回缺少令牌');setToken(t);lmsg.className='msg';lmsg.textContent='';enter();}
+  $('#lEmailLogin').onclick=function(){var e=$('#lEmailInput').value.trim(),c=$('#lCodeInput').value.replace(/\D/g,'');if(!e||c.length!==6){lmsg.className='msg';lmsg.textContent='请输入邮箱和 6 位验证码';return}this.disabled=true;var b=this;api('/api/auth/email/login',{method:'POST',body:{email:e,code:c}}).then(onLogin).catch(function(x){lmsg.className='msg';lmsg.textContent=x.message;b.disabled=false})};
+  $('#lPassLogin').onclick=function(){var id=$('#lIdInput').value.trim(),pw=$('#lPassInput').value;if(!id||!pw){lmsg.className='msg';lmsg.textContent='请输入账号和密码';return}this.disabled=true;var b=this;api('/api/auth/login',{method:'POST',body:{identifier:id,password:pw}}).then(onLogin).catch(function(x){lmsg.className='msg';lmsg.textContent=x.message;b.disabled=false})};
+  $('#logoutBtn').onclick=function(){setToken('');$('#appView').style.display='none';$('#loginView').style.display='flex';};
+
+  function enter(){
+    if(!token()){$('#loginView').style.display='flex';$('#appView').style.display='none';return}
+    api('/api/auth/me').then(function(j){
+      var u=j.user;
+      if(!u||u.role!=='admin'){setToken('');$('#loginView').style.display='flex';$('#appView').style.display='none';lmsg.className='msg';lmsg.textContent='该账号不是管理员，无法进入管理平台';return}
+      $('#whoName').textContent=u.nickname+'（'+u.handle+'）';
+      $('#loginView').style.display='none';$('#appView').style.display='block';
+      loadReview();loadContent();
+    }).catch(function(){setToken('');$('#loginView').style.display='flex';$('#appView').style.display='none';});
+  }
+
+  Array.prototype.forEach.call(document.querySelectorAll('[data-tab]'),function(b){b.onclick=function(){state.tab=b.getAttribute('data-tab');Array.prototype.forEach.call(document.querySelectorAll('[data-tab]'),function(x){x.classList.toggle('on',x===b)});Array.prototype.forEach.call(document.querySelectorAll('[data-pane]'),function(p){p.style.display=p.getAttribute('data-pane')===state.tab?'':'none'})}});
+
+  function loadReview(){
+    $('#pendingPosts').innerHTML='<div class="empty">加载中…</div>';$('#pendingWall').innerHTML='<div class="empty">加载中…</div>';
+    api('/api/admin/review?limit=50').then(function(j){
+      var ps=j.pending||[];$('#postCount').textContent='（'+ps.length+'）';
+      $('#pendingPosts').innerHTML=ps.length?ps.map(function(p){
+        var m=p.media&&p.media.url?'<img src="'+esc(abs(p.media.url)+'?variant=thumb')+'" style="max-width:180px;border-radius:6px;margin:6px 0;display:block" alt="">':'';
+        return '<div class="card"><h3>'+esc(p.title||'（无标题）')+'</h3><div class="meta">'+esc(p.author&&p.author.nickname||'用户')+' · '+esc((p.createdAt||'').slice(0,16).replace('T',' '))+' · '+esc(p.kind||'post')+'</div>'+(m)+'<p>'+esc(p.body||p.excerpt||'')+'</p><div class="ops"><button class="btn green" data-pact="approve" data-pid="'+esc(p.id)+'" type="button">通过发布</button><button class="btn red" data-pact="reject" data-pid="'+esc(p.id)+'" type="button">拒绝</button></div></div>';
+      }).join(''):'<div class="empty">没有待审核动态</div>';
+    }).catch(function(e){$('#pendingPosts').innerHTML='<div class="empty">加载失败：'+esc(e.message)+'</div>'});
+    api('/api/admin/wall?status=hidden').then(function(j){
+      var ws=j.messages||[];$('#wallCount').textContent='（'+ws.length+'）';
+      $('#pendingWall').innerHTML=ws.length?ws.map(function(w){
+        return '<div class="card"><div class="meta">'+esc(w.author&&w.author.nickname||'用户')+' · '+esc((w.createdAt||'').slice(0,16).replace('T',' '))+'</div><p>'+esc(w.content||'')+'</p><div class="ops"><button class="btn green" data-wact="approve" data-wid="'+esc(w.id)+'" type="button">通过发布</button><button class="btn red" data-wact="reject" data-wid="'+esc(w.id)+'" type="button">拒绝</button></div></div>';
+      }).join(''):'<div class="empty">没有待审核留言</div>';
+    }).catch(function(e){$('#pendingWall').innerHTML='<div class="empty">加载失败：'+esc(e.message)+'</div>'});
+  }
+  document.addEventListener('click',function(e){
+    var b=e.target.closest?e.target.closest('[data-pact]'):null;
+    if(b){var id=b.getAttribute('data-pid'),act=b.getAttribute('data-pact');b.disabled=true;api('/api/admin/posts/'+id+'/action',{method:'POST',body:{action:act}}).then(function(){loadReview()}).catch(function(x){alert(x.message);b.disabled=false});return}
+    var w=e.target.closest?e.target.closest('[data-wact]'):null;
+    if(w){var wid=w.getAttribute('data-wid'),wa=w.getAttribute('data-wact');w.disabled=true;api('/api/admin/wall/'+wid+'/action',{method:'POST',body:{action:wa}}).then(function(){loadReview()}).catch(function(x){alert(x.message);w.disabled=false});}
+  });
+
+  function workRow(w,i){
+    return '<div class="work" data-wi="'+i+'"><div class="work-head"><img src="'+esc(w.cover||w.pano||'')+'" alt=""><b>'+esc(w.title||'未命名')+'</b><button class="btn red" data-remove="'+i+'" type="button">删除</button></div><div class="grid2"><div class="field"><label>标题</label><input data-wf="title" value="'+esc(w.title||'')+'"></div><div class="field"><label>分类</label><input data-wf="cat" value="'+esc(w.cat||'')+'"></div></div><div class="field"><label>描述</label><textarea data-wf="desc">'+esc(w.desc||'')+'</textarea></div><div class="grid3"><div class="field"><label>作者</label><input data-wf="author" value="'+esc(w.author||'')+'"></div><div class="field"><label>年份</label><input data-wf="year" value="'+esc(w.year||'')+'"></div><div class="field"><label>角标</label><input data-wf="badge" value="'+esc(w.badge||'')+'"></div></div><div class="grid2"><div class="field"><label>封面图 URL</label><input data-wf="cover" value="'+esc(w.cover||'')+'"></div><div class="field"><label>跳转链接</label><input data-wf="link" value="'+esc(w.link||'')+'"></div></div><div class="field"><label>链接文字</label><input data-wf="linkText" value="'+esc(w.linkText||'')+'"></div></div>';
+  }
+  function renderWorks(){$('#worksEditor').innerHTML=state.works.length?state.works.map(workRow).join(''):'<div class="empty">还没有作品，点击「新增作品」添加</div>'}
+  $('#worksEditor').addEventListener('input',function(e){var f=e.target.getAttribute&&e.target.getAttribute('data-wf');if(!f)return;var box=e.target.closest('.work');if(!box)return;var i=Number(box.getAttribute('data-wi'));if(state.works[i])state.works[i][f]=e.target.value;});
+  $('#worksEditor').addEventListener('click',function(e){var b=e.target.closest?e.target.closest('[data-remove]'):null;if(!b)return;state.works.splice(Number(b.getAttribute('data-remove')),1);renderWorks();});
+  $('#addWork').onclick=function(){var max=0;state.works.forEach(function(w){if(Number(w.id)>max)max=Number(w.id)});state.works.unshift({id:max+1,title:'新作品',desc:'',author:'星创学社',cat:'WEB APP',year:'2026-12',date:new Date().toISOString().slice(0,10),tags:[],cover:'https://stsge.cn/stsg/logo-xingchuangxueshe.png',pano:'',link:'https://stsge.cn/',linkText:'查看',badge:'',badgeStyle:'blue',grad:'linear-gradient(135deg,#2f6ad9,#3778e5 45%,#6FA8FF)',isPano:false,isVideo:false,downloads:[],labels:[]});renderWorks();};
+  function loadContent(){api('/api/admin/site-content').then(function(j){state.works=j.works||[];state.site=j.site||{};renderWorks();$('#siteNameInput').value=state.site.siteName||'';$('#siteEmailInput').value=state.site.contactEmail||'';$('#siteAnnouncementInput').value=state.site.announcement||'';$('#siteFooterInput').value=state.site.footerText||'';}).catch(function(e){$('#worksEditor').innerHTML='<div class="empty">加载失败：'+esc(e.message)+'</div>'})}
+  function saveAll(msgEl,okText){msgEl.className='msg';msgEl.textContent='保存中…';api('/api/admin/site-content',{method:'PUT',body:{works:state.works,site:state.site}}).then(function(j){msgEl.className='msg ok';msgEl.textContent=okText||'已保存';}).catch(function(e){msgEl.className='msg';msgEl.textContent=e.message})}
+  $('#saveWorks').onclick=function(){var b=this;b.disabled=true;saveAll($('#worksMsg'),'作品已保存，首页刷新后生效');setTimeout(function(){b.disabled=false},600)};
+  function collectSite(){state.site.siteName=$('#siteNameInput').value.trim();state.site.contactEmail=$('#siteEmailInput').value.trim();state.site.announcement=$('#siteAnnouncementInput').value.trim();state.site.footerText=$('#siteFooterInput').value.trim()}
+  $('#saveSite').onclick=function(){collectSite();var b=this;b.disabled=true;saveAll($('#siteMsg'),'站点信息已保存');setTimeout(function(){b.disabled=false},600)};
+
+  enter();
+})();
+</script>
+</body></html>
