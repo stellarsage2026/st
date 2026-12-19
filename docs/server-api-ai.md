@@ -274,7 +274,39 @@ https://stellarsage2026.github.io
 4. 所有写接口建议由外部网站自己做频率限制和内容展示审核。
 5. 服务器本机 API 只监听 `127.0.0.1:3001`，公网统一走 `https://api.stsge.cn`。
 
-## 10. 联系方式与文件
+## 10. 管理平台与审核接口
+
+管理平台地址：`https://stsge.cn/admin/`（仅 `admin` 角色可进入）
+
+管理员登录：`/api/auth/email/send` + `/api/auth/email/login`，或 `/api/auth/login`；登录后访问 `/api/auth/me` 检查 `role === 'admin'`。
+
+审核流程：
+
+- 普通用户发布的动态强制进入 `pending`，不会直接公开。
+- 普通用户发布的留言强制进入 `hidden`（待审核），不会直接展示。
+- 管理员通过 `POST /api/admin/posts/:id/action`，`action` 为 `approve` / `reject`，审核通过后动态才变为 `published`。
+- 管理员通过 `POST /api/admin/wall/:id/action`，`action` 为 `approve` / `reject`，审核通过后留言才变为 `published`。
+
+管理接口（都需要管理员登录）：
+
+```text
+GET  /api/admin/review?limit=50
+POST /api/admin/posts/:id/action      {"action":"approve"|"reject"}
+GET  /api/admin/wall?status=hidden
+POST /api/admin/wall/:id/action       {"action":"approve"|"reject"}
+GET  /api/admin/site-content
+PUT  /api/admin/site-content           {"works":[...],"site":{...}}
+```
+
+公开站点内容：
+
+```text
+GET /api/site-content
+```
+
+返回当前 `works`（首页作品）和 `site`（站点名称、联系邮箱、页脚公告、页脚标语）。管理员保存后，主站刷新即可看到更新。
+
+## 11. 联系方式与文件
 
 - API 规范文件：`docs/openapi-stsge.yaml`
 - 接口清单：`docs/interfaces-stsge.json`
