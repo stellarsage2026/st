@@ -23,7 +23,7 @@ stsg/               安装包、APK、协议、操作指导
 
 ## 官网
 
-https://stellarsage2026.github.io/st/
+https://stsge.cn/
 
 ## 说明
 
