@@ -33,9 +33,10 @@ button{font-family:inherit;border:0;background:none;color:inherit;cursor:pointer
 .nav{position:fixed;top:0;left:0;right:0;z-index:1000;height:calc(var(--nav-h) + env(safe-area-inset-top, 0px));padding:env(safe-area-inset-top, 0px) 48px 0;display:flex;align-items:center;justify-content:space-between;background:rgba(255,255,255,.94);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);border-bottom:1px solid var(--border-soft);transition:background .5s var(--ease),border-color .5s var(--ease);}
 body.is-home .nav{background:transparent;-webkit-backdrop-filter:none;backdrop-filter:none;border-bottom-color:transparent;}
 .nav-logo{position:relative;display:inline-flex;align-items:center;gap:22px;height:var(--nav-h);padding:0 26px 0 48px;margin-left:-48px;background:transparent;transition:background .5s var(--ease);}
-body.is-home .nav-logo{background:rgba(255,255,255,.96);}
+body.is-home .nav-logo{background:transparent;}
 .nav-logo-line{width:2px;height:26px;background:rgba(0,0,0,.22);flex:none;}
-body.is-home .nav-logo-line{background:rgba(0,0,0,.28);}
+body.is-home .nav-logo-line{background:rgba(255,255,255,.45);}
+body.is-home .nav-logo img{filter:brightness(0) invert(1) drop-shadow(0 2px 8px rgba(0,0,0,.28));}
 .nav-logo img{height:48px;width:auto;transition:height .3s var(--ease),transform .4s var(--ease);}
 .nav-logo:hover img{transform:scale(1.04);}
 .nav-links{display:flex;gap:38px;}
