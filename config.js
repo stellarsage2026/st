@@ -8,7 +8,7 @@
  * API_VERSION：接口契约版本，用于和 docs/api-reference.md 对照。
  */
 window.XC_CONFIG = Object.freeze({
-  API_BASE: 'https://sfdw5t-ip-118-251-53-78.tunnelmole.net',
+  API_BASE: 'https://pem0nt-ip-118-251-53-78.tunnelmole.net',
   API_VERSION: 'v1',
   CLIENT_NAME: 'xingchuang-web',
   CLIENT_MODE: 'native'
