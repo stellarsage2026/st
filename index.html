@@ -384,7 +384,7 @@ body.is-home .nav-burger span{background:#fff;}
 .footer-back svg{width:13px;height:13px;}
 
 .page-indicator{position:fixed;right:38px;bottom:calc(44px + env(safe-area-inset-bottom, 0px));z-index:60;display:flex;align-items:center;gap:12px;font-family:var(--mono);font-size:11px;letter-spacing:.14em;color:var(--muted);transition:opacity .4s var(--ease),color .4s var(--ease);}
-body.is-home .page-indicator{opacity:0;pointer-events:none;}
+body.is-home .page-indicator,.page-indicator.is-last{opacity:0;pointer-events:none;}
 .page-indicator.on-dark{color:rgba(255,255,255,.55);}
 .page-indicator .current{color:var(--blue);font-size:14px;font-weight:700;}
 .page-indicator.on-dark .current{color:var(--blue-light);}
@@ -1448,7 +1448,7 @@ var mainSwiper = new Swiper('#mainSwiper', {
       setTimeout(function(){ playIn(cur); }, 200);
       document.body.classList.toggle('is-home', sw.activeIndex === 0);
       var indicator = document.getElementById('pageIndicator');
-      if (indicator) indicator.classList.toggle('on-dark', sw.activeIndex === 4);
+      if (indicator) { indicator.classList.toggle('on-dark', sw.activeIndex === 4); indicator.classList.toggle('is-last', sw.activeIndex === 4); }
     },
     slideChange: function (sw) {
       var i = sw.activeIndex;
