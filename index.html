@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8">
@@ -988,7 +988,7 @@ body.is-home .page-indicator,.page-indicator.is-last{opacity:0;pointer-events:no
     <a href="#" class="active" data-index="0">主站<span class="nav-line"></span></a>
     <a href="#" data-index="1">学社作品<span class="nav-line"></span></a>
     <a href="#" data-index="2">学社信息<span class="nav-line"></span></a>
-    <a href="join/index.html">加入我们<span class="nav-line"></span></a>
+    <a href="#join" data-index="3">加入我们<span class="nav-line"></span></a>
     <a href="#" data-index="4">学社动态<span class="nav-line"></span></a>
   </nav>
   <button class="nav-burger" id="burger" type="button" aria-label="菜单"><span></span><span></span><span></span></button>
@@ -998,7 +998,7 @@ body.is-home .page-indicator,.page-indicator.is-last{opacity:0;pointer-events:no
   <a href="#" data-index="0">主站 <span>HOME</span></a>
   <a href="#" data-index="1">学社作品 <span>WORKS</span></a>
   <a href="#" data-index="2">学社信息 <span>ABOUT</span></a>
-  <a href="join/index.html">加入我们 <span>JOIN</span></a>
+  <a href="#join" data-index="3">加入我们 <span>JOIN</span></a>
   <a href="#" data-index="4">学社动态 <span>NEWS</span></a>
 </div>
 
@@ -1574,8 +1574,15 @@ function initSegStates(){
   layoutAllSegs(true);
 }
 
+var HASH_SLIDES = { home: 0, works: 1, about: 2, join: 3, news: 4 };
+function applyHashSlide(){
+  var key = String(location.hash || '').replace(/^#/, '').split('?')[0];
+  if (key && Object.prototype.hasOwnProperty.call(HASH_SLIDES, key)) mainSwiper.slideTo(HASH_SLIDES[key]);
+}
 function bootstrap(){
   document.body.classList.toggle('is-home', mainSwiper.activeIndex === 0);
+  applyHashSlide();
+  window.addEventListener('hashchange', applyHashSlide);
   requestAnimationFrame(function(){
     requestAnimationFrame(function(){ playIn(mainSwiper.slides[mainSwiper.activeIndex]); });
   });
