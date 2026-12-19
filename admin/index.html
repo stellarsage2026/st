@@ -120,13 +120,58 @@ a{color:inherit;text-decoration:none}button,input,textarea,select{font:inherit}
     if(w){var wid=w.getAttribute('data-wid'),wa=w.getAttribute('data-wact');w.disabled=true;api('/api/admin/wall/'+wid+'/action',{method:'POST',body:{action:wa}}).then(function(){loadReview()}).catch(function(x){alert(x.message);w.disabled=false});}
   });
 
+  function dlRows(w,i){
+    var ds=Array.isArray(w.downloads)?w.downloads:[];
+    return ds.map(function(d,j){
+      return '<div class="dlrow" data-di="'+j+'"><input data-dl="name" placeholder="下载名称" value="'+esc(d.name||'')+'"><input data-dl="url" placeholder="下载地址 https://..." value="'+esc(d.url||'')+'"><input data-dl="save" placeholder="保存文件名（可选）" value="'+esc(d.save||'')+'"><button class="btn red" data-rmdl="'+j+'" type="button">删除</button></div>';
+    }).join('');
+  }
   function workRow(w,i){
-    return '<div class="work" data-wi="'+i+'"><div class="work-head"><img src="'+esc(w.cover||w.pano||'')+'" alt=""><b>'+esc(w.title||'未命名')+'</b><button class="btn red" data-remove="'+i+'" type="button">删除</button></div><div class="grid2"><div class="field"><label>标题</label><input data-wf="title" value="'+esc(w.title||'')+'"></div><div class="field"><label>分类</label><input data-wf="cat" value="'+esc(w.cat||'')+'"></div></div><div class="field"><label>描述</label><textarea data-wf="desc">'+esc(w.desc||'')+'</textarea></div><div class="grid3"><div class="field"><label>作者</label><input data-wf="author" value="'+esc(w.author||'')+'"></div><div class="field"><label>年份</label><input data-wf="year" value="'+esc(w.year||'')+'"></div><div class="field"><label>角标</label><input data-wf="badge" value="'+esc(w.badge||'')+'"></div></div><div class="grid2"><div class="field"><label>封面图 URL</label><input data-wf="cover" value="'+esc(w.cover||'')+'"></div><div class="field"><label>跳转链接</label><input data-wf="link" value="'+esc(w.link||'')+'"></div></div><div class="field"><label>链接文字</label><input data-wf="linkText" value="'+esc(w.linkText||'')+'"></div></div>';
+    var tags=Array.isArray(w.tags)?w.tags.join(','):'';
+    var labels=Array.isArray(w.labels)?w.labels.join(','):'';
+    return '<div class="work" data-wi="'+i+'">'+
+      '<div class="work-head"><img src="'+esc(w.cover||w.pano||'')+'" alt=""><b>'+esc(w.title||'未命名')+'</b><button class="btn red" data-remove="'+i+'" type="button">删除</button></div>'+
+      '<div class="grid2"><div class="field"><label>标题</label><input data-wf="title" value="'+esc(w.title||'')+'"></div><div class="field"><label>分类 / 标签名（cat）</label><input data-wf="cat" value="'+esc(w.cat||'')+'"></div></div>'+
+      '<div class="field"><label>描述</label><textarea data-wf="desc">'+esc(w.desc||'')+'</textarea></div>'+
+      '<div class="grid3"><div class="field"><label>作者</label><input data-wf="author" value="'+esc(w.author||'')+'"></div><div class="field"><label>年份</label><input data-wf="year" value="'+esc(w.year||'')+'"></div><div class="field"><label>日期</label><input data-wf="date" value="'+esc(w.date||'')+'"></div></div>'+
+      '<div class="grid3"><div class="field"><label>角标文字</label><input data-wf="badge" value="'+esc(w.badge||'')+'"></div><div class="field"><label>角标样式（blue/white/gold/orange/green）</label><input data-wf="badgeStyle" value="'+esc(w.badgeStyle||'')+'"></div><div class="field"><label>分组</label><input data-wf="group" value="'+esc(w.group||'')+'"></div></div>'+
+      '<div class="grid2"><div class="field"><label>封面图 URL</label><input data-wf="cover" value="'+esc(w.cover||'')+'"></div><div class="field"><label>全景图 / 视频封面 URL</label><input data-wf="pano" value="'+esc(w.pano||'')+'"></div></div>'+
+      '<div class="field"><label>上传封面图（可选）</label><input type="file" accept="image/*" data-upload="cover" class="filein"></div>'+
+      '<div class="grid2"><div class="field"><label>跳转链接</label><input data-wf="link" value="'+esc(w.link||'')+'"></div><div class="field"><label>链接文字</label><input data-wf="linkText" value="'+esc(w.linkText||'')+'"></div></div>'+
+      '<div class="grid2"><div class="field"><label>复制文本（copyText）</label><input data-wf="copyText" value="'+esc(w.copyText||'')+'"></div><div class="field"><label>渐变背景（grad）</label><input data-wf="grad" value="'+esc(w.grad||'')+'"></div></div>'+
+      '<div class="grid2"><div class="field"><label>标签（逗号分隔）</label><input data-wlist="tags" value="'+esc(tags)+'"></div><div class="field"><label>分类标识 labels（逗号分隔）</label><input data-wlist="labels" value="'+esc(labels)+'"></div></div>'+
+      '<div class="grid2"><div class="field"><label>B 站视频 BV 号（bvid）</label><input data-wf="bvid" value="'+esc(w.bvid||'')+'"></div><div class="field"><label>B 站嵌入地址（biliEmbed）</label><input data-wf="biliEmbed" value="'+esc(w.biliEmbed||'')+'"></div></div>'+
+      '<div class="checks"><label><input type="checkbox" data-wf="isPano"'+(w.isPano?' checked':'')+'> 全景项目</label><label><input type="checkbox" data-wf="isVideo"'+(w.isVideo?' checked':'')+'> 视频项目</label></div>'+
+      '<div class="dlbox"><div class="dlhead"><b>下载文件</b><button class="btn ghost" data-adddl="'+i+'" type="button">＋ 添加下载</button></div>'+dlRows(w,i)+'</div>'+
+      '</div>';
   }
   function renderWorks(){$('#worksEditor').innerHTML=state.works.length?state.works.map(workRow).join(''):'<div class="empty">还没有作品，点击「新增作品」添加</div>'}
-  $('#worksEditor').addEventListener('input',function(e){var f=e.target.getAttribute&&e.target.getAttribute('data-wf');if(!f)return;var box=e.target.closest('.work');if(!box)return;var i=Number(box.getAttribute('data-wi'));if(state.works[i])state.works[i][f]=e.target.value;});
-  $('#worksEditor').addEventListener('click',function(e){var b=e.target.closest?e.target.closest('[data-remove]'):null;if(!b)return;state.works.splice(Number(b.getAttribute('data-remove')),1);renderWorks();});
-  $('#addWork').onclick=function(){var max=0;state.works.forEach(function(w){if(Number(w.id)>max)max=Number(w.id)});state.works.unshift({id:max+1,title:'新作品',desc:'',author:'星创学社',cat:'WEB APP',year:'2026-12',date:new Date().toISOString().slice(0,10),tags:[],cover:'https://stsge.cn/stsg/logo-xingchuangxueshe.png',pano:'',link:'https://stsge.cn/',linkText:'查看',badge:'',badgeStyle:'blue',grad:'linear-gradient(135deg,#2f6ad9,#3778e5 45%,#6FA8FF)',isPano:false,isVideo:false,downloads:[],labels:[]});renderWorks();};
+  function findWork(el){var box=el.closest('.work');if(!box)return null;var i=Number(box.getAttribute('data-wi'));return {box:box,i:i,w:state.works[i]};}
+  var ed=$('#worksEditor');
+  ed.addEventListener('input',function(e){
+    var t=e.target;var x=findWork(t);if(!x||!x.w)return;
+    if(t.hasAttribute('data-wlist')){x.w[t.getAttribute('data-wlist')]=t.value.split(/[,，]/).map(function(v){return v.trim()}).filter(Boolean);return}
+    if(t.hasAttribute('data-dl')){var row=t.closest('.dlrow');if(!row)return;var j=Number(row.getAttribute('data-di'));if(!Array.isArray(x.w.downloads))x.w.downloads=[];if(!x.w.downloads[j])x.w.downloads[j]={};x.w.downloads[j][t.getAttribute('data-dl')]=t.value;return}
+    if(t.hasAttribute('data-wf')){var f=t.getAttribute('data-wf');x.w[f]=t.type==='checkbox'?t.checked:t.value;if(f==='title'){var b=x.box.querySelector('.work-head b');if(b)b.textContent=t.value||'未命名'}if(f==='cover'){var im=x.box.querySelector('.work-head img');if(im)im.src=t.value||''}}
+  });
+  ed.addEventListener('change',function(e){
+    var t=e.target;var x=findWork(t);if(!x||!x.w)return;
+    if(t.getAttribute&&t.getAttribute('data-upload')==='cover'&&t.files&&t.files[0]){
+      var f=t.files[0];var fd=new FormData();fd.append('file',f);
+      var h={'X-Client-Mode':'native'};if(token())h.Authorization='Bearer '+token();
+      $('#worksMsg').className='msg ok';$('#worksMsg').textContent='封面上传中…';
+      fetch(API+'/api/media',{method:'POST',headers:h,body:fd}).then(function(r){return r.json().then(function(j){if(!r.ok)throw new Error((j.error&&j.error.message)||('HTTP '+r.status));return j})}).then(function(j){
+        var id=j.media&&j.media.id;if(!id)throw new Error('上传返回缺少媒体 id');
+        x.w.cover=API+'/api/media/'+id;renderWorks();$('#worksMsg').className='msg ok';$('#worksMsg').textContent='封面上传成功，记得点保存作品';
+      }).catch(function(err){$('#worksMsg').className='msg';$('#worksMsg').textContent='封面上传失败：'+err.message});
+    }
+  });
+  ed.addEventListener('click',function(e){
+    var rm=e.target.closest?e.target.closest('[data-remove]'):null;if(rm){state.works.splice(Number(rm.getAttribute('data-remove')),1);renderWorks();return}
+    var add=e.target.closest?e.target.closest('[data-adddl]'):null;if(add){var x=findWork(add);if(x&&x.w){if(!Array.isArray(x.w.downloads))x.w.downloads=[];x.w.downloads.push({name:'',url:'',save:''});renderWorks()}return}
+    var rmdl=e.target.closest?e.target.closest('[data-rmdl]'):null;if(rmdl){var y=findWork(rmdl);if(y&&y.w){y.w.downloads.splice(Number(rmdl.getAttribute('data-rmdl')),1);renderWorks()}}
+  });
+  $('#addWork').onclick=function(){var max=0;state.works.forEach(function(w){if(Number(w.id)>max)max=Number(w.id)});state.works.unshift({id:max+1,title:'新作品',desc:'',author:'星创学社',cat:'WEB APP',year:'2026-12',date:new Date().toISOString().slice(0,10),tags:[],cover:'https://stsge.cn/stsg/logo-xingchuangxueshe.png',pano:'',link:'https://stsge.cn/',linkText:'查看',copyText:'',badge:'',badgeStyle:'blue',grad:'linear-gradient(135deg,#2f6ad9,#3778e5 45%,#6FA8FF)',isPano:false,isVideo:false,downloads:[],labels:[],group:'',bvid:'',biliEmbed:''});renderWorks();};
   function loadContent(){api('/api/admin/site-content').then(function(j){state.works=j.works||[];state.site=j.site||{};renderWorks();$('#siteNameInput').value=state.site.siteName||'';$('#siteEmailInput').value=state.site.contactEmail||'';$('#siteAnnouncementInput').value=state.site.announcement||'';$('#siteFooterInput').value=state.site.footerText||'';}).catch(function(e){$('#worksEditor').innerHTML='<div class="empty">加载失败：'+esc(e.message)+'</div>'})}
   function saveAll(msgEl,okText){msgEl.className='msg';msgEl.textContent='保存中…';api('/api/admin/site-content',{method:'PUT',body:{works:state.works,site:state.site}}).then(function(j){msgEl.className='msg ok';msgEl.textContent=okText||'已保存';}).catch(function(e){msgEl.className='msg';msgEl.textContent=e.message})}
   $('#saveWorks').onclick=function(){var b=this;b.disabled=true;saveAll($('#worksMsg'),'作品已保存，首页刷新后生效');setTimeout(function(){b.disabled=false},600)};
