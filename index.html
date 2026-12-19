@@ -953,6 +953,24 @@ body.is-home .page-indicator{opacity:0;pointer-events:none;}
 .hv-box{position:absolute;inset:0;width:100vw;height:100vh;overflow:hidden;background:#070A12;z-index:0;}
 .hv-box iframe{position:absolute;left:50%;top:50%;width:100%!important;height:100%!important;border:0;transform:translate(-50%,-50%) scale(1.18)!important;transform-origin:center center;display:block;}
 
+@media(max-width:700px){
+  .footer-dark{padding:10px 0 calc(9px + env(safe-area-inset-bottom,0px));}
+  .footer-inner{padding:0 14px;gap:7px;}
+  .footer-top{flex-direction:row;align-items:center;justify-content:space-between;gap:8px;flex-wrap:nowrap;}
+  .footer-brand{font-size:9px;letter-spacing:.12em;gap:6px;flex:none;}
+  .footer-brand .dot{width:5px;height:5px;}
+  .footer-social{gap:4px;flex-wrap:nowrap;justify-content:flex-end;min-width:0;}
+  .footer-social a{padding:5px 6px;border:0;background:transparent;font-size:0;letter-spacing:0;gap:0;color:rgba(255,255,255,.65);}
+  .footer-social a svg{width:16px;height:16px;}
+  .footer-social a[href^="mailto:"]{display:none;}
+  .footer-bottom{flex-direction:row;align-items:center;justify-content:space-between;text-align:left;gap:8px;flex-wrap:nowrap;}
+  .footer-copy{font-size:8px;letter-spacing:.04em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;flex:1;}
+  .footer-back{font-size:10px;letter-spacing:.03em;flex:none;white-space:nowrap;}
+  .footer-login{font-size:10px;}
+  .footer-user{padding:3px 7px;gap:5px;flex:none;}
+  .footer-user img{width:20px;height:20px;}
+  .footer-user span{max-width:64px;font-size:10px;}
+}
 
 </style>
   <link rel="icon" type="image/png" href="https://stsge.cn/stsg/logo-xingchuangxueshe.png">
