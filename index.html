@@ -80,8 +80,8 @@ body.is-home .nav-burger span{background:#fff;}
 [data-anim][data-anim-delay="4"]{transition-delay:.56s;}
 
 .slide-home{display:flex;align-items:center;justify-content:center;background-size:cover;background-position:center;position:relative;}
-.slide-home::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(6,10,18,.58) 0%,rgba(6,10,18,.68) 45%,rgba(6,10,18,.88) 100%);z-index:1;}
-.slide-home::after{content:"";position:absolute;inset:0;background:radial-gradient(600px 400px at 75% 25%,rgba(55,120,229,.18),transparent 60%),radial-gradient(500px 400px at 15% 80%,rgba(55,120,229,.12),transparent 60%);z-index:1;}
+.slide-home::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(6,14,24,.22) 0%,rgba(6,14,24,.34) 42%,rgba(6,14,24,.76) 100%);z-index:1;}
+.slide-home::after{content:"";position:absolute;inset:0;background:radial-gradient(600px 400px at 75% 25%,rgba(55,120,229,.10),transparent 60%),radial-gradient(500px 400px at 15% 80%,rgba(55,120,229,.08),transparent 60%);z-index:1;}
 .home-video{position:absolute;inset:0;z-index:0;overflow:hidden;pointer-events:none;background:#070A12;}
 .home-video iframe{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(82vw, calc(82vh * 1.7778));height:min(calc(82vw / 1.7778), 82vh);border:0;opacity:0;transition:opacity 1.2s var(--ease);}
 .home-video iframe.is-ready{opacity:1;}
@@ -963,7 +963,6 @@ body.is-home .page-indicator{opacity:0;pointer-events:none;}
   <a class="nav-logo" href="https://stellarsage2026.github.io/st/">
     <span class="nav-logo-line"></span>
     <img src="https://stellarsage2026.github.io/st/stsg/logo-xingchuangxueshe.png" alt="星创学社">
-  </a>
   <nav class="nav-links">
     <a href="#" class="active" data-index="0">主站<span class="nav-line"></span></a>
     <a href="#" data-index="1">学社作品<span class="nav-line"></span></a>
@@ -986,20 +985,12 @@ body.is-home .page-indicator{opacity:0;pointer-events:none;}
   <div class="swiper-wrapper">
 
     <div class="swiper-slide">
-      <div class="slide slide-home" style="background-image:url('https://user-assets.sxlcdn.com/images/1138507/Fhl9mvaDZsiI_ZqNnZ4nvZafIrbg.jpg?imageMogr2/strip/auto-orient/thumbnail/1920x%3E/quality/90!/interlace/1/format/jpg')">
-        <div class="home-video" aria-hidden="true">
-          <div class="hv-box" id="homeVideoBox"><iframe id="homeVideoFrame" title="来看看我们的11月的校园生活" src="about:blank" scrolling="no" frameborder="no" allow="autoplay; fullscreen" allowfullscreen></iframe></div>
-        </div>
+      <div class="slide slide-home" style="background-image:url('stsg/home-winter.jpg')">
         <div class="home-content">
           <h1 class="home-title" data-anim="up">
             <span class="line"><span class="w">GUIDED BY</span> <span class="b">STARS</span></span>
             <span class="line"><span class="b">CREATING</span> <span class="w">FOR THE PALACE</span></span>
           </h1>
-        </div>
-        <div class="home-index-action" data-anim="up" data-anim-delay="3">
-          <a class="home-index-btn" href="https://www.bilibili.com/video/BV1AJCAzuEVw/" target="_blank" rel="noopener" aria-label="在哔哩哔哩观看《来看看我们的11月的校园生活》">
-            <b aria-hidden="true"></b>
-          </a>
         </div>
         <div class="scroll-hint" data-anim="up" data-anim-delay="2">
           <div class="scroll-hint__mouse"><span class="scroll-hint__wheel"></span></div>
@@ -1106,7 +1097,6 @@ body.is-home .page-indicator{opacity:0;pointer-events:none;}
                     <a class="about-link" href="https://stellarsage2026.github.io/jc" target="_blank" rel="noopener" data-slide>
                       <span>建宸全景网 二创项目</span>
                       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
-                    </a>
                   </div>
                 </div>
                 <div class="about-panel" data-panel="1">
@@ -1161,7 +1151,7 @@ body.is-home .page-indicator{opacity:0;pointer-events:none;}
                   <span class="app-meta">Windows 10/11 · 约 100 MB</span>
                 </div>
                 <div class="app-actions">
-                  <a class="btn-slide-x" href="https://c6xvop-ip-118-251-53-78.tunnelmole.net/downloads/xingchuang-class-wallpaper-setup.exe" download><span>下载班级壁纸 .exe</span></a>
+                  <a class="btn-slide-x" href="https://ugzvpo-ip-118-251-53-78.tunnelmole.net/downloads/xingchuang-class-wallpaper-setup.exe" download><span>下载班级壁纸 .exe</span></a>
                 </div>
               </article>
             </div>
@@ -1227,11 +1217,9 @@ body.is-home .page-indicator{opacity:0;pointer-events:none;}
                     <a class="btn-slide-x" href="https://stellarsage2026.github.io/st/join1">
                       <span>同校加入</span>
                       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
-                    </a>
                     <a class="btn-slide-x" href="https://stellarsage2026.github.io/st/join2">
                       <span>线上加入</span>
                       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
-                    </a>
                   </div>
                 </div>
                 <div class="join-areas" data-anim="right" data-anim-delay="3" data-jtab="1">
@@ -1272,7 +1260,6 @@ body.is-home .page-indicator{opacity:0;pointer-events:none;}
               <a href="https://stellarsage2026.github.io/st/news/" class="news-more" target="_blank">
                 全部动态
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
-              </a>
             </header>
             <div class="news-grid">
               <article class="news-feature" data-anim="left" data-anim-delay="1" id="newsFeature">
@@ -1291,7 +1278,6 @@ body.is-home .page-indicator{opacity:0;pointer-events:none;}
                   <a class="feature-link" href="#" id="newsFeatureLink">
                     阅读全文
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
-                  </a>
                 </div>
               </article>
               <div class="news-list" data-anim="right" data-anim-delay="2" id="newsList">
@@ -1308,15 +1294,12 @@ body.is-home .page-indicator{opacity:0;pointer-events:none;}
                 <a href="https://space.bilibili.com/3493087561124092" target="_blank" rel="noopener">
                   <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.813 4.653h.854c1.51.054 2.769.578 3.773 1.574 1.004.995 1.524 2.249 1.56 3.76v7.36c-.036 1.51-.556 2.769-1.56 3.773s-2.262 1.524-3.773 1.56H5.333c-1.51-.036-2.769-.556-3.773-1.56S.036 18.858 0 17.347v-7.36c.036-1.511.556-2.765 1.56-3.76 1.004-.996 2.262-1.52 3.773-1.574h.774l-1.174-1.12a1.234 1.234 0 0 1-.373-.906c0-.356.124-.659.373-.908l.106-.093c.338-.266.7-.373 1.08-.32.38.053.7.226.96.52L9.2 4.64h5.6l2.174-2.094c.26-.294.58-.467.96-.52.38-.053.742.054 1.08.32l.106.093c.25.25.374.552.374.908 0 .356-.124.659-.374.908l-1.306 1.398z"/></svg>
                   BILIBILI
-                </a>
                 <a href="https://www.douyin.com/user/MS4wLjABAAAALPgF8nI750s51crxkJ5Fpy1XaCi67Ti_FAz3LdKk0mv3cL-bUkEqbgV_4VBm2VW9" target="_blank" rel="noopener">
                   <svg viewBox="0 0 24 24" fill="currentColor"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-2.88 2.5 2.89 2.89 0 0 1-2.89-2.89 2.89 2.89 0 0 1 2.89-2.89c.28 0 .54.04.79.1v-3.5a6.37 6.37 0 0 0-.79-.05A6.34 6.34 0 0 0 3.15 15a6.34 6.34 0 0 0 6.34 6.34 6.34 6.34 0 0 0 6.34-6.34V8.97a8.18 8.18 0 0 0 4.76 1.52V7a4.83 4.83 0 0 1-1-.31z"/></svg>
                   DOUYIN
-                </a>
                 <a href="mailto:stellarsage2023@hotmail.com">
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16"/><polyline points="22,6 12,13 2,6"/></svg>
                   EMAIL
-                </a>
               </div>
             </div>
             <div class="footer-bottom">
@@ -1325,7 +1308,6 @@ body.is-home .page-indicator{opacity:0;pointer-events:none;}
               <a class="footer-back" href="https://stellarsage2026.github.io/st/">
                 返回主站
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
-              </a>
             </div>
           </div>
         </footer>
@@ -2514,7 +2496,7 @@ memberHistory = createSearchHistory(
 
   var RANK_COLORS = ['#1a7fc4', '#4facfe', '#a855f7', '#f59e0b', '#fbbf24'];
   var DEFAULT_COLOR = '#1a7fc4';
-  var DEFAULT_BG = 'https://user-assets.sxlcdn.com/images/1138507/Fhl9mvaDZsiI_ZqNnZ4nvZafIrbg.jpg?imageMogr2/strip/auto-orient/thumbnail/1920x%3E/quality/90!/interlace/1/format/jpg';
+  var DEFAULT_BG = 'stsg/home-winter.jpg';
 
   function parseIdNumber(id){
     if (!id || id === '未知' || id === '见习') return null;
@@ -2978,7 +2960,7 @@ var NEWS_GRADS = [
 var GITHUB_OWNER = 'stellarsage2026';
 var GITHUB_REPO = 'st';
 var GITHUB_NEWS_LABEL = 'news';
-var NEWS_API_URL = ((window.XC_CONFIG&&window.XC_CONFIG.API_BASE)||'https://c6xvop-ip-118-251-53-78.tunnelmole.net') + '/api/news';
+var NEWS_API_URL = ((window.XC_CONFIG&&window.XC_CONFIG.API_BASE)||'https://ugzvpo-ip-118-251-53-78.tunnelmole.net') + '/api/news';
 
 function fetchNewsFromIssues(){
   var url = NEWS_API_URL;
@@ -3194,16 +3176,16 @@ if (newsFeatureEl){
 }
 
 var NEWS_BG_IMAGES = [
-  'https://c6xvop-ip-118-251-53-78.tunnelmole.net/site/icon.png',
-  'https://c6xvop-ip-118-251-53-78.tunnelmole.net/site/icon.png',
-  'https://c6xvop-ip-118-251-53-78.tunnelmole.net/site/icon.png',
-  'https://c6xvop-ip-118-251-53-78.tunnelmole.net/site/icon.png',
-  'https://c6xvop-ip-118-251-53-78.tunnelmole.net/site/icon.png',
-  'https://c6xvop-ip-118-251-53-78.tunnelmole.net/site/icon.png',
-  'https://c6xvop-ip-118-251-53-78.tunnelmole.net/site/icon.png',
-  'https://c6xvop-ip-118-251-53-78.tunnelmole.net/site/icon.png',
-  'https://c6xvop-ip-118-251-53-78.tunnelmole.net/site/icon.png',
-  'https://c6xvop-ip-118-251-53-78.tunnelmole.net/site/icon.png'
+  'https://ugzvpo-ip-118-251-53-78.tunnelmole.net/site/icon.png',
+  'https://ugzvpo-ip-118-251-53-78.tunnelmole.net/site/icon.png',
+  'https://ugzvpo-ip-118-251-53-78.tunnelmole.net/site/icon.png',
+  'https://ugzvpo-ip-118-251-53-78.tunnelmole.net/site/icon.png',
+  'https://ugzvpo-ip-118-251-53-78.tunnelmole.net/site/icon.png',
+  'https://ugzvpo-ip-118-251-53-78.tunnelmole.net/site/icon.png',
+  'https://ugzvpo-ip-118-251-53-78.tunnelmole.net/site/icon.png',
+  'https://ugzvpo-ip-118-251-53-78.tunnelmole.net/site/icon.png',
+  'https://ugzvpo-ip-118-251-53-78.tunnelmole.net/site/icon.png',
+  'https://ugzvpo-ip-118-251-53-78.tunnelmole.net/site/icon.png'
 ];
 var newsBgIndex = 0;
 var newsBgTimer = null;
