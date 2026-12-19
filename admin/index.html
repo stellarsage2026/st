@@ -57,7 +57,6 @@ a{color:inherit;text-decoration:none}button,input,textarea,select{font:inherit}
 <section data-pane="site" style="display:none"><div class="panel"><h2>站点信息</h2><p class="hint">这些信息会展示在主站页脚与公告位置。</p>
 <div class="field"><label>站点名称</label><input id="siteNameInput" maxlength="80"></div>
 <div class="field"><label>联系邮箱</label><input id="siteEmailInput" type="email" maxlength="120"></div>
-<div class="field"><label>页脚公告 / 通知（留空则不显示）</label><textarea id="siteAnnouncementInput" maxlength="500"></textarea></div>
 <div class="field"><label>页脚标语</label><input id="siteFooterInput" maxlength="120"></div>
 <div class="savebar"><button class="btn green" id="saveSite" type="button">保存站点信息</button><span class="msg" id="siteMsg"></span></div></div></section>
 </div></div>
@@ -172,10 +171,10 @@ a{color:inherit;text-decoration:none}button,input,textarea,select{font:inherit}
     var rmdl=e.target.closest?e.target.closest('[data-rmdl]'):null;if(rmdl){var y=findWork(rmdl);if(y&&y.w){y.w.downloads.splice(Number(rmdl.getAttribute('data-rmdl')),1);renderWorks()}}
   });
   $('#addWork').onclick=function(){var max=0;state.works.forEach(function(w){if(Number(w.id)>max)max=Number(w.id)});state.works.unshift({id:max+1,title:'新作品',desc:'',author:'星创学社',cat:'WEB APP',year:'2026-12',date:new Date().toISOString().slice(0,10),tags:[],cover:'https://stsge.cn/stsg/logo-xingchuangxueshe.png',pano:'',link:'https://stsge.cn/',linkText:'查看',copyText:'',badge:'',badgeStyle:'blue',grad:'linear-gradient(135deg,#2f6ad9,#3778e5 45%,#6FA8FF)',isPano:false,isVideo:false,downloads:[],labels:[],group:'',bvid:'',biliEmbed:''});renderWorks();};
-  function loadContent(){api('/api/admin/site-content').then(function(j){state.works=j.works||[];state.site=j.site||{};renderWorks();$('#siteNameInput').value=state.site.siteName||'';$('#siteEmailInput').value=state.site.contactEmail||'';$('#siteAnnouncementInput').value=state.site.announcement||'';$('#siteFooterInput').value=state.site.footerText||'';}).catch(function(e){$('#worksEditor').innerHTML='<div class="empty">加载失败：'+esc(e.message)+'</div>'})}
+  function loadContent(){api('/api/admin/site-content').then(function(j){state.works=j.works||[];state.site=j.site||{};renderWorks();$('#siteNameInput').value=state.site.siteName||'';$('#siteEmailInput').value=state.site.contactEmail||'';$('#siteFooterInput').value=state.site.footerText||'';}).catch(function(e){$('#worksEditor').innerHTML='<div class="empty">加载失败：'+esc(e.message)+'</div>'})}
   function saveAll(msgEl,okText){msgEl.className='msg';msgEl.textContent='保存中…';api('/api/admin/site-content',{method:'PUT',body:{works:state.works,site:state.site}}).then(function(j){msgEl.className='msg ok';msgEl.textContent=okText||'已保存';}).catch(function(e){msgEl.className='msg';msgEl.textContent=e.message})}
   $('#saveWorks').onclick=function(){var b=this;b.disabled=true;saveAll($('#worksMsg'),'作品已保存，首页刷新后生效');setTimeout(function(){b.disabled=false},600)};
-  function collectSite(){state.site.siteName=$('#siteNameInput').value.trim();state.site.contactEmail=$('#siteEmailInput').value.trim();state.site.announcement=$('#siteAnnouncementInput').value.trim();state.site.footerText=$('#siteFooterInput').value.trim()}
+  function collectSite(){state.site.siteName=$('#siteNameInput').value.trim();state.site.contactEmail=$('#siteEmailInput').value.trim();state.site.footerText=$('#siteFooterInput').value.trim()}
   $('#saveSite').onclick=function(){collectSite();var b=this;b.disabled=true;saveAll($('#siteMsg'),'站点信息已保存');setTimeout(function(){b.disabled=false},600)};
 
   enter();
