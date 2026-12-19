@@ -109,9 +109,11 @@
     if (!login || !user) return;
     if (!u) {
       login.hidden = false; user.hidden = true;
+      login.style.display = ''; user.style.display = 'none';
       return;
     }
     login.hidden = true; user.hidden = false;
+    login.style.display = 'none'; user.style.display = 'inline-flex';
     nm.textContent = u.nickname || u.handle || '我的主页';
     var src = u.avatar ? (API + u.avatar + '?variant=thumb') : '';
     if (src) { av.src = src; av.style.display = ''; } else { av.style.display = 'none'; }
