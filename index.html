@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8">
@@ -378,6 +378,7 @@ body.is-home .nav-burger span{background:#fff;}
 .footer-social a:hover{color:#fff;background:var(--blue);border-color:var(--blue);transform:translateY(-2px);}
 .footer-social a svg{width:14px;height:14px;flex:none;}
 .footer-bottom{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;}
+.footer-links{display:inline-flex;align-items:center;gap:20px;flex:none;}
 .footer-copy{font-family:var(--mono);font-size:10px;letter-spacing:.2em;color:rgba(255,255,255,.38);text-transform:uppercase;}
 .footer-back{display:inline-flex;align-items:center;gap:8px;font-family:var(--mono);font-size:11px;letter-spacing:.16em;color:rgba(255,255,255,.55);text-transform:uppercase;transition:color .3s var(--ease),gap .3s var(--ease);}
 .footer-back:hover{color:var(--blue-light);gap:12px;}
@@ -964,6 +965,7 @@ body.is-home .page-indicator,.page-indicator.is-last{opacity:0;pointer-events:no
   .footer-social a svg{width:16px;height:16px;}
   .footer-social a[href^="mailto:"]{display:none;}
   .footer-bottom{flex-direction:row;align-items:center;justify-content:space-between;text-align:left;gap:8px;flex-wrap:nowrap;}
+  .footer-links{gap:12px;}
   .footer-copy{font-size:8px;letter-spacing:.04em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;flex:1;}
   .footer-back{font-size:10px;letter-spacing:.03em;flex:none;white-space:nowrap;}
   .footer-login{font-size:10px;}
@@ -974,7 +976,7 @@ body.is-home .page-indicator,.page-indicator.is-last{opacity:0;pointer-events:no
 
 </style>
   <link rel="icon" type="image/png" href="https://stsge.cn/stsg/logo-xingchuangxueshe.png">
-<noscript><style>[data-anim]{opacity:1!important;transform:none!important;filter:none!important}</style></noscript><script src="config.js?v=20261212"></script><link rel="stylesheet" href="site-auth.css"></head>
+<noscript><style>[data-anim]{opacity:1!important;transform:none!important;filter:none!important}</style></noscript><script src="config.js?v=20261212"></script><link rel="stylesheet" href="site-auth.css?v=20261220a"></head>
 <body class="is-home">
 
 <header class="nav">
@@ -1331,8 +1333,10 @@ body.is-home .page-indicator,.page-indicator.is-last{opacity:0;pointer-events:no
             </div>
             <div class="footer-bottom">
               <span class="footer-copy" id="footerSiteName">© 2026 StellarSage · 星创社</span>
-              <span class="footer-auth" id="footerAuth"><button class="footer-back footer-login" id="footerLogin" type="button">登录</button></span>
-              <a class="footer-back" href="policies/">学社政策</a>
+              <span class="footer-links">
+                <span class="footer-auth" id="footerAuth"><button class="footer-back footer-login" id="footerLogin" type="button">登录</button></span>
+                <a class="footer-back" href="policies/">学社政策</a>
+              </span>
             </div>
           </div>
         </footer>
@@ -4027,7 +4031,7 @@ document.addEventListener('click', function (e) {
     })
     .catch(function (err) { alert('下载失败：' + err.message + '\n请在新窗口打开：' + href); window.open(href, '_blank'); });
 });
-</script><script>/* 页面兜底：CDN 或脚本加载失败时仍显示内容 */setTimeout(function(){if(!document.querySelector("[data-anim].anim-in")){document.querySelectorAll("[data-anim]").forEach(function(el){el.classList.add("anim-in")});}},2600);</script><script src="site-auth.js"></script></body>
+</script><script>/* 页面兜底：CDN 或脚本加载失败时仍显示内容 */setTimeout(function(){if(!document.querySelector("[data-anim].anim-in")){document.querySelectorAll("[data-anim]").forEach(function(el){el.classList.add("anim-in")});}},2600);</script><script src="site-auth.js?v=20261220b"></script></body>
 </html>
 .nav-logo-text{font-size:18px;font-weight:800;letter-spacing:.08em;color:var(--text);white-space:nowrap;margin-left:4px}
 body.is-home .nav-logo-text{color:var(--text)}
