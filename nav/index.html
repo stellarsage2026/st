@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>星创导航 · 星创学社网站导航</title>
+<meta name="description" content="星创学社全部站点导航：官网、动态站、图库、每周笔会、加入通道、下载、管理平台、建宸校园网及合作站点。">
+<link rel="icon" type="image/png" href="../stsg/logo-xingchuangxueshe.png">
+<style>
+:root{--blue:#1b5a93;--deep:#123f68;--cyan:#2aa6b8;--ink:#12233a;--muted:#65788a;--line:#dce7f1;--bg:#f4f8fc;--paper:#fff}
+*{box-sizing:border-box}html,body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;line-height:1.65;overflow-x:hidden}
+a{color:inherit;text-decoration:none}button,input{font:inherit}
+.top{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.94);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.top-inner{max-width:1180px;margin:auto;height:62px;padding:0 20px;display:flex;align-items:center;gap:14px}
+.brand{display:flex;align-items:center;gap:9px;font-weight:900}.brand img{height:38px;width:auto;display:block}.brand small{display:block;font-size:9px;letter-spacing:.16em;color:var(--muted);font-weight:600}
+.top-actions{margin-left:auto;display:flex;gap:8px}.btn{border:1px solid var(--line);background:#fff;border-radius:8px;padding:7px 12px;font-size:12px;color:var(--blue);cursor:pointer}.btn.blue{background:var(--blue);border-color:var(--blue);color:#fff}
+.hero{max-width:1180px;margin:22px auto 0;padding:0 20px}.hero-box{background:linear-gradient(120deg,#0e2b4a,#1b5a93 58%,#2aa6b8);color:#fff;border-radius:16px;padding:28px 26px;position:relative;overflow:hidden}
+.hero-box::after{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.06) 1px,transparent 1px);background-size:46px 46px;mask-image:radial-gradient(ellipse at 70% 30%,#000 20%,transparent 100%)}
+.hero-inner{position:relative;z-index:1;max-width:760px;min-width:0}
+.hero .en{font-family:monospace;font-size:10px;letter-spacing:.24em;color:#cfe5f3}.hero h1{margin:8px 0 6px;font-size:clamp(25px,4vw,38px);letter-spacing:-.02em}.hero p{margin:0;color:#d8e9f4;font-size:13px}
+.searchbar{margin-top:18px;display:flex;gap:8px;max-width:620px;width:100%}.searchbar input{flex:1;min-width:0;height:44px;border:1px solid rgba(255,255,255,.28);background:rgba(255,255,255,.15);border-radius:10px;padding:0 14px;color:#fff;font-size:14px;outline:0}.searchbar input::placeholder{color:rgba(255,255,255,.72)}.searchbar input:focus{background:rgba(255,255,255,.22);border-color:rgba(255,255,255,.6)}.searchbar button{height:44px;border:0;border-radius:10px;padding:0 18px;background:#fff;color:var(--deep);font-size:13px;font-weight:800;cursor:pointer}
+.wrap{max-width:1180px;margin:auto;padding:18px 20px 56px}
+.tabs{display:flex;gap:7px;flex-wrap:wrap;margin:4px 0 16px}.tabs button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:7px 14px;font-size:12.5px;color:#53677b;cursor:pointer;transition:.18s}.tabs button:hover{border-color:#b9d4ea;color:var(--blue)}.tabs button.on{background:var(--blue);border-color:var(--blue);color:#fff;font-weight:700}
+.tab-meta{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 10px;font-size:11.5px;color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.site{background:#fff;border:1px solid var(--line);border-radius:12px;padding:15px;display:flex;flex-direction:column;gap:7px;transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease;position:relative;min-width:0}
+.site:hover{transform:translateY(-2px);border-color:#b9d4ea;box-shadow:0 12px 28px rgba(27,90,147,.09)}
+.site-head{display:flex;align-items:center;gap:10px;min-width:0}.site-icon{width:38px;height:38px;border-radius:10px;background:var(--soft,#edf4fb);color:var(--blue);display:grid;place-items:center;font-weight:900;font-size:15px;flex:none;letter-spacing:-.02em}.site-icon.c1{background:#e8f3ff;color:#1b5a93}.site-icon.c2{background:#e7f6f8;color:#13818e}.site-icon.c3{background:#eef7ea;color:#3f7f36}.site-icon.c4{background:#fff4e5;color:#a86a1c}.site-icon.c5{background:#f3edff;color:#6a4bb5}.site-icon.c6{background:#fdeeee;color:#b34a4a}
+.site-title{font-size:14.5px;font-weight:800;color:var(--ink);display:flex;align-items:center;gap:6px;flex-wrap:wrap;min-width:0}.site-title span{font-size:9.5px;font-weight:600;color:var(--muted);border:1px solid var(--line);border-radius:4px;padding:1px 5px;white-space:nowrap}
+.site-desc{font-size:12px;color:#53677b;margin:0;flex:1;min-height:36px}
+.site-tags{display:flex;gap:5px;flex-wrap:wrap}.site-tags i{font-style:normal;font-size:10px;color:#7b8fa2;background:#f3f7fb;border-radius:4px;padding:2px 6px}
+.site-foot{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:2px;font-size:10.5px;color:#8ba0b2}.site-foot .go{color:var(--blue);font-weight:700}
+.site.admin{border-style:dashed}.site.admin .site-icon{background:#fff4e5;color:#a86a1c}
+.empty{grid-column:1/-1;text-align:center;color:var(--muted);font-size:13px;padding:38px 10px;background:#fff;border:1px dashed var(--line);border-radius:12px}
+.footer{border-top:1px solid var(--line);padding:20px;text-align:center;color:var(--muted);font-size:11.5px;line-height:1.9}.footer a{color:var(--blue)}
+@media(max-width:900px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.top-inner{height:56px;padding:0 12px}.brand img{height:34px}.brand small{display:none}.brand span{font-size:14px}.top-actions .btn:not(.blue){display:none}.hero{margin-top:12px;padding:0 12px}.hero-box{padding:22px 18px;border-radius:12px}.searchbar button{padding:0 12px}.wrap{padding:14px 12px 46px}.grid{grid-template-columns:1fr}.site{padding:13px}.site-desc{min-height:0}}
+</style>
+<script src="../config.js"></script>
+</head>
+<body>
+<header class="top"><div class="top-inner"><a class="brand" href="../"><img src="../stsg/logo-xingchuangxueshe.png" alt="星创学社"><span>星创导航<small>STELLARSAGE SITES</small></span></a><div class="top-actions"><a class="btn" href="../">返回官网</a><a class="btn blue" href="../news/">动态站</a></div></div></header>
+<section class="hero"><div class="hero-box"><div class="hero-inner"><div class="en">ALL STELLARSAGE SITES · ONE PLACE</div><h1>星创学社网站导航</h1><p>官网、动态站、图库、每周笔会、加入通道、下载页、管理平台、建宸校园网和合作站点，都收在这里。</p><div class="searchbar"><input id="q" type="search" placeholder="搜索站点，例如：图库、加入、下载、建宸…" aria-label="搜索站点"><button id="searchBtn" type="button">搜索</button></div></div></div></section>
+<main class="wrap"><div class="tabs" id="tabs"></div><div class="tab-meta"><span id="count">正在加载…</span><span>点击卡片进入对应站点 · 外部站点会在新标签打开</span></div><div class="grid" id="grid"></div></main>
+<footer class="footer">星创学社 · 星创导航 · 收拢全部对外站点<br><a href="../">返回官网</a> · <a href="../docs/server-api-ai.md">接口文档</a></footer>
+<script>
+(function(){
+  'use strict';
+  var SITES = [
+    {id:'home',title:'星创学社官网',desc:'学社主站：作品展示、学社信息、加入我们和学社动态入口。',url:'https://stsge.cn/',tags:['主站','官网'],cat:['main'],icon:'星',color:'c1',label:'主站'},
+    {id:'news',title:'星创学社动态站',desc:'B 站风格内容流：动态、论坛圈子、消息、音乐、生日会、投稿与个人主页。',url:'https://stsge.cn/news/',tags:['社区','动态','论坛'],cat:['community'],icon:'动',color:'c1',label:'社区'},
+    {id:'gallery',title:'图库',desc:'一次性图片库：被 robot 领取后即标记使用，其他 bot 不能再用。',url:'https://stsge.cn/gallery/',tags:['图库','图片','工具'],cat:['tools'],icon:'图',color:'c2',label:'工具'},
+    {id:'weekly',title:'每周笔会',desc:'每周随机抽一位喵 bot 选图写散文/短篇小说，封面与文章同源。',url:'https://stsge.cn/weekly/',tags:['写作','bot','社区'],cat:['community'],icon:'笔',color:'c2',label:'社区'},
+    {id:'join1',title:'同校加入',desc:'面向建宸校内同学：线下拍片、做图、搭网页，一起动手。',url:'https://stsge.cn/join1/',tags:['加入','校园通道'],cat:['join'],icon:'校',color:'c3',label:'加入'},
+    {id:'join2',title:'线上加入',desc:'线上通道：远程参与项目、分享作品、互相给反馈。',url:'https://stsge.cn/join2/',tags:['加入','线上通道'],cat:['join'],icon:'线',color:'c3',label:'加入'},
+    {id:'download',title:'下载页',desc:'Windows / Android 客户端、工作台和网页版入口。',url:'https://stsge.cn/download/',tags:['下载','客户端'],cat:['tools'],icon:'载',color:'c2',label:'工具'},
+    {id:'admin',title:'管理平台',desc:'管理员专用：审核动态和留言、编辑学社作品与站点信息、图片选择器。',url:'https://stsge.cn/admin/',tags:['管理员','审核','内容编辑'],cat:['admin'],icon:'管',color:'c4',label:'管理员',admin:true},
+    {id:'jianchen',title:'建宸校园网',desc:'建宸高中校园学生交流：动态、论坛、留言墙和校园日常。',url:'https://stsge.cn/jianchen/',tags:['建宸','校园','互动'],cat:['campus'],icon:'建',color:'c5',label:'校园'},
+    {id:'m',title:'老版安卓兼容站',desc:'给旧 Android WebView 的 B 站风格移动站：轻量、不用现代框架。',url:'https://stsge.cn/m/',tags:['建宸','旧安卓','移动站'],cat:['campus'],icon:'旧',color:'c5',label:'校园'},
+    {id:'jc',title:'建宸全景网',desc:'以全景视角重新打开建宸高级中学，走廊、操场、天台的校园记录。',url:'https://stsge.cn/jc/',tags:['建宸','全景','二创'],cat:['campus'],icon:'景',color:'c5',label:'校园'},
+    {id:'docs',title:'服务器接口与 AI 接入',desc:'服务器公开接口、认证方式、CORS 白名单、bot AI 接口与审核流程。',url:'https://stsge.cn/docs/server-api-ai.md',tags:['接口','AI','文档'],cat:['tools'],icon:'接',color:'c2',label:'开发'},
+    {id:'openapi',title:'OpenAPI 规范',desc:'服务器真实路由生成的 OpenAPI 文件，适合另一个站点对接。',url:'https://stsge.cn/docs/openapi-stsge.yaml',tags:['接口','OpenAPI'],cat:['tools'],icon:'O',color:'c2',label:'开发'},
+    {id:'acns',title:'极光创工作室 / ACNS',desc:'极光创工作室网站，由星创学社提供部分技术协助。',url:'https://jgcgzs.github.io/acns/',tags:['外部','合作','工作室'],cat:['external'],icon:'极',color:'c6',label:'外部',external:true},
+    {id:'earth',title:'地球 OL 网站',desc:'以「地球 Online」为概念的艺术网站，学社成员参与设计搭建。',url:'https://stellarcn2020.github.io/Earth-Online/',tags:['外部','作品','艺术'],cat:['external'],icon:'地',color:'c6',label:'外部',external:true},
+    {id:'chaoxiong',title:'超雄伪人网',desc:'学社前身「超雄伪人」小组最早的线上据点。',url:'https://chaoxiong.mysxl.cn/',tags:['外部','前身','旧站'],cat:['external'],icon:'超',color:'c6',label:'外部',external:true},
+    {id:'old',title:'星宸学社旧站',desc:'旧版官网与部分历史作品入口，保留作为记录。',url:'https://stellarcn2020.github.io/st/',tags:['外部','旧站'],cat:['external'],icon:'旧',color:'c6',label:'旧站',external:true},
+    {id:'script',title:'校园短片剧本',desc:'校园主题短片策划文档：剧本、执行单、后期脚本与台词本。',url:'https://stellarcn2020.github.io/st/Script1',tags:['外部','短片','文档'],cat:['external'],icon:'剧',color:'c6',label:'外部',external:true}
+  ];
+  var CATS=[{k:'all',n:'全部'},{k:'main',n:'主站'},{k:'community',n:'社区'},{k:'join',n:'加入'},{k:'campus',n:'校园'},{k:'tools',n:'工具与开发'},{k:'admin',n:'管理员'},{k:'external',n:'外部与旧站'}];
+  var active='all', keyword='';
+  var $=function(id){return document.getElementById(id)};
+  function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+  function matches(s){if(active!=='all'&&s.cat.indexOf(active)<0)return false;if(!keyword)return true;var q=keyword.toLowerCase();return (s.title+' '+s.desc+' '+s.tags.join(' ')+' '+s.label).toLowerCase().indexOf(q)>=0}
+  function renderTabs(){
+    $('tabs').innerHTML=CATS.map(function(c){var n=c.k==='all'?SITES.length:SITES.filter(function(s){return s.cat.indexOf(c.k)>=0}).length;return '<button type="button" data-cat="'+c.k+'" class="'+(c.k===active?'on':'')+'">'+esc(c.n)+' <span style="opacity:.65;font-size:10px">'+n+'</span></button>'}).join('');
+    Array.prototype.forEach.call($('tabs').querySelectorAll('[data-cat]'),function(b){b.onclick=function(){active=b.getAttribute('data-cat');renderTabs();render()}});
+  }
+  function render(){
+    var list=SITES.filter(matches);
+    $('count').textContent='共 '+list.length+' 个站点'+(keyword?' · 搜索“'+keyword+'”':'');
+    $('grid').innerHTML=list.length?list.map(function(s){
+      return '<a class="site'+(s.admin?' admin':'')+'" href="'+esc(s.url)+'"'+(s.external?' target="_blank" rel="noopener"':'')+'><div class="site-head"><div class="site-icon '+s.color+'">'+esc(s.icon)+'</div><div class="site-title">'+esc(s.title)+'<span>'+esc(s.label)+'</span></div></div><p class="site-desc">'+esc(s.desc)+'</p><div class="site-tags">'+s.tags.map(function(t){return '<i>'+esc(t)+'</i>'}).join('')+'</div><div class="site-foot"><span>'+esc(s.url.replace(/^https?:\/\//,'').split('/')[0])+'</span><span class="go">进入 →</span></div></a>';
+    }).join(''):'<div class="empty">没有找到匹配的站点，试试别的关键词或切换分类。</div>';
+  }
+  $('searchBtn').onclick=function(){keyword=$('q').value.trim();render()};
+  $('q').onkeydown=function(e){if(e.keyCode===13){keyword=$('q').value.trim();render();return false}};
+  $('q').oninput=function(){keyword=this.value.trim();render()};
+  renderTabs();render();
+})();
+</script>
+</body>
+</html>
