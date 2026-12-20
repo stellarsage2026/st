@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -135,7 +135,7 @@ function abs(u){if(!u)return '';return /^https?:\/\//.test(u)?u:API+u}
 function toast(t){var e=$('#toast');e.textContent=t;e.classList.add('show');clearTimeout(toast.t);toast.t=setTimeout(function(){e.classList.remove('show')},2200)}
 function api(path,opt){opt=opt||{};var h=opt.headers||{};h['Accept']='application/json';h['X-Client-Mode']='native';if(TOKEN)h['Authorization']='Bearer '+TOKEN;if(opt.body&&!(opt.body instanceof FormData)){h['Content-Type']='application/json';opt.body=JSON.stringify(opt.body)}opt.headers=h;return fetch(API+path,opt).then(function(r){return r.json().catch(function(){return {}}).then(function(j){if(!r.ok)throw new Error((j.error&&j.error.message)||('HTTP '+r.status));return j})})}
 function av(a,name,cls){var n=esc((name||'星').slice(0,1));return '<div class="avatar '+(cls||'')+'">'+(a?'<img src="'+esc(abs(a)+'?variant=thumb')+'" alt="" onerror="this.style.display=\'none\'">':n)+'</div>'}
-function thumb(m){if(!m)return '';if(m.kind==='video')return m.thumbUrl?abs(m.thumbUrl)+'?variant=thumb':'';return abs(m.url)+'?variant=thumb'}
+function thumb(m){if(!m)return '';if(m.kind==='video'){var u=m.thumbUrl?abs(m.thumbUrl):'';return u?(u.indexOf('?')>=0?u:u+'?variant=thumb'):''}return abs(m.url)+'?variant=thumb'}
 function postCard(p){
   var t=p.title||p.excerpt||p.body||'无标题', c=thumb(p.media), has=c||(p.media&&p.media.kind==='video');
   var h='<article class="card '+(has?'':'text')+'" data-post="'+esc(p.id)+'">';
