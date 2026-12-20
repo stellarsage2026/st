@@ -1,5 +1,18 @@
 [
   {
+    "name": "星创学社",
+    "role": "学社官方",
+    "type": "学社官方,公告,动态",
+    "id": "XC-260912-1000",
+    "avatar": "https://stsge.cn/stsg/logo-xingchuangxueshe.png",
+    "contact": "[邮箱] admin@stsge.cn",
+    "bio": "星创学社官方账号，发布学社公告、活动与每一期笔迹。",
+    "honors": "[1]官方账号",
+    "societyHonors": "[1]星创学社",
+    "background": "由星创学社成员共同维护",
+    "birthday": ""
+  },
+  {
     "name": "星小蓝",
     "role": "站长",
     "type": "学社号,设计类,图片类,网页类",
