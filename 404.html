@@ -11,10 +11,8 @@ html,body{margin:0;height:100%;background:#fff;color:#12233a;font-family:"Noto S
 a{color:inherit;text-decoration:none}
 .logo{position:fixed;top:18px;left:22px;z-index:2;opacity:.92}.logo img{height:30px;width:auto;display:block}
 .wrap{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:30px 20px;text-align:center}
-.code{position:relative;display:flex;align-items:center;justify-content:center;font-family:"Arial Black","Segoe UI",Arial,sans-serif;font-size:clamp(130px,24vw,260px);font-weight:900;line-height:.88;letter-spacing:-.06em;color:#e9eef5;background-image:radial-gradient(#e1e8f1 1.2px,transparent 1.3px);background-size:6px 6px;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;user-select:none;padding-top:8px}
-.zero{position:relative;display:inline-block}
-.ear{position:absolute;top:-9%;width:20%;height:26%;background:#e3eaf3;-webkit-clip-path:polygon(50% 0,100% 100%,0 100%);clip-path:polygon(50% 0,100% 100%,0 100%);z-index:1}
-.ear.l{left:7%;transform:rotate(-20deg)}.ear.r{right:7%;transform:rotate(20deg)}
+.code{position:relative;display:flex;align-items:center;justify-content:center;font-family:"Arial Black","Segoe UI",Arial,sans-serif;font-size:clamp(130px,24vw,260px);font-weight:900;line-height:.88;letter-spacing:-.06em;color:#fff;-webkit-text-stroke:2.5px #1b5a93;paint-order:stroke fill;text-shadow:0 8px 22px rgba(27,90,147,.10);user-select:none;padding-top:8px}
+@supports not (-webkit-text-stroke:1px #000){.code{color:#1b5a93}}
 .ooops{margin:14px 0 4px;font-size:16px;color:#9aa7b8;letter-spacing:.02em}
 .line{margin:0;font-size:13px;color:#aab4c2;line-height:1.9}
 .back{display:inline-block;margin-top:28px;min-width:180px;padding:10px 30px;border:1px solid #b9c3cf;border-radius:2px;background:#fff;color:#8d99a9;font-size:14px;transition:color .2s ease,border-color .2s ease,background .2s ease}
@@ -25,7 +23,7 @@ a{color:inherit;text-decoration:none}
 <body>
 <a class="logo" href="https://stsge.cn/" aria-label="返回星创学社官网"><img src="https://stsge.cn/stsg/logo-xingchuangxueshe.png" alt="星创学社"></a>
 <main class="wrap">
-  <div class="code" aria-label="404"><span>4</span><span class="zero"><i class="ear l"></i><i class="ear r"></i>0</span><span>4</span></div>
+  <div class="code" aria-label="404">404</div>
   <div class="ooops">Ooops!</div>
   <p class="line">页面走丢了，回官网看看吧。</p>
   <a class="back" href="https://stsge.cn/">返回官网</a>
