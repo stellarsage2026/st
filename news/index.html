@@ -196,7 +196,41 @@ function renderHome(){
     loadMusic('#homeMusic');loadBirthday('#homeBirthday');
   }).catch(function(e){app.innerHTML='<div class="empty">连接失败：'+esc(e.message)+'<br><button class="btn ghost" style="margin-top:10px" onclick="location.reload()">重试</button></div>'});
 }
-function renderFeed(channel){app.innerHTML='<div class="chips" id="chips"></div><div class="feed" id="feed"></div><div class="load" id="load"></div>';var state={page:1,more:true,loading:false,posts:[]};function load(reset){if(state.loading)return;state.loading=true;if(reset){state.page=1;state.posts=[]}api('/api/posts?page='+state.page+'&limit=18'+(channel?'&channel='+encodeURIComponent(channel):'')).then(function(j){var list=j.posts||[];state.posts=reset?list:state.posts.concat(list);state.more=!!j.hasMore;state.page++;$('#feed').innerHTML=feedGrid(state.posts);bindPosts($('#feed'));$('#load').innerHTML=state.more?'<button id="more">加载更多</button>':'<span class="empty">已经到底了</span>';if(state.more)$('#more').onclick=function(){load(false)};state.loading=false}).catch(function(e){$('#feed').innerHTML='<div class="empty">加载失败：'+esc(e.message)+'</div>';state.loading=false})}api('/api/channels').then(function(j){var cs=j.channels||[];$('#chips').innerHTML='<button class="chip '+(channel?'':'active')+'" data-ch="">全部</button>'+cs.map(function(c){return '<button class="chip '+(channel===c.slug?'active':'')+'" data-ch="'+esc(c.slug)+'">'+esc(c.name)+'</button>'}).join('');$('#chips').querySelectorAll('.chip').forEach(function(b){b.onclick=function(){location.hash='#/feed/'+b.getAttribute('data-ch')}})}).catch(function(){});load(true)}
+function renderFeed(channel){
+  if(window.__feedScroll){window.removeEventListener('scroll',window.__feedScroll);window.__feedScroll=null}
+  app.innerHTML='<div class="chips" id="chips"></div><div class="feed" id="feed"></div><div class="load" id="load"><span style="font-size:11.5px;color:var(--muted)">正在加载…</span></div>';
+  var state={page:1,more:true,loading:false,posts:[],seen:{}};
+  function nearBottom(){var el=$('#load');if(!el)return false;return el.getBoundingClientRect().top < window.innerHeight + 450}
+  function renderLoad(){
+    var el=$('#load'); if(!el)return;
+    if(state.loading){el.innerHTML='<span style="font-size:11.5px;color:var(--muted)">正在加载更早内容…</span>';return}
+    if(state.more){el.innerHTML='<button id="more" type="button">加载更多</button>';var b=$('#more');if(b)b.onclick=function(){load(false)}}
+    else el.innerHTML='<span class="empty">已经到底了</span>';
+  }
+  function onFeedScroll(){
+    if(!$('#feed')){window.removeEventListener('scroll',onFeedScroll);if(window.__feedScroll===onFeedScroll)window.__feedScroll=null;return}
+    if(state.more&&!state.loading&&nearBottom())load(false);
+  }
+  window.__feedScroll=onFeedScroll;window.addEventListener('scroll',onFeedScroll,{passive:true});
+  function load(reset){
+    if(state.loading||(!reset&&!state.more))return;
+    state.loading=true;
+    if(reset){state.page=1;state.posts=[];state.seen={};state.more=true}
+    renderLoad();
+    api('/api/posts?page='+state.page+'&limit=12'+(channel?'&channel='+encodeURIComponent(channel):'')).then(function(j){
+      var list=j.posts||[],fresh=list.filter(function(p){if(state.seen[p.id])return false;state.seen[p.id]=1;return true});
+      state.posts=state.posts.concat(fresh);state.more=!!j.hasMore;state.page++;state.loading=false;
+      if(reset){$('#feed').innerHTML=state.posts.length?feedGrid(state.posts):'<div class="empty">这里还没有内容</div>'}
+      else if(fresh.length){$('#feed').insertAdjacentHTML('beforeend',feedGrid(fresh))}
+      bindPosts($('#feed'));renderLoad();
+    }).catch(function(e){
+      state.loading=false;
+      var el=$('#load');if(el){el.innerHTML='<span style="font-size:11.5px;color:var(--muted)">加载失败：'+esc(e.message)+' <button id="more" type="button">重试</button></span>';var b=$('#more');if(b)b.onclick=function(){load(false)}}
+    });
+  }
+  api('/api/channels').then(function(j){var cs=j.channels||[];$('#chips').innerHTML='<button class="chip '+(channel?'':'active')+'" data-ch="">全部</button>'+cs.map(function(c){return '<button class="chip '+(channel===c.slug?'active':'')+'" data-ch="'+esc(c.slug)+'">'+esc(c.name)+'</button>'}).join('');$('#chips').querySelectorAll('.chip').forEach(function(b){b.onclick=function(){location.hash='#/feed/'+b.getAttribute('data-ch')}})}).catch(function(){});
+  load(true);
+}
 function renderForum(){app.innerHTML='<div class="section-head"><h2>学社圈子</h2><span class="more">和客户端同一套圈子</span></div><div class="grid3" id="circles"><div class="empty">正在加载…</div></div>';api('/api/circles').then(function(j){var cs=j.circles||[];$('#circles').innerHTML=cs.map(function(c){return '<div class="panel circle" data-circle="'+esc(c.id)+'"><div class="ico">'+esc((c.name||'圈').slice(0,1))+'</div><div style="min-width:0"><b>'+esc(c.name)+'</b><p>'+esc(c.description||'')+'</p><p style="color:#9AA9BE">'+((c.members)||0)+' 人 · '+((c.posts)||0)+' 件</p></div></div>'}).join('')||'<div class="empty">暂无圈子</div>';$('#circles').querySelectorAll('[data-circle]').forEach(function(e){e.onclick=function(){location.hash='#/forum/'+e.getAttribute('data-circle')}})})}
 function renderCircle(id){app.innerHTML='<div class="empty">加载圈子…</div>';api('/api/circles/'+id).then(function(j){var c=j.circle,p=j.posts||[];app.innerHTML='<div class="section-head"><h2>'+esc(c.name)+'</h2><button class="btn '+(c.joined?'line':'blue')+'" id="join">'+(c.joined?'已加入':'加入圈子')+'</button></div><p style="color:#6B7A90;font-size:12px;margin:0 0 12px">'+esc(c.description||'')+' · '+c.members+' 人</p><div class="feed">'+feedGrid(p)+'</div>';bindPosts(app);$('#join').onclick=function(){if(!needLogin())return;api('/api/circles/'+id+'/join',{method:'POST'}).then(function(){toast('操作成功');route()}).catch(function(e){toast(e.message)})}}).catch(function(e){app.innerHTML='<div class="empty">圈子加载失败：'+esc(e.message)+'</div>'})}
 function renderMessages(){if(!TOKEN){app.innerHTML='<div class="empty">登录后查看消息与群聊<br><button class="btn blue" style="margin-top:12px" onclick="location.hash=\'#/home\';document.getElementById(\'loginBtn\').click()">登录</button></div>';return}app.innerHTML='<div class="grid2"><div class="panel"><h3>通知</h3><div id="notices"><div class="empty">加载中…</div></div></div><div class="panel"><h3>群聊</h3><div id="chats"><div class="empty">加载中…</div></div></div></div>';api('/api/notifications').then(function(j){var n=j.notifications||[];$('#notices').innerHTML=n.length?n.map(function(x){return '<div class="notice"><div style="flex:1"><b>'+esc(x.title)+'</b><p>'+esc(x.body)+'</p></div><span style="font-size:10px;color:#9AA9BE">'+esc((x.createdAt||'').slice(5,10))+'</span></div>'}).join(''):'<div class="empty">暂无通知</div>'}).catch(function(){});api('/api/chats').then(function(j){var cs=j.chats||[];$('#chats').innerHTML=cs.length?cs.map(function(c){return '<div class="chat" data-chat="'+esc(c.id)+'">'+av(c.avatar,c.name||'群')+'<div style="min-width:0"><b>'+esc(c.name||'群聊')+'</b><p>'+esc(c.lastMessage||c.announcement||'')+'</p></div><span class="time">'+esc((c.updatedAt||'').slice(5,10))+'</span></div>'}).join(''):'<div class="empty">暂无群聊</div>';$('#chats').querySelectorAll('[data-chat]').forEach(function(e){e.onclick=function(){location.hash='#/chat/'+e.getAttribute('data-chat')}})}).catch(function(){})}
