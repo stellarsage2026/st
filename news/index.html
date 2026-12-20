@@ -3,7 +3,8 @@
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>星创学社 · 动态站</title>
-<link rel="icon" type="image/png" href="../stsg/logo-xingchuangxueshe.png"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.5.2/css/all.min.css">
+<link rel="icon" type="image/png" href="../stsg/logo-xingchuangxueshe.png"><link rel="preconnect" href="https://api.stsge.cn" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.5.2/css/all.min.css">
 <style>
 :root{--blue:#5B9EFF;--deep:#3B7CD6;--ink:#162033;--muted:#6B7A90;--line:#E5EDF9;--paper:#F7FAFF;--warm:#FF8A65;--ok:#22A06B;--r:14px}
 *{box-sizing:border-box}html,body{margin:0;min-height:100%;overflow-x:hidden}body{background:var(--paper);color:var(--ink);font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;line-height:1.6}
@@ -312,7 +313,7 @@ function renderPost(id){
     if(p.media&&p.media.kind==='image'){
       h+='<div class="media"><img src="'+esc(abs(p.media.url))+'?variant=thumb" alt=""></div>';
     }else if(p.media&&p.media.kind==='video'){
-      h+='<div class="media"><video controls preload="metadata" src="'+esc(abs(p.media.url))+'" style="width:100%;max-height:56vh;display:block"></video></div>';
+      var _pv='';if(p.media&&p.media.thumbUrl){var _tu=abs(p.media.thumbUrl);if(_tu.indexOf('variant=thumb')>=0)_pv=_tu}h+='<div class="media"><video controls preload="metadata" playsinline'+(_pv?' poster="'+esc(_pv)+'"':'')+' src="'+esc(abs(p.media.url))+'" style="width:100%;max-height:56vh;display:block"></video></div>';
     }
     h+='<div class="body rich-body">'+(window.XCRich?XCRich.render(p.body||p.excerpt||''):esc(p.body||p.excerpt||''))+'</div>';
     h+='<div class="actions"><button id="like" class="'+((p.viewer&&p.viewer.liked)?'on':'')+'"><i class="fa-regular fa-heart"></i> 点赞 '+((p.counts&&p.counts.likes)||0)+'</button>';
