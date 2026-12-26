@@ -1,0 +1,14 @@
+{
+  "name": "星创学社 STSG",
+  "short_name": "星创学社",
+  "description": "星创学社——让我们创造自己的世界。校园创作者社区、作品、动态、生日会与校园全景。",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#3778e5",
+  "icons": [
+    {"src": "/favicon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+    {"src": "/favicon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
+    {"src": "/apple-touch-icon.png", "sizes": "180x180", "type": "image/png"}
+  ]
+}
