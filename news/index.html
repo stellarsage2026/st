@@ -451,12 +451,11 @@ function renderHome(){
   app.innerHTML='<div class="empty">正在加载首页…</div>';
   Promise.all([
     api('/api/daily-recommendations').catch(function(){return null}),
-    api('/api/posts?limit=40&sort=hot').catch(function(){return {posts:[]}}),
     api('/api/home').catch(function(){return {}})
   ]).then(function(r){
     var day=null,recs=null;
     if(r[0]){recs=r[0].posts||r[0].items||r[0].recommendations||null;day=r[0].day||null}
-    if(!recs||!recs.length)recs=localDailyPick(r[1]&&r[1].posts,r[2]);
+    if(!recs||!recs.length)recs=localDailyPick((r[1]&&(r[1].featured||r[1].latest))||[],r[1]);
     recs=(recs||[]).slice(0,10);
     var slides=recs.slice(0,5);
     var h='<div class="bili-hero" id="biliHero">';
@@ -1699,5 +1698,6 @@ if(new URLSearchParams(location.search).get('login')==='1')setTimeout(showLogin,
 })();
 
 </script>
+<script>if("serviceWorker" in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("/sw.js").catch(function(){})})}</script>
 </body>
 </html>

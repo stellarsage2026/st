@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8">
@@ -964,7 +964,10 @@ body.is-home .page-indicator,.page-indicator.is-last{opacity:0;pointer-events:no
 @media(max-width:600px){.site-footer-inner{padding:10px 14px;justify-content:center;text-align:center;gap:5px}.site-footer-links{gap:9px;justify-content:center}}
 </style>
   <link rel="icon" type="image/png" href="https://stsge.cn/stsg/logo-xingchuangxueshe.png">
-<noscript><style>[data-anim]{opacity:1!important;transform:none!important;filter:none!important}</style></noscript><script src="config.js?v=20261212"></script><link rel="stylesheet" href="site-auth.css?v=20261220c"></head>
+<noscript><style>[data-anim]{opacity:1!important;transform:none!important;filter:none!important}</style></noscript><script src="config.js?v=20261212"></script><link rel="stylesheet" href="site-auth.css?v=20261220c"><link rel="preconnect" href="https://api.stsge.cn" crossorigin>
+<link rel="dns-prefetch" href="https://api.stsge.cn">
+<link rel="preload" as="image" href="stsg/home-winter.webp">
+</head>
 <body class="is-home">
 
 <header class="nav">
@@ -994,7 +997,7 @@ body.is-home .page-indicator,.page-indicator.is-last{opacity:0;pointer-events:no
   <div class="swiper-wrapper">
 
     <div class="swiper-slide">
-      <div class="slide slide-home" style="background-image:url('stsg/home-winter.jpg')">
+      <div class="slide slide-home" style="background-image:url('stsg/home-winter.webp')">
         <div class="home-content">
           <h1 class="home-title" data-anim="up">
             <span class="line"><span class="w">LET'S</span> <span class="b">CREATE</span></span>
@@ -2466,7 +2469,7 @@ memberHistory = createSearchHistory(
 
   var RANK_COLORS = ['#1a7fc4', '#4facfe', '#a855f7', '#f59e0b', '#fbbf24'];
   var DEFAULT_COLOR = '#1a7fc4';
-  var DEFAULT_BG = 'stsg/home-winter.jpg';
+  var DEFAULT_BG = 'stsg/home-winter.webp';
 
   function parseIdNumber(id){
     if (!id || id === '未知' || id === '见习') return null;
@@ -4007,5 +4010,6 @@ document.addEventListener('click', function (e) {
   el.addEventListener('click',function(e){if(e.target===el) close()});
 })();
 </script>
+<script>if("serviceWorker" in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("/sw.js").catch(function(){})})}</script>
 </body>
 </html>

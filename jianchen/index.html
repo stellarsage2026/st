@@ -1,82 +1,166 @@
-<!DOCTYPE html>
-<html lang="zh-CN">
-<head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>建宸校园 · 同学都在这里</title>
-<meta name="description" content="建宸校园学生交流站：动态、论坛、留言墙。">
-<link rel="icon" type="image/png" href="../stsg/jianchen-logo.png">
-<style>
-:root{--ink:#12233a;--blue:#1b5a93;--blue-deep:#123f68;--cyan:#2aa6b8;--soft:#edf4fb;--paper:#fff;--bg:#f4f8fc;--line:#dce7f1;--muted:#65788a}
-*{box-sizing:border-box}html,body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;line-height:1.65}
-a{color:inherit;text-decoration:none}button,input,textarea{font:inherit}
-.top{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.95);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
-.top-inner{max-width:1180px;margin:auto;height:64px;padding:0 20px;display:flex;align-items:center;gap:18px}
-.brand{display:flex;align-items:center;gap:9px;font-weight:900;white-space:nowrap}.brand img{height:40px;width:auto;display:block}.brand small{display:block;font-size:9px;letter-spacing:.16em;color:var(--muted);font-weight:600}
-.tabs{margin-left:auto;display:flex;gap:4px}.tabs button{border:0;background:transparent;border-radius:8px;padding:8px 13px;font-size:13px;color:var(--muted);cursor:pointer}.tabs button.on,.tabs button:hover{background:var(--soft);color:var(--blue-deep);font-weight:700}
-.actions{display:flex;gap:8px;align-items:center}.btn{border:0;border-radius:8px;padding:8px 13px;font-size:12.5px;font-weight:700;cursor:pointer}.btn.blue{background:var(--blue);color:#fff}.btn.line{background:#fff;border:1px solid var(--line);color:var(--blue)}
-
-.wrap{max-width:1180px;margin:auto;padding:18px 20px 60px}
-.hero{background:linear-gradient(120deg,#0e2b4a,#1b5a93 60%,#2aa6b8);color:#fff;border-radius:14px;padding:28px 26px;margin-bottom:16px;position:relative;overflow:hidden}
-.hero h1{margin:0;font-size:clamp(24px,3.5vw,34px);letter-spacing:-.02em}.hero p{margin:7px 0 0;color:#dbe9f4;font-size:13px}.hero .quick{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}.hero .quick button{border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.12);color:#fff;border-radius:999px;padding:6px 13px;font-size:12px;cursor:pointer}
-.layout{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:16px;align-items:start}.feed{display:flex;flex-direction:column;gap:10px}.card{background:#fff;border:1px solid var(--line);border-radius:10px;padding:13px;display:flex;gap:12px;cursor:pointer;transition:.18s}.card:hover{box-shadow:0 8px 22px rgba(27,90,147,.08);border-color:#bcd7ea}.card .cover{width:150px;height:94px;border-radius:7px;background:linear-gradient(135deg,#dceaf6,#eff6fc);flex:none;overflow:hidden;position:relative}.card .cover img{width:100%;height:100%;object-fit:cover;display:block}.card .cover .play{position:absolute;inset:0;display:grid;place-items:center;color:#fff;font-size:26px;background:rgba(10,30,45,.16)}.card .info{min-width:0;flex:1}.card h3{margin:0 0 4px;font-size:14px;line-height:1.45;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.card p{margin:0;font-size:11.5px;color:var(--muted);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.card .meta{margin-top:7px;display:flex;align-items:center;gap:6px;font-size:10.5px;color:var(--muted)}.card .meta img{width:20px;height:20px;border-radius:50%;object-fit:cover}.card .meta .stats{margin-left:auto;display:flex;gap:8px}
-.side{display:flex;flex-direction:column;gap:12px;position:sticky;top:80px}.panel{background:#fff;border:1px solid var(--line);border-radius:10px;padding:14px}.panel h3{margin:0 0 8px;font-size:14px}.hot a{display:block;padding:6px 0;border-bottom:1px dashed #edf3f8;font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.hot a:last-child{border:0}.tip{font-size:11.5px;color:#52677a;line-height:1.8}
-.section-head{display:flex;align-items:end;justify-content:space-between;gap:12px;margin:6px 0 12px}.section-head h2{font-size:20px;margin:0}.section-head p{margin:2px 0 0;font-size:11.5px;color:var(--muted)}
-.circles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.circle{background:#fff;border:1px solid var(--line);border-radius:10px;padding:14px;cursor:pointer}.circle b{font-size:14px}.circle p{margin:4px 0 0;font-size:11.5px;color:var(--muted);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.circle span{display:block;margin-top:6px;font-size:10.5px;color:#8ba0b2}
-.wall-form{display:flex;gap:8px;margin-bottom:10px}.wall-form input{flex:1;border:1px solid var(--line);border-radius:8px;padding:10px;font-size:13px;outline:0}.wall-form button{border:0;background:var(--blue);color:#fff;border-radius:8px;padding:0 15px;font-size:12px;font-weight:700;cursor:pointer}.wall-list{display:flex;flex-direction:column;gap:8px;max-height:440px;overflow:auto}.wall-item{background:#fbfdff;border:1px solid #e6eef7;border-radius:8px;padding:9px 11px}.wall-item .who{display:flex;align-items:center;gap:7px;font-size:11px;color:var(--muted)}.wall-item .who img{width:22px;height:22px;border-radius:50%}.wall-item p{margin:5px 0 0;font-size:13px;white-space:pre-wrap;word-break:break-word}
-.empty{padding:34px 10px;text-align:center;color:var(--muted);font-size:12px}.load{display:flex;justify-content:center;padding:10px}.load button{border:1px solid var(--line);background:#fff;border-radius:9px;padding:8px 18px;font-size:12px;color:var(--muted);cursor:pointer}
-.footer{border-top:1px solid var(--line);padding:20px;text-align:center;color:var(--muted);font-size:11px;line-height:1.9}
-/* modal */
-.mask{position:fixed;inset:0;z-index:200;background:rgba(8,20,32,.5);backdrop-filter:blur(4px);display:none;align-items:center;justify-content:center;padding:16px}.mask.show{display:flex}
-.modal{width:min(680px,96vw);max-height:90vh;overflow:auto;background:#fff;border-radius:14px;position:relative}.modal.small{width:min(420px,96vw)}.modal .x{position:sticky;top:8px;float:right;margin:8px 10px 0 0;width:30px;height:30px;border:0;border-radius:50%;background:#eef4fa;color:#52677a;cursor:pointer;z-index:2}
-.post{padding:22px 24px;clear:both}.post h1{margin:0 0 7px;font-size:21px;line-height:1.35}.post .sub{font-size:11px;color:var(--muted);display:flex;gap:9px;flex-wrap:wrap}.post .body{margin-top:14px;font-size:15px;line-height:1.9;white-space:pre-wrap;word-break:break-word}.post video,.post img.media{width:100%;max-height:60vh;display:block;border-radius:9px;margin-top:12px;background:#000}.post .acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px;border-top:1px solid var(--line);padding-top:12px}.post .acts button{border:1px solid var(--line);background:#fff;border-radius:8px;padding:7px 12px;font-size:12px;color:#52677a;cursor:pointer}.post .acts button.on{background:var(--soft);border-color:#bcd7ea;color:var(--blue)}
-.comment{display:flex;gap:8px;padding:8px 0;border-bottom:1px dashed #edf3f8;font-size:12.5px}.comment img,.comment .av{width:26px;height:26px;border-radius:50%;object-fit:cover;background:#e3eef8;display:grid;place-items:center;color:var(--blue);font-size:11px;flex:none}.comment b{font-size:12px}.comment p{margin:2px 0 0;white-space:pre-wrap;word-break:break-word}
-/* login */
-.login{padding:24px}.login h2{margin:0 0 4px;font-size:20px}.login p{margin:0 0 14px;font-size:12px;color:var(--muted)}.field{margin-bottom:9px}.field label{display:block;font-size:11px;color:var(--muted);margin-bottom:4px}.field input{width:100%;border:1px solid var(--line);border-radius:8px;padding:10px;font-size:13px;outline:0}.login .go{width:100%;border:0;background:var(--blue);color:#fff;border-radius:8px;padding:11px;font-size:13px;font-weight:800;cursor:pointer}.msg{font-size:11.5px;color:#b42335;min-height:17px;margin-top:7px}
-@media(max-width:900px){.tabs{display:none}.layout{grid-template-columns:1fr}.side{position:static;display:grid;grid-template-columns:1fr 1fr}.card .cover{width:120px;height:80px}}
-@media(max-width:620px){.top-inner{height:58px;padding:0 12px;gap:8px}.brand img{height:34px}.brand small{display:none}.brand span{font-size:14px}.actions .btn.line{display:none}.wrap{padding:12px 12px 46px}.hero{padding:20px}.card .cover{width:105px;height:72px}.circles{grid-template-columns:1fr}.side{grid-template-columns:1fr}.post{padding:18px 16px}}
-</style>
-<script src="../config.js"></script>
-</head>
-<body>
-<header class="top"><div class="top-inner">
-<a class="brand" href="#" data-tab="home"><img src="../stsg/jianchen-logo.png" alt="建宸高级中学校徽"><span>建宸校园<small>JIANCHEN CAMPUS</small></span></a>
-<div class="tabs"><button class="on" data-tab="home">首页</button><button data-tab="feed">动态</button><button data-tab="forum">论坛</button><button data-tab="wall">留言墙</button><button data-tab="me">我的</button></div>
-<div class="actions"><button class="btn line" id="loginBtn">登录</button><button class="btn blue" id="postBtn">发动态</button></div>
-</div></header>
-<main class="wrap" id="app"><div class="empty">正在加载…</div></main>
-<div class="mask" id="modal"><div class="modal" id="modalBox"><button class="x" id="modalClose">✕</button><div id="modalBody"></div></div></div>
-<footer class="footer">建宸校园 · 学生交流平台 · 非学校官方发布渠道<br>© 2026 Jianchen Campus</footer>
-<script>
-(function(){
-  var API=(window.XC_CONFIG&&window.XC_CONFIG.API_BASE)||'http://127.0.0.1:3001';
-  var TOKEN=localStorage.getItem('xc_token')||'';
-  var app=document.getElementById('app'),modal=document.getElementById('modal'),modalBox=document.getElementById('modalBox'),modalBody=document.getElementById('modalBody');
-  var page='home',pageNo=1,loading=false,hasMore=true;
-  function $(s){return document.querySelector(s)}
-  function esc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;')}
-  function abs(u){if(!u)return '';return /^https?:\/\//.test(u)?u:API+u}
-  function thumb(m){if(!m)return '';if(m.kind==='video')return m.thumbUrl?abs(m.thumbUrl)+'?variant=thumb':'';return m.url?abs(m.url)+'?variant=thumb':''}
-  function api(path,opt){opt=opt||{};var h={'Accept':'application/json','X-Client-Mode':'native'};if(TOKEN)h.Authorization='Bearer '+TOKEN;if(opt.body)h['Content-Type']='application/json';return fetch(API+path,{method:opt.method||'GET',headers:h,body:opt.body?JSON.stringify(opt.body):null}).then(function(r){return r.json().then(function(j){if(!r.ok)throw new Error((j.error&&j.error.message)||('HTTP '+r.status));return j})})}
-  function toast(t){var d=document.createElement('div');d.textContent=t;d.style.cssText='position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:rgba(18,35,58,.92);color:#fff;padding:9px 14px;border-radius:8px;font-size:12px;z-index:300';document.body.appendChild(d);setTimeout(function(){d.remove()},1800)}
-  function setTab(t){document.querySelectorAll('[data-tab]').forEach(function(b){if(b.classList)b.classList.toggle('on',b.getAttribute('data-tab')===t)});page=t;pageNo=1;loading=false;hasMore=true;if(t==='feed')renderFeed();else if(t==='forum')renderForum();else if(t==='wall')renderWall();else if(t==='me')renderMe();else renderHome()}
-  document.querySelectorAll('[data-tab]').forEach(function(b){b.onclick=function(){setTab(b.getAttribute('data-tab'))}});
-  function card(p){var c=thumb(p.media),title=p.title||p.excerpt||p.body||'动态';return '<div class="card" data-post="'+esc(p.id)+'"><div class="cover">'+(c?'<img src="'+esc(c)+'" alt="" onerror="this.style.display=\'none\'">':'')+(p.kind==='video'?'<div class="play">▶</div>':'')+'</div><div class="info"><h3>'+esc(title)+'</h3><p>'+esc(p.excerpt||p.body||'')+'</p><div class="meta">'+(p.author&&p.author.avatar?'<img src="'+esc(abs(p.author.avatar)+'?variant=thumb')+'" alt="">':'')+'<span>'+esc(p.author&&p.author.nickname||'同学')+'</span><span class="stats"><span>♡ '+((p.counts&&p.counts.likes)||0)+'</span><span>◌ '+((p.counts&&p.counts.comments)||0)+'</span></span></div></div></div>'}
-  function bindPosts(root){root.querySelectorAll('[data-post]').forEach(function(e){e.onclick=function(){openPost(e.getAttribute('data-post'))}})}
-  function renderHome(){app.innerHTML='<div class="empty">加载中…</div>';Promise.all([api('/api/posts?limit=10'),api('/api/wall?limit=6')]).then(function(r){var ps=r[0].posts||[],ws=r[1].messages||[];var h='<section class="hero"><h1>建宸校园 · 同学都在这里</h1><p>发动态、逛论坛、写留言，和同校的人聊聊天。</p><div class="quick"><button data-go="feed">看动态</button><button data-go="forum">逛论坛</button><button data-go="wall">写留言</button></div></section><div class="layout"><div><div class="section-head"><h2>最新动态</h2><p>同学们刚刚在说</p></div><div class="feed" id="feed">'+(ps.length?ps.map(card).join(''):'<div class="empty">还没有动态</div>')+'</div></div><aside class="side">'+(ws.length?'<div class="panel"><h3>留言墙</h3><div class="wall-list">'+ws.map(wallItem).join('')+'</div></div>':'')+'<div class="panel"><h3>可以做什么</h3><div class="tip">· 发一条动态，记录校园日常<br>· 去论坛找同频的人<br>· 在留言墙写下建议和祝福<br>· 登录后可点赞、评论、发帖</div></div></aside></div>';app.innerHTML=h;bindPosts(app);app.querySelectorAll('[data-go]').forEach(function(b){b.onclick=function(){setTab(b.getAttribute('data-go'))}})}).catch(function(e){app.innerHTML='<div class="empty">连接失败：'+esc(e.message)+'</div>'})}
-  function renderFeed(){app.innerHTML='<div class="section-head"><h2>动态</h2><p>和同学分享此刻</p></div><div class="feed" id="feed"></div><div class="load" id="load"></div>';loadFeed(true)}
-  function loadFeed(reset){if(loading)return;loading=true;if(reset){pageNo=1;hasMore=true;$('#feed').innerHTML='';}api('/api/posts?page='+pageNo+'&limit=20').then(function(j){var ps=j.posts||[];hasMore=!!j.hasMore;pageNo++;$('#feed').innerHTML+=ps.map(card).join('');bindPosts($('#feed'));$('#load').innerHTML=hasMore?'<button id="more">加载更多</button>':'<span style="font-size:12px;color:#9aa9b8">到底了</span>';if(hasMore)$('#more').onclick=function(){loadFeed(false)};loading=false}).catch(function(e){$('#feed').innerHTML='<div class="empty">动态加载失败</div>';loading=false})}
-  function renderForum(){app.innerHTML='<div class="section-head"><h2>论坛</h2><p>找到你的圈子</p></div><div class="circles" id="circles"><div class="empty">加载中…</div></div>';api('/api/circles').then(function(j){var cs=j.circles||[];$('#circles').innerHTML=cs.length?cs.map(function(c){return '<div class="circle" data-circle="'+esc(c.id)+'"><b>'+esc(c.name)+'</b><p>'+esc(c.description||'')+'</p><span>'+((c.members)||0)+' 人 · '+((c.posts)||0)+' 条</span></div>'}).join(''):'<div class="empty">暂无圈子</div>';$('#circles').querySelectorAll('[data-circle]').forEach(function(e){e.onclick=function(){openCircle(e.getAttribute('data-circle'))}})})}
-  function openCircle(id){app.innerHTML='<div class="empty">加载圈子…</div>';api('/api/circles/'+id).then(function(j){var c=j.circle,ps=j.posts||[];app.innerHTML='<div class="section-head"><h2>'+esc(c.name)+'</h2><p>'+esc(c.description||'')+'</p></div><div class="feed">'+(ps.length?ps.map(card).join(''):'<div class="empty">圈子里还没有内容</div>')+'</div>';bindPosts(app)})}
-  function wallItem(m){var a=m.author||{},av=a.avatar?'<img src="'+esc(abs(a.avatar)+'?variant=thumb')+'" alt="">':'<span class="av">'+esc((a.nickname||'同').slice(0,1))+'</span>';return '<div class="wall-item"><div class="who">'+av+'<span>'+esc((a.nickname||'同学').slice(0,7))+'</span><span style="margin-left:auto;font-size:10px">'+esc((m.createdAt||'').slice(0,10))+'</span></div><p>'+esc(m.content||'')+'</p></div>'}
-  function renderWall(){app.innerHTML='<div class="section-head"><h2>留言墙</h2><p>写下想说的话</p></div><div class="panel"><form class="wall-form" id="wf"><input id="wi" maxlength="200" placeholder="写点什么…"><button type="submit">发布</button></form><div class="wall-list" id="wl"><div class="empty">加载中…</div></div></div>';api('/api/wall?limit=30').then(function(j){var ms=j.messages||[];$('#wl').innerHTML=ms.length?ms.map(wallItem).join(''):'<div class="empty">还没有留言</div>'});$('#wf').addEventListener('submit',function(e){e.preventDefault();var v=$('#wi').value.trim();if(!v)return;if(!TOKEN){openLogin();return}api('/api/wall',{method:'POST',body:{content:v,color:'blue'}}).then(function(){toast('留言已提交');$('#wi').value='';renderWall()}).catch(function(e){toast(e.message)})})}
-  function renderMe(){if(!TOKEN){app.innerHTML='<div class="empty">登录后查看个人主页<br><button class="btn blue" style="margin-top:10px" onclick="document.getElementById(\'loginBtn\').click()">登录</button></div>';return}app.innerHTML='<div class="empty">加载中…</div>';api('/api/auth/me').then(function(j){var u=j.user;app.innerHTML='<div class="panel"><h2 style="margin:0">'+esc(u.nickname)+'</h2><p style="font-size:12px;color:var(--muted);margin:3px 0">'+esc(u.handle)+' · '+esc(u.levelName||'')+'</p><div class="acts"><button class="btn line" id="logout">退出登录</button><button class="btn blue" id="newPost">发动态</button></div></div><div class="section-head"><h2>我的动态</h2></div><div class="feed" id="mine"></div>';$('#logout').onclick=function(){TOKEN='';localStorage.removeItem('xc_token');location.reload()};$('#newPost').onclick=openCompose;api('/api/posts?limit=30&author='+encodeURIComponent(u.handle)).then(function(d){var ps=d.posts||[];$('#mine').innerHTML=ps.length?ps.map(card).join(''):'<div class="empty">还没有动态</div>';bindPosts($('#mine'))})}).catch(function(){TOKEN='';localStorage.removeItem('xc_token');renderMe()})}
-  function openPost(id){modal.classList.add('show');modalBox.className='modal';modalBody.innerHTML='<div class="empty">加载中…</div>';Promise.all([api('/api/posts/'+encodeURIComponent(id)),api('/api/posts/'+encodeURIComponent(id)+'/comments?limit=30').catch(function(){return{comments:[]}})]).then(function(r){var p=r[0].post,cs=r[1].comments||[];var h='<div class="post"><h1>'+esc(p.title||'动态')+'</h1><div class="sub"><span>'+esc((p.createdAt||'').slice(0,10))+'</span><span>'+esc(p.author&&p.author.nickname||'同学')+'</span><span>'+esc(p.channel&&p.channel.name||'校园')+'</span></div>';if(p.media&&p.media.kind==='video')h+='<video controls preload="metadata" src="'+esc(abs(p.media.url))+'"></video>';else if(p.media&&p.media.kind==='image')h+='<img class="media" src="'+esc(abs(p.media.url)+'?variant=thumb')+'" alt="">';h+='<div class="body">'+esc(p.body||p.excerpt||'')+'</div><div class="acts"><button id="plike" class="'+((p.viewer&&p.viewer.liked)?'on':'')+'">♡ 点赞 '+((p.counts&&p.counts.likes)||0)+'</button><button id="pfav" class="'+((p.viewer&&p.viewer.favorited)?'on':'')+'">收藏</button></div><div class="section-head"><h2 style="font-size:16px">评论 '+cs.length+'</h2></div>';h+=cs.length?cs.map(function(c){var a=c.author||{};return '<div class="comment">'+(a.avatar?'<img src="'+esc(abs(a.avatar)+'?variant=thumb')+'" alt="">':'<span class="av">'+esc((a.nickname||'同').slice(0,1))+'</span>')+'<div><b>'+esc((a.nickname||'同学').slice(0,7))+'</b><p>'+esc(c.body)+'</p></div></div>'}).join(''):'<div class="empty">还没有评论</div>';h+='</div>';modalBody.innerHTML=h;$('#plike').onclick=function(){if(!TOKEN){openLogin();return}api('/api/posts/'+p.id+'/like',{method:'POST'}).then(function(j){$('#plike').classList.toggle('on',!!j.liked)}).catch(function(e){toast(e.message)})};$('#pfav').onclick=function(){if(!TOKEN){openLogin();return}api('/api/posts/'+p.id+'/favorite',{method:'POST'}).then(function(j){$('#pfav').classList.toggle('on',!!j.favorited)}).catch(function(e){toast(e.message)})}}).catch(function(e){modalBody.innerHTML='<div class="empty">加载失败：'+esc(e.message)+'</div>'})}
-  function openCompose(){if(!TOKEN){openLogin();return}modal.classList.add('show');modalBox.className='modal small';modalBody.innerHTML='<div class="login"><h2>发动态</h2><div class="field"><label>标题（可选）</label><input id="ct" maxlength="80"></div><div class="field"><label>正文</label><input id="cb" placeholder="说点什么…"></div><button class="go" id="csend">发布</button><div class="msg" id="cmsg"></div></div>';$('#csend').onclick=function(){var b=$('#cb').value.trim();if(!b){$('#cmsg').textContent='正文不能为空';return}api('/api/posts',{method:'POST',body:{title:$('#ct').value.trim(),body:b,kind:'post',channelSlug:'daily'}}).then(function(){toast('已发布');modal.classList.remove('show');setTab('feed')}).catch(function(e){$('#cmsg').textContent=e.message})}}
-  function openLogin(){modal.classList.add('show');modalBox.className='modal small';modalBody.innerHTML='<div class="login"><h2>登录建宸校园</h2><p>邮箱验证码登录，或去扫码登录</p><div class="field"><label>邮箱</label><input id="em" type="email"></div><div class="field"><label>验证码</label><input id="cd" maxlength="6" inputmode="numeric"></div><button class="go" id="send">发送验证码</button><button class="go" id="login" style="margin-top:8px">登录</button><div class="msg" id="lm"></div><p style="font-size:11px;color:var(--muted);margin-top:8px"><a href="approve.html" style="color:var(--blue)">扫码确认页</a> · 未注册邮箱自动创建账号</p></div>';$('#send').onclick=function(){var e=$('#em').value.trim();if(!e){$('#lm').textContent='请输入邮箱';return}api('/api/auth/email/send',{method:'POST',body:{email:e}}).then(function(){toast('验证码已发送')}).catch(function(x){$('#lm').textContent=x.message})};$('#login').onclick=function(){var e=$('#em').value.trim(),c=$('#cd').value.replace(/\D/g,'');api('/api/auth/email/login',{method:'POST',body:{email:e,code:c}}).then(function(j){TOKEN=j.sessionToken;localStorage.setItem('xc_token',TOKEN);toast('登录成功');modal.classList.remove('show');setTab('home')}).catch(function(x){$('#lm').textContent=x.message})}}
-  $('#modalClose').onclick=function(){modal.classList.remove('show')};modal.onclick=function(e){if(e.target===modal)modal.classList.remove('show')};$('#loginBtn').onclick=openLogin;$('#postBtn').onclick=openCompose;
-  function loadMe(){if(!TOKEN)return;api('/api/auth/me').then(function(j){$('#loginBtn').textContent=j.user.nickname;}).catch(function(){})}
-  loadMe();renderHome();
-})();
-</script>
-</body>
-</html>
+<!DOCTYPE html>
+
+<html lang="zh-CN">
+
+<head>
+
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+
+<title>建宸校园 · 同学都在这里</title>
+
+<meta name="description" content="建宸校园学生交流站：动态、论坛、留言墙。">
+
+<link rel="icon" type="image/png" href="../stsg/jianchen-logo.png">
+
+<style>
+
+:root{--ink:#12233a;--blue:#1b5a93;--blue-deep:#123f68;--cyan:#2aa6b8;--soft:#edf4fb;--paper:#fff;--bg:#f4f8fc;--line:#dce7f1;--muted:#65788a}
+
+*{box-sizing:border-box}html,body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;line-height:1.65}
+
+a{color:inherit;text-decoration:none}button,input,textarea{font:inherit}
+
+.top{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.95);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+
+.top-inner{max-width:1180px;margin:auto;height:64px;padding:0 20px;display:flex;align-items:center;gap:18px}
+
+.brand{display:flex;align-items:center;gap:9px;font-weight:900;white-space:nowrap}.brand img{height:40px;width:auto;display:block}.brand small{display:block;font-size:9px;letter-spacing:.16em;color:var(--muted);font-weight:600}
+
+.tabs{margin-left:auto;display:flex;gap:4px}.tabs button{border:0;background:transparent;border-radius:8px;padding:8px 13px;font-size:13px;color:var(--muted);cursor:pointer}.tabs button.on,.tabs button:hover{background:var(--soft);color:var(--blue-deep);font-weight:700}
+
+.actions{display:flex;gap:8px;align-items:center}.btn{border:0;border-radius:8px;padding:8px 13px;font-size:12.5px;font-weight:700;cursor:pointer}.btn.blue{background:var(--blue);color:#fff}.btn.line{background:#fff;border:1px solid var(--line);color:var(--blue)}
+
+
+
+.wrap{max-width:1180px;margin:auto;padding:18px 20px 60px}
+
+.hero{background:linear-gradient(120deg,#0e2b4a,#1b5a93 60%,#2aa6b8);color:#fff;border-radius:14px;padding:28px 26px;margin-bottom:16px;position:relative;overflow:hidden}
+
+.hero h1{margin:0;font-size:clamp(24px,3.5vw,34px);letter-spacing:-.02em}.hero p{margin:7px 0 0;color:#dbe9f4;font-size:13px}.hero .quick{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}.hero .quick button{border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.12);color:#fff;border-radius:999px;padding:6px 13px;font-size:12px;cursor:pointer}
+
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:16px;align-items:start}.feed{display:flex;flex-direction:column;gap:10px}.card{background:#fff;border:1px solid var(--line);border-radius:10px;padding:13px;display:flex;gap:12px;cursor:pointer;transition:.18s}.card:hover{box-shadow:0 8px 22px rgba(27,90,147,.08);border-color:#bcd7ea}.card .cover{width:150px;height:94px;border-radius:7px;background:linear-gradient(135deg,#dceaf6,#eff6fc);flex:none;overflow:hidden;position:relative}.card .cover img{width:100%;height:100%;object-fit:cover;display:block}.card .cover .play{position:absolute;inset:0;display:grid;place-items:center;color:#fff;font-size:26px;background:rgba(10,30,45,.16)}.card .info{min-width:0;flex:1}.card h3{margin:0 0 4px;font-size:14px;line-height:1.45;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.card p{margin:0;font-size:11.5px;color:var(--muted);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.card .meta{margin-top:7px;display:flex;align-items:center;gap:6px;font-size:10.5px;color:var(--muted)}.card .meta img{width:20px;height:20px;border-radius:50%;object-fit:cover}.card .meta .stats{margin-left:auto;display:flex;gap:8px}
+
+.side{display:flex;flex-direction:column;gap:12px;position:sticky;top:80px}.panel{background:#fff;border:1px solid var(--line);border-radius:10px;padding:14px}.panel h3{margin:0 0 8px;font-size:14px}.hot a{display:block;padding:6px 0;border-bottom:1px dashed #edf3f8;font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.hot a:last-child{border:0}.tip{font-size:11.5px;color:#52677a;line-height:1.8}
+
+.section-head{display:flex;align-items:end;justify-content:space-between;gap:12px;margin:6px 0 12px}.section-head h2{font-size:20px;margin:0}.section-head p{margin:2px 0 0;font-size:11.5px;color:var(--muted)}
+
+.circles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.circle{background:#fff;border:1px solid var(--line);border-radius:10px;padding:14px;cursor:pointer}.circle b{font-size:14px}.circle p{margin:4px 0 0;font-size:11.5px;color:var(--muted);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.circle span{display:block;margin-top:6px;font-size:10.5px;color:#8ba0b2}
+
+.wall-form{display:flex;gap:8px;margin-bottom:10px}.wall-form input{flex:1;border:1px solid var(--line);border-radius:8px;padding:10px;font-size:13px;outline:0}.wall-form button{border:0;background:var(--blue);color:#fff;border-radius:8px;padding:0 15px;font-size:12px;font-weight:700;cursor:pointer}.wall-list{display:flex;flex-direction:column;gap:8px;max-height:440px;overflow:auto}.wall-item{background:#fbfdff;border:1px solid #e6eef7;border-radius:8px;padding:9px 11px}.wall-item .who{display:flex;align-items:center;gap:7px;font-size:11px;color:var(--muted)}.wall-item .who img{width:22px;height:22px;border-radius:50%}.wall-item p{margin:5px 0 0;font-size:13px;white-space:pre-wrap;word-break:break-word}
+
+.empty{padding:34px 10px;text-align:center;color:var(--muted);font-size:12px}.load{display:flex;justify-content:center;padding:10px}.load button{border:1px solid var(--line);background:#fff;border-radius:9px;padding:8px 18px;font-size:12px;color:var(--muted);cursor:pointer}
+
+.footer{border-top:1px solid var(--line);padding:20px;text-align:center;color:var(--muted);font-size:11px;line-height:1.9}
+
+/* modal */
+
+.mask{position:fixed;inset:0;z-index:200;background:rgba(8,20,32,.5);backdrop-filter:blur(4px);display:none;align-items:center;justify-content:center;padding:16px}.mask.show{display:flex}
+
+.modal{width:min(680px,96vw);max-height:90vh;overflow:auto;background:#fff;border-radius:14px;position:relative}.modal.small{width:min(420px,96vw)}.modal .x{position:sticky;top:8px;float:right;margin:8px 10px 0 0;width:30px;height:30px;border:0;border-radius:50%;background:#eef4fa;color:#52677a;cursor:pointer;z-index:2}
+
+.post{padding:22px 24px;clear:both}.post h1{margin:0 0 7px;font-size:21px;line-height:1.35}.post .sub{font-size:11px;color:var(--muted);display:flex;gap:9px;flex-wrap:wrap}.post .body{margin-top:14px;font-size:15px;line-height:1.9;white-space:pre-wrap;word-break:break-word}.post video,.post img.media{width:100%;max-height:60vh;display:block;border-radius:9px;margin-top:12px;background:#000}.post .acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px;border-top:1px solid var(--line);padding-top:12px}.post .acts button{border:1px solid var(--line);background:#fff;border-radius:8px;padding:7px 12px;font-size:12px;color:#52677a;cursor:pointer}.post .acts button.on{background:var(--soft);border-color:#bcd7ea;color:var(--blue)}
+
+.comment{display:flex;gap:8px;padding:8px 0;border-bottom:1px dashed #edf3f8;font-size:12.5px}.comment img,.comment .av{width:26px;height:26px;border-radius:50%;object-fit:cover;background:#e3eef8;display:grid;place-items:center;color:var(--blue);font-size:11px;flex:none}.comment b{font-size:12px}.comment p{margin:2px 0 0;white-space:pre-wrap;word-break:break-word}
+
+/* login */
+
+.login{padding:24px}.login h2{margin:0 0 4px;font-size:20px}.login p{margin:0 0 14px;font-size:12px;color:var(--muted)}.field{margin-bottom:9px}.field label{display:block;font-size:11px;color:var(--muted);margin-bottom:4px}.field input{width:100%;border:1px solid var(--line);border-radius:8px;padding:10px;font-size:13px;outline:0}.login .go{width:100%;border:0;background:var(--blue);color:#fff;border-radius:8px;padding:11px;font-size:13px;font-weight:800;cursor:pointer}.msg{font-size:11.5px;color:#b42335;min-height:17px;margin-top:7px}
+
+@media(max-width:900px){.tabs{display:none}.layout{grid-template-columns:1fr}.side{position:static;display:grid;grid-template-columns:1fr 1fr}.card .cover{width:120px;height:80px}}
+
+@media(max-width:620px){.top-inner{height:58px;padding:0 12px;gap:8px}.brand img{height:34px}.brand small{display:none}.brand span{font-size:14px}.actions .btn.line{display:none}.wrap{padding:12px 12px 46px}.hero{padding:20px}.card .cover{width:105px;height:72px}.circles{grid-template-columns:1fr}.side{grid-template-columns:1fr}.post{padding:18px 16px}}
+
+</style>
+
+<script src="../config.js"></script>
+
+<link rel="preconnect" href="https://api.stsge.cn" crossorigin>
+<link rel="dns-prefetch" href="https://api.stsge.cn">
+</head>
+
+<body>
+
+<header class="top"><div class="top-inner">
+
+<a class="brand" href="#" data-tab="home"><img src="../stsg/jianchen-logo.png" alt="建宸高级中学校徽"><span>建宸校园<small>JIANCHEN CAMPUS</small></span></a>
+
+<div class="tabs"><button class="on" data-tab="home">首页</button><button data-tab="feed">动态</button><button data-tab="forum">论坛</button><button data-tab="wall">留言墙</button><button data-tab="me">我的</button></div>
+
+<div class="actions"><button class="btn line" id="loginBtn">登录</button><button class="btn blue" id="postBtn">发动态</button></div>
+
+</div></header>
+
+<main class="wrap" id="app"><div class="empty">正在加载…</div></main>
+
+<div class="mask" id="modal"><div class="modal" id="modalBox"><button class="x" id="modalClose">✕</button><div id="modalBody"></div></div></div>
+
+<footer class="footer">建宸校园 · 学生交流平台 · 非学校官方发布渠道<br>© 2026 Jianchen Campus</footer>
+
+<script>
+
+(function(){
+
+  var API=(window.XC_CONFIG&&window.XC_CONFIG.API_BASE)||'http://127.0.0.1:3001';
+
+  var TOKEN=localStorage.getItem('xc_token')||'';
+
+  var app=document.getElementById('app'),modal=document.getElementById('modal'),modalBox=document.getElementById('modalBox'),modalBody=document.getElementById('modalBody');
+
+  var page='home',pageNo=1,loading=false,hasMore=true;
+
+  function $(s){return document.querySelector(s)}
+
+  function esc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;')}
+
+  function abs(u){if(!u)return '';return /^https?:\/\//.test(u)?u:API+u}
+
+  function thumb(m){if(!m)return '';if(m.kind==='video')return m.thumbUrl?abs(m.thumbUrl)+'?variant=thumb':'';return m.url?abs(m.url)+'?variant=thumb':''}
+
+  function api(path,opt){opt=opt||{};var h={'Accept':'application/json','X-Client-Mode':'native'};if(TOKEN)h.Authorization='Bearer '+TOKEN;if(opt.body)h['Content-Type']='application/json';return fetch(API+path,{method:opt.method||'GET',headers:h,body:opt.body?JSON.stringify(opt.body):null}).then(function(r){return r.json().then(function(j){if(!r.ok)throw new Error((j.error&&j.error.message)||('HTTP '+r.status));return j})})}
+
+  function toast(t){var d=document.createElement('div');d.textContent=t;d.style.cssText='position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:rgba(18,35,58,.92);color:#fff;padding:9px 14px;border-radius:8px;font-size:12px;z-index:300';document.body.appendChild(d);setTimeout(function(){d.remove()},1800)}
+
+  function setTab(t){document.querySelectorAll('[data-tab]').forEach(function(b){if(b.classList)b.classList.toggle('on',b.getAttribute('data-tab')===t)});page=t;pageNo=1;loading=false;hasMore=true;if(t==='feed')renderFeed();else if(t==='forum')renderForum();else if(t==='wall')renderWall();else if(t==='me')renderMe();else renderHome()}
+
+  document.querySelectorAll('[data-tab]').forEach(function(b){b.onclick=function(){setTab(b.getAttribute('data-tab'))}});
+
+  function card(p){var c=thumb(p.media),title=p.title||p.excerpt||p.body||'动态';return '<div class="card" data-post="'+esc(p.id)+'"><div class="cover">'+(c?'<img src="'+esc(c)+'" alt="" onerror="this.style.display=\'none\'">':'')+(p.kind==='video'?'<div class="play">▶</div>':'')+'</div><div class="info"><h3>'+esc(title)+'</h3><p>'+esc(p.excerpt||p.body||'')+'</p><div class="meta">'+(p.author&&p.author.avatar?'<img src="'+esc(abs(p.author.avatar)+'?variant=thumb')+'" alt="">':'')+'<span>'+esc(p.author&&p.author.nickname||'同学')+'</span><span class="stats"><span>♡ '+((p.counts&&p.counts.likes)||0)+'</span><span>◌ '+((p.counts&&p.counts.comments)||0)+'</span></span></div></div></div>'}
+
+  function bindPosts(root){root.querySelectorAll('[data-post]').forEach(function(e){e.onclick=function(){openPost(e.getAttribute('data-post'))}})}
+
+  function renderHome(){app.innerHTML='<div class="empty">加载中…</div>';Promise.all([api('/api/posts?limit=10'),api('/api/wall?limit=6')]).then(function(r){var ps=r[0].posts||[],ws=r[1].messages||[];var h='<section class="hero"><h1>建宸校园 · 同学都在这里</h1><p>发动态、逛论坛、写留言，和同校的人聊聊天。</p><div class="quick"><button data-go="feed">看动态</button><button data-go="forum">逛论坛</button><button data-go="wall">写留言</button></div></section><div class="layout"><div><div class="section-head"><h2>最新动态</h2><p>同学们刚刚在说</p></div><div class="feed" id="feed">'+(ps.length?ps.map(card).join(''):'<div class="empty">还没有动态</div>')+'</div></div><aside class="side">'+(ws.length?'<div class="panel"><h3>留言墙</h3><div class="wall-list">'+ws.map(wallItem).join('')+'</div></div>':'')+'<div class="panel"><h3>可以做什么</h3><div class="tip">· 发一条动态，记录校园日常<br>· 去论坛找同频的人<br>· 在留言墙写下建议和祝福<br>· 登录后可点赞、评论、发帖</div></div></aside></div>';app.innerHTML=h;bindPosts(app);app.querySelectorAll('[data-go]').forEach(function(b){b.onclick=function(){setTab(b.getAttribute('data-go'))}})}).catch(function(e){app.innerHTML='<div class="empty">连接失败：'+esc(e.message)+'</div>'})}
+
+  function renderFeed(){app.innerHTML='<div class="section-head"><h2>动态</h2><p>和同学分享此刻</p></div><div class="feed" id="feed"></div><div class="load" id="load"></div>';loadFeed(true)}
+
+  function loadFeed(reset){if(loading)return;loading=true;if(reset){pageNo=1;hasMore=true;$('#feed').innerHTML='';}api('/api/posts?page='+pageNo+'&limit=20').then(function(j){var ps=j.posts||[];hasMore=!!j.hasMore;pageNo++;$('#feed').innerHTML+=ps.map(card).join('');bindPosts($('#feed'));$('#load').innerHTML=hasMore?'<button id="more">加载更多</button>':'<span style="font-size:12px;color:#9aa9b8">到底了</span>';if(hasMore)$('#more').onclick=function(){loadFeed(false)};loading=false}).catch(function(e){$('#feed').innerHTML='<div class="empty">动态加载失败</div>';loading=false})}
+
+  function renderForum(){app.innerHTML='<div class="section-head"><h2>论坛</h2><p>找到你的圈子</p></div><div class="circles" id="circles"><div class="empty">加载中…</div></div>';api('/api/circles').then(function(j){var cs=j.circles||[];$('#circles').innerHTML=cs.length?cs.map(function(c){return '<div class="circle" data-circle="'+esc(c.id)+'"><b>'+esc(c.name)+'</b><p>'+esc(c.description||'')+'</p><span>'+((c.members)||0)+' 人 · '+((c.posts)||0)+' 条</span></div>'}).join(''):'<div class="empty">暂无圈子</div>';$('#circles').querySelectorAll('[data-circle]').forEach(function(e){e.onclick=function(){openCircle(e.getAttribute('data-circle'))}})})}
+
+  function openCircle(id){app.innerHTML='<div class="empty">加载圈子…</div>';api('/api/circles/'+id).then(function(j){var c=j.circle,ps=j.posts||[];app.innerHTML='<div class="section-head"><h2>'+esc(c.name)+'</h2><p>'+esc(c.description||'')+'</p></div><div class="feed">'+(ps.length?ps.map(card).join(''):'<div class="empty">圈子里还没有内容</div>')+'</div>';bindPosts(app)})}
+
+  function wallItem(m){var a=m.author||{},av=a.avatar?'<img src="'+esc(abs(a.avatar)+'?variant=thumb')+'" alt="">':'<span class="av">'+esc((a.nickname||'同').slice(0,1))+'</span>';return '<div class="wall-item"><div class="who">'+av+'<span>'+esc((a.nickname||'同学').slice(0,7))+'</span><span style="margin-left:auto;font-size:10px">'+esc((m.createdAt||'').slice(0,10))+'</span></div><p>'+esc(m.content||'')+'</p></div>'}
+
+  function renderWall(){app.innerHTML='<div class="section-head"><h2>留言墙</h2><p>写下想说的话</p></div><div class="panel"><form class="wall-form" id="wf"><input id="wi" maxlength="200" placeholder="写点什么…"><button type="submit">发布</button></form><div class="wall-list" id="wl"><div class="empty">加载中…</div></div></div>';api('/api/wall?limit=30').then(function(j){var ms=j.messages||[];$('#wl').innerHTML=ms.length?ms.map(wallItem).join(''):'<div class="empty">还没有留言</div>'});$('#wf').addEventListener('submit',function(e){e.preventDefault();var v=$('#wi').value.trim();if(!v)return;if(!TOKEN){openLogin();return}api('/api/wall',{method:'POST',body:{content:v,color:'blue'}}).then(function(){toast('留言已提交');$('#wi').value='';renderWall()}).catch(function(e){toast(e.message)})})}
+
+  function renderMe(){if(!TOKEN){app.innerHTML='<div class="empty">登录后查看个人主页<br><button class="btn blue" style="margin-top:10px" onclick="document.getElementById(\'loginBtn\').click()">登录</button></div>';return}app.innerHTML='<div class="empty">加载中…</div>';api('/api/auth/me').then(function(j){var u=j.user;app.innerHTML='<div class="panel"><h2 style="margin:0">'+esc(u.nickname)+'</h2><p style="font-size:12px;color:var(--muted);margin:3px 0">'+esc(u.handle)+' · '+esc(u.levelName||'')+'</p><div class="acts"><button class="btn line" id="logout">退出登录</button><button class="btn blue" id="newPost">发动态</button></div></div><div class="section-head"><h2>我的动态</h2></div><div class="feed" id="mine"></div>';$('#logout').onclick=function(){TOKEN='';localStorage.removeItem('xc_token');location.reload()};$('#newPost').onclick=openCompose;api('/api/posts?limit=30&author='+encodeURIComponent(u.handle)).then(function(d){var ps=d.posts||[];$('#mine').innerHTML=ps.length?ps.map(card).join(''):'<div class="empty">还没有动态</div>';bindPosts($('#mine'))})}).catch(function(){TOKEN='';localStorage.removeItem('xc_token');renderMe()})}
+
+  function openPost(id){modal.classList.add('show');modalBox.className='modal';modalBody.innerHTML='<div class="empty">加载中…</div>';Promise.all([api('/api/posts/'+encodeURIComponent(id)),api('/api/posts/'+encodeURIComponent(id)+'/comments?limit=30').catch(function(){return{comments:[]}})]).then(function(r){var p=r[0].post,cs=r[1].comments||[];var h='<div class="post"><h1>'+esc(p.title||'动态')+'</h1><div class="sub"><span>'+esc((p.createdAt||'').slice(0,10))+'</span><span>'+esc(p.author&&p.author.nickname||'同学')+'</span><span>'+esc(p.channel&&p.channel.name||'校园')+'</span></div>';if(p.media&&p.media.kind==='video')h+='<video controls preload="metadata" src="'+esc(abs(p.media.url))+'"></video>';else if(p.media&&p.media.kind==='image')h+='<img class="media" src="'+esc(abs(p.media.url)+'?variant=thumb')+'" alt="">';h+='<div class="body">'+esc(p.body||p.excerpt||'')+'</div><div class="acts"><button id="plike" class="'+((p.viewer&&p.viewer.liked)?'on':'')+'">♡ 点赞 '+((p.counts&&p.counts.likes)||0)+'</button><button id="pfav" class="'+((p.viewer&&p.viewer.favorited)?'on':'')+'">收藏</button></div><div class="section-head"><h2 style="font-size:16px">评论 '+cs.length+'</h2></div>';h+=cs.length?cs.map(function(c){var a=c.author||{};return '<div class="comment">'+(a.avatar?'<img src="'+esc(abs(a.avatar)+'?variant=thumb')+'" alt="">':'<span class="av">'+esc((a.nickname||'同').slice(0,1))+'</span>')+'<div><b>'+esc((a.nickname||'同学').slice(0,7))+'</b><p>'+esc(c.body)+'</p></div></div>'}).join(''):'<div class="empty">还没有评论</div>';h+='</div>';modalBody.innerHTML=h;$('#plike').onclick=function(){if(!TOKEN){openLogin();return}api('/api/posts/'+p.id+'/like',{method:'POST'}).then(function(j){$('#plike').classList.toggle('on',!!j.liked)}).catch(function(e){toast(e.message)})};$('#pfav').onclick=function(){if(!TOKEN){openLogin();return}api('/api/posts/'+p.id+'/favorite',{method:'POST'}).then(function(j){$('#pfav').classList.toggle('on',!!j.favorited)}).catch(function(e){toast(e.message)})}}).catch(function(e){modalBody.innerHTML='<div class="empty">加载失败：'+esc(e.message)+'</div>'})}
+
+  function openCompose(){if(!TOKEN){openLogin();return}modal.classList.add('show');modalBox.className='modal small';modalBody.innerHTML='<div class="login"><h2>发动态</h2><div class="field"><label>标题（可选）</label><input id="ct" maxlength="80"></div><div class="field"><label>正文</label><input id="cb" placeholder="说点什么…"></div><button class="go" id="csend">发布</button><div class="msg" id="cmsg"></div></div>';$('#csend').onclick=function(){var b=$('#cb').value.trim();if(!b){$('#cmsg').textContent='正文不能为空';return}api('/api/posts',{method:'POST',body:{title:$('#ct').value.trim(),body:b,kind:'post',channelSlug:'daily'}}).then(function(){toast('已发布');modal.classList.remove('show');setTab('feed')}).catch(function(e){$('#cmsg').textContent=e.message})}}
+
+  function openLogin(){modal.classList.add('show');modalBox.className='modal small';modalBody.innerHTML='<div class="login"><h2>登录建宸校园</h2><p>邮箱验证码登录，或去扫码登录</p><div class="field"><label>邮箱</label><input id="em" type="email"></div><div class="field"><label>验证码</label><input id="cd" maxlength="6" inputmode="numeric"></div><button class="go" id="send">发送验证码</button><button class="go" id="login" style="margin-top:8px">登录</button><div class="msg" id="lm"></div><p style="font-size:11px;color:var(--muted);margin-top:8px"><a href="approve.html" style="color:var(--blue)">扫码确认页</a> · 未注册邮箱自动创建账号</p></div>';$('#send').onclick=function(){var e=$('#em').value.trim();if(!e){$('#lm').textContent='请输入邮箱';return}api('/api/auth/email/send',{method:'POST',body:{email:e}}).then(function(){toast('验证码已发送')}).catch(function(x){$('#lm').textContent=x.message})};$('#login').onclick=function(){var e=$('#em').value.trim(),c=$('#cd').value.replace(/\D/g,'');api('/api/auth/email/login',{method:'POST',body:{email:e,code:c}}).then(function(j){TOKEN=j.sessionToken;localStorage.setItem('xc_token',TOKEN);toast('登录成功');modal.classList.remove('show');setTab('home')}).catch(function(x){$('#lm').textContent=x.message})}}
+
+  $('#modalClose').onclick=function(){modal.classList.remove('show')};modal.onclick=function(e){if(e.target===modal)modal.classList.remove('show')};$('#loginBtn').onclick=openLogin;$('#postBtn').onclick=openCompose;
+
+  function loadMe(){if(!TOKEN)return;api('/api/auth/me').then(function(j){$('#loginBtn').textContent=j.user.nickname;}).catch(function(){})}
+
+  loadMe();renderHome();
+
+})();
+
+</script>
+
+</body>
+
+</html>
+
