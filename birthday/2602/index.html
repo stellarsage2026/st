@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>2602班生日会 · 星创学社 STSG</title>
+<meta name="description" content="2602班生日会 · 把这一年的光，折成一份礼物。星创学社 STSG 出品。">
+<meta name="theme-color" content="#070b18">
+<link rel="icon" type="image/png" href="/stsg/logo-xingchuangxueshe.png">
+<link rel="preload" as="image" href="poster.jpg">
+<style>
+:root{--ink:#060a15;--cream:#fff7e8;--gold:#f5d28a;--gold2:#e8b36a;--rose:#ffb4bf;--cyan:#9fdcff;--muted:#aab8ca;--serif:"Noto Serif SC","Songti SC","STSong","SimSun",serif;--sans:"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;--kai:"Kaiti SC","STKaiti","KaiTi","FangSong",serif}
+*{box-sizing:border-box}html,body{margin:0;height:100%;background:#050812;color:var(--cream);font-family:var(--sans);overflow:hidden;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;cursor:pointer}
+.stars{position:fixed;inset:0;z-index:0;background:radial-gradient(1px 1px at 12% 18%,rgba(255,255,255,.65),transparent 100%),radial-gradient(1.5px 1.5px at 78% 12%,rgba(255,236,200,.8),transparent 100%),radial-gradient(1px 1px at 35% 76%,rgba(255,255,255,.45),transparent 100%),radial-gradient(1.5px 1.5px at 88% 68%,rgba(255,220,180,.65),transparent 100%),radial-gradient(1px 1px at 62% 38%,rgba(255,255,255,.4),transparent 100%),radial-gradient(ellipse at 50% 20%,#111b31 0%,#070b18 55%,#04060d 100%)}
+.glow-a,.glow-b{position:fixed;z-index:0;border-radius:50%;filter:blur(80px);pointer-events:none;opacity:.6}
+.glow-a{width:54vw;height:54vw;left:-18vw;top:-20vw;background:radial-gradient(circle,#234b7a,transparent 65%)}
+.glow-b{width:58vw;height:58vw;right:-22vw;bottom:-28vw;background:radial-gradient(circle,#6d3b3b,transparent 66%)}
+#fx{position:fixed;inset:0;z-index:2;pointer-events:none;width:100%;height:100%}
+.grain{position:fixed;inset:0;z-index:3;pointer-events:none;opacity:.055;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E")}
+.vignette{position:fixed;inset:0;z-index:4;pointer-events:none;background:radial-gradient(ellipse at center,transparent 42%,rgba(1,3,8,.55) 100%)}
+.topbar{position:fixed;left:0;right:0;top:0;z-index:30;padding:18px 24px;display:flex;align-items:center;justify-content:space-between;gap:12px;pointer-events:none;transition:opacity .5s ease}
+.topbar.show{opacity:1}
+.topbar.hide{opacity:0}
+.brand{display:flex;align-items:center;gap:9px;pointer-events:auto;color:#fff}.brand img{height:30px;width:auto;display:block;filter:brightness(0) invert(1) drop-shadow(0 2px 10px rgba(0,0,0,.35))}.brand b{display:block;font-size:13px;letter-spacing:.12em;font-weight:800}.brand small{display:block;font-size:8px;letter-spacing:.25em;color:var(--gold);margin-top:1px}
+.top-actions{display:flex;align-items:center;gap:10px;pointer-events:auto}.scene-tag{font-family:monospace;font-size:9px;letter-spacing:.2em;color:rgba(255,247,232,.48)}
+.skip{border:1px solid rgba(255,244,225,.24);background:rgba(8,13,24,.35);color:#fff2dc;border-radius:999px;padding:7px 14px;font-size:11px;letter-spacing:.08em;backdrop-filter:blur(8px);transition:.25s}.skip:hover{background:rgba(255,242,220,.14);border-color:rgba(255,242,220,.55)}
+.scene{position:fixed;inset:0;z-index:10;display:flex;visibility:hidden;opacity:0;transition:opacity .9s ease,visibility .9s;pointer-events:none}
+.scene.show{visibility:visible;opacity:1;pointer-events:auto}
+/* loader */
+#loader{z-index:50;background:#050812;align-items:center;justify-content:center;text-align:center;padding:26px}
+.loader-bg{position:absolute;inset:0;background:url("cover.webp") center/cover no-repeat;filter:blur(2px) brightness(.3) saturate(1.15);transform:scale(1.05);opacity:.72}
+.loader-bg::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(4,7,14,.45),rgba(4,7,14,.78) 55%,#04070e 100%)}
+.loader-inner{position:relative;z-index:2;width:min(620px,100%);display:flex;flex-direction:column;align-items:center}
+.loader-logo{height:46px;width:auto;display:block;margin-bottom:22px;filter:brightness(0) invert(1) drop-shadow(0 6px 18px rgba(0,0,0,.4))}
+.loader-eyebrow{font-family:monospace;font-size:9px;letter-spacing:.34em;color:var(--gold);margin-bottom:10px}
+.loader-num{font-family:var(--serif);font-weight:900;font-size:clamp(84px,17vw,150px);line-height:.92;letter-spacing:-.04em;color:#fff7e8;text-shadow:0 8px 40px rgba(245,210,138,.25);font-variant-numeric:lining-nums}
+.loader-title{font-family:var(--serif);font-size:clamp(19px,3vw,26px);letter-spacing:.32em;margin:8px 0 0;padding-left:.32em;color:var(--gold)}
+.loader-line{margin:14px 0 26px;font-family:var(--kai);font-size:14px;color:#e9dcc9;letter-spacing:.06em}
+.loader-track{width:min(300px,76vw);height:2px;background:rgba(255,247,232,.16);border-radius:99px;overflow:hidden;margin-bottom:10px}
+.loader-track i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--gold2),#fff5dc,var(--gold));border-radius:99px;transition:width .25s ease;box-shadow:0 0 14px rgba(245,210,138,.7)}
+.loader-text{font-size:10.5px;letter-spacing:.12em;color:rgba(255,247,232,.6);margin-bottom:28px}
+.start{border:0;background:linear-gradient(135deg,#fff3d8,#f5d28a 58%,#e6ad61);color:#241a0d;border-radius:999px;padding:14px 44px;font-family:var(--serif);font-weight:900;font-size:15px;letter-spacing:.24em;padding-left:calc(44px + .24em);box-shadow:0 12px 40px rgba(245,210,138,.28),inset 0 1px 0 rgba(255,255,255,.8);transition:.3s}
+.start:disabled{opacity:.38;cursor:default;box-shadow:none;filter:saturate(.3)}
+.start.ready{animation:breath 2.8s ease-in-out infinite}
+.start:not(:disabled):hover{transform:translateY(-2px);box-shadow:0 16px 50px rgba(245,210,138,.42)}
+.loader-hint{margin-top:16px;font-size:9.5px;letter-spacing:.16em;color:rgba(255,247,232,.35)}
+@keyframes breath{0%,100%{box-shadow:0 12px 40px rgba(245,210,138,.24)}50%{box-shadow:0 12px 56px rgba(245,210,138,.5)}}
+/* intro */
+#intro{align-items:center;justify-content:center;text-align:center;padding:82px 22px 40px}
+.intro-inner{max-width:820px;width:100%;position:relative;z-index:2}
+.intro-eyebrow{font-family:monospace;font-size:9.5px;letter-spacing:.3em;color:var(--gold);margin-bottom:26px}
+.intro-kicker{font-family:var(--kai);font-size:clamp(15px,2.2vw,19px);color:#e8d6b8;letter-spacing:.1em;margin-bottom:22px}
+.intro-lines{font-family:var(--serif);font-size:clamp(16px,2.3vw,22px);line-height:2.2;color:#f4ead9;letter-spacing:.06em;margin:0 0 26px}
+.intro-lines span{display:block}
+.intro-big{font-family:var(--serif);font-weight:900;font-size:clamp(34px,7.2vw,72px);line-height:1.16;letter-spacing:.02em;margin:8px 0 18px;background:linear-gradient(180deg,#fff9ed 0%,#f5d28a 56%,#d99b52 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;filter:drop-shadow(0 10px 36px rgba(245,210,138,.18))}
+.intro-sub{font-family:var(--kai);font-size:clamp(13px,1.8vw,16px);letter-spacing:.14em;color:#d5c3a9}
+#intro.play .r{opacity:1;transform:none;filter:none;transition:opacity 1.1s ease,transform 1.1s cubic-bezier(.16,1,.3,1),filter 1.1s ease}
+#intro .r{opacity:0;transform:translateY(22px);filter:blur(6px)}
+#intro.play .r1{transition-delay:.15s}#intro.play .r2{transition-delay:.55s}#intro.play .r3{transition-delay:1.1s}#intro.play .r4{transition-delay:1.7s}#intro.play .r5{transition-delay:2.4s}#intro.play .r6{transition-delay:3s}#intro.play .r7{transition-delay:3.8s}#intro.play .r8{transition-delay:4.6s}
+.intro-hint{position:absolute;bottom:26px;left:0;right:0;text-align:center;font-size:9.5px;letter-spacing:.2em;color:rgba(255,247,232,.35);z-index:2}
+/* photos */
+#photos{background:#02040a}
+#photoStage{position:absolute;inset:0;overflow:hidden;background:#03060d}
+.photo-layer{position:absolute;inset:0;opacity:0;transition:opacity 1.15s ease;background:#03060d;overflow:hidden}
+.photo-layer.in{opacity:1}.photo-layer.out{opacity:0}
+.photo-bg{position:absolute;inset:-10%;background-size:cover;background-position:center;filter:blur(34px) brightness(.4) saturate(1.15);transform:scale(1.12)}
+.photo-layer img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;z-index:2;filter:drop-shadow(0 24px 60px rgba(0,0,0,.5))}
+.photo-layer::after{content:"";position:absolute;inset:0;z-index:3;background:linear-gradient(180deg,rgba(2,4,10,.38) 0%,transparent 25%,transparent 60%,rgba(2,4,10,.86) 100%)}
+.photo-layer.fx-0 img{animation:kbA 5.2s ease-out both}.photo-layer.fx-1 img{animation:kbB 5.2s ease-out both}.photo-layer.fx-2 img{animation:kbC 5.2s ease-out both}.photo-layer.fx-3 img{animation:kbD 5.2s ease-out both}.photo-layer.fx-4 img{animation:kbB 5.2s ease-out both;transform-origin:30% 60%}.photo-layer.fx-5 img{animation:kbC 5.2s ease-out both;transform-origin:70% 40%}
+@keyframes kbA{from{transform:scale(1.1) translate(1.5%,1%)}to{transform:scale(1.02)}}
+@keyframes kbB{from{transform:scale(1.04) translate(-1.5%,0)}to{transform:scale(1.12) translate(1%,1%)}}
+@keyframes kbC{from{transform:scale(1.16) translate(0,-1.2%)}to{transform:scale(1.04)}}
+@keyframes kbD{from{transform:scale(1.03) rotate(-.8deg)}to{transform:scale(1.1) rotate(.6deg)}}
+.photo-layer.fx-0.in,.photo-layer.fx-5.in{animation:layerFade 1.15s ease both}
+@keyframes layerFade{from{opacity:0}to{opacity:1}}
+.photo-layer.fx-1.in{animation:layerSlide 1.15s cubic-bezier(.16,1,.3,1) both}
+.photo-layer.fx-2.in{animation:layerZoom 1.2s cubic-bezier(.16,1,.3,1) both}
+.photo-layer.fx-3.in{animation:layerBlur 1.15s ease both}
+.photo-layer.fx-4.in{animation:layerSlide 1.15s cubic-bezier(.16,1,.3,1) reverse both}
+@keyframes layerSlide{from{clip-path:inset(0 0 0 100%);opacity:1}to{clip-path:inset(0 0 0 0);opacity:1}}
+@keyframes layerZoom{from{transform:scale(1.12);opacity:0}to{transform:scale(1);opacity:1}}
+@keyframes layerBlur{from{filter:blur(16px);opacity:0}to{filter:blur(0);opacity:1}}
+.photo-top{position:absolute;top:0;left:0;right:0;z-index:8;display:flex;align-items:center;justify-content:space-between;padding:74px 30px 20px;pointer-events:none}
+.photo-label{font-family:monospace;font-size:9px;letter-spacing:.28em;color:rgba(255,247,232,.6)}
+.photo-count{font-family:var(--serif);font-size:12px;letter-spacing:.16em;color:var(--gold)}
+.photo-bottom{position:absolute;left:0;right:0;bottom:0;z-index:8;padding:0 30px 34px;display:flex;align-items:flex-end;justify-content:space-between;gap:18px}
+.caption-wrap{min-width:0;flex:1}
+.caption{font-family:var(--kai);font-size:clamp(17px,2.7vw,26px);letter-spacing:.08em;color:#fff7e8;text-shadow:0 4px 20px rgba(0,0,0,.6);line-height:1.6;min-height:1.6em}
+.caption.capin{animation:capIn .9s cubic-bezier(.16,1,.3,1) both}
+@keyframes capIn{from{transform:translateY(12px);filter:blur(4px)}to{transform:none;filter:none}}
+.photo-side{font-family:monospace;font-size:8.5px;letter-spacing:.22em;color:rgba(255,247,232,.42);text-align:right;white-space:nowrap}
+.photo-progress{position:absolute;left:0;right:0;bottom:0;height:2px;background:rgba(255,247,232,.12);z-index:9}.photo-progress i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--gold2),#fff3d8);transition:width .4s ease;box-shadow:0 0 8px rgba(245,210,138,.6)}
+/* film */
+#film{background:#000;overflow:hidden}
+#filmVideo{position:absolute;inset:0;width:100%;height:100%;background:#000;object-fit:contain;z-index:2;outline:0}
+.film-top{position:absolute;z-index:12;top:0;left:0;right:0;padding:68px 26px 16px;display:flex;align-items:center;justify-content:space-between;pointer-events:none;background:linear-gradient(180deg,rgba(0,0,0,.55),transparent)}
+.film-title{font-family:var(--serif);font-size:14px;letter-spacing:.12em;color:#fff7e8;display:flex;align-items:center;gap:9px}.film-title i{display:inline-block;width:5px;height:5px;border-radius:50%;background:var(--gold);box-shadow:0 0 8px var(--gold)}
+.film-tools{display:flex;gap:8px;pointer-events:auto}
+.film-btn{border:1px solid rgba(255,255,255,.24);background:rgba(0,0,0,.32);backdrop-filter:blur(8px);color:#fff;border-radius:999px;padding:7px 13px;font-size:11px;letter-spacing:.06em;transition:.25s}.film-btn:hover{background:rgba(255,255,255,.14);border-color:rgba(255,255,255,.5)}
+.film-buffer{position:absolute;inset:0;z-index:20;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;background:radial-gradient(ellipse at center,rgba(5,8,15,.62),rgba(2,4,9,.94));opacity:0;visibility:hidden;transition:.5s ease;padding:24px}
+.film-buffer.show{opacity:1;visibility:visible}
+.film-buffer .ring{width:48px;height:48px;border-radius:50%;border:1px solid rgba(245,210,138,.25);position:relative;margin-bottom:22px}.film-buffer .ring::before{content:"";position:absolute;inset:-1px;border-radius:50%;border:1px solid transparent;border-top-color:var(--gold);animation:spin 1.5s linear infinite}.film-buffer .ring::after{content:"";position:absolute;inset:13px;border-radius:50%;background:radial-gradient(circle,#fff3d8,var(--gold));box-shadow:0 0 26px rgba(245,210,138,.75);animation:breathe 1.8s ease-in-out infinite}
+@keyframes spin{to{transform:rotate(360deg)}}@keyframes breathe{0%,100%{transform:scale(.82);opacity:.7}50%{transform:scale(1.12);opacity:1}}
+.film-buffer h3{font-family:var(--serif);font-size:clamp(18px,2.6vw,25px);letter-spacing:.12em;margin:0 0 8px;color:#fff7e8}
+.film-buffer p{font-size:11.5px;letter-spacing:.1em;color:var(--muted);margin:0}
+.film-buffer .dots i{display:inline-block;width:3px;height:3px;border-radius:50%;background:var(--gold);margin:12px 3px 0;animation:dot 1.4s infinite}.film-buffer .dots i:nth-child(2){animation-delay:.2s}.film-buffer .dots i:nth-child(3){animation-delay:.4s}
+@keyframes dot{0%,60%,100%{opacity:.25;transform:translateY(0)}30%{opacity:1;transform:translateY(-4px)}}
+.film-play{position:absolute;inset:0;z-index:22;display:none;align-items:center;justify-content:center;background:rgba(2,4,9,.58);border:0;width:100%;cursor:pointer;color:#fff}
+.film-play.show{display:flex}.film-play span{display:flex;flex-direction:column;align-items:center;gap:14px;font-size:12px;letter-spacing:.15em}.film-play .disc{width:76px;height:76px;border-radius:50%;border:1px solid rgba(245,210,138,.7);display:grid;place-items:center;background:rgba(245,210,138,.12);font-size:22px;padding-left:4px;transition:.25s}.film-play:hover .disc{background:rgba(245,210,138,.24);transform:scale(1.06)}
+.film-error{position:absolute;inset:0;z-index:24;display:none;flex-direction:column;align-items:center;justify-content:center;text-align:center;background:#04070e;padding:24px}.film-error.show{display:flex}.film-error h3{font-family:var(--serif);letter-spacing:.08em;margin:0 0 8px}.film-error p{font-size:12px;color:var(--muted);margin:0 0 18px}.film-error a{border:1px solid rgba(255,255,255,.25);border-radius:999px;padding:9px 18px;font-size:12px}
+/* finale */
+#finale{align-items:center;justify-content:center;text-align:center;padding:84px 22px 36px}
+.finale-inner{position:relative;z-index:2;width:min(920px,100%)}
+.finale-eyebrow{font-family:monospace;font-size:9px;letter-spacing:.34em;color:var(--gold);margin-bottom:17px}
+.finale-year{font-family:var(--serif);font-size:clamp(12px,1.7vw,15px);letter-spacing:.36em;color:#d9c5a6;margin-bottom:8px}
+.finale-big{font-family:var(--serif);font-weight:900;font-size:clamp(44px,9.2vw,96px);line-height:1.12;letter-spacing:.02em;margin:4px 0 4px;background:linear-gradient(180deg,#fffaf0 0%,#ffe4ab 42%,#eeb76e 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;filter:drop-shadow(0 10px 40px rgba(245,210,138,.2))}
+.finale-big2{font-family:var(--serif);font-weight:900;font-size:clamp(31px,6vw,62px);line-height:1.22;letter-spacing:.06em;margin:0 0 20px;color:#fff7e8;text-shadow:0 8px 34px rgba(0,0,0,.45)}
+.finale-divider{width:42px;height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent);margin:0 auto 18px}
+.finale-lines{font-family:var(--kai);font-size:clamp(14px,2vw,18px);line-height:2.05;letter-spacing:.1em;color:#efe1cc;margin:0 0 25px}
+.finale-lines span{display:block}
+.finale-btns{display:flex;align-items:center;justify-content:center;gap:9px;flex-wrap:wrap;margin-bottom:20px}
+.fbtn{border:1px solid rgba(255,246,230,.25);background:rgba(8,12,22,.35);color:#fff3df;border-radius:999px;padding:10px 19px;font-size:11.5px;letter-spacing:.08em;backdrop-filter:blur(8px);transition:.25s}.fbtn:hover{background:rgba(255,246,230,.12);border-color:rgba(255,246,230,.55);transform:translateY(-1px)}.fbtn.gold{background:linear-gradient(135deg,#fff3d8,#f5d28a);color:#261b0d;border-color:transparent;font-weight:800}
+.finale-pub{font-size:9.5px;letter-spacing:.16em;color:rgba(255,247,232,.44)}.finale-pub a{color:var(--gold);border-bottom:1px solid rgba(245,210,138,.3);padding-bottom:1px}
+#finale.play .fr{opacity:1;transform:none;filter:none;transition:opacity 1.3s ease,transform 1.3s cubic-bezier(.16,1,.3,1),filter 1.3s ease}
+#finale .fr{opacity:0;transform:translateY(24px);filter:blur(6px)}
+#finale.play .fr1{transition-delay:.15s}#finale.play .fr2{transition-delay:.55s}#finale.play .fr3{transition-delay:1.05s}#finale.play .fr4{transition-delay:1.55s}#finale.play .fr5{transition-delay:2.05s}#finale.play .fr6{transition-delay:2.5s}#finale.play .fr7{transition-delay:2.9s}#finale.play .fr8{transition-delay:3.3s}
+.finale-hint{position:absolute;bottom:20px;left:0;right:0;font-size:9px;letter-spacing:.2em;color:rgba(255,247,232,.28);text-align:center;z-index:2}
+@media(max-width:680px){.topbar{padding:13px 12px}.brand img{height:26px}.brand b{font-size:11px}.brand small{display:none}.scene-tag{display:none}.skip{padding:6px 11px;font-size:10px}.photo-top{padding:58px 16px 12px}.photo-bottom{padding:0 16px 24px;flex-direction:column;align-items:flex-start;gap:5px}.photo-side{text-align:left}.loader-line{font-size:12.5px}.start{padding:12px 30px;font-size:13px}.intro-lines{line-height:2;font-size:15px}.intro-eyebrow{margin-bottom:18px}.intro-kicker{margin-bottom:15px}.film-top{padding:56px 12px 10px}.finale-lines{line-height:1.95;font-size:13px}.loader-logo{height:36px}.loader-num{font-size:clamp(86px,28vw,130px)}}
+@media(max-height:620px){.loader-logo{margin-bottom:12px;height:34px}.loader-num{font-size:70px}.loader-line{margin:8px 0 16px}.loader-text{margin-bottom:16px}.intro-lines{line-height:1.8;margin-bottom:16px}.intro-big{font-size:36px}.finale-big{font-size:42px}.finale-big2{font-size:29px}.finale-lines{line-height:1.75;margin-bottom:14px}.finale-btns{margin-bottom:12px}}
+@media(prefers-reduced-motion:reduce){.start.ready{animation:none}.photo-layer img{animation:none!important}}
+</style>
+</head>
+<body>
+<div class="stars"></div><div class="glow-a"></div><div class="glow-b"></div>
+<canvas id="fx"></canvas><div class="grain"></div><div class="vignette"></div>
+
+<div class="topbar hide" id="topbar">
+  <a class="brand" href="https://stsge.cn/" aria-label="返回星创学社官网"><img src="/stsg/logo-xingchuangxueshe.png" alt="星创学社"><span><b>STSG</b><small>2602 · 生日会</small></span></a>
+  <div class="top-actions"><span class="scene-tag" id="sceneTag">2602 · 生日会</span><button class="skip" id="skipBtn" type="button">跳过 ▸</button></div>
+</div>
+
+<section class="scene show" id="loader" aria-label="加载页">
+  <div class="loader-bg"></div>
+  <div class="loader-inner">
+    <img class="loader-logo" src="/stsg/logo-xingchuangxueshe.png" alt="星创学社">
+    <div class="loader-eyebrow">STELLARSAGE · CLASS 2602</div>
+    <div class="loader-num">2602</div>
+    <div class="loader-title">生日会</div>
+    <p class="loader-line">把这一年的光，折成一份礼物。</p>
+    <div class="loader-track"><i id="loadBar"></i></div>
+    <div class="loader-text" id="loadText">正在收集回忆… 0%</div>
+    <button class="start" id="startBtn" type="button" disabled>正在准备…</button>
+    <div class="loader-hint">建议打开声音 · 点击后开始播放</div>
+  </div>
+</section>
+
+<section class="scene" id="intro" aria-label="生日祝福">
+  <div class="intro-inner">
+    <div class="intro-eyebrow r r1">2026 · 12 · 26 &nbsp;|&nbsp; CLASS 2602</div>
+    <div class="intro-kicker r r2">致 2602 班的每一个你</div>
+    <div class="intro-lines r r3">
+      <span>这一年，我们在同一间教室里</span>
+      <span>看过同一片晚霞，写过同一张试卷</span>
+      <span>也把普通的日子，过成了闪闪发光的回忆</span>
+    </div>
+    <div class="intro-big r r5">生日快乐，2602</div>
+    <div class="intro-sub r r6">愿新的一岁，眼里有光，心中有热爱。</div>
+  </div>
+  <div class="intro-hint r r8">故事，要从这一年的冬天说起……</div>
+</section>
+
+<section class="scene" id="photos" aria-label="照片回忆">
+  <div id="photoStage"></div>
+  <div class="photo-top"><span class="photo-label">MEMORIES · 2026</span><span class="photo-count" id="photoCount">01 / 28</span></div>
+  <div class="photo-bottom">
+    <div class="caption-wrap"><div class="caption" id="caption"></div></div>
+    <div class="photo-side">2602 · 最美的年纪<br>遇见最好的我们</div>
+  </div>
+  <div class="photo-progress"><i id="photoBar"></i></div>
+</section>
+
+<section class="scene" id="film" aria-label="12月视频">
+  <video id="filmVideo" src="https://api.stsge.cn/api/media/md_a9d2ef35d3d34c2887dfa826efdf1613.mp4" poster="poster.jpg" playsinline preload="metadata" controls></video>
+  <div class="film-top"><div class="film-title"><i></i>12月 · 我们的 2026</div><div class="film-tools"><button class="film-btn" id="filmFull" type="button">全屏</button></div></div>
+  <div class="film-buffer show" id="filmBuffer"><div class="ring"></div><h3>这一刻，正在赶来</h3><p>视频还在加载，请稍候片刻</p><div class="dots"><i></i><i></i><i></i></div></div>
+  <button class="film-play" id="filmPlay" type="button"><span><span class="disc">▶</span>点击播放《12月》</span></button>
+  <div class="film-error" id="filmError"><h3>视频暂时无法播放</h3><p>可以前往哔哩哔哩观看原视频。</p><a href="https://www.bilibili.com/video/BV1v4SLzCErJ/" target="_blank" rel="noopener">前往 B 站观看 ↗</a></div>
+</section>
+
+<section class="scene" id="finale" aria-label="元旦与生日祝福">
+  <div class="finale-inner">
+    <div class="finale-eyebrow fr fr1">HAPPY NEW YEAR · 2027</div>
+    <div class="finale-year fr fr2">2026 → 2027</div>
+    <div class="finale-big fr fr3">元旦快乐</div>
+    <div class="finale-big2 fr fr4">生日快乐，2602</div>
+    <div class="finale-divider fr fr5"></div>
+    <div class="finale-lines fr fr5">
+      <span>愿新的一年，所求皆如愿，所行化坦途。</span>
+      <span>愿我们都在各自的热爱里，闪闪发光。</span>
+      <span>2602，我们明年见。</span>
+    </div>
+    <div class="finale-btns fr fr6">
+      <button class="fbtn gold" id="replayBtn" type="button">再看一次</button>
+      <a class="fbtn" href="https://stsge.cn/news/#/birthday">返回生日会</a>
+      <a class="fbtn" href="https://api.stsge.cn/api/media/md_a9d2ef35d3d34c2887dfa826efdf1613.mp4" download="12月.mp4">下载原视频</a>
+      <a class="fbtn" href="https://www.bilibili.com/video/BV1v4SLzCErJ/" target="_blank" rel="noopener">B站原视频 ↗</a>
+    </div>
+    <div class="finale-pub fr fr7">发布者：<a href="https://stsge.cn/news/#/user/2409970184" target="_blank" rel="noopener">星创学社 STSG</a> · 2026.12.26</div>
+  </div>
+  <div class="finale-hint fr fr8">愿岁岁年年，我们都在一起。</div>
+</section>
+
+<script>
+(function(){
+'use strict';
+var PHOTOS = [{"n": 1, "src": "01.webp", "caption": "窗边的早读，是一天的开始", "origin": "微信图片_2026-12-06_000911_293.jpg"}, {"n": 2, "src": "02.webp", "caption": "同一间教室，同一段青春", "origin": "微信图片_2026-12-06_001630_179.jpg"}, {"n": 3, "src": "03.webp", "caption": "那时候，未来还很远", "origin": "微信图片_2026-12-06_001635_326.jpg"}, {"n": 4, "src": "04.webp", "caption": "我们坐在靠窗的位置", "origin": "微信图片_2026-12-06_001639_269.jpg"}, {"n": 5, "src": "05.webp", "caption": "翻开书，也翻开了我们的故事", "origin": "微信图片_2026-12-06_001648_367.jpg"}, {"n": 6, "src": "06.webp", "caption": "把认真写在每一页上", "origin": "微信图片_2026-12-06_001651_457.jpg"}, {"n": 7, "src": "07.webp", "caption": "你笑起来，整个冬天都亮了", "origin": "微信图片_2026-12-06_001654_333.jpg"}, {"n": 8, "src": "08.webp", "caption": "教室里的光，刚好落在你身上", "origin": "微信图片_2026-12-06_001659_719.jpg"}, {"n": 9, "src": "09.webp", "caption": "操场上的风，记得我们奔跑的样子", "origin": "微信图片_2026-12-06_001715_159.jpg"}, {"n": 10, "src": "10.webp", "caption": "有人陪你一起抬头看黑板", "origin": "微信图片_2026-12-06_002152_043.jpg"}, {"n": 11, "src": "11.webp", "caption": "讲台前，那些认真发光的瞬间", "origin": "微信图片_2026-12-06_002252_937.jpg"}, {"n": 12, "src": "12.webp", "caption": "少年气，是藏不住的", "origin": "微信图片_2026-12-06_002256_281.jpg"}, {"n": 13, "src": "13.webp", "caption": "课桌之间，藏着没说出口的笑意", "origin": "微信图片_2026-12-06_002314_379.jpg"}, {"n": 14, "src": "14.webp", "caption": "低头是题海，抬头是彼此", "origin": "微信图片_2026-12-06_002320_689.jpg"}, {"n": 15, "src": "15.webp", "caption": "黑板上的字，写满了这一年的冬天", "origin": "微信图片_2026-12-06_002841_881.jpg"}, {"n": 16, "src": "16.webp", "caption": "窗外有风，身边有你", "origin": "微信图片_2026-12-06_002901_655.jpg"}, {"n": 17, "src": "17.webp", "caption": "晚自习的灯，陪我们到很晚", "origin": "微信图片_2026-12-06_002923_333.jpg"}, {"n": 18, "src": "18.webp", "caption": "在题海里，也在彼此的目光里", "origin": "微信图片_2026-12-06_002927_298.jpg"}, {"n": 19, "src": "19.webp", "caption": "偷得浮生半刻闲", "origin": "微信图片_2026-12-06_002930_897.jpg"}, {"n": 20, "src": "20.webp", "caption": "一起走过的日子，都算数", "origin": "微信图片_2026-12-06_002946_513.jpg"}, {"n": 21, "src": "21.webp", "caption": "把普通的下午，过成了回忆", "origin": "微信图片_2026-12-06_005510_285.jpg"}, {"n": 22, "src": "22.webp", "caption": "2602，是最特别的名字", "origin": "微信图片_2026-12-19_185726_585.jpg"}, {"n": 23, "src": "23.webp", "caption": "那年冬天，我们都在场", "origin": "微信图片_2026-12-19_185821_771.jpg"}, {"n": 24, "src": "24.webp", "caption": "讲台上下的我们", "origin": "微信图片_2026-12-19_185832_853.jpg"}, {"n": 25, "src": "25.webp", "caption": "有人陪你笑，有人陪你长大", "origin": "微信图片_2026-12-19_185851_587.jpg"}, {"n": 26, "src": "26.webp", "caption": "那些并肩的时刻，不会散场", "origin": "微信图片_2026-12-19_190004_599.jpg"}, {"n": 27, "src": "27.webp", "caption": "愿我们都被这个世界温柔以待", "origin": "微信图片_2026-12-19_190022_522.jpg"}, {"n": 28, "src": "28.webp", "caption": "2602，生日快乐", "origin": "微信图片_20261226141535_125_578.jpg"}];
+var $ = function(id){return document.getElementById(id)};
+var scenes = {loader:$('loader'),intro:$('intro'),photos:$('photos'),film:$('film'),finale:$('finale')};
+var topbar=$('topbar'),skipBtn=$('skipBtn'),sceneTag=$('sceneTag'),startBtn=$('startBtn');
+var video=$('filmVideo'),filmBuffer=$('filmBuffer'),filmPlay=$('filmPlay'),filmError=$('filmError'),filmFull=$('filmFull');
+var photoStage=$('photoStage'),caption=$('caption'),photoCount=$('photoCount'),photoBar=$('photoBar');
+var current='loader',timers=[],photoTimer=null,photoIndex=0,ready=false,started=false,generation=0;
+var debugScene=new URLSearchParams(location.search).get('scene');
+var VIDEO_URL='https://api.stsge.cn/api/media/md_a9d2ef35d3d34c2887dfa826efdf1613.mp4';
+var BILI_URL='https://www.bilibili.com/video/BV1v4SLzCErJ/';
+function later(fn,ms){var id=setTimeout(function(){timers=timers.filter(function(x){return x!==id});fn()},ms);timers.push(id);return id}
+function clearTimers(){timers.forEach(clearTimeout);timers=[]}
+function setScene(name){
+  current=name;
+  Object.keys(scenes).forEach(function(k){scenes[k].classList.toggle('show',k===name)});
+  topbar.classList.toggle('hide',name==='loader');
+  topbar.classList.toggle('show',name!=='loader');
+  skipBtn.style.display=(name==='loader'||name==='finale')?'none':'';
+  skipBtn.textContent=name==='film'?'跳过视频 ▸':'跳过 ▸';
+  var labels={loader:'2602 · 生日会',intro:'01 / 祝福',photos:'02 / 回忆',film:'03 / 12月',finale:'04 / 新年'};
+  sceneTag.textContent=labels[name]||'2602 · 生日会';
+  document.body.setAttribute('data-scene',name);
+}
+/* preload */
+var loadedPhotos=0, videoMeta=false, metaFallback=false;
+PHOTOS.forEach(function(p){
+  var im=new Image();
+  im.onload=im.onerror=function(){loadedPhotos++;var pct=Math.round(loadedPhotos/PHOTOS.length*100);$('loadBar').style.width=pct+'%';$('loadText').textContent=pct<100?'正在收集回忆… '+pct+'%':'回忆已就绪';checkReady()};
+  im.src='photos/'+p.src;
+});
+video.addEventListener('loadedmetadata',function(){videoMeta=true;checkReady()},{once:true});
+setTimeout(function(){metaFallback=true;checkReady()},2800);
+function checkReady(){
+  if(ready||loadedPhotos<PHOTOS.length||!(videoMeta||metaFallback))return;
+  ready=true;startBtn.disabled=false;startBtn.textContent='开启邀请函';startBtn.classList.add('ready');$('loadText').textContent='一切就绪，等你开启';
+  if(debugScene){started=true;enterDebug(debugScene)}
+}
+function begin(){
+  if(!ready)return;started=true;clearTimers();setScene('intro');startIntro();
+  // 点击开始之后再后台缓冲视频，避免加载页被 272MB 视频拖慢； Intro + 照片回忆期间有约 58 秒缓冲时间。
+  try{video.preload='auto';video.load()}catch(e){}
+}
+function enterDebug(name){
+  if(name==='intro'){startIntro()}
+  else if(name==='photos'){startPhotos()}
+  else if(name==='film'){startFilm()}
+  else if(name==='finale'){startFinale()}
+}
+startBtn.addEventListener('click',begin);
+/* intro */
+function startIntro(){
+  clearTimers();setScene('intro');FX.set('intro');
+  scenes.intro.classList.remove('play');void scenes.intro.offsetWidth;scenes.intro.classList.add('play');
+  later(startPhotos,10800);
+}
+/* photos */
+function startPhotos(){
+  clearTimers();setScene('photos');FX.set('photos');photoIndex=0;caption.textContent='';photoStage.innerHTML='';
+  runPhoto();
+}
+function runPhoto(){
+  if(photoIndex>=PHOTOS.length){later(startFilm,1000);return}
+  showPhoto(photoIndex);photoIndex++;
+  later(runPhoto,1680);
+}
+function showPhoto(i){
+  var p=PHOTOS[i];var prev=photoStage.querySelector('.photo-layer:last-child');
+  if(prev)prev.classList.add('out');
+  var layer=document.createElement('div');layer.className='photo-layer fx-'+(i%6);
+  layer.innerHTML='<div class="photo-bg" style="background-image:url(photos/'+p.src+')"></div><img src="photos/'+p.src+'" alt="">';
+  photoStage.appendChild(layer);
+  void layer.offsetWidth;
+  layer.classList.add('in');
+  setTimeout(function(){if(layer.parentNode)layer.parentNode.removeChild(layer)},2800);
+  caption.classList.remove('capin');caption.textContent=p.caption;void caption.offsetWidth;caption.classList.add('capin');
+  photoCount.textContent=String(i+1).padStart(2,'0')+' / '+String(PHOTOS.length).padStart(2,'0');
+  photoBar.style.width=((i+1)/PHOTOS.length*100)+'%';
+}
+/* film */
+function startFilm(){
+  clearTimers();setScene('film');FX.set('off');photoStage.innerHTML='';
+  filmError.classList.remove('show');filmPlay.classList.remove('show');filmBuffer.classList.add('show');
+  try{video.currentTime=0}catch(e){}
+  try{var p=video.play();if(p&&p.catch)p.catch(function(){filmBuffer.classList.remove('show');filmPlay.classList.add('show')})}
+  catch(e){filmBuffer.classList.remove('show');filmPlay.classList.add('show')}
+}
+video.addEventListener('playing',function(){filmBuffer.classList.remove('show');filmPlay.classList.remove('show');filmError.classList.remove('show')});
+video.addEventListener('waiting',function(){if(current==='film')filmBuffer.classList.add('show')});
+video.addEventListener('stalled',function(){if(current==='film'&&video.readyState<3)filmBuffer.classList.add('show')});
+video.addEventListener('ended',function(){if(current!=='film')return;clearTimers();later(startFinale,700)});
+video.addEventListener('error',function(){if(current==='film'){filmBuffer.classList.remove('show');filmPlay.classList.remove('show');filmError.classList.add('show')}});
+filmPlay.addEventListener('click',function(){filmPlay.classList.remove('show');filmBuffer.classList.add('show');var p=video.play();if(p&&p.catch)p.catch(function(){filmBuffer.classList.remove('show');filmPlay.classList.add('show')})});
+filmFull.addEventListener('click',function(){
+  try{if(document.fullscreenElement){document.exitFullscreen();return}var el=scenes.film;if(el.requestFullscreen){el.requestFullscreen()}else if(video.webkitEnterFullscreen){video.webkitEnterFullscreen()}}catch(e){}
+});
+document.addEventListener('fullscreenchange',function(){filmFull.textContent=document.fullscreenElement?'退出全屏':'全屏'});
+video.addEventListener('dblclick',function(){filmFull.click()});
+/* finale */
+function startFinale(){
+  clearTimers();setScene('finale');FX.set('finale');try{video.pause()}catch(e){}
+  scenes.finale.classList.remove('play');void scenes.finale.offsetWidth;scenes.finale.classList.add('play');
+}
+$('replayBtn').addEventListener('click',function(){try{video.pause();video.currentTime=0}catch(e){};startIntro()});
+/* skip */
+skipBtn.addEventListener('click',function(){
+  if(current==='intro'){startPhotos()}
+  else if(current==='photos'){startFilm()}
+  else if(current==='film'){try{video.pause()}catch(e){};startFinale()}
+});
+document.addEventListener('keydown',function(e){
+  if(e.key==='Escape'&&document.fullscreenElement){return}
+  if(e.key===' '||e.key==='ArrowRight'){if(current!=='loader'&&current!=='finale'){e.preventDefault();skipBtn.click()}}
+});
+/* fireworks / confetti canvas */
+var FX=(function(){
+  var canvas=$('fx'),ctx=canvas.getContext('2d'),W=0,H=0,DPR=1,mode='off',parts=[],conf=[],streamers=[],lastT=0,acc=0,crackAcc=0,run=false;
+  var colors=['#ffd98a','#ffecc8','#ffb3c1','#9fe3ff','#ff9b8f','#cbb6ff','#fff4dc'];
+  function resize(){DPR=Math.min(2,window.devicePixelRatio||1);W=window.innerWidth;H=window.innerHeight;canvas.width=W*DPR;canvas.height=H*DPR;canvas.style.width=W+'px';canvas.style.height=H+'px';ctx.setTransform(DPR,0,0,DPR,0,0)}
+  window.addEventListener('resize',resize);resize();
+  function rnd(a,b){return a+Math.random()*(b-a)}
+  function burst(x,y,n,power,colorset){
+    var cs=colorset||colors;
+    for(var i=0;i<n;i++){var a=Math.random()*Math.PI*2,s=Math.random()*power;parts.push({x:x,y:y,vx:Math.cos(a)*s,vy:Math.sin(a)*s,life:0,max:rnd(700,1500),size:rnd(1.2,3.1),color:cs[Math.floor(Math.random()*cs.length)],g:rnd(.015,.04),fade:rnd(.7,1)})}
+    for(var j=0;j<10;j++){var a2=Math.random()*Math.PI*2,s2=rnd(3,8);parts.push({x:x,y:y,vx:Math.cos(a2)*s2,vy:Math.sin(a2)*s2,life:0,max:rnd(500,900),size:rnd(2,4.2),color:'#fff6df',g:.02,fade:1})}
+  }
+  function firework(){burst(rnd(W*.16,W*.84),rnd(H*.16,H*.48),rnd(48,82),rnd(3.4,6.8))}
+  function confetti(n){for(var i=0;i<n;i++){conf.push({x:rnd(-40,W+40),y:rnd(-60,-10),vx:rnd(-.8,.8),vy:rnd(1.2,3.6),w:rnd(5,11),h:rnd(2,5.5),rot:rnd(0,6.28),vr:rnd(-.08,.08),sw:rnd(.8,2.2),ph:rnd(0,6.28),color:colors[Math.floor(Math.random()*colors.length)],life:0,max:rnd(3400,7000)})}}
+  function cracker(side){var x=side<0?8:W-8,y=rnd(H*.46,H*.8);for(var i=0;i<15;i++){var a=(side<0?rnd(-1.1,-.1):rnd(-Math.PI+.1,-Math.PI+1.1));var s=rnd(2.4,7.5);parts.push({x:x,y:y,vx:Math.cos(a)*s,vy:Math.sin(a)*s,life:0,max:rnd(520,1100),size:rnd(1.4,3.4),color:['#ffd98a','#ff8e7a','#fff1ca'][Math.floor(Math.random()*3)],g:.035,fade:1})}}
+  function set(m){mode=m;if(m==='off'){parts=[];conf=[];ctx.clearRect(0,0,W,H);return}if(!run){run=true;lastT=0;requestAnimationFrame(loop)}if(m==='intro'){firework()}if(m==='finale'){firework();burst(W*.5,H*.38,90,7);confetti(35);cracker(-1);cracker(1)}}
+  function loop(t){
+    if(!run)return;var dt=t-lastT||16;lastT=t;ctx.clearRect(0,0,W,H);
+    if(mode!=='off'){
+      acc+=dt;
+      if(mode==='intro'){if(acc>780){acc=0;firework()}}
+      else if(mode==='photos'){if(acc>1500){acc=0;if(Math.random()<.55)firework()}}
+      else if(mode==='finale'){if(acc>520){acc=0;firework()}crackAcc+=dt;if(crackAcc>1100){crackAcc=0;cracker(Math.random()<.5?-1:1)}if(Math.random()<.38)confetti(1)}
+    }
+    ctx.globalCompositeOperation='lighter';
+    for(var i=parts.length-1;i>=0;i--){var p=parts[i];p.life+=dt;if(p.life>p.max){parts.splice(i,1);continue}var k=p.life/p.max;var px=p.x,py=p.y;p.vy+=p.g*dt*.06;p.x+=p.vx*dt*.06;p.y+=p.vy*dt*.06;var al=(1-k)*p.fade;ctx.globalAlpha=al;ctx.fillStyle=p.color;ctx.beginPath();ctx.arc(p.x,p.y,Math.max(.4,p.size*(1-k*.7)),0,6.283);ctx.fill();if(p.size>2.6&&k<.8){ctx.globalAlpha=al*.28;ctx.beginPath();ctx.arc(px,py,p.size*2.2,0,6.283);ctx.fill()}}
+    ctx.globalCompositeOperation='source-over';
+    for(var c=conf.length-1;c>=0;c--){var f=conf[c];f.life+=dt;if(f.life>f.max||f.y>H+40){conf.splice(c,1);continue}f.ph+=dt*.004;f.x+=Math.sin(f.ph)*f.sw+f.vx;f.y+=f.vy;f.rot+=f.vr;ctx.save();ctx.translate(f.x,f.y);ctx.rotate(f.rot);ctx.globalAlpha=Math.min(1,(1-f.life/f.max)*3);ctx.fillStyle=f.color;ctx.fillRect(-f.w/2,-f.h/2,f.w,f.h);ctx.restore()}
+    requestAnimationFrame(loop);
+  }
+  return {set:set};
+})();
+/* initial state */
+setScene('loader');
+if(debugScene==='film'){try{video.preload='auto'}catch(e){}}
+})();
+</script>
+</body>
+</html>

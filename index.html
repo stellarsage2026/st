@@ -974,6 +974,30 @@ body.is-home .page-indicator,.page-indicator.is-last{opacity:0;pointer-events:no
   .footer-user span{max-width:64px;font-size:10px;}
 }
 
+
+/* 2602 生日会邀请函弹窗（仅覆盖层，不改官网原有布局） */
+.bday-invite{position:fixed;inset:0;z-index:9998;display:flex;align-items:center;justify-content:center;padding:22px;background:rgba(4,9,18,.6);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);opacity:0;visibility:hidden;transition:opacity .45s ease,visibility .45s;pointer-events:none}
+.bday-invite.show{opacity:1;visibility:visible;pointer-events:auto}
+.bi-card{position:relative;width:min(430px,100%);border-radius:36px;corner-shape:squircle;padding:36px 30px 24px;text-align:center;color:#fff7e8;background:radial-gradient(ellipse at 50% 0%,rgba(245,210,138,.22),transparent 56%),linear-gradient(150deg,#0b1930,#132b49 52%,#2a1c2b);border:1px solid rgba(245,210,138,.4);box-shadow:0 34px 100px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.14);overflow:hidden;transform:translateY(24px) scale(.93);transition:transform .7s cubic-bezier(.16,1,.3,1);font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif}
+.bday-invite.show .bi-card{transform:none}
+.bi-card::before{content:"";position:absolute;inset:0;z-index:0;background-image:radial-gradient(1px 1px at 15% 20%,rgba(255,244,216,.8),transparent 100%),radial-gradient(1.5px 1.5px at 82% 14%,rgba(245,210,138,.75),transparent 100%),radial-gradient(1px 1px at 70% 72%,rgba(255,255,255,.45),transparent 100%),radial-gradient(1.5px 1.5px at 22% 82%,rgba(255,200,190,.6),transparent 100%),radial-gradient(1px 1px at 45% 38%,rgba(255,255,255,.35),transparent 100%);pointer-events:none}
+.bi-card::after{content:"";position:absolute;left:50%;top:-110px;width:260px;height:260px;transform:translateX(-50%);border-radius:50%;background:radial-gradient(circle,rgba(245,210,138,.24),transparent 68%);filter:blur(8px);pointer-events:none;animation:biGlow 5s ease-in-out infinite}
+@keyframes biGlow{0%,100%{opacity:.65}50%{opacity:1}}
+.bi-inner{position:relative;z-index:1}
+.bi-close{position:absolute;top:13px;right:13px;z-index:4;width:32px;height:32px;border-radius:50%;border:1px solid rgba(255,247,232,.2);background:rgba(255,255,255,.04);color:#fff3df;font-size:18px;line-height:1;cursor:pointer;transition:.25s}
+.bi-close:hover{background:rgba(255,247,232,.14);border-color:rgba(255,247,232,.5);transform:rotate(90deg)}
+.bi-logo{height:28px;width:auto;display:block;margin:0 auto 12px;filter:brightness(0) invert(1)}
+.bi-eye{font-family:monospace;font-size:8px;letter-spacing:.32em;color:#f5d28a;margin-bottom:6px}
+.bi-num{font-family:"Noto Serif SC","Songti SC",serif;font-weight:900;font-size:62px;line-height:1;letter-spacing:-.02em;color:#fff7e8;text-shadow:0 8px 30px rgba(245,210,138,.22)}
+.bi-title{font-family:"Noto Serif SC","Songti SC",serif;font-weight:800;font-size:20px;line-height:1.55;letter-spacing:.05em;margin:11px 0 7px;color:#fff7e8}
+.bi-desc{font-size:11.5px;line-height:1.95;color:#c8d5e3;margin:0 auto 19px;max-width:315px}
+.bi-actions{display:flex;flex-direction:column;gap:9px;align-items:center}
+.bi-open{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-width:190px;padding:12px 26px;border-radius:999px;background:linear-gradient(135deg,#fff3d8,#f5d28a 58%,#e8b36a);color:#261b0d;font-family:"Noto Serif SC","Songti SC",serif;font-weight:900;font-size:13px;letter-spacing:.12em;box-shadow:0 12px 32px rgba(245,210,138,.25),inset 0 1px 0 rgba(255,255,255,.8);transition:.25s}
+.bi-open:hover{transform:translateY(-2px);box-shadow:0 16px 42px rgba(245,210,138,.4)}
+.bi-later{border:0;background:none;font-size:10.5px;letter-spacing:.1em;color:#94a5ba;cursor:pointer;padding:5px 10px;transition:.2s}
+.bi-later:hover{color:#fff3df}
+.bi-foot{margin-top:15px;padding-top:11px;border-top:1px solid rgba(255,247,232,.1);font-size:8.5px;letter-spacing:.16em;color:rgba(255,247,232,.38)}
+@media(max-width:480px){.bi-card{padding:32px 20px 20px;border-radius:30px}.bi-num{font-size:52px}.bi-title{font-size:17px}.bi-desc{font-size:10.5px}.bi-open{min-width:170px;padding:11px 22px;font-size:12px}}
 </style>
   <link rel="icon" type="image/png" href="https://stsge.cn/stsg/logo-xingchuangxueshe.png">
 <noscript><style>[data-anim]{opacity:1!important;transform:none!important;filter:none!important}</style></noscript><script src="config.js?v=20261212"></script><link rel="stylesheet" href="site-auth.css?v=20261220c"></head>
@@ -4039,7 +4063,42 @@ document.addEventListener('click', function (e) {
     })
     .catch(function (err) { alert('下载失败：' + err.message + '\n请在新窗口打开：' + href); window.open(href, '_blank'); });
 });
-</script><script>/* 页面兜底：CDN 或脚本加载失败时仍显示内容 */setTimeout(function(){if(!document.querySelector("[data-anim].anim-in")){document.querySelectorAll("[data-anim]").forEach(function(el){el.classList.add("anim-in")});}},2600);</script><script src="site-auth.js?v=20261220b"></script></body>
+</script><script>/* 页面兜底：CDN 或脚本加载失败时仍显示内容 */setTimeout(function(){if(!document.querySelector("[data-anim].anim-in")){document.querySelectorAll("[data-anim]").forEach(function(el){el.classList.add("anim-in")});}},2600);</script><script src="site-auth.js?v=20261220b"></script>
+<div class="bday-invite" id="bdayInvite" role="dialog" aria-modal="true" aria-labelledby="biTitle" aria-hidden="true">
+  <div class="bi-card">
+    <button class="bi-close" id="biClose" type="button" aria-label="关闭邀请函">×</button>
+    <div class="bi-inner">
+      <img class="bi-logo" src="/stsg/logo-xingchuangxueshe.png" alt="星创学社">
+      <div class="bi-eye">STELLARSAGE · CLASS 2602</div>
+      <div class="bi-num">2602</div>
+      <h3 class="bi-title" id="biTitle">有一封生日会邀请函<br>想交给你</h3>
+      <p class="bi-desc">2026 年的冬天，我们把这一年的光，折成了一份礼物。<br>文字、照片、烟花，还有一句想对你说的话。</p>
+      <div class="bi-actions"><a class="bi-open" id="biOpen" href="/birthday/2602/" target="_blank" rel="noopener">开启邀请函 <span>→</span></a><button class="bi-later" id="biLater" type="button">稍后再看</button></div>
+      <div class="bi-foot">星创学社 STSG · 2026.12.26</div>
+    </div>
+  </div>
+</div>
+<script>
+(function(){
+  var el=document.getElementById('bdayInvite'); if(!el) return;
+  var KEY='xc_invite_2602';
+  try{ if(sessionStorage.getItem(KEY)) return; }catch(e){}
+  if(new URLSearchParams(location.search).get('noinvite')==='1') return;
+  if(location.hash && location.hash!=='#home') return;
+  function seen(){try{sessionStorage.setItem(KEY,'1')}catch(e){}}
+  function close(){el.classList.remove('show');el.setAttribute('aria-hidden','true');seen();document.removeEventListener('keydown',onKey)}
+  function onKey(e){if(e.key==='Escape') close()}
+  setTimeout(function(){
+    if(location.hash && location.hash!=='#home') return;
+    el.classList.add('show');el.setAttribute('aria-hidden','false');document.addEventListener('keydown',onKey);
+  },1300);
+  document.getElementById('biClose').onclick=close;
+  document.getElementById('biLater').onclick=close;
+  var open=document.getElementById('biOpen'); if(open) open.addEventListener('click',seen);
+  el.addEventListener('click',function(e){if(e.target===el) close()});
+})();
+</script>
+</body>
 </html>
 .nav-logo-text{font-size:18px;font-weight:800;letter-spacing:.08em;color:var(--text);white-space:nowrap;margin-left:4px}
 body.is-home .nav-logo-text{color:var(--text)}
