@@ -1,5 +1,30 @@
 [
   {
+    "id": 102,
+    "title": "建宸校园网",
+    "desc": "建宸校园 · 同学都在这里\n发动态、逛论坛、写留言，和同校的人聊聊天。",
+    "author": "星创学社",
+    "cat": "WEB APP",
+    "year": "2026",
+    "date": "2026-12-20",
+    "tags": [],
+    "cover": "https://api.stsge.cn/api/media/md_c01def0939a74684aa9408d9e8a37c90",
+    "pano": "",
+    "link": "https://stsge.cn/jianchen",
+    "linkText": "前往站点",
+    "copyText": "",
+    "badge": "最近",
+    "badgeStyle": "blue",
+    "grad": "linear-gradient(135deg,#2f6ad9,#3778e5 45%,#6FA8FF)",
+    "isPano": false,
+    "isVideo": false,
+    "downloads": [],
+    "labels": [],
+    "group": "",
+    "bvid": "",
+    "biliEmbed": ""
+  },
+  {
     "id": 101,
     "title": "星创学社动态站",
     "desc": "星创学社完整网页平台：首页、动态、论坛圈子、消息、个人主页、音乐站、生日会、投稿、登录与扫码登录。与客户端使用同一套账号与动态数据，浏览器打开即用。",
@@ -12,7 +37,7 @@
       "平台",
       "置顶"
     ],
-    "cover": "https://stsge.cn/stsg/webapp-cover-web.png",
+    "cover": "https://api.stsge.cn/api/media/md_b958fc57ecc74a63bc39efe6db191fee",
     "pano": "https://stsge.cn/stsg/webapp-cover-web.png",
     "link": "https://stsge.cn/news/",
     "group": "",
@@ -22,104 +47,12 @@
     "grad": "linear-gradient(135deg,#2f6ad9,#3778e5 45%,#6FA8FF)",
     "isPano": true,
     "isVideo": false,
-    "linkText": "打开动态站",
+    "linkText": "前往站点",
     "downloads": [],
     "labels": [
       "map",
       "app",
       "web"
-    ]
-  },
-  {
-    "id": 102,
-    "title": "星创学社客户端",
-    "desc": "星创学社 Windows / Android 客户端下载。软件端暂时保留，后续以网页版为主，不再做深度优化。",
-    "author": "星小蓝",
-    "cat": "APP",
-    "year": "2026-12",
-    "date": "2026-12-06",
-    "tags": [
-      "客户端",
-      "下载",
-      "置顶"
-    ],
-    "cover": "https://stsge.cn/stsg/webapp-cover-client.png",
-    "pano": "",
-    "link": "https://stsge.cn/download/",
-    "group": "",
-    "copyText": "",
-    "badge": "下载",
-    "badgeStyle": "white",
-    "grad": "linear-gradient(135deg,#2d3748,#4A5568 50%,#9AA4B2)",
-    "isPano": false,
-    "isVideo": false,
-    "linkText": "查看下载",
-    "downloads": [
-      {
-        "name": "Windows 客户端",
-        "url": "https://raw.githubusercontent.com/stellarsage2026/st/main/stsg/xingchuang-setup.exe",
-        "save": "星创学社-客户端.exe"
-      },
-      {
-        "name": "Android 客户端",
-        "url": "https://raw.githubusercontent.com/stellarsage2026/st/main/stsg/xingchuang.apk",
-        "save": "星创学社-客户端.apk"
-      },
-      {
-        "name": "Windows 工作台",
-        "url": "https://raw.githubusercontent.com/stellarsage2026/st/main/stsg/xingchuang-work-setup.exe",
-        "save": "星创学社-工作台.exe"
-      },
-      {
-        "name": "Android 工作台",
-        "url": "https://raw.githubusercontent.com/stellarsage2026/st/main/stsg/xingchuang-work.apk",
-        "save": "星创学社-工作台.apk"
-      }
-    ],
-    "labels": [
-      "map",
-      "app"
-    ]
-  },
-  {
-    "id": 103,
-    "title": "星创学社工作台",
-    "desc": "学社内部管理工作台：审核、成员、圈子、生日会与内容管理。与客户端共用账号权限。",
-    "author": "陈梓骁",
-    "cat": "WORKBENCH",
-    "year": "2026-12",
-    "date": "2026-12-06",
-    "tags": [
-      "工作台",
-      "管理",
-      "下载"
-    ],
-    "cover": "https://stsge.cn/stsg/webapp-cover-client.png",
-    "pano": "",
-    "link": "https://stsge.cn/download/",
-    "group": "",
-    "copyText": "",
-    "badge": "内部",
-    "badgeStyle": "white",
-    "grad": "linear-gradient(135deg,#0f9e8e,#10B981 50%,#5EEAD4)",
-    "isPano": false,
-    "isVideo": false,
-    "linkText": "查看下载",
-    "downloads": [
-      {
-        "name": "Windows 工作台",
-        "url": "https://raw.githubusercontent.com/stellarsage2026/st/main/stsg/xingchuang-work-setup.exe",
-        "save": "星创学社-工作台.exe"
-      },
-      {
-        "name": "Android 工作台",
-        "url": "https://raw.githubusercontent.com/stellarsage2026/st/main/stsg/xingchuang-work.apk",
-        "save": "星创学社-工作台.apk"
-      }
-    ],
-    "labels": [
-      "map",
-      "workbench"
     ]
   },
   {
@@ -135,9 +68,9 @@
       "全景",
       "校园"
     ],
-    "cover": "https://stsge.cn/jc/pano-01.jpg",
+    "cover": "https://api.stsge.cn/api/media/md_73f9f7ee519a4ac3bf8a6f0307109d9d",
     "pano": "https://stsge.cn/jc/pano-05.jpg",
-    "link": "https://stsge.cn/jc/?v=2",
+    "link": "https://stsge.cn/jc",
     "group": "",
     "copyText": "",
     "badge": "最近",
@@ -154,19 +87,18 @@
   {
     "id": 2,
     "title": "星宸学社官网",
-    "desc": "你现在看到的这个网站，由学社成员和线上伙伴共同设计、共同搭建，过程中借助了 AI 辅助。从布局到动效，每一处都经过了反复调整。",
+    "desc": "你现在看到的这个网站，由学社成员和线上伙伴共同设计、共同搭建。",
     "author": "星小蓝",
     "cat": "WEB",
     "year": "2026-09-19",
     "date": "2026-09-19",
     "tags": [
       "官网",
-      "前端",
-      "自研"
+      "前端"
     ],
     "cover": "https://user-assets.sxlcdn.com/images/1138507/Fn4d5i0P-7771F9gtm98TB5DEH2_.jpg?imageMogr2/strip/auto-orient/thumbnail/1200x9000%3E/quality/90!/interlace/1/format/jpg",
     "pano": "",
-    "link": "https://stellarcn2020.github.io/st/",
+    "link": "https://stsge.cn",
     "group": "",
     "copyText": "",
     "badge": "推荐",
@@ -181,38 +113,9 @@
     ]
   },
   {
-    "id": 3,
-    "title": "星能工作室网站",
-    "desc": "星宸学社所属的星能工作室官方网站。由一群因创作相遇的伙伴共同搭建，承载着工作室的创作理念与作品展示。",
-    "author": "星小蓝",
-    "cat": "WEB",
-    "year": "2026",
-    "date": "2026-01-01",
-    "tags": [
-      "网页",
-      "工作室",
-      "官方"
-    ],
-    "cover": "https://user-assets.sxlcdn.com/images/1138507/lhV8Cy5wdFbyP-odo9ehitOrvWdv.png?imageMogr2/strip/auto-orient/thumbnail/1200x9000%3E/quality/90!/format/png",
-    "pano": "",
-    "link": "https://stellarcn2020.github.io/st/",
-    "group": "",
-    "copyText": "",
-    "badge": "推荐",
-    "badgeStyle": "blue",
-    "grad": "linear-gradient(135deg,#5b3fd6,#8B5CF6 50%,#C4B5FD)",
-    "isPano": false,
-    "isVideo": false,
-    "linkText": "查看作品",
-    "downloads": [],
-    "labels": [
-      "map"
-    ]
-  },
-  {
     "id": 4,
     "title": "极光创工作室网站",
-    "desc": "为极光创工作室搭建的官方网站，由学社成员提供技术辅助、双方合作开发完成，是他们对外展示作品与服务的窗口。",
+    "desc": "为极光创工作室搭建的官方网站，由学社提供技术辅助、合作开发完成，是他们对外展示作品与服务的窗口。",
     "author": "星小蓝",
     "cat": "WEB",
     "year": "2026",
@@ -239,54 +142,24 @@
     ]
   },
   {
-    "id": 5,
-    "title": "地球OL网站",
-    "desc": "一个以「地球Online」为概念的艺术网站，用游戏化的方式呈现现实世界的运行逻辑。学社成员参与设计并搭建。",
-    "author": "陈梓骁",
-    "cat": "WEB",
-    "year": "2026",
-    "date": "2026-01-01",
-    "tags": [
-      "网页",
-      "概念",
-      "艺术"
-    ],
-    "cover": "https://iloveplanet.oss-cn-hangzhou.aliyuncs.com/video%2F1703122393214-734833856-%25E3%2580%258A%25E5%258D%258E%25E5%25A4%258F%25E5%25B1%25B1%25E6%25B0%25B4%25E3%2580%258B%25E8%25A7%2586%25E9%25A2%2591%25E5%258F%25B71080.mp4",
-    "pano": "",
-    "link": "https://stellarcn2020.github.io/Earth-Online/",
-    "group": "",
-    "copyText": "",
-    "badge": "最近",
-    "badgeStyle": "white",
-    "grad": "linear-gradient(135deg,#d97706,#F59E0B 50%,#FCD34D)",
-    "isPano": false,
-    "isVideo": true,
-    "linkText": "查看作品",
-    "downloads": [],
-    "labels": [
-      "map"
-    ]
-  },
-  {
     "id": 6,
     "title": "超雄伪人网",
-    "desc": "学社前身「超雄伪人」小组的线上据点。基于上线了快捷小白建站搭建，是这群人最早聚在一起做东西的地方。",
-    "author": "陈梓骁",
+    "desc": "学社前身「超雄伪人」小组的线上据点。",
+    "author": "星创学社",
     "cat": "WEB",
     "year": "2024",
     "date": "2024-01-01",
     "tags": [
       "网页",
-      "前身",
-      "小白建站"
+      "前身"
     ],
     "cover": "https://user-assets.sxlcdn.com/images/1138507/Fli_Cn5C9Br17-oOYrVTvhdc8JTd.png?imageMogr2/strip/auto-orient/thumbnail/1200x9000%3E/quality/90!/format/png",
     "pano": "",
     "link": "https://chaoxiong.mysxl.cn/",
     "group": "",
     "copyText": "",
-    "badge": "前身",
-    "badgeStyle": "white",
+    "badge": "",
+    "badgeStyle": "",
     "grad": "linear-gradient(135deg,#6B7280,#9AA4B2 50%,#D1D5DB)",
     "isPano": false,
     "isVideo": false,
@@ -297,64 +170,9 @@
     ]
   },
   {
-    "id": 7,
-    "title": "校园篇：防早恋防霸凌",
-    "desc": "正在策划的校园主题短片，聚焦早恋与霸凌两个话题，用学生的视角讲学生自己的故事。五份拍摄文档全部开源，可在线预览或下载。",
-    "author": "陈梓骁",
-    "cat": "SHORT VIDEO",
-    "year": "2026",
-    "date": "2026-01-01",
-    "tags": [
-      "短片",
-      "策划中",
-      "校园"
-    ],
-    "cover": "https://user-assets.sxlcdn.com/images/1138507/FmCzNFEsghmhcM_Qe7amhHSHRl3L.png?imageMogr2/strip/auto-orient/thumbnail/1200x9000%3E/quality/90!/format/png",
-    "pano": "",
-    "link": "https://stellarcn2020.github.io/st/Script1",
-    "group": "",
-    "copyText": "",
-    "badge": "策划中",
-    "badgeStyle": "white",
-    "grad": "linear-gradient(135deg,#1f5bbf,#3778e5 50%,#7FB3FF)",
-    "isPano": false,
-    "isVideo": false,
-    "linkText": "查看剧本",
-    "downloads": [
-      {
-        "name": "剧本",
-        "url": "https://stellarcn2020.github.io/st/01_剧本_《青春不偏航》.md",
-        "save": "01_剧本_青春不偏航.md"
-      },
-      {
-        "name": "拍摄执行单",
-        "url": "https://stellarcn2020.github.io/st/02_拍摄执行单_《青春不偏航》.md",
-        "save": "02_拍摄执行单_青春不偏航.md"
-      },
-      {
-        "name": "后期脚本",
-        "url": "https://stellarcn2020.github.io/st/03_后期脚本_《青春不偏航》.md",
-        "save": "03_后期脚本_青春不偏航.md"
-      },
-      {
-        "name": "动作指导",
-        "url": "https://stellarcn2020.github.io/st/04_动作指导_《青春不偏航》.md",
-        "save": "04_动作指导_青春不偏航.md"
-      },
-      {
-        "name": "台词本",
-        "url": "https://stellarcn2020.github.io/st/05_台词本_《青春不偏航》.md",
-        "save": "05_台词本_青春不偏航.md"
-      }
-    ],
-    "labels": [
-      "map"
-    ]
-  },
-  {
     "id": 8,
     "title": "Minecraft 服务器",
-    "desc": "本服务器拥有50+插件，包含商店插件、枪械插件、载具插件等，大幅优化游戏体验。服务器玩法极度自由，没有固定玩法，想咋玩咋玩，腐竹随和友善，无聊想找人一起玩！服务器已稳定开服至少3年，期间可能换档，换档时存档会发在群里（若存档丢失，大概率是服务器的固态坏了）。想玩的话，欢迎先加群了解。",
+    "desc": "服务器支持简单的语音模组\n有车万女仆，卓越前线，tacz等等一堆，有趣的模组，后续还会增加\n这个服务器是离线的\n因为服主没有买正版\n游戏版本1.21.1 neoforge,枪战生存服，整合包在群文件",
     "author": "九宵云",
     "cat": "GAME",
     "year": "2026",
@@ -362,10 +180,9 @@
     "tags": [
       "Minecraft",
       "服务器",
-      "联机",
-      "长期"
+      "联机"
     ],
-    "cover": "",
+    "cover": "https://api.stsge.cn/api/media/md_f000eefae5954fafa36890f5fb05a367",
     "pano": "",
     "link": "",
     "group": "QQ群 1062250329",
@@ -376,37 +193,6 @@
     "isPano": false,
     "isVideo": false,
     "linkText": "复制群号",
-    "downloads": [],
-    "labels": [
-      "map"
-    ]
-  },
-  {
-    "id": 9,
-    "title": "按压睛明穴",
-    "desc": "校园环境实拍短片，记录建宸校园日常一角。",
-    "author": "星小蓝",
-    "cat": "SHORT VIDEO",
-    "year": "2026",
-    "date": "2026-10-11",
-    "tags": [
-      "短片",
-      "校园",
-      "实拍"
-    ],
-    "cover": "",
-    "pano": "",
-    "link": "https://www.bilibili.com/video/BV1hLp363E6o/",
-    "bvid": "BV1hLp363E6o",
-    "biliEmbed": "//player.bilibili.com/player.html?bvid=BV1hLp363E6o&page=1&high_quality=1&danmaku=0&autoplay=0",
-    "group": "",
-    "copyText": "",
-    "badge": "最近",
-    "badgeStyle": "blue",
-    "grad": "linear-gradient(135deg,#2f6ad9,#3778e5 45%,#6FA8FF)",
-    "isPano": false,
-    "isVideo": false,
-    "linkText": "在 B 站观看",
     "downloads": [],
     "labels": [
       "map"

@@ -1,0 +1,201 @@
+[
+  {
+    "id": 102,
+    "title": "建宸校园网",
+    "desc": "建宸校园 · 同学都在这里\n发动态、逛论坛、写留言，和同校的人聊聊天。",
+    "author": "星创学社",
+    "cat": "WEB APP",
+    "year": "2026",
+    "date": "2026-12-20",
+    "tags": [],
+    "cover": "https://api.stsge.cn/api/media/md_c01def0939a74684aa9408d9e8a37c90",
+    "pano": "",
+    "link": "https://stsge.cn/jianchen",
+    "linkText": "前往站点",
+    "copyText": "",
+    "badge": "最近",
+    "badgeStyle": "blue",
+    "grad": "linear-gradient(135deg,#2f6ad9,#3778e5 45%,#6FA8FF)",
+    "isPano": false,
+    "isVideo": false,
+    "downloads": [],
+    "labels": [],
+    "group": "",
+    "bvid": "",
+    "biliEmbed": ""
+  },
+  {
+    "id": 101,
+    "title": "星创学社动态站",
+    "desc": "星创学社完整网页平台：首页、动态、论坛圈子、消息、个人主页、音乐站、生日会、投稿、登录与扫码登录。与客户端使用同一套账号与动态数据，浏览器打开即用。",
+    "author": "星小蓝",
+    "cat": "WEB APP",
+    "year": "2026-12",
+    "date": "2026-12-06",
+    "tags": [
+      "网页版",
+      "平台",
+      "置顶"
+    ],
+    "cover": "https://api.stsge.cn/api/media/md_b958fc57ecc74a63bc39efe6db191fee",
+    "pano": "https://stsge.cn/stsg/webapp-cover-web.png",
+    "link": "https://stsge.cn/news/",
+    "group": "",
+    "copyText": "",
+    "badge": "置顶",
+    "badgeStyle": "blue",
+    "grad": "linear-gradient(135deg,#2f6ad9,#3778e5 45%,#6FA8FF)",
+    "isPano": true,
+    "isVideo": false,
+    "linkText": "前往站点",
+    "downloads": [],
+    "labels": [
+      "map",
+      "app",
+      "web"
+    ]
+  },
+  {
+    "id": 1,
+    "title": "建宸全景网",
+    "desc": "以全景视角重新打开建宸高级中学。我们用全景照片和网页交互，把校园的每一处角落都装进浏览器里——走廊、操场、天台，转动屏幕就能走一遍。学社第一个真正上线的网页作品，从素材采集到代码搭建都由成员与线上伙伴共同完成，过程中借助 AI 辅助，代码托管在 GitHub 上。",
+    "author": "建宸高级中学",
+    "cat": "WEB",
+    "year": "2026-09-12",
+    "date": "2026-09-12",
+    "tags": [
+      "网页",
+      "全景",
+      "校园"
+    ],
+    "cover": "https://api.stsge.cn/api/media/md_73f9f7ee519a4ac3bf8a6f0307109d9d",
+    "pano": "https://stsge.cn/jc/pano-05.jpg",
+    "link": "https://stsge.cn/jc",
+    "group": "",
+    "copyText": "",
+    "badge": "最近",
+    "badgeStyle": "blue",
+    "grad": "linear-gradient(135deg,#2f6ad9,#3778e5 45%,#6FA8FF)",
+    "isPano": true,
+    "isVideo": false,
+    "linkText": "查看作品",
+    "downloads": [],
+    "labels": [
+      "map"
+    ]
+  },
+  {
+    "id": 2,
+    "title": "星宸学社官网",
+    "desc": "你现在看到的这个网站，由学社成员和线上伙伴共同设计、共同搭建。",
+    "author": "星小蓝",
+    "cat": "WEB",
+    "year": "2026-09-19",
+    "date": "2026-09-19",
+    "tags": [
+      "官网",
+      "前端"
+    ],
+    "cover": "https://user-assets.sxlcdn.com/images/1138507/Fn4d5i0P-7771F9gtm98TB5DEH2_.jpg?imageMogr2/strip/auto-orient/thumbnail/1200x9000%3E/quality/90!/interlace/1/format/jpg",
+    "pano": "",
+    "link": "https://stsge.cn",
+    "group": "",
+    "copyText": "",
+    "badge": "推荐",
+    "badgeStyle": "blue",
+    "grad": "linear-gradient(135deg,#2d3748,#4A5568 50%,#9AA4B2)",
+    "isPano": false,
+    "isVideo": false,
+    "linkText": "查看作品",
+    "downloads": [],
+    "labels": [
+      "map"
+    ]
+  },
+  {
+    "id": 4,
+    "title": "极光创工作室网站",
+    "desc": "为极光创工作室搭建的官方网站，由学社提供技术辅助、合作开发完成，是他们对外展示作品与服务的窗口。",
+    "author": "星小蓝",
+    "cat": "WEB",
+    "year": "2026",
+    "date": "2026-01-01",
+    "tags": [
+      "网页",
+      "前端",
+      "合作"
+    ],
+    "cover": "https://user-assets.sxlcdn.com/images/1138507/FlLofIlpGqi0ycU_yLoGcVCB3s3E.png?imageMogr2/strip/auto-orient/thumbnail/1200x9000%3E/quality/90!/format/png",
+    "pano": "",
+    "link": "https://jgcgzs.github.io/acns/",
+    "group": "",
+    "copyText": "",
+    "badge": "推荐",
+    "badgeStyle": "blue",
+    "grad": "linear-gradient(135deg,#0f9e8e,#10B981 50%,#5EEAD4)",
+    "isPano": false,
+    "isVideo": false,
+    "linkText": "查看作品",
+    "downloads": [],
+    "labels": [
+      "map"
+    ]
+  },
+  {
+    "id": 6,
+    "title": "超雄伪人网",
+    "desc": "学社前身「超雄伪人」小组的线上据点。",
+    "author": "星创学社",
+    "cat": "WEB",
+    "year": "2024",
+    "date": "2024-01-01",
+    "tags": [
+      "网页",
+      "前身"
+    ],
+    "cover": "https://user-assets.sxlcdn.com/images/1138507/Fli_Cn5C9Br17-oOYrVTvhdc8JTd.png?imageMogr2/strip/auto-orient/thumbnail/1200x9000%3E/quality/90!/format/png",
+    "pano": "",
+    "link": "https://chaoxiong.mysxl.cn/",
+    "group": "",
+    "copyText": "",
+    "badge": "",
+    "badgeStyle": "",
+    "grad": "linear-gradient(135deg,#6B7280,#9AA4B2 50%,#D1D5DB)",
+    "isPano": false,
+    "isVideo": false,
+    "linkText": "查看作品",
+    "downloads": [],
+    "labels": [
+      "map"
+    ]
+  },
+  {
+    "id": 8,
+    "title": "Minecraft 服务器",
+    "desc": "服务器支持简单的语音模组\n有车万女仆，卓越前线，tacz等等一堆，有趣的模组，后续还会增加\n这个服务器是离线的\n因为服主没有买正版\n游戏版本1.21.1 neoforge,枪战生存服，整合包在群文件",
+    "author": "九宵云",
+    "cat": "GAME",
+    "year": "2026",
+    "date": "2026-09-30",
+    "tags": [
+      "Minecraft",
+      "服务器",
+      "联机"
+    ],
+    "cover": "https://api.stsge.cn/api/media/md_f000eefae5954fafa36890f5fb05a367",
+    "pano": "",
+    "link": "",
+    "group": "QQ群 1062250329",
+    "copyText": "1062250329",
+    "badge": "推荐",
+    "badgeStyle": "blue",
+    "grad": "linear-gradient(135deg,#2d5016,#4a7c28 50%,#8bc34a)",
+    "isPano": false,
+    "isVideo": false,
+    "linkText": "复制群号",
+    "downloads": [],
+    "labels": [
+      "map"
+    ]
+  }
+]
