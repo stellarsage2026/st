@@ -1304,7 +1304,7 @@ body.is-home .page-indicator,.page-indicator.is-last{opacity:0;pointer-events:no
                   <h3 id="newsFeatureTitle">正在加载动态…</h3>
                   <p id="newsFeatureDesc">从本地数据加载中。</p>
                   <a class="feature-link" href="#" id="newsFeatureLink">
-                    阅读全文
+                    查看详情
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
                   </a>
                 </div>
@@ -3116,7 +3116,7 @@ function renderNews(index){
   setFeatureCover(n.cover, index);
 
   if (newsFeatureLink){
-    newsFeatureLink.href = 'https://stsge.cn/post.html?uid=' + n.id;
+    newsFeatureLink.href = 'https://stsge.cn/news/#/post/' + encodeURIComponent(n.id);
     newsFeatureLink.target = '_blank';
   }
   newsFeatureEl.setAttribute('data-id', n.id);
