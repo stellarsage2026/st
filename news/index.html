@@ -171,6 +171,15 @@ body.home.scrolled #loginBtn{background:#EEF5FF;color:var(--deep)}
 .quick-actions{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}.rec-cap{font-size:10px;font-weight:400;color:var(--muted);letter-spacing:0;margin-left:6px}
 @media(max-width:900px){.profile-layout,.detail-layout,.compose-grid,.inbox-grid{grid-template-columns:1fr}.profile-side,.compose-side,.detail-side{position:static;max-height:none}.detail-layout.side-collapsed{grid-template-columns:1fr}.detail-layout.side-collapsed .detail-side{display:none}}
 @media(max-width:600px){.field-row{grid-template-columns:1fr}.cover-grid{grid-template-columns:repeat(2,1fr)}.profile-tabs a{padding:6px 9px;font-size:11.5px}}
+
+/* 认证标识：蓝勾=官方号，黄勾=创作者 */
+.vbadge{display:inline-flex;align-items:center;gap:4px;padding:2px 8px;border-radius:99px;font-size:10.5px;font-weight:700;line-height:1.45;vertical-align:middle;white-space:nowrap;letter-spacing:.01em}
+.vbadge i{font-size:12px;line-height:1}
+.vbadge.blue{color:#2e6fd6;background:#edf5ff;border:1px solid #cfe2fb}.vbadge.blue i{color:#2f7cf6}
+.vbadge.yellow{color:#96660a;background:#fff8e6;border:1px solid #f4e1ae}.vbadge.yellow i{color:#f2b203}
+.vbadge.bot{color:#7a5c9e;background:#f4effb;border:1px solid #e4d8f5}.vbadge.bot i{color:#8b5cf6}
+.vmini{display:inline-flex;align-items:center;justify-content:center;width:16px;height:16px;border-radius:50%;background:#fff;vertical-align:middle;margin-left:3px;flex:none}
+.vmini i{font-size:14px;line-height:1}.vmini.blue i{color:#2f7cf6}.vmini.yellow i{color:#f2b203}
 </style>
 <script src="../config.js?v=20261212"></script><link rel="stylesheet" href="../rich-text.css"><script src="../rich-text.js"></script></head>
 <body>
@@ -228,16 +237,17 @@ function vBadge(u){
   if(!u)return '';
   if(u.bot||Number(u.bot)===1)return '<span class="vbadge bot"><i class="fa-solid fa-cat"></i> 喵bot</span>';
   var vt=u.verificationType||u.verification_type||'none';
-  if(vt==='green'||vt==='blue'||u.role==='admin')return '<span class="vbadge blue" title="蓝V官号 / 官方"><i class="fa-solid fa-circle-check"></i> 蓝V官号</span>';
-  if(vt==='yellow'||u.creator)return '<span class="vbadge yellow" title="黄V创作者"><i class="fa-solid fa-circle-check"></i> 黄V创作者</span>';
+  var name=u.verificationName||u.verification_name||'';
+  if(vt==='green'||vt==='blue'||u.role==='admin')return '<span class="vbadge blue" title="官方号"><i class="fa-solid fa-circle-check"></i> '+esc(name||'官方号')+'</span>';
+  if(vt==='yellow'||u.creator)return '<span class="vbadge yellow" title="创作者"><i class="fa-solid fa-circle-check"></i> '+esc(name||'创作者')+'</span>';
   return '';
 }
 function vMini(a,channelSlug){
   if(!a)return '';
   if(channelSlug==='bot')return '';
   var vt=a.verificationType||'none';
-  if(vt==='green'||vt==='blue'||a.role==='admin')return '<span class="vmini blue" title="蓝V官号">V</span>';
-  if(vt==='yellow')return '<span class="vmini yellow" title="黄V创作者">V</span>';
+  if(vt==='green'||vt==='blue'||a.role==='admin')return '<span class="vmini blue" title="官方号"><i class="fa-solid fa-circle-check"></i></span>';
+  if(vt==='yellow')return '<span class="vmini yellow" title="创作者"><i class="fa-solid fa-circle-check"></i></span>';
   return '';
 }
 function av(a,name,cls){var n=esc((name||'星').slice(0,1));return '<div class="avatar '+(cls||'')+'">'+(a?'<img src="'+esc(abs(a)+'?variant=thumb')+'" alt="" loading="lazy" onerror="this.style.display=\'none\'">':n)+'</div>'}
@@ -723,7 +733,7 @@ function upsertDraft(d){
 function removeDraft(id){saveDrafts(getDrafts().filter(function(x){return x.id!==id}));if(localStorage.getItem(DRAFT_CUR_KEY)===id)localStorage.removeItem(DRAFT_CUR_KEY)}
 function renderCreatorTab(panel,u){
   var st=u.stats||{};
-  panel.innerHTML='<div class="profile-block"><h3>创作中心</h3><div class="creator-stats"><div class="creator-stat"><b>'+(st.posts||0)+'</b><span>已发布作品</span></div><div class="creator-stat"><b>'+(st.likes||0)+'</b><span>累计获赞</span></div><div class="creator-stat"><b>'+(st.followers||0)+'</b><span>粉丝</span></div></div><div class="quick-actions" style="margin-top:12px"><button class="btn blue" id="ccCompose">发布新作品</button><button class="btn line" id="ccDrafts">草稿箱（'+getDrafts().length+'）</button><button class="btn line" id="ccCert">创作者 / 官号认证</button></div><div class="hint-line" style="margin-top:8px">当前身份：'+(vBadge(u)||'暂无认证（完成认证后展示蓝V官号 / 黄V创作者标识）')+'</div></div>'
+  panel.innerHTML='<div class="profile-block"><h3>创作中心</h3><div class="creator-stats"><div class="creator-stat"><b>'+(st.posts||0)+'</b><span>已发布作品</span></div><div class="creator-stat"><b>'+(st.likes||0)+'</b><span>累计获赞</span></div><div class="creator-stat"><b>'+(st.followers||0)+'</b><span>粉丝</span></div></div><div class="quick-actions" style="margin-top:12px"><button class="btn blue" id="ccCompose">发布新作品</button><button class="btn line" id="ccDrafts">草稿箱（'+getDrafts().length+'）</button><button class="btn line" id="ccCert">创作者 / 官号认证</button></div><div class="hint-line" style="margin-top:8px">当前身份：'+(vBadge(u)||'暂无认证（完成认证后展示官方号 / 创作者标识）')+'</div></div>'
    +'<div class="profile-block"><h3>我的作品管理 <span class="hint-line">待审核 / 未通过的作品也在其中</span></h3><div id="ccWorks"><div class="empty">加载中…</div></div></div>'
    +'<div class="profile-block" id="ccDraftBlock" style="display:none"><h3>草稿箱</h3><div id="ccDraftList"></div></div>'
    +'<div class="profile-block"><h3>创作者 / 官号认证问卷</h3><div id="ccQuestionnaire"><div class="empty">加载中…</div></div></div>';
@@ -762,7 +772,7 @@ function renderCreatorTab(panel,u){
       var stt=qn.status==='pending'?'<span class="wst pending">审核中</span>':qn.status==='approved'?'<span class="wst">已通过</span>':qn.status==='rejected'?'<span class="wst rejected">未通过</span>':esc(qn.status);
       statusHTML='<div class="work-row"><span class="hint-line">最近一次申请</span>'+stt+'<span class="hint-line">'+esc(fmtDate(qn.createdAt))+'</span></div>'+(qn.reviewNote?'<div class="hint-line">审核备注：'+esc(qn.reviewNote)+'</div>':'');
     }
-    el.innerHTML=statusHTML+'<div class="hint-line">完成 15 题认证问卷，可申请「黄V创作者」或「蓝V官号」认证；工作台审核通过后自动展示身份标识。</div><div style="margin-top:10px"><button class="btn '+(qn&&qn.status==='pending'?'line':'blue')+'" id="ccOpenQ">'+(qn&&qn.status==='pending'?'查看 / 重新填写问卷':'填写认证问卷')+'</button></div>';
+    el.innerHTML=statusHTML+'<div class="hint-line">完成 15 题认证问卷，可申请「创作者」或「官方号」认证；工作台审核通过后自动展示身份标识。</div><div style="margin-top:10px"><button class="btn '+(qn&&qn.status==='pending'?'line':'blue')+'" id="ccOpenQ">'+(qn&&qn.status==='pending'?'查看 / 重新填写问卷':'填写认证问卷')+'</button></div>';
     $('#ccOpenQ').onclick=function(){openQuestionnaire(q)};
   }).catch(function(){var el=$('#ccQuestionnaire');if(el)el.innerHTML='<div class="hint-line">认证问卷接口暂未就绪，请稍后再试。</div>'});
 }
@@ -776,7 +786,7 @@ function openQuestionnaire(q){
       $('#qClose').onclick=closeModal;return;
     }
     var h='<div class="form" style="padding-bottom:12px"><h2>创作者 / 官号认证问卷</h2><div class="hint">共 '+qs.length+' 题，请如实填写；提交后由工作台审核，结果会通过站内通知（及绑定邮箱）告知。</div>';
-    h+='<div class="field" style="margin-top:10px"><label>申请类型</label><select id="qType"><option value="creator">黄V创作者</option><option value="official">蓝V官号 / 官方</option></select></div>';
+    h+='<div class="field" style="margin-top:10px"><label>申请类型</label><select id="qType"><option value="creator">创作者</option><option value="official">官方号</option></select></div>';
     qs.forEach(function(item,i){
       var id=item.id||('q'+(i+1));var title=item.title||item.question||('问题 '+(i+1));var type=item.type||'text';
       h+='<div class="field"><label>'+esc((i+1)+'. '+title)+(item.required!==false?' *':'')+'</label>';

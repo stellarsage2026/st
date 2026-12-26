@@ -1124,7 +1124,7 @@ table.tbl{width:100%;border-collapse:collapse;min-width:820px}
       ops += '<button type="button" class="btn danger-outline btn-xs" data-action="post-ban" data-id="' + esc(author.id) + '" data-name="' + esc(author.nickname || author.handle || '用户') + '"' + (banDisabled ? ' disabled title="白名单账号 / 当前登录账号不可封禁"' : '') + '>封禁作者</button>';
     }
     var rolePill = author.role === 'admin' ? '<span class="pill admin">管理员</span>' : author.role === 'reviewer' ? '<span class="pill reviewer">审核员</span>' : '';
-    var verifyPill = author.verificationType === 'green' ? '<span class="pill gold">蓝V官号</span>' : author.verificationType === 'yellow' ? '<span class="pill gold">黄V创作者</span>' : '';
+    var verifyPill = author.verificationType === 'green' ? '<span class="pill gold" style="color:#2f7cf6">✓ 官方号</span>' : author.verificationType === 'yellow' ? '<span class="pill gold" style="color:#96660a">✓ 创作者</span>' : '';
     var bannedPill = author.status === 'banned' ? '<span class="pill banned">已封禁</span>' : (author.status === 'limited' ? '<span class="pill limited">受限</span>' : '');
     var thumb = p.media && p.media.thumbUrl ? '<img class="post-thumb" src="' + esc(absUrl(p.media.thumbUrl)) + '" alt="" loading="lazy">' : '';
     var counts = p.counts || {};
