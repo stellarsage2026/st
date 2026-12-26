@@ -45,6 +45,15 @@ a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;cursor:po
 .start.ready{animation:breath 2.8s ease-in-out infinite}
 .start:not(:disabled):hover{transform:translateY(-2px);box-shadow:0 16px 50px rgba(245,210,138,.42)}
 .loader-hint{margin-top:16px;font-size:9.5px;letter-spacing:.16em;color:rgba(255,247,232,.35)}
+.drive-box{width:min(380px,86vw);margin:0 0 20px;padding:11px 15px 12px;border:1px solid rgba(245,210,138,.24);border-radius:16px;background:rgba(8,14,26,.58);backdrop-filter:blur(10px);text-align:left}
+.drive-head{display:flex;align-items:center;gap:8px;font-size:11px;letter-spacing:.03em;color:#f1e7d6;line-height:1.55}
+.drive-dot{width:6px;height:6px;border-radius:50%;background:#f5d28a;box-shadow:0 0 10px rgba(245,210,138,.8);flex:none}
+.drive-dot.ok{background:#8fe2b4;box-shadow:0 0 10px rgba(143,226,180,.8)}.drive-dot.warn{background:#ffb37d;box-shadow:0 0 10px rgba(255,179,125,.7)}
+.drive-bar{height:2px;background:rgba(255,247,232,.12);border-radius:99px;overflow:hidden;margin:7px 0 0;display:none}.drive-bar.show{display:block}.drive-bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#e7ae66,#fff0d2);transition:width .2s ease}
+.drive-btn{margin-top:8px;border:1px solid rgba(245,210,138,.5);background:rgba(245,210,138,.12);color:#ffe7b4;border-radius:9px;padding:7px 13px;font-size:11px;letter-spacing:.06em;transition:.25s;display:inline-flex;align-items:center;gap:6px}
+.drive-btn:hover{background:rgba(245,210,138,.24)}
+.drive-tip{margin-top:7px;font-size:9px;line-height:1.65;color:rgba(255,247,232,.42);letter-spacing:.02em}
+.drive-link{border:0;background:none;color:rgba(255,247,232,.42);font-size:9px;text-decoration:underline;text-underline-offset:3px;padding:0;margin-left:6px;cursor:pointer}.drive-link:hover{color:#ffe7b4}
 @keyframes breath{0%,100%{box-shadow:0 12px 40px rgba(245,210,138,.24)}50%{box-shadow:0 12px 56px rgba(245,210,138,.5)}}
 /* intro */
 #intro{align-items:center;justify-content:center;text-align:center;padding:82px 22px 40px}
@@ -127,7 +136,7 @@ a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;cursor:po
 #finale.play .fr1{transition-delay:.15s}#finale.play .fr2{transition-delay:.55s}#finale.play .fr3{transition-delay:1.05s}#finale.play .fr4{transition-delay:1.55s}#finale.play .fr5{transition-delay:2.05s}#finale.play .fr6{transition-delay:2.5s}#finale.play .fr7{transition-delay:2.9s}#finale.play .fr8{transition-delay:3.3s}
 .finale-hint{position:absolute;bottom:20px;left:0;right:0;font-size:9px;letter-spacing:.2em;color:rgba(255,247,232,.28);text-align:center;z-index:2}
 @media(max-width:680px){.topbar{padding:13px 12px}.brand img{height:26px}.brand b{font-size:11px}.brand small{display:none}.scene-tag{display:none}.skip{padding:6px 11px;font-size:10px}.photo-top{padding:58px 16px 12px}.photo-bottom{padding:0 16px 24px;flex-direction:column;align-items:flex-start;gap:5px}.photo-side{text-align:left}.loader-line{font-size:12.5px}.start{padding:12px 30px;font-size:13px}.intro-lines{line-height:2;font-size:15px}.intro-eyebrow{margin-bottom:18px}.intro-kicker{margin-bottom:15px}.film-top{padding:56px 12px 10px}.finale-lines{line-height:1.95;font-size:13px}.loader-logo{height:36px}.loader-num{font-size:clamp(86px,28vw,130px)}}
-@media(max-height:620px){.loader-logo{margin-bottom:12px;height:34px}.loader-num{font-size:70px}.loader-line{margin:8px 0 16px}.loader-text{margin-bottom:16px}.intro-lines{line-height:1.8;margin-bottom:16px}.intro-big{font-size:36px}.finale-big{font-size:42px}.finale-big2{font-size:29px}.finale-lines{line-height:1.75;margin-bottom:14px}.finale-btns{margin-bottom:12px}}
+@media(max-height:720px){.loader-logo{margin-bottom:10px;height:32px}.loader-num{font-size:64px}.loader-title{font-size:18px}.loader-line{margin:6px 0 12px;font-size:12px}.loader-text{margin-bottom:10px}.drive-box{margin-bottom:12px;padding:8px 12px 9px}.loader-hint{margin-top:10px}.intro-lines{line-height:1.8;margin-bottom:16px}.intro-big{font-size:36px}.finale-big{font-size:42px}.finale-big2{font-size:29px}.finale-lines{line-height:1.75;margin-bottom:14px}.finale-btns{margin-bottom:12px}}
 @media(prefers-reduced-motion:reduce){.start.ready{animation:none}.photo-layer img{animation:none!important}}
 </style>
 </head>
@@ -150,8 +159,14 @@ a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;cursor:po
     <p class="loader-line">把这一年的光，折成一份礼物。</p>
     <div class="loader-track"><i id="loadBar"></i></div>
     <div class="loader-text" id="loadText">正在收集回忆… 0%</div>
+    <div class="drive-box" id="driveBox">
+      <div class="drive-head"><span class="drive-dot" id="driveDot"></span><span id="driveStatus">等待连接班级电脑 D 盘</span></div>
+      <div class="drive-bar" id="driveBar"><i id="driveBarFill"></i></div>
+      <button class="drive-btn" id="driveBtn" type="button">连接班级电脑 D 盘</button>
+      <div class="drive-tip" id="driveTip">在弹出窗口选择 D 盘，自动查找「12月」视频；如果 D 盘没有，会直接从服务器添加一份到 D 盘。视频只保存在这台电脑本地。<button class="drive-link" id="serverFallbackBtn" type="button">暂用服务器原片</button></div>
+    </div>
     <button class="start" id="startBtn" type="button" disabled>正在准备…</button>
-    <div class="loader-hint">建议打开声音 · 点击后开始播放</div>
+    <div class="loader-hint">点击后进入全屏网页播放 · 视频结束后自动退出全屏</div>
   </div>
 </section>
 
@@ -181,11 +196,11 @@ a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;cursor:po
 </section>
 
 <section class="scene" id="film" aria-label="12月视频">
-  <video id="filmVideo" src="https://api.stsge.cn/api/media/md_a9d2ef35d3d34c2887dfa826efdf1613.mp4" poster="poster.jpg" playsinline preload="metadata" controls></video>
-  <div class="film-top"><div class="film-title"><i></i>12月 · 我们的 2026</div><div class="film-tools"><button class="film-btn" id="filmFull" type="button">全屏</button></div></div>
+  <video id="filmVideo" poster="poster.jpg" playsinline preload="metadata" controls></video>
+  <div class="film-top"><div class="film-title"><i></i>12月 · 我们的 2026</div><div class="film-tools"><button class="film-btn" id="filmFull" type="button">全屏播放</button></div></div>
   <div class="film-buffer show" id="filmBuffer"><div class="ring"></div><h3>这一刻，正在赶来</h3><p>视频还在加载，请稍候片刻</p><div class="dots"><i></i><i></i><i></i></div></div>
   <button class="film-play" id="filmPlay" type="button"><span><span class="disc">▶</span>点击播放《12月》</span></button>
-  <div class="film-error" id="filmError"><h3>视频暂时无法播放</h3><p>可以前往哔哩哔哩观看原视频。</p><a href="https://www.bilibili.com/video/BV1v4SLzCErJ/" target="_blank" rel="noopener">前往 B 站观看 ↗</a></div>
+  <div class="film-error" id="filmError"><h3>视频暂时无法播放</h3><p>请确认 D 盘中的「12月」视频完好，或重新连接 D 盘。</p><a href="javascript:location.reload()">重新加载</a></div>
 </section>
 
 <section class="scene" id="finale" aria-label="元旦与生日祝福">
@@ -203,8 +218,6 @@ a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;cursor:po
     <div class="finale-btns fr fr6">
       <button class="fbtn gold" id="replayBtn" type="button">再看一次</button>
       <a class="fbtn" href="https://stsge.cn/news/#/birthday">返回生日会</a>
-      <a class="fbtn" href="https://api.stsge.cn/api/media/md_a9d2ef35d3d34c2887dfa826efdf1613.mp4" download="12月.mp4">下载原视频</a>
-      <a class="fbtn" href="https://www.bilibili.com/video/BV1v4SLzCErJ/" target="_blank" rel="noopener">B站原视频 ↗</a>
     </div>
     <div class="finale-pub fr fr7">发布者：<a href="https://stsge.cn/news/#/user/2409970184" target="_blank" rel="noopener">星创学社 STSG</a> · 2026.12.26</div>
   </div>
@@ -222,8 +235,6 @@ var video=$('filmVideo'),filmBuffer=$('filmBuffer'),filmPlay=$('filmPlay'),filmE
 var photoStage=$('photoStage'),caption=$('caption'),photoCount=$('photoCount'),photoBar=$('photoBar');
 var current='loader',timers=[],photoTimer=null,photoIndex=0,ready=false,started=false,generation=0;
 var debugScene=new URLSearchParams(location.search).get('scene');
-var VIDEO_URL='https://api.stsge.cn/api/media/md_a9d2ef35d3d34c2887dfa826efdf1613.mp4';
-var BILI_URL='https://www.bilibili.com/video/BV1v4SLzCErJ/';
 function later(fn,ms){var id=setTimeout(function(){timers=timers.filter(function(x){return x!==id});fn()},ms);timers.push(id);return id}
 function clearTimers(){timers.forEach(clearTimeout);timers=[]}
 function setScene(name){
@@ -237,24 +248,176 @@ function setScene(name){
   sceneTag.textContent=labels[name]||'2602 · 生日会';
   document.body.setAttribute('data-scene',name);
 }
-/* preload */
-var loadedPhotos=0, videoMeta=false, metaFallback=false;
+/* ── 本地 D 盘检索：视频只在班级电脑本地读写，不经过服务器带宽 ── */
+var VIDEO_URL='https://api.stsge.cn/api/media/md_a9d2ef35d3d34c2887dfa826efdf1613.mp4';
+var DRIVE_DB='xc-bday-fs', DRIVE_KEY='classD';
+var loadedPhotos=0, fileReady=false, localUrl=null, fallbackMode=false, driveBusy=false, addingVideo=false, driveDir=null;
+function fmtSize(n){n=Number(n)||0;if(n>=1073741824)return (n/1073741824).toFixed(2)+' GB';if(n>=1048576)return Math.round(n/1048576)+' MB';if(n>=1024)return Math.round(n/1024)+' KB';return n+' B'}
+function idbOpen(){return new Promise(function(res,rej){try{var r=indexedDB.open(DRIVE_DB,1);r.onupgradeneeded=function(){if(!r.result.objectStoreNames.contains('kv'))r.result.createObjectStore('kv')};r.onsuccess=function(){res(r.result)};r.onerror=function(){rej(r.error)}}catch(e){rej(e)}})}
+function idbGet(k){return idbOpen().then(function(db){return new Promise(function(res,rej){try{var q=db.transaction('kv','readonly').objectStore('kv').get(k);q.onsuccess=function(){res(q.result)};q.onerror=function(){rej(q.error)}}catch(e){rej(e)}})})}
+function idbSet(k,v){return idbOpen().then(function(db){return new Promise(function(res,rej){try{var q=db.transaction('kv','readwrite').objectStore('kv').put(v,k);q.onsuccess=function(){res()};q.onerror=function(){rej(q.error)}}catch(e){rej(e)}})})}
+function setDriveState(kind,text,pct,btnText){
+  var dot=$('driveDot'),bar=$('driveBar'),fill=$('driveBarFill'),btn=$('driveBtn');
+  if(!dot)return;
+  dot.className='drive-dot'+(kind==='ok'?' ok':kind==='warn'?' warn':'');
+  $('driveStatus').textContent=text;
+  if(pct==null){bar.classList.remove('show')}else{bar.classList.add('show');fill.style.width=Math.max(0,Math.min(100,pct))+'%'}
+  if(btnText){btn.style.display='';btn.textContent=btnText}else btn.style.display='none';
+}
+function useServerVideo(reason){
+  fallbackMode=true;fileReady=true;driveBusy=false;addingVideo=false;
+  try{video.src=VIDEO_URL;video.preload='auto';video.load()}catch(e){}
+  setDriveState('warn','未使用 D 盘视频：'+(reason||'使用服务器原片'),null,'重新连接 D 盘');
+  driveBtn.onclick=connectDrive;
+  var fb=$('serverFallbackBtn');if(fb)fb.style.display='none';
+  checkReady();
+}
+function useLocalFile(file,path){
+  if(localUrl){try{URL.revokeObjectURL(localUrl)}catch(e){}}
+  localUrl=URL.createObjectURL(file);fallbackMode=false;fileReady=true;driveBusy=false;
+  try{video.src=localUrl;video.preload='auto';video.load()}catch(e){}
+  setDriveState('ok','已找到本地视频：'+(path||file.name)+' · '+fmtSize(file.size),null,null);
+  var fb=$('serverFallbackBtn');if(fb)fb.style.display='none';
+  $('driveTip').innerHTML='视频从这台电脑的本地磁盘读取，播放不经过服务器。<button class="drive-link" id="driveReconnectBtn" type="button">重新选择 D 盘</button>';
+  var rc=$('driveReconnectBtn');if(rc)rc.onclick=function(){connectDrive()};
+  checkReady();
+}
+async function findVideo(dir,prefix,depth,insideMonth){
+  var matchAll=insideMonth||/12月/.test(dir.name||'');
+  var dirs=[];
+  try{
+    for await (var entry of dir.entries()){
+      var name=entry[0],h=entry[1];
+      if(name==='$RECYCLE.BIN'||name==='System Volume Information'||name==='Windows'||name==='Program Files'||name==='Program Files (x86)'||name==='ProgramData'||name==='.git'||name==='node_modules')continue;
+      if(h.kind==='file'){
+        if(/\.(mp4|mov|m4v|webm|mkv|avi)$/i.test(name)&&(matchAll||/12月/.test(name)))return{name:name,handle:h,path:prefix+name};
+      }else if(h.kind==='directory'&&depth<3){dirs.push([name,h]);}
+    }
+  }catch(e){/* skip unreadable directory */}
+  for(var i=0;i<dirs.length;i++){
+    var r=await findVideo(dirs[i][1],prefix+dirs[i][0]+'\\',depth+1,matchAll||/12月/.test(dirs[i][0]));
+    if(r)return r;
+  }
+  return null;
+}
+async function addVideoToDir(dir){
+  addingVideo=true;
+  try{
+    var res=await fetch(VIDEO_URL);
+    if(!res.ok||!res.body)throw new Error('HTTP '+res.status);
+    var total=Number(res.headers.get('content-length'))||272015427;
+    var fh=await dir.getFileHandle('12月.mp4',{create:true});
+    var writer=await fh.createWritable();
+    var reader=res.body.getReader(),received=0,last=0;
+    while(true){
+      var r=await reader.read();
+      if(r.done)break;
+      await writer.write(r.value);
+      received+=r.value.length;
+      var now=Date.now();
+      if(now-last>160){
+        last=now;var pct=Math.min(99,Math.floor(received/total*100));
+        setDriveState('','正在把「12月」添加到 D 盘… '+pct+'%（'+fmtSize(received)+' / '+fmtSize(total)+'）',pct,null);
+      }
+    }
+    await writer.close();
+    var f=await fh.getFile();
+    addingVideo=false;
+    useLocalFile(f,(dir.name||'D 盘')+'\\12月.mp4');
+  }catch(e){addingVideo=false;throw e;}
+}
+async function scanAndPrepare(dir){
+  setDriveState('','正在 D 盘查找「12月」视频…',null,null);
+  var rootName=(dir.name||'D 盘');
+  var found=await findVideo(dir,rootName+'\\',0,false);
+  if(found){
+    var f=await found.handle.getFile();
+    useLocalFile(f,found.path);return;
+  }
+  setDriveState('','D 盘没有找到「12月」，正在自动添加到 D 盘…',0,null);
+  await addVideoToDir(dir);
+}
+async function connectDrive(){
+  if(driveBusy||addingVideo)return;
+  if(!window.showDirectoryPicker){useServerVideo('当前浏览器不支持 D 盘检索');return}
+  driveBusy=true;
+  setDriveState('','正在连接班级电脑 D 盘…',null,null);
+  try{
+    var handle=null;
+    try{
+      var saved=await idbGet(DRIVE_KEY);
+      if(saved){
+        var perm=await saved.queryPermission({mode:'readwrite'});
+        if(perm==='granted')handle=saved;
+        else{var req=await saved.requestPermission({mode:'readwrite'});if(req==='granted')handle=saved;}
+      }
+    }catch(e){/* ignore saved handle */}
+    if(!handle){
+      handle=await window.showDirectoryPicker({id:'xc-class-d-drive',mode:'readwrite',startIn:'desktop'});
+    }
+    driveDir=handle;
+    try{await idbSet(DRIVE_KEY,handle)}catch(e){}
+    await scanAndPrepare(handle);
+  }catch(e){
+    driveBusy=false;addingVideo=false;
+    if(e&&e.name==='AbortError'){setDriveState('warn','未选择 D 盘 · 可重新连接，或暂用服务器原片',null,'重新连接 D 盘');}
+    else{setDriveState('warn','D 盘连接失败：'+(e&&e.message||e)+' · 可重试，或暂用服务器原片',null,'重试连接 D 盘');}
+    driveBtn.onclick=connectDrive;
+    checkReady();
+  }
+}
+async function restoreDrive(){
+  if(debugScene||!window.showDirectoryPicker)return;
+  try{
+    var saved=await idbGet(DRIVE_KEY);
+    if(!saved)return;
+    var perm=await saved.queryPermission({mode:'readwrite'});
+    if(perm!=='granted')return;
+    driveDir=saved;driveBusy=true;
+    await scanAndPrepare(saved);
+  }catch(e){
+    driveBusy=false;
+    setDriveState('warn','上次的 D 盘连接已失效 · 点击重新连接',null,'重新连接 D 盘');
+    driveBtn.onclick=connectDrive;
+    checkReady();
+  }
+}
+/* 照片预加载 */
 PHOTOS.forEach(function(p){
   var im=new Image();
   im.onload=im.onerror=function(){loadedPhotos++;var pct=Math.round(loadedPhotos/PHOTOS.length*100);$('loadBar').style.width=pct+'%';$('loadText').textContent=pct<100?'正在收集回忆… '+pct+'%':'回忆已就绪';checkReady()};
   im.src='photos/'+p.src;
 });
-video.addEventListener('loadedmetadata',function(){videoMeta=true;checkReady()},{once:true});
-setTimeout(function(){metaFallback=true;checkReady()},2800);
 function checkReady(){
-  if(ready||loadedPhotos<PHOTOS.length||!(videoMeta||metaFallback))return;
-  ready=true;startBtn.disabled=false;startBtn.textContent='开启邀请函';startBtn.classList.add('ready');$('loadText').textContent='一切就绪，等你开启';
+  if(ready)return;
+  if(loadedPhotos<PHOTOS.length){if(fileReady)$('loadText').textContent='回忆加载中…';return}
+  if(!fileReady){
+    startBtn.disabled=true;startBtn.classList.remove('ready');
+    startBtn.textContent=driveBusy?'正在连接 D 盘…':'先连接班级电脑 D 盘';
+    $('loadText').textContent='回忆已就绪 · 等待本地视频';
+    return;
+  }
+  ready=true;startBtn.disabled=false;startBtn.textContent='全屏播放 · 开启邀请函';startBtn.classList.add('ready');$('loadText').textContent='一切就绪 · 点击进入全屏播放';
   if(debugScene){started=true;enterDebug(debugScene)}
 }
+function enterFullscreen(){
+  try{
+    if(!document.fullscreenElement){
+      var el=document.documentElement;
+      if(el.requestFullscreen){var p=el.requestFullscreen();if(p&&p.catch)p.catch(function(){})}
+    }
+  }catch(e){}
+}
+function exitFullscreenSafely(){
+  try{
+    if(document.fullscreenElement&&document.exitFullscreen){var p=document.exitFullscreen();if(p&&p.catch)p.catch(function(){})}
+  }catch(e){}
+}
 function begin(){
-  if(!ready)return;started=true;clearTimers();setScene('intro');startIntro();
-  // 点击开始之后再后台缓冲视频，避免加载页被 272MB 视频拖慢； Intro + 照片回忆期间有约 58 秒缓冲时间。
-  try{video.preload='auto';video.load()}catch(e){}
+  if(!ready)return;
+  enterFullscreen();
+  started=true;clearTimers();setScene('intro');startIntro();
+  try{video.preload='auto';if(!video.src)video.load()}catch(e){}
 }
 function enterDebug(name){
   if(name==='intro'){startIntro()}
@@ -263,6 +426,10 @@ function enterDebug(name){
   else if(name==='finale'){startFinale()}
 }
 startBtn.addEventListener('click',begin);
+driveBtn.onclick=connectDrive;
+var fbBtn=$('serverFallbackBtn');if(fbBtn)fbBtn.onclick=function(){fallbackMode=false;driveBusy=false;addingVideo=false;useServerVideo('已选择使用服务器原片')};
+setDriveState('','等待连接班级电脑 D 盘',null,'连接班级电脑 D 盘');
+
 /* intro */
 function startIntro(){
   clearTimers();setScene('intro');FX.set('intro');
@@ -303,16 +470,22 @@ function startFilm(){
 video.addEventListener('playing',function(){filmBuffer.classList.remove('show');filmPlay.classList.remove('show');filmError.classList.remove('show')});
 video.addEventListener('waiting',function(){if(current==='film')filmBuffer.classList.add('show')});
 video.addEventListener('stalled',function(){if(current==='film'&&video.readyState<3)filmBuffer.classList.add('show')});
-video.addEventListener('ended',function(){if(current!=='film')return;clearTimers();later(startFinale,700)});
+video.addEventListener('ended',function(){if(current!=='film')return;clearTimers();exitFullscreenSafely();later(startFinale,700)});
 video.addEventListener('error',function(){if(current==='film'){filmBuffer.classList.remove('show');filmPlay.classList.remove('show');filmError.classList.add('show')}});
-filmPlay.addEventListener('click',function(){filmPlay.classList.remove('show');filmBuffer.classList.add('show');var p=video.play();if(p&&p.catch)p.catch(function(){filmBuffer.classList.remove('show');filmPlay.classList.add('show')})});
+filmPlay.addEventListener('click',function(){try{if(!document.fullscreenElement&&scenes.film.requestFullscreen){var fp=scenes.film.requestFullscreen();if(fp&&fp.catch)fp.catch(function(){})}}catch(e){}filmPlay.classList.remove('show');filmBuffer.classList.add('show');var p=video.play();if(p&&p.catch)p.catch(function(){filmBuffer.classList.remove('show');filmPlay.classList.add('show')})});
 filmFull.addEventListener('click',function(){
-  try{if(document.fullscreenElement){document.exitFullscreen();return}var el=scenes.film;if(el.requestFullscreen){el.requestFullscreen()}else if(video.webkitEnterFullscreen){video.webkitEnterFullscreen()}}catch(e){}
+  try{
+    if(document.fullscreenElement){document.exitFullscreen();return}
+    var el=scenes.film;
+    if(el.requestFullscreen){var fp=el.requestFullscreen();if(fp&&fp.catch)fp.catch(function(){})}else if(video.webkitEnterFullscreen){video.webkitEnterFullscreen()}
+    if(video.paused){filmPlay.classList.remove('show');filmBuffer.classList.add('show');var pp=video.play();if(pp&&pp.catch)pp.catch(function(){filmBuffer.classList.remove('show');filmPlay.classList.add('show')})}
+  }catch(e){}
 });
-document.addEventListener('fullscreenchange',function(){filmFull.textContent=document.fullscreenElement?'退出全屏':'全屏'});
+document.addEventListener('fullscreenchange',function(){filmFull.textContent=document.fullscreenElement?'退出全屏':'全屏播放'});
 video.addEventListener('dblclick',function(){filmFull.click()});
 /* finale */
 function startFinale(){
+  if(current==='film')exitFullscreenSafely();
   clearTimers();setScene('finale');FX.set('finale');try{video.pause()}catch(e){}
   scenes.finale.classList.remove('play');void scenes.finale.offsetWidth;scenes.finale.classList.add('play');
 }
@@ -361,7 +534,12 @@ var FX=(function(){
 })();
 /* initial state */
 setScene('loader');
-if(debugScene==='film'){try{video.preload='auto'}catch(e){}}
+if(debugScene){
+  fallbackMode=true;fileReady=true;
+  try{video.src=VIDEO_URL;video.preload='auto';video.load()}catch(e){}
+  setDriveState('warn','测试模式：使用服务器原片',null,null);
+}else{restoreDrive()}
+
 })();
 </script>
 </body>
