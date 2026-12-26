@@ -859,7 +859,7 @@ var SCENES = [
     name: '俯视校园全景',
     date: '2025.11.29',
     urls: [
-      'https://stsge.cn/jc/pano-01.jpg',
+      'https://stsge.cn/jc/pano-01.webp',
       'https://stsge.cn/jc/pano-01.jpg'
     ]
   },
@@ -867,7 +867,7 @@ var SCENES = [
     name: '宿舍-雅苑-儒苑',
     date: '2026.09.26',
     urls: [
-      'https://stsge.cn/jc/pano-02.jpg',
+      'https://stsge.cn/jc/pano-02.webp',
       'https://stsge.cn/jc/pano-02.jpg'
     ]
   },
@@ -875,7 +875,7 @@ var SCENES = [
     name: '教学区-博雅楼-秋实楼',
     date: '2026.09.26',
     urls: [
-      'https://stsge.cn/jc/pano-03.jpg',
+      'https://stsge.cn/jc/pano-03.webp',
       'https://stsge.cn/jc/pano-03.jpg'
     ]
   },
@@ -883,7 +883,7 @@ var SCENES = [
     name: '教学区-秋实楼-春华楼',
     date: '2026.09.26',
     urls: [
-      'https://stsge.cn/jc/pano-04.jpg',
+      'https://stsge.cn/jc/pano-04.webp',
       'https://stsge.cn/jc/pano-04.jpg'
     ]
   },
@@ -891,7 +891,7 @@ var SCENES = [
     name: '校园全景',
     date: '2026.09.26',
     urls: [
-      'https://stsge.cn/jc/pano-05.jpg',
+      'https://stsge.cn/jc/pano-05.webp',
       'https://stsge.cn/jc/pano-05.jpg'
     ]
   },
@@ -899,7 +899,7 @@ var SCENES = [
     name: '食堂-思源楼',
     date: '2026.09.26',
     urls: [
-      'https://stsge.cn/jc/pano-06.jpg',
+      'https://stsge.cn/jc/pano-06.webp',
       'https://stsge.cn/jc/pano-06.jpg'
     ]
   }
@@ -1171,7 +1171,7 @@ function loadScene(index, callback){
     var isCDN = url.indexOf('jsdelivr') !== -1;
     var sourceLabel = isCDN ? 'CDN 加速' : '原始线路';
 
-    loadingNote.innerHTML = '正在从 <span class="hl">' + sourceLabel + '</span> 加载';
+    loadingNote.innerHTML = '正在从 <span class="hl">' + sourceLabel + '</span> 加载（已启用 3072px 轻量全景）';
     loadingText.textContent = '0%';
 
     var loader = new THREE.TextureLoader();
