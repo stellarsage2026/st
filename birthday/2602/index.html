@@ -146,7 +146,7 @@ a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;cursor:po
 <canvas id="fx"></canvas><div class="grain"></div><div class="vignette"></div>
 
 <div class="topbar hide" id="topbar">
-  <a class="brand" href="https://stsge.cn/" aria-label="返回星创学社官网"><img src="/stsg/logo-xingchuangxueshe.png" alt="星创学社"><span><b>STSG</b><small>2602 · 生日会</small></span></a>
+  <a class="brand" href="https://stsge.cn/" aria-label="返回星创学社官网"><img src="/stsg/logo-xingchuangxueshe.png" alt="星创学社"></a>
   <div class="top-actions"><span class="scene-tag" id="sceneTag">2602 · 生日会</span><button class="skip" id="skipBtn" type="button">跳过 ▸</button></div>
 </div>
 
@@ -387,15 +387,18 @@ async function restoreDrive(){
     checkReady();
   }
 }
-/* 照片预加载 */
-PHOTOS.forEach(function(p){
+/* 照片预加载：首屏只等前 8 张，其余随回忆段落按需加载，避免加载页被 3MB+ 照片拖住 */
+var PRELOAD_COUNT=Math.min(8,PHOTOS.length);
+PHOTOS.forEach(function(p,i){
   var im=new Image();
-  im.onload=im.onerror=function(){loadedPhotos++;var pct=Math.round(loadedPhotos/PHOTOS.length*100);$('loadBar').style.width=pct+'%';$('loadText').textContent=pct<100?'正在收集回忆… '+pct+'%':'回忆已就绪';checkReady()};
+  if(i<PRELOAD_COUNT){
+    im.onload=im.onerror=function(){loadedPhotos++;var pct=Math.round(loadedPhotos/PRELOAD_COUNT*100);$('loadBar').style.width=pct+'%';$('loadText').textContent=pct<100?'正在收集回忆… '+pct+'%':'回忆已就绪';checkReady()};
+  }
   im.src='photos/'+p.src;
 });
 function checkReady(){
   if(ready)return;
-  if(loadedPhotos<PHOTOS.length){if(fileReady)$('loadText').textContent='回忆加载中…';return}
+  if(loadedPhotos<PRELOAD_COUNT){if(fileReady)$('loadText').textContent='回忆加载中…';return}
   if(!fileReady){
     startBtn.disabled=true;startBtn.classList.remove('ready');
     startBtn.textContent=driveBusy?'正在连接 D 盘…':'先连接班级电脑 D 盘';

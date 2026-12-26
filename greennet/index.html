@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>绿网守护 · 星创学社</title>
+<meta name="theme-color" content="#eef7f4">
+<link rel="icon" type="image/png" href="/stsg/logo-xingchuangxueshe.png">
+<style>
+*{box-sizing:border-box}html,body{margin:0;background:#f3f9f7;color:#17322e;font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;line-height:1.75}a{color:inherit;text-decoration:none}
+.top{background:rgba(255,255,255,.92);backdrop-filter:blur(12px);border-bottom:1px solid #dfece8;position:sticky;top:0;z-index:10}.ti{max-width:1000px;margin:auto;height:60px;padding:0 20px;display:flex;align-items:center;gap:12px}.brand img{height:34px;display:block}.ti nav{margin-left:auto;display:flex;gap:14px;align-items:center}.ti nav a{font-size:12px;color:#56706c}.ti nav a:hover{color:#1b6b5b}
+.wrap{max-width:1000px;margin:22px auto 40px;padding:0 20px}
+.hero{border-radius:20px;padding:34px 28px;background:linear-gradient(125deg,#e7f6f0,#f7fcf8 50%,#fff6e6);border:1px solid #d6ece2;position:relative;overflow:hidden}.hero:after{content:"";position:absolute;width:320px;height:320px;right:-90px;top:-130px;border-radius:50%;background:radial-gradient(circle,rgba(96,190,160,.25),transparent 65%)}.hero small{font-family:monospace;font-size:9px;letter-spacing:.24em;color:#559085}.hero h1{font-family:"Noto Serif SC","Songti SC",serif;font-size:clamp(25px,4vw,36px);margin:7px 0 6px;color:#174339}.hero p{margin:0;font-size:13px;color:#52716b;max-width:600px}
+.search{display:flex;gap:8px;margin:20px 0 10px;max-width:600px}.search input{flex:1;min-width:0;border:1px solid #cfe4de;background:#fff;border-radius:10px;padding:11px 13px;font:inherit;font-size:13px;outline:0}.search input:focus{border-color:#79bcaa;box-shadow:0 0 0 3px rgba(86,170,150,.12)}.search button{border:0;border-radius:10px;padding:0 20px;background:#1f7765;color:#fff;font-weight:700;font-size:13px;cursor:pointer}
+.tags{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}.tags button{border:1px solid #d6e9e2;background:#fff;border-radius:99px;padding:5px 12px;font-size:11px;color:#53726b;cursor:pointer}
+.card{background:#fff;border:1px solid #dceae4;border-radius:16px;padding:20px 22px;margin-top:14px;box-shadow:0 8px 26px rgba(36,100,86,.05)}
+.card h2{font-family:"Noto Serif SC",serif;font-size:20px;margin:0 0 8px;color:#174339}.card p{font-size:12.5px;color:#58716c;margin:0 0 10px;line-height:1.9}.card ul{margin:6px 0 0;padding-left:20px;font-size:12px;color:#58716c;line-height:1.95}
+.warm{display:none;background:linear-gradient(135deg,#fff7ea,#f1fbf7);border-color:#f0dcc0}.warm.show{display:block}.warm h2{color:#7b4d22}.warm .big{font-family:"Noto Serif SC",serif;font-size:22px;color:#7b4d22;margin:0 0 8px}.warm .note{background:#fff;border:1px dashed #ead7b9;border-radius:10px;padding:10px 13px;font-size:12px;color:#765a3a;margin:10px 0}.warm .hotlines{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0 0}.warm .hotlines a{border:1px solid #e4cda8;background:#fff;border-radius:9px;padding:8px 12px;font-size:12px;color:#7b4d22;font-weight:700}
+.recs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin-top:10px}.rec{display:flex;gap:9px;align-items:center;border:1px solid #e2eee9;border-radius:10px;padding:9px 11px;background:#fbfefd;font-size:12px;color:#3f5b56}.rec b{font-size:14px;color:#2b9b86;flex:none}.rec:hover{border-color:#9ccfc1;background:#f4fbf8}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.actions a{border:1px solid #cfe4de;border-radius:9px;padding:8px 13px;font-size:12px;color:#1f7765;background:#fff}.foot{text-align:center;font-size:11px;color:#7f9891;padding:10px 16px 30px}.foot a{color:#1f7765}
+@media(max-width:600px){.ti{height:54px;padding:0 12px}.brand img{height:28px}.wrap{padding:0 12px;margin-top:12px}.hero{padding:23px 18px;border-radius:14px}.recs{grid-template-columns:1fr}.card{padding:16px}}
+</style>
+</head>
+<body>
+<header class="top"><div class="ti"><a class="brand" href="/" aria-label="星创学社官网"><img src="/stsg/logo-xingchuangxueshe.png" alt="星创学社"></a><nav><a href="/">官网</a><a href="/news/">动态站</a><a href="/inbox/">投稿箱</a></nav></div></header>
+<main class="wrap">
+  <section class="hero"><small>GREEN WEB · 绿网守护</small><h1>愿每一次搜索，都被温柔接住。</h1><p>这里不是冷冰冰的拦截页。无论你正在经历什么，都可以先停下来，说一说。星创学社愿意听。</p><div class="search"><input id="q" placeholder="搜索你想问的，或输入你此刻的心情…" autocomplete="off"><button id="go" type="button">看看</button></div><div class="tags"><button data-q="最近很累">最近很累</button><button data-q="考试压力">考试压力</button><button data-q="和朋友吵架">和朋友吵架</button><button data-q="不想上学">不想上学</button><button data-q="自杀">自杀</button><button data-q="被网暴">被网暴</button></div></section>
+
+  <section class="card warm" id="warm">
+    <div class="big">你不需要一个人扛着。</div>
+    <p id="warmText">看到这些词，说明你现在可能很难受。谢谢你愿意说出来。你的感受很重要，也值得被认真对待。</p>
+    <div class="note">如果你正有伤害自己的念头，请现在就联系身边信任的人：老师、家长、朋友，或者拨打下面的电话。你不必解释得很清楚，只要说“我现在需要帮助”就够了。</div>
+    <div class="hotlines"><a href="tel:12356">全国心理援助热线 12356</a><a href="tel:120">急救 120</a><a href="tel:110">报警 110</a><a href="https://www.who.int/zh/health-topics/suicide" target="_blank" rel="noopener">世界卫生组织 · 自杀预防 ↗</a></div>
+    <p style="margin-top:12px">如果你看到的是别人的危险信号，请不要独自处理：立刻告诉老师或家长，必要时拨打 110 / 120。你不需要当英雄，只需要做一个传话的人。</p>
+    <p>“慢慢来，不着急。今天能呼吸、能喝一口水，就已经很好了。”</p>
+  </section>
+
+  <section class="card" id="normal">
+    <h2>关于绿网守护</h2>
+    <p>星创学社的绿网计划会先通过违规词 / 句库识别风险，再由审核系统和工作人员复核。对极端情绪词，我们不只拦截，更希望给你一个可以停靠的地方。</p>
+    <ul><li>遇到让你不舒服的评论、私信或内容：保存证据，告诉老师或家长，也可以在动态站举报。</li><li>不传播、不嘲笑、不围观别人的痛苦。</li><li>不发送违法、低俗、隐私或骚扰信息。</li><li>如果你只是好奇点进来：这里一直亮着灯，随时可以离开。</li></ul>
+    <div class="actions"><a href="/news/">去动态站</a><a href="/inbox/">写信给工作人员</a><a href="/">返回官网</a></div>
+  </section>
+
+  <section class="card">
+    <h2>给此刻的你，留几个安静的地方</h2>
+    <p>下面这些 B 站视频，关于校园、日常、音乐和远方。不开心的时候，可以随便点开一个，让时间慢一点。</p>
+    <div class="recs">
+      <a class="rec" href="https://www.bilibili.com/video/BV1v4SLzCErJ/" target="_blank" rel="noopener"><b>01</b><span>星创学社 · 12月（2026 校园回忆）</span></a>
+      <a class="rec" href="https://www.bilibili.com/video/BV1GJ411x7h7/" target="_blank" rel="noopener"><b>02</b><span>【官方MV】Never Gonna Give You Up</span></a>
+      <a class="rec" href="https://www.bilibili.com/video/BV1uv411q7Mv/" target="_blank" rel="noopener"><b>03</b><span>久石让 · 夏天（菊次郎的夏天）</span></a>
+      <a class="rec" href="https://www.bilibili.com/video/BV1Ys411472E/" target="_blank" rel="noopener"><b>04</b><span>【纪录片】航拍中国 · 云南</span></a>
+      <a class="rec" href="https://www.bilibili.com/video/BV1nx411G7bF/" target="_blank" rel="noopener"><b>05</b><span>猫猫日常 · 治愈合集</span></a>
+      <a class="rec" href="https://www.bilibili.com/video/BV1Bt41147hE/" target="_blank" rel="noopener"><b>06</b><span>毕业歌 · 那些年</span></a>
+    </div>
+  </section>
+</main>
+<footer class="foot">星创学社 STSG · 绿网守护 · <a href="/">官网</a> · <a href="/news/">动态站</a></footer>
+<script>
+(function(){
+  var warm=document.getElementById('warm'),normal=document.getElementById('normal'),warmText=document.getElementById('warmText');
+  var extreme=/自杀|轻生|不想活|活不下去|跳楼|跳河|上吊|割腕|安眠药|结束生命|死了算了|想死|伤害自己|自残|活着没意思|没人在乎我/;
+  var bad=/飞机杯|低俗|约炮|色情|黄片|裸聊|毒品|赌博|开盒|人肉|网暴|霸凌|校园暴力|恶心|废物|去死/;
+  function check(text){
+    text=(text||'').trim();if(!text)return;
+    if(extreme.test(text)){
+      warm.classList.add('show');normal.style.display='none';warmText.textContent='看到你说“'+text+'”，我们有一点担心你。你现在可能真的很难受，这不是你的错。';
+      warm.scrollIntoView({behavior:'smooth',block:'start'});
+    }else if(bad.test(text)){
+      warm.classList.add('show');normal.style.display='none';warmText.textContent='你提到的内容可能涉及伤害、霸凌或不良信息。请保护好自己，也不要用同样的话去伤害别人。遇到威胁或隐私泄露，请马上告诉老师、家长或报警。';
+      warm.scrollIntoView({behavior:'smooth',block:'start'});
+    }else{
+      warm.classList.remove('show');normal.style.display='';normal.scrollIntoView({behavior:'smooth',block:'start'});
+    }
+  }
+  document.getElementById('go').onclick=function(){check(document.getElementById('q').value)};
+  document.getElementById('q').addEventListener('keydown',function(e){if(e.key==='Enter')check(this.value)});
+  Array.prototype.forEach.call(document.querySelectorAll('[data-q]'),function(b){b.onclick=function(){document.getElementById('q').value=b.getAttribute('data-q');check(b.getAttribute('data-q'))}});
+})();
+</script>
+</body></html>
