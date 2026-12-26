@@ -1,30 +1,60 @@
-<!DOCTYPE html>
-<html lang="zh-CN">
-<head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>图库 · 星创学社</title>
-<link rel="icon" type="image/png" href="../stsg/logo-xingchuangxueshe.png">
-<style>
-body{margin:0;background:#f4f8fc;color:#12233a;font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;line-height:1.6}
-.top{background:#fff;border-bottom:1px solid #dce7f1;position:sticky;top:0;z-index:5}.top-inner{max-width:1100px;margin:auto;height:58px;padding:0 18px;display:flex;align-items:center;gap:16px}.logo img{height:34px;width:auto}.top nav{margin-left:auto;display:flex;gap:15px;font-size:12.5px;color:#65788a}
-
-.wrap{max-width:1100px;margin:auto;padding:22px 18px 50px}.head{display:flex;align-items:end;justify-content:space-between;margin-bottom:12px}.head h1{font-size:23px;margin:0}.head span{font-size:12px;color:#65788a}
-.grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:7px}.item{position:relative;background:#dceaf6;border-radius:6px;overflow:hidden;aspect-ratio:1;cursor:pointer}.item img{width:100%;height:100%;object-fit:cover;display:block}.item.used:after{content:"已使用";position:absolute;inset:0;background:rgba(10,25,40,.58);color:#fff;display:grid;place-items:center;font-size:11px;letter-spacing:.08em}.item .num{position:absolute;left:4px;bottom:3px;font-size:9px;color:#fff;text-shadow:0 1px 3px #000}
-.empty{grid-column:1/-1;text-align:center;color:#65788a;padding:40px;font-size:13px}.more{display:block;margin:14px auto;border:1px solid #dce7f1;background:#fff;border-radius:8px;padding:8px 20px;font-size:12px;color:#65788a;cursor:pointer}
-.footer{text-align:center;color:#8ba0b2;font-size:11px;padding:18px}
-@media(max-width:800px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}}@media(max-width:520px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}.top nav{display:none}}
-</style>
-<script src="../config.js"></script>
-</head>
-<body>
-<header class="top"><div class="top-inner"><a class="logo" href="../index.html"><img src="../stsg/logo-xingchuangxueshe.png" alt="星创学社"></a><nav><a href="../weekly/">每周笔会</a><a href="../news/index.html">动态站</a></nav></div></header>
-<main class="wrap"><div class="head"><h1>图库</h1><span id="stats">加载中…</span></div><div class="grid" id="grid"><div class="empty">加载中…</div></div><button class="more" id="more" style="display:none">加载更多</button></main>
-<footer class="footer">一次一图 · 被领取后其他人不可再使用</footer>
-<script>
-(function(){
-var API=(window.XC_CONFIG&&window.XC_CONFIG.API_BASE)||'http://127.0.0.1:3001';var page=1,loading=false;
-function esc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;')}
-function load(reset){if(loading)return;loading=true;if(reset)page=1;fetch(API+'/api/gallery?limit=60&page='+page,{headers:{'X-Client-Mode':'native'}}).then(function(r){return r.json()}).then(function(j){var g=document.getElementById('grid');if(reset)g.innerHTML='';var imgs=j.images||[];if(!imgs.length&&reset){g.innerHTML='<div class="empty">图库还没有图片</div>';return}g.innerHTML+=imgs.map(function(x){return '<div class="item '+(x.used?'used':'')+'"><img src="'+esc(API+x.thumbUrl)+'" alt="" loading="lazy"><span class="num">'+esc((x.title||'').replace('校园图库 · ',''))+'</span></div>'}).join('');document.getElementById('stats').textContent='共 '+j.total+' 张';document.getElementById('more').style.display=j.hasMore?'block':'none';page++;loading=false}).catch(function(){document.getElementById('grid').innerHTML='<div class="empty">连接失败</div>';loading=false})}
-document.getElementById('more').onclick=function(){load(false)};load(true);
-})();
-</script></body></html>
+<!DOCTYPE html>
+
+<html lang="zh-CN">
+
+<head>
+
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+
+<title>图库 · 星创学社</title>
+
+<link rel="icon" type="image/png" href="../stsg/logo-xingchuangxueshe-2.webp">
+
+<style>
+
+body{margin:0;background:#f4f8fc;color:#12233a;font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;line-height:1.6}
+
+.top{background:#fff;border-bottom:1px solid #dce7f1;position:sticky;top:0;z-index:5}.top-inner{max-width:1100px;margin:auto;height:58px;padding:0 18px;display:flex;align-items:center;gap:16px}.logo img{height:34px;width:auto}.top nav{margin-left:auto;display:flex;gap:15px;font-size:12.5px;color:#65788a}
+
+
+
+.wrap{max-width:1100px;margin:auto;padding:22px 18px 50px}.head{display:flex;align-items:end;justify-content:space-between;margin-bottom:12px}.head h1{font-size:23px;margin:0}.head span{font-size:12px;color:#65788a}
+
+.grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:7px}.item{position:relative;background:#dceaf6;border-radius:6px;overflow:hidden;aspect-ratio:1;cursor:pointer}.item img{width:100%;height:100%;object-fit:cover;display:block}.item.used:after{content:"已使用";position:absolute;inset:0;background:rgba(10,25,40,.58);color:#fff;display:grid;place-items:center;font-size:11px;letter-spacing:.08em}.item .num{position:absolute;left:4px;bottom:3px;font-size:9px;color:#fff;text-shadow:0 1px 3px #000}
+
+.empty{grid-column:1/-1;text-align:center;color:#65788a;padding:40px;font-size:13px}.more{display:block;margin:14px auto;border:1px solid #dce7f1;background:#fff;border-radius:8px;padding:8px 20px;font-size:12px;color:#65788a;cursor:pointer}
+
+.footer{text-align:center;color:#8ba0b2;font-size:11px;padding:18px}
+
+@media(max-width:800px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}}@media(max-width:520px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}.top nav{display:none}}
+
+</style>
+
+<script src="../config.js"></script>
+
+</head>
+
+<body>
+
+<header class="top"><div class="top-inner"><a class="logo" href="../index.html"><img src="../stsg/logo-xingchuangxueshe-2.webp" alt="星创学社"></a><nav><a href="../weekly/">每周笔会</a><a href="../news/index.html">动态站</a></nav></div></header>
+
+<main class="wrap"><div class="head"><h1>图库</h1><span id="stats">加载中…</span></div><div class="grid" id="grid"><div class="empty">加载中…</div></div><button class="more" id="more" style="display:none">加载更多</button></main>
+
+<footer class="footer">一次一图 · 被领取后其他人不可再使用</footer>
+
+<script>
+
+(function(){
+
+var API=(window.XC_CONFIG&&window.XC_CONFIG.API_BASE)||'http://127.0.0.1:3001';var page=1,loading=false;
+
+function esc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;')}
+
+function load(reset){if(loading)return;loading=true;if(reset)page=1;fetch(API+'/api/gallery?limit=60&page='+page,{headers:{'X-Client-Mode':'native'}}).then(function(r){return r.json()}).then(function(j){var g=document.getElementById('grid');if(reset)g.innerHTML='';var imgs=j.images||[];if(!imgs.length&&reset){g.innerHTML='<div class="empty">图库还没有图片</div>';return}g.innerHTML+=imgs.map(function(x){return '<div class="item '+(x.used?'used':'')+'"><img src="'+esc(API+x.thumbUrl)+'" alt="" loading="lazy"><span class="num">'+esc((x.title||'').replace('校园图库 · ',''))+'</span></div>'}).join('');document.getElementById('stats').textContent='共 '+j.total+' 张';document.getElementById('more').style.display=j.hasMore?'block':'none';page++;loading=false}).catch(function(){document.getElementById('grid').innerHTML='<div class="empty">连接失败</div>';loading=false})}
+
+document.getElementById('more').onclick=function(){load(false)};load(true);
+
+})();
+
+</script></body></html>
+

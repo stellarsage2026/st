@@ -112,7 +112,7 @@
       return;
     }
     var name = u.nickname || u.handle || '我的主页';
-    var src = u.avatar ? (/^https?:\/\//.test(u.avatar) ? u.avatar : API + u.avatar) : 'https://stsge.cn/stsg/logo-xingchuangxueshe.png';
+    var src = u.avatar ? (/^https?:\/\//.test(u.avatar) ? u.avatar : API + u.avatar) : 'https://stsge.cn/stsg/logo-xingchuangxueshe-2.webp';
     if (u.avatar && src.indexOf('?') < 0) src += '?variant=thumb';
     box.innerHTML = '<a class="footer-user" href="https://stsge.cn/news/#/me" title="进入个人主页"><img src="' + esc(src) + '" alt=""><span>' + esc(name) + '</span></a>';
   }

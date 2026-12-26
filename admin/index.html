@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
 <title>管理平台 · 星创学社</title>
-<link rel="icon" type="image/png" href="../stsg/logo-xingchuangxueshe.png">
+<link rel="icon" type="image/png" href="../stsg/logo-xingchuangxueshe-2.webp">
 <script src="../config.js"></script>
 <style>
 :root{
@@ -352,7 +352,7 @@ table.tbl{width:100%;border-collapse:collapse;min-width:820px}
 <!-- ══════════ 登录 ══════════ -->
 <div id="loginView" class="login-wrap">
   <div class="login-card">
-<div class="login-brand"><img src="../stsg/logo-xingchuangxueshe.png" alt=""><div><span>STELLAR SAGE · 管理平台</span></div></div>
+<div class="login-brand"><img src="../stsg/logo-xingchuangxueshe-2.webp" alt=""><div><span>STELLAR SAGE · 管理平台</span></div></div>
     <h1>登录管理平台</h1>
     <p class="sub">管理员与审核员使用星创社账号登录；普通成员无法进入。</p>
     <div class="tabs">
@@ -380,7 +380,7 @@ table.tbl{width:100%;border-collapse:collapse;min-width:820px}
   <div class="side-mask" id="sideMask"></div>
   <aside class="side" id="side">
     <a class="brand" href="../" target="_blank" rel="noopener">
-      <img src="../stsg/logo-xingchuangxueshe.png" alt="">
+      <img src="../stsg/logo-xingchuangxueshe-2.webp" alt="">
       <div><span>管理平台 · ADMIN</span></div>
     </a>
     <nav class="nav" id="nav">
@@ -2287,7 +2287,7 @@ table.tbl{width:100%;border-collapse:collapse;min-width:820px}
     $('#addWork').onclick = function () {
       var max = 0;
       state.works.forEach(function (w) { if (Number(w.id) > max) max = Number(w.id); });
-      state.works.unshift({ id: max + 1, title: '新作品', desc: '', author: '星创学社', cat: 'WEB APP', year: '2026-12', date: new Date().toISOString().slice(0, 10), tags: [], cover: 'https://stsge.cn/stsg/logo-xingchuangxueshe.png', pano: '', link: 'https://stsge.cn/', linkText: '查看', copyText: '', badge: '', badgeStyle: 'blue', grad: 'linear-gradient(135deg,#2f6ad9,#3778e5 45%,#6FA8FF)', isPano: false, isVideo: false, downloads: [], labels: [], group: '', bvid: '', biliEmbed: '' });
+      state.works.unshift({ id: max + 1, title: '新作品', desc: '', author: '星创学社', cat: 'WEB APP', year: '2026-12', date: new Date().toISOString().slice(0, 10), tags: [], cover: 'https://stsge.cn/stsg/logo-xingchuangxueshe-2.webp', pano: '', link: 'https://stsge.cn/', linkText: '查看', copyText: '', badge: '', badgeStyle: 'blue', grad: 'linear-gradient(135deg,#2f6ad9,#3778e5 45%,#6FA8FF)', isPano: false, isVideo: false, downloads: [], labels: [], group: '', bvid: '', biliEmbed: '' });
       renderWorks();
     };
     $('#saveWorks').onclick = function () { var b = this; b.disabled = true; saveAll($('#worksMsg'), '作品已保存，首页刷新后生效'); setTimeout(function () { b.disabled = false; }, 600); };
