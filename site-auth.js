@@ -129,7 +129,7 @@
         var em = $('footerEmail');
         if (em && em.getAttribute('data-inbox') !== '1' && s.contactEmail) { em.href = 'mailto:' + s.contactEmail; var label = em.querySelector('span'); if (label) label.textContent = s.contactEmail; else em.lastChild.textContent = s.contactEmail; }
         var sn = $('footerSiteName');
-        if (sn && s.siteName) sn.textContent = '© 2026 StellarSage · ' + s.siteName;
+        if (sn) sn.textContent = '© 2026 星创学社 STSG';
         var note = $('siteAnnouncement');
         if (note) { if (s.announcement) { note.textContent = s.announcement; note.hidden = false; } else { note.hidden = true; } }
         var ft = $('footerText');
