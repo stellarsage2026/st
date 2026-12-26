@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>400 · 星创学社</title>
+<meta name="robots" content="noindex">
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:#fff;color:#12233a;font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif}
+a{color:inherit;text-decoration:none}
+.logo{position:fixed;top:18px;left:22px;z-index:2;opacity:.92}.logo img{height:30px;width:auto;display:block}
+.wrap{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:30px 20px;text-align:center}
+.code{position:relative;display:flex;align-items:center;justify-content:center;font-family:"Arial Black","Segoe UI",Arial,sans-serif;font-size:clamp(84px,12vw,140px);font-weight:900;line-height:.9;letter-spacing:-.05em;color:#fff;-webkit-text-stroke:2px #1b5a93;paint-order:stroke fill;text-shadow:0 6px 16px rgba(27,90,147,.10);user-select:none;padding-top:8px}
+@supports not (-webkit-text-stroke:1px #000){.code{color:#1b5a93}}
+.ooops{margin:14px 0 4px;font-size:16px;color:#9aa7b8;letter-spacing:.02em}
+.line{margin:0;font-size:13px;color:#aab4c2;line-height:1.9}
+.back{display:inline-block;margin-top:28px;min-width:180px;padding:10px 30px;border:1px solid #b9c3cf;border-radius:2px;background:#fff;color:#8d99a9;font-size:14px;transition:color .2s ease,border-color .2s ease,background .2s ease}
+.back:hover{color:#1b5a93;border-color:#1b5a93;background:#f7fbff}
+.hint{margin:26px 0 0;font-size:11.5px;color:#c0c9d4;letter-spacing:.02em}
+.hint a{color:#9aa7b8;border-bottom:1px solid #d8e0e9}
+.hint a:hover{color:#1b5a93;border-color:#1b5a93}
+@media(max-width:560px){.logo{top:14px;left:14px}.logo img{height:25px}.code{font-size:clamp(120px,38vw,180px)}.ooops{font-size:14px;margin-top:10px}.line{font-size:12px}.back{margin-top:22px;min-width:150px;padding:9px 24px;font-size:13px}.hint{font-size:10.5px;margin-top:20px}}
+
+/* 错误页大数字：空心描边，描边使用官网主蓝 #3778e5；无填充、无渐变、无高光、无阴影 */
+.code{color:#3778e5!important;-webkit-text-stroke:0!important;text-shadow:none!important;background:none!important;filter:none!important;font-weight:900!important}
+@supports (-webkit-text-stroke:2px #3778e5){.code{color:transparent!important;-webkit-text-stroke:2.5px #3778e5!important;paint-order:stroke fill}}
+.code::before,.code::after{display:none!important;content:none!important}
+</style>
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png">
+<link rel="icon" type="image/png" sizes="512x512" href="/favicon-512.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+</head>
+<body>
+<a class="logo" href="https://stsge.cn/" aria-label="返回星创学社官网"><img src="https://stsge.cn/stsg/logo-xingchuangxueshe-2.webp" alt="星创学社"></a>
+<main class="wrap">
+  <div class="code" aria-label="400">400</div>
+  <div class="ooops">请求格式不正确</div>
+  <p class="line">服务器没法理解这次请求，检查一下地址再试试。</p>
+  <a class="back" href="https://stsge.cn/">返回官网</a>
+  <p class="hint">400 · Bad Request · <a href="/status/">全部状态页</a> · <a href="/">返回官网</a></p>
+</main>
+</body>
+</html>
