@@ -1,5 +1,5 @@
 /* 星创学社前端加速 Service Worker：静态资源缓存优先，页面与公开 API 采用 stale-while-revalidate。 */
-const VERSION = 'stsg-20261226-1';
+const VERSION = 'stsg-20261226-2';
 const STATIC = VERSION + '-static';
 const PAGES = VERSION + '-pages';
 const API = VERSION + '-api';
@@ -37,6 +37,19 @@ async function pageNetworkFirst(request) {
   }
 }
 
+async function pageStaleWhileRevalidate(request) {
+  const cache = await caches.open(PAGES);
+  const hit = await cache.match(request);
+  const network = fetch(request).then((res) => {
+    if (res && res.ok) cache.put(request, res.clone()).catch(() => {});
+    return res;
+  }).catch(() => null);
+  if (hit) return hit;
+  const res = await network;
+  if (res) return res;
+  throw new Error('OFFLINE');
+}
+
 async function apiStaleWhileRevalidate(request) {
   const cache = await caches.open(API);
   const hit = await cache.match(request);
@@ -60,7 +73,8 @@ self.addEventListener('fetch', (event) => {
   try { url = new URL(req.url); } catch { return; }
   if (url.origin === self.location.origin) {
     if (req.mode === 'navigate' || (req.headers.get('accept') || '').includes('text/html')) {
-      event.respondWith(pageNetworkFirst(req));
+      // 管理后台始终走最新页面；其余页面先返回缓存并后台更新，刷新/二次访问接近即时。
+      event.respondWith(url.pathname.startsWith('/admin') ? pageNetworkFirst(req) : pageStaleWhileRevalidate(req));
       return;
     }
     if (url.pathname.startsWith('/stsg/') || STATIC_RE.test(url.pathname)) {
