@@ -67,7 +67,7 @@
     if (token()) headers.Authorization = 'Bearer ' + token();
     if (opt.body) headers['Content-Type'] = 'application/json';
     return fetch(API + path, { method: opt.method || 'GET', headers: headers, body: opt.body ? JSON.stringify(opt.body) : null })
-      .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { if (!r.ok) throw new Error((j.error && j.error.message) || ('HTTP ' + r.status)); return j; }); });
+      .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { if (!r.ok) { var err = new Error((j.error && j.error.message) || ('HTTP ' + r.status)); err.status = r.status; err.code = (j.error && j.error.code) || ''; throw err; } return j; }); });
   }
   function sendCode() {
     var em = ($('saEmail').value || '').trim();
@@ -118,7 +118,14 @@
   }
   function refresh() {
     if (!token()) { renderUser(null); return; }
-    api('/api/auth/me').then(function (j) { renderUser(j.user); }).catch(function () { setToken(''); renderUser(null); });
+    api('/api/auth/me').then(function (j) {
+      if (j && j.user) renderUser(j.user);
+      else { setToken(''); renderUser(null); }
+    }).catch(function (e) {
+      // 网络抖动、Cloudflare 502/超时不能当成退出登录，否则会把本地有效 token 清掉。
+      if (e && (e.status === 401 || e.code === 'AUTH_REQUIRED')) { setToken(''); renderUser(null); }
+      else setTimeout(refresh, 5000);
+    });
   }
 
   function loadSiteInfo() {

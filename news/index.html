@@ -1732,6 +1732,7 @@ function updateMe(){
   $('#loginBtn').style.display='none';
   var a=$('#meAvatar');a.style.display='grid';
   api('/api/auth/me').then(function(j){
+    if(!j || !j.user){TOKEN='';localStorage.removeItem('xc_token');me=null;ME_INFO=null;updateMe();return}
     ME_INFO=j;me=j.user;renderSecurityBanner();
     a.innerHTML=j.user&&j.user.avatar?'<img src="'+esc(mediaThumbUrl(j.user.avatar))+'" alt="">':esc((j.user&&j.user.nickname||'星').slice(0,1));
     a.title=j.user&&j.user.nickname||'';
@@ -1740,7 +1741,11 @@ function updateMe(){
       sessionStorage.setItem('xc_env_prompted','1');
       setTimeout(function(){if(ME_INFO&&ME_INFO.session&&ME_INFO.session.environmentConfirmed===false)openEnvModal()},800);
     }
-  }).catch(function(){TOKEN='';localStorage.removeItem('xc_token');me=null;ME_INFO=null;updateMe()});
+  }).catch(function(e){
+    // 慢网络/502/超时只重试，不清除登录态；只有服务端明确 401 才视为登录过期。
+    if(e&&(e.status===401||e.code==='AUTH_REQUIRED')){TOKEN='';localStorage.removeItem('xc_token');me=null;ME_INFO=null;updateMe();return}
+    setTimeout(updateMe,5000);
+  });
 }
 
 /* ================= 启动 ================= */
