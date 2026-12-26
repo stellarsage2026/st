@@ -962,9 +962,31 @@ body.is-home .page-indicator,.page-indicator.is-last{opacity:0;pointer-events:no
 .site-footer .footer-user{color:#1b5a93!important;border-color:#cbdbe9!important;background:#fff!important;font-size:11px!important;padding:2px 8px!important}
 .site-footer .footer-user img{width:20px!important;height:20px!important}
 @media(max-width:600px){.site-footer-inner{padding:10px 14px;justify-content:center;text-align:center;gap:5px}.site-footer-links{gap:9px;justify-content:center}}
+/* 官网 · 学社动态板块：按手图（左封面 / 右标题正文详情 / 底部数字与箭头轮播） */
+.slide-news .news-bg{background-size:cover;background-position:center;background-repeat:no-repeat;background-color:#eef4fb}
+.slide-news .news-bg::after{display:none}
+.slide-news .news-grid{display:block}
+.slide-news .news-feature{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);gap:clamp(18px,2vw,28px);align-items:center;padding:clamp(14px,1.8vh,20px);background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:14px;min-height:0;overflow:hidden}
+.slide-news .news-feature:hover{transform:none;background:rgba(255,255,255,.08)}
+.slide-news .feature-media{position:relative;flex:none;min-height:0;height:clamp(190px,29vh,280px);overflow:hidden;border-radius:11px;background:rgba(255,255,255,.04)}
+.slide-news .feature-img{position:absolute;inset:0;border-radius:11px}
+.slide-news .feature-body{flex:none;padding:4px 4px 4px 0;border-top:0;min-width:0}
+.slide-news .feature-body h3{font-size:clamp(20px,2.2vw,32px);line-height:1.35;margin-bottom:10px}
+.slide-news .feature-body p{font-size:13px;line-height:1.85;color:rgba(255,255,255,.68);margin-bottom:14px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.slide-news .feature-link{display:inline-flex;align-items:center;gap:7px;background:rgba(91,158,255,.16);border:1px solid rgba(91,158,255,.35);border-radius:8px;padding:8px 13px;font-size:11px;letter-spacing:.08em;text-decoration:none}
+.slide-news .news-carousel{display:flex;align-items:center;gap:7px;margin-top:13px}
+.slide-news .news-nums{display:flex;gap:5px}
+.slide-news .news-num{width:29px;height:25px;border-radius:6px;border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.12);color:#fff;font-size:11px;font-weight:700;cursor:pointer;transition:.2s}
+.slide-news .news-num.on{background:#fff;color:#1d5da9;border-color:#fff}
+.slide-news .news-arrows{display:flex;gap:4px;margin-left:auto}
+.slide-news .news-arrows button{width:27px;height:25px;border-radius:6px;border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.12);color:#fff;font-size:16px;line-height:1;cursor:pointer;padding:0}
+.slide-news .news-arrows button:hover{background:rgba(255,255,255,.22)}
+.slide-news .news-label{font-family:var(--mono);font-size:10px;letter-spacing:.1em;color:rgba(255,255,255,.72);margin-left:5px}
+@media(max-width:760px){.slide-news .news-feature{grid-template-columns:1fr;gap:10px;padding:10px}.slide-news .feature-media{height:170px}.slide-news .feature-body p{-webkit-line-clamp:2}.slide-news .news-title{font-size:24px}.slide-news .news-carousel{margin-top:9px}}
 </style>
   <link rel="icon" type="image/png" href="https://stsge.cn/stsg/logo-xingchuangxueshe-2.webp">
-<noscript><style>[data-anim]{opacity:1!important;transform:none!important;filter:none!important}</style></noscript><script src="config.js?v=20261212"></script><link rel="stylesheet" href="site-auth.css?v=20261220c"><link rel="preconnect" href="https://api.stsge.cn" crossorigin>
+<noscript><style>[data-anim]{opacity:1!important;transform:none!important;filter:none!important}
+</style></noscript><script src="config.js?v=20261212"></script><link rel="stylesheet" href="site-auth.css?v=20261220c"><link rel="preconnect" href="https://api.stsge.cn" crossorigin>
 <link rel="dns-prefetch" href="https://api.stsge.cn">
 <link rel="preload" as="image" href="stsg/home-winter-3.webp">
 </head>
@@ -1258,9 +1280,11 @@ body.is-home .page-indicator,.page-indicator.is-last{opacity:0;pointer-events:no
                   </a>
                 </div>
               </article>
-              <div class="news-list" data-anim="right" data-anim-delay="2" id="newsList">
-                <div class="news-item"><h4 style="opacity:.5;font-weight:400;">加载中…</h4></div>
-              </div>
+            </div>
+            <div class="news-carousel">
+              <div class="news-nums" id="newsList"></div>
+              <div class="news-arrows"><button type="button" id="newsPrev" aria-label="上一条">‹</button><button type="button" id="newsNext" aria-label="下一条">›</button></div>
+              <span class="news-label">动态轮播</span>
             </div>
           </div>
         </div>
@@ -2922,6 +2946,7 @@ var newsFeatureTitle = document.getElementById('newsFeatureTitle');
 var newsFeatureDesc = document.getElementById('newsFeatureDesc');
 var newsFeatureLink = document.getElementById('newsFeatureLink');
 var newsListEl = document.getElementById('newsList');
+var newsBgEl = document.getElementById('newsBg');
 
 var NEWS_GRADS = [
   'linear-gradient(135deg,#2f6ad9,#3778e5 45%,#6FA8FF)',
@@ -3016,6 +3041,13 @@ function setFeatureCover(coverUrl, index){
   newsFeatureImg.style.backgroundSize = 'cover';
   newsFeatureImg.style.backgroundPosition = 'center';
   newsFeatureImg.style.backgroundRepeat = 'no-repeat';
+  if (newsBgEl) {
+    newsBgEl.style.backgroundImage = fallbackGrad;
+    newsBgEl.style.backgroundSize = 'cover';
+    newsBgEl.style.backgroundPosition = 'center';
+    newsBgEl.style.backgroundRepeat = 'no-repeat';
+    newsBgEl.classList.remove('has-photo');
+  }
 
   if (!coverUrl || typeof coverUrl !== 'string' || !coverUrl.trim()) return;
 
@@ -3026,6 +3058,13 @@ function setFeatureCover(coverUrl, index){
     if (!newsFeatureImg) return;
     newsFeatureImg.style.backgroundImage = 'url("' + url.replace(/"/g, '\\"') + '")';
     newsFeatureImg.classList.add('has-photo');
+    if (newsBgEl) {
+      newsBgEl.style.backgroundImage = 'url("' + url.replace(/"/g, '\\"') + '")';
+      newsBgEl.style.backgroundSize = 'cover';
+      newsBgEl.style.backgroundPosition = 'center';
+      newsBgEl.style.backgroundRepeat = 'no-repeat';
+      newsBgEl.classList.add('has-photo');
+    }
   };
   probe.onerror = function(){
 
@@ -3049,35 +3088,31 @@ function renderNews(index){
     newsFeatureLink.target = '_blank';
   }
   newsFeatureEl.setAttribute('data-id', n.id);
+  if (newsListEl) newsListEl.querySelectorAll('.news-num').forEach(function(b, i){ b.classList.toggle('on', i === index); });
 }
 
+function goNews(i){
+  if (!newsItems.length) return;
+  newsIndex = (i + newsItems.length) % newsItems.length;
+  renderNews(newsIndex);
+  if (newsAutoplayTimer) clearInterval(newsAutoplayTimer);
+  newsAutoplayTimer = setInterval(autoPlayNews, 5000);
+}
 function renderNewsList(list){
   if (!newsListEl) return;
-  var items = list.slice(1, 4);
-  if (!items.length){
-    newsListEl.innerHTML = '<div class="news-item"><h4 style="opacity:.5;font-weight:400;">暂无更多动态</h4></div>';
-    return;
-  }
+  var items = list.slice(0, 5);
   newsListEl.innerHTML = items.map(function(n, i){
-    var idx = String(i + 1).padStart(2, '0');
-    var d = (n.date || '').replace(/-/g, '.');
-    return '<div class="news-item" data-id="' + n.id + '">' +
-      '<div class="meta"><span class="idx">' + idx + '</span><span>' + d + '</span></div>' +
-      '<h4>' + n.title + '</h4>' +
-      '<a class="news-readmore" href="https://stsge.cn/post.html?uid=' + n.id + '" target="_blank">阅读全文' +
-      '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>' +
-      '</a></div>';
+    return '<button type="button" class="news-num' + (i === newsIndex ? ' on' : '') + '" data-idx="' + i + '" aria-label="第 ' + (i + 1) + ' 条动态">' + (i + 1) + '</button>';
   }).join('');
-
-  newsListEl.querySelectorAll('.news-item').forEach(function(item){
-    item.addEventListener('click', function(e){
-      if (e.target.closest('.news-readmore')) return;
-      var id = parseInt(item.getAttribute('data-id'), 10);
-      if (id) window.open('https://stsge.cn/post.html?uid=' + id, '_blank');
-    });
+  newsListEl.querySelectorAll('.news-num').forEach(function(b){
+    b.addEventListener('click', function(){ goNews(parseInt(b.getAttribute('data-idx'), 10) || 0); });
   });
 }
-
+function bindNewsArrows(){
+  var pr = document.getElementById('newsPrev'), nx = document.getElementById('newsNext');
+  if (pr) pr.onclick = function(){ goNews(newsIndex - 1); };
+  if (nx) nx.onclick = function(){ goNews(newsIndex + 1); };
+}
 function autoPlayNews(){
   if (newsItems.length <= 1) return;
   newsIndex = (newsIndex + 1) % newsItems.length;
@@ -3095,6 +3130,7 @@ function initNews(){
       newsIndex = 0;
       renderNews(0);
       renderNewsList(newsItems);
+      bindNewsArrows();
       if (newsAutoplayTimer) clearInterval(newsAutoplayTimer);
       newsAutoplayTimer = setInterval(autoPlayNews, 5000);
       return;
@@ -3115,6 +3151,7 @@ function loadNewsFromLocal(){
       newsIndex = 0;
       renderNews(0);
       renderNewsList(newsItems);
+      bindNewsArrows();
       if (newsAutoplayTimer) clearInterval(newsAutoplayTimer);
       newsAutoplayTimer = setInterval(autoPlayNews, 5000);
     } else {

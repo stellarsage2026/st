@@ -217,33 +217,7 @@ body.home.scrolled #loginBtn{background:#EEF5FF;color:var(--deep)}
 @media(max-width:900px){.profile-layout{grid-template-columns:1fr}.profile-side{position:static}.profile-banner{height:176px}.profile-panel .feed.profile-feed{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:560px){.profile-panel .feed.profile-feed{grid-template-columns:1fr}.profile-section-head h2{font-size:16px}}
 
-/* 动态站首页：按手图重做 Hero（封面 + 右侧标题正文详情 + 数字/箭头轮播） */
-body.home .bili-hero,.bili-hero{position:relative;height:350px;width:auto;min-height:0;max-height:none;margin:0 0 16px;border-radius:12px;overflow:hidden;background:#eef4fb}
-body.home .bili-hero .slide,.bili-hero .slide{position:absolute;inset:0;opacity:0;transition:opacity .55s ease;display:block;background-color:#eef4fb;background-size:cover;background-position:center;background-repeat:no-repeat;color:inherit;text-decoration:none;z-index:1;pointer-events:none}
-body.home .bili-hero .slide.on,.bili-hero .slide.on{opacity:1;z-index:2;pointer-events:auto}
-body.home .bili-hero .slide::after,.bili-hero .slide::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(8,20,38,.3),rgba(8,20,38,.08) 60%,rgba(8,20,38,.14));z-index:0}
-.hero-inner{position:relative;z-index:2;height:100%;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:20px;align-items:center;padding:22px 30px 62px}
-.hero-cover{height:clamp(150px,74%,230px);border-radius:11px;overflow:hidden;background:linear-gradient(135deg,#102b55,#2f6ad9 55%,#6fa8ff);box-shadow:0 12px 34px rgba(8,20,38,.3);display:flex;align-items:center;justify-content:center;color:#fff}
-.hero-cover img{width:100%;height:100%;object-fit:cover;display:block}
-.hero-cover-title{font-family:"Noto Serif SC",serif;font-size:20px;font-weight:900;line-height:1.4;padding:16px;text-align:center}
-body.home .bili-hero .hero-copy,.bili-hero .hero-copy{position:static;left:auto;bottom:auto;max-width:440px;width:100%;justify-self:end;background:rgba(255,255,255,.94);backdrop-filter:blur(10px);border-radius:12px;padding:17px 19px;box-shadow:0 8px 26px rgba(8,20,38,.18);z-index:3}
-.hero-copy .hero-tag{display:inline-block;background:#eef5ff;color:#2e6fd6;border-radius:5px;font-size:10px;font-weight:700;padding:3px 8px;margin-bottom:7px}
-body.home .bili-hero .hero-copy h2,.bili-hero .hero-copy h2{margin:0 0 6px;font-size:clamp(18px,2vw,25px);line-height:1.35;color:#13273f}
-body.home .bili-hero .hero-copy p,.bili-hero .hero-copy p{margin:0 0 11px;color:#566b80;font-size:12px;line-height:1.8;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-.hero-detail{display:inline-flex;align-items:center;gap:4px;font-size:11.5px;color:#2f6fd6;font-weight:800;background:#eef5ff;border:1px solid #dbe9fb;border-radius:7px;padding:6px 11px}
-.hero-controls{position:absolute;left:30px;right:30px;bottom:14px;z-index:5;display:flex;align-items:center;gap:7px}
-.hero-nums{display:flex;gap:5px}.hero-nums button{width:26px;height:23px;border-radius:5px;border:1px solid rgba(255,255,255,.5);background:rgba(255,255,255,.22);color:#fff;font-size:10px;font-weight:700;cursor:pointer;backdrop-filter:blur(4px);padding:0}.hero-nums button.on{background:#fff;color:#1d5da9;border-color:#fff}
-.hero-arrows{display:flex;gap:4px;margin-left:auto}.hero-arrows button{width:25px;height:23px;border-radius:5px;border:1px solid rgba(255,255,255,.5);background:rgba(255,255,255,.2);color:#fff;font-size:15px;line-height:1;cursor:pointer;padding:0}
-.hero-label{font-size:10px;color:#fff;letter-spacing:.08em;text-shadow:0 1px 6px rgba(0,0,0,.35);margin-left:5px}
 .login-agree{display:flex;align-items:flex-start;gap:6px;font-size:10.5px;color:#7c8da0;margin-top:10px;line-height:1.6}.login-agree input{margin-top:2px;accent-color:#3778e5}.login-agree a{color:#3778e5}
-body.home .wrap{padding-top:84px}
-body.home .top{background:rgba(255,255,255,.97);border-bottom:1px solid var(--line);backdrop-filter:blur(14px)}
-body.home .logo img{filter:none}
-body.home .tabs a{color:var(--muted)}body.home .tabs a.active,body.home .tabs a:hover{background:#eef5ff;color:var(--deep)}
-body.home .search{background:#fff;border-color:var(--line)}body.home .search input{color:var(--ink)}body.home .search input::placeholder{color:#9aa9be}body.home .search span{color:#8a9aab}
-body.home .btn.ghost,body.home #loginBtn{background:#fff;color:var(--ink);border:1px solid var(--line)}
-body.home .top-icon{color:var(--muted)}
-@media(max-width:760px){body.home .wrap{padding-top:72px}body.home .bili-hero,.bili-hero{height:270px}.hero-inner{grid-template-columns:1fr;padding:15px 14px 54px;gap:8px}.hero-cover{display:none}body.home .bili-hero .hero-copy,.bili-hero .hero-copy{justify-self:stretch;max-width:none;padding:13px 14px}.bili-hero .hero-copy h2{font-size:17px}body.home .bili-hero .hero-copy p,.bili-hero .hero-copy p{-webkit-line-clamp:2;font-size:11px;margin-bottom:8px}.hero-controls{left:14px;right:14px;bottom:10px}}
 </style>
 <script src="/media/manifest.js"></script><script src="../config.js?v=20261212"></script><link rel="stylesheet" href="../rich-text.css"><script src="../rich-text.js"></script></head>
 <body>
@@ -525,29 +499,27 @@ function renderHome(){
     var slides=recs.slice(0,5);
     var h='<div class="bili-hero" id="biliHero">';
     h+=slides.map(function(p,i){
-      var img=thumb(p.media);var variant=cv(p.coverVariant);var tag=(p.channel&&p.channel.slug==='bot'?'喵bot推荐':esc((p.channel&&p.channel.name)||'今日推荐'));
-      return '<a class="slide cv-'+variant+(i===0?' on':'')+'" data-post="'+esc(p.id)+'" href="#/post/'+encodeURIComponent(p.id)+'"'+(img?' style="background-image:url(\''+esc(img)+'\')"':'')+'>'
-        +'<div class="hero-inner"><div class="hero-cover">'+(img?'<img src="'+esc(img)+'" alt="">':'<span class="hero-cover-title">'+esc(titleOf(p))+'</span>')+'</div>'
-        +'<div class="hero-copy"><span class="hero-tag">'+tag+'</span><h2>'+esc(titleOf(p))+'</h2><p>'+esc(p.excerpt||'')+'</p><span class="hero-detail">查看详情 →</span></div></div></a>';
+      var img=thumb(p.media);var variant=cv(p.coverVariant);
+      return '<a class="slide cv-'+variant+(i===0?' on':'')+'" data-post="'+esc(p.id)+'" href="#/post/'+encodeURIComponent(p.id)+'">'+(img?'<img src="'+esc(img)+'" alt="">':'')+'<div class="hero-copy"><span class="hero-tag">'+(p.channel&&p.channel.slug==='bot'?'喵bot推荐':esc((p.channel&&p.channel.name)||'今日推荐'))+'</span><h2>'+esc(titleOf(p))+'</h2><p>'+esc(p.excerpt||'')+'</p></div></a>';
     }).join('');
-    h+='<div class="hero-controls"><div class="hero-nums">'+slides.map(function(_,i){return '<button type="button" class="'+(i===0?'on':'')+'" data-slide="'+i+'">'+(i+1)+'</button>'}).join('')+'</div><div class="hero-arrows"><button type="button" data-hero-prev aria-label="上一张">‹</button><button type="button" data-hero-next aria-label="下一张">›</button></div><span class="hero-label">动态轮播</span></div></div>';
+    h+='<div class="dots">'+slides.map(function(_,i){return '<i class="'+(i===0?'on':'')+'" data-slide="'+i+'"></i>'}).join('')+'</div></div>';
     h+=quickStripHTML();
     h+='<div class="bili-main"><section><div class="section-head"><h2>今日推荐<span class="rec-cap">每日最多 10 条 · 含喵bot推荐</span></h2><a class="more" href="#/feed">查看全部动态 →</a></div><div class="bili-grid" id="homeRecGrid">'+(recs.length?feedGrid(recs):'<div class="empty">今天还没有推荐内容，去动态逛逛吧</div>')+'</div><div class="home-note">今日推荐每天 0 点更新，首页最多展示 10 条推荐内容（含喵bot推荐）；更多作品请前往「动态」浏览。'+(day?' 今日：'+esc(day):'')+'</div></section>';
     h+='<aside class="bili-aside"><div class="panel"><h3>学社公告</h3><div style="font-size:12px;color:#6b7a90;line-height:1.9">星创学社动态站已开放：动态、圈子、消息、个人主页、创作中心、工作·计划与投稿箱。<br><br><a href="/" target="_blank" rel="noopener" style="color:#3b7cd6">访问官网 →</a><br><a href="/greennet/" target="_blank" rel="noopener" style="color:#3b7cd6">绿网守护 →</a></div></div><div class="panel"><h3>推荐规则</h3><div class="home-note" style="margin:0">首页每天最多展示 10 条推荐内容（含喵bot推荐），每天 0 点更新；不展示浏览量、播放量等数据，只记录作品本身的互动。</div></div><div class="panel"><h3>快捷入口</h3><div style="font-size:12px;line-height:2"><a href="#/plans" style="color:#3b7cd6">工作 · 计划</a>　<a href="#/inbox" style="color:#3b7cd6">投稿箱</a>　<a href="#/birthday" style="color:#3b7cd6">生日会</a></div></div></aside></div>';
     app.innerHTML=h;
     bindPostCards(app);
-    var idx=0,timer=null;
-    function showSlide(n){
-      var els=app.querySelectorAll('#biliHero .slide');if(!els.length)return;
-      idx=(n+els.length)%els.length;
-      els.forEach(function(x,i){x.classList.toggle('on',i===idx)});
-      $all('#biliHero .hero-nums button',app).forEach(function(x,i){x.classList.toggle('on',i===idx)});
-    }
-    function restart(){if(timer)clearInterval(timer);timer=setInterval(function(){showSlide(idx+1)},5000)}
-    $all('#biliHero .hero-nums button',app).forEach(function(d){d.onclick=function(ev){ev.preventDefault();ev.stopPropagation();showSlide(+d.getAttribute('data-slide'));restart()}});
-    $all('[data-hero-prev]',app).forEach(function(b){b.onclick=function(ev){ev.preventDefault();ev.stopPropagation();showSlide(idx-1);restart()}});
-    $all('[data-hero-next]',app).forEach(function(b){b.onclick=function(ev){ev.preventDefault();ev.stopPropagation();showSlide(idx+1);restart()}});
-    restart();
+    var idx=0,timer=setInterval(function(){
+      var els=app.querySelectorAll('#biliHero .slide');
+      if(!els.length){clearInterval(timer);return}
+      els[idx].classList.remove('on');var ds=app.querySelectorAll('#biliHero .dots i');if(ds[idx])ds[idx].classList.remove('on');
+      idx=(idx+1)%els.length;els[idx].classList.add('on');if(ds[idx])ds[idx].classList.add('on');
+    },5000);
+    $all('#biliHero .dots i',app).forEach(function(d){d.onclick=function(){
+      var n=+d.getAttribute('data-slide');
+      $all('#biliHero .slide',app).forEach(function(x,i){x.classList.toggle('on',i===n)});
+      $all('#biliHero .dots i',app).forEach(function(x,i){x.classList.toggle('on',i===n)});
+      idx=n;
+    }});
   }).catch(function(e){app.innerHTML='<div class="empty">连接失败：'+esc(e.message)+'<br><button class="btn ghost" style="margin-top:10px" onclick="location.reload()">重试</button></div>'});
 }
 
