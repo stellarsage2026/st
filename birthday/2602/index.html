@@ -51,6 +51,7 @@ a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;cursor:po
 .drive-dot.ok{background:#8fe2b4;box-shadow:0 0 10px rgba(143,226,180,.8)}.drive-dot.warn{background:#ffb37d;box-shadow:0 0 10px rgba(255,179,125,.7)}
 .drive-bar{height:2px;background:rgba(255,247,232,.12);border-radius:99px;overflow:hidden;margin:7px 0 0;display:none}.drive-bar.show{display:block}.drive-bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#e7ae66,#fff0d2);transition:width .2s ease}
 .drive-btn{margin-top:8px;border:1px solid rgba(245,210,138,.5);background:rgba(245,210,138,.12);color:#ffe7b4;border-radius:9px;padding:7px 13px;font-size:11px;letter-spacing:.06em;transition:.25s;display:inline-flex;align-items:center;gap:6px}
+.drive-actions{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:8px}.drive-actions .drive-btn{margin-top:0}
 .drive-btn:hover{background:rgba(245,210,138,.24)}
 .drive-tip{margin-top:7px;font-size:9px;line-height:1.65;color:rgba(255,247,232,.42);letter-spacing:.02em}
 .drive-link{border:0;background:none;color:rgba(255,247,232,.42);font-size:9px;text-decoration:underline;text-underline-offset:3px;padding:0;margin-left:6px;cursor:pointer}.drive-link:hover{color:#ffe7b4}
@@ -162,7 +163,11 @@ a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;cursor:po
     <div class="drive-box" id="driveBox">
       <div class="drive-head"><span class="drive-dot" id="driveDot"></span><span id="driveStatus">等待连接班级电脑 D 盘</span></div>
       <div class="drive-bar" id="driveBar"><i id="driveBarFill"></i></div>
-      <button class="drive-btn" id="driveBtn" type="button">连接班级电脑 D 盘</button>
+      <div class="drive-actions">
+        <button class="drive-btn" id="driveBtn" type="button">连接班级电脑 D 盘</button>
+        <button class="drive-btn" id="pickVideoBtn" type="button">选择本地 MP4 文件</button>
+        <input id="pickVideo" type="file" accept="video/mp4,video/quicktime,video/webm,.mp4,.m4v,.mov,.webm" style="display:none">
+      </div>
       <div class="drive-tip" id="driveTip">在弹出窗口选择 D 盘，自动查找「12月」视频；如果 D 盘没有，会直接从服务器添加一份到 D 盘。视频只保存在这台电脑本地。<button class="drive-link" id="serverFallbackBtn" type="button">暂用服务器原片</button></div>
     </div>
     <button class="start" id="startBtn" type="button" disabled>正在准备…</button>
@@ -427,6 +432,15 @@ function enterDebug(name){
 }
 startBtn.addEventListener('click',begin);
 driveBtn.onclick=connectDrive;
+var pickVideoBtn=$('pickVideoBtn'),pickVideoInput=$('pickVideo');
+if(pickVideoBtn&&pickVideoInput){
+  pickVideoBtn.onclick=function(){pickVideoInput.click()};
+  pickVideoInput.onchange=function(){
+    var f=this.files&&this.files[0];if(!f)return;
+    driveBusy=false;addingVideo=false;
+    useLocalFile(f,'本机文件 · '+f.name);
+  };
+}
 var fbBtn=$('serverFallbackBtn');if(fbBtn)fbBtn.onclick=function(){fallbackMode=false;driveBusy=false;addingVideo=false;useServerVideo('已选择使用服务器原片')};
 setDriveState('','等待连接班级电脑 D 盘',null,'连接班级电脑 D 盘');
 

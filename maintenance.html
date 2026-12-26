@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>维护中 · 星创学社 STELLARSAGE</title>
+<meta name="robots" content="noindex">
+<link rel="icon" type="image/png" href="https://stsge.cn/stsg/logo-xingchuangxueshe.png">
+<style>
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{margin:0;min-height:100%;background:#fff;color:#12233a;font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif}
+a{color:inherit;text-decoration:none}
+body{background:radial-gradient(900px 480px at 50% -10%,#f2f8ff 0%,rgba(242,248,255,0) 70%),radial-gradient(700px 400px at 90% 110%,#f7fbff 0%,rgba(247,251,255,0) 70%),#fff}
+.logo{position:fixed;top:18px;left:22px;z-index:2;opacity:.92}.logo img{height:30px;width:auto;display:block}
+.wrap{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:84px 20px 46px;text-align:center}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;margin-bottom:2px;font-family:"JetBrains Mono","SF Mono",ui-monospace,Consolas,monospace;font-size:10.5px;font-weight:600;letter-spacing:.26em;text-transform:uppercase;color:#8fa2b8}
+.eyebrow i{width:5px;height:5px;border-radius:50%;background:#3778e5;flex:none;box-shadow:0 0 0 4px rgba(55,120,229,.10)}
+.code{position:relative;display:flex;align-items:center;justify-content:center;font-family:"Arial Black","Segoe UI",Arial,sans-serif;font-size:clamp(84px,12vw,140px);font-weight:900;line-height:.9;letter-spacing:-.05em;color:#fff;-webkit-text-stroke:2px #1b5a93;paint-order:stroke fill;text-shadow:0 6px 16px rgba(27,90,147,.10);user-select:none;padding-top:8px}
+@supports not (-webkit-text-stroke:1px #000){.code{color:#1b5a93}}
+.ooops{margin:14px 0 4px;font-size:16px;color:#9aa7b8;letter-spacing:.02em}
+.title{margin:10px 0 0;font-size:clamp(17px,2.2vw,21px);font-weight:700;letter-spacing:.02em;color:#2c3e55}
+.line{margin:9px 0 0;font-size:13px;color:#9aa7b8;line-height:1.9}
+.status{display:inline-flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:8px;margin-top:22px;padding:8px 16px;border:1px solid #e1e9f2;border-radius:999px;background:rgba(255,255,255,.85);font-size:12.5px;color:#6f8095;line-height:1.5}
+.status .dot{width:6px;height:6px;border-radius:50%;background:#9fb2c7;flex:none}
+body.maint .status .dot{background:#3778e5;box-shadow:0 0 0 0 rgba(55,120,229,.45);animation:breath 1.9s ease-out infinite}
+body.maint .status{color:#3f5877;border-color:#d4e2f4;background:#f7fbff}
+@keyframes breath{0%{box-shadow:0 0 0 0 rgba(55,120,229,.4)}70%{box-shadow:0 0 0 7px rgba(55,120,229,0)}100%{box-shadow:0 0 0 0 rgba(55,120,229,0)}}
+.status b{font-weight:700;color:#1b5a93;font-variant-numeric:tabular-nums;letter-spacing:.02em}
+.actions{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:12px;margin-top:24px}
+.back{display:inline-block;min-width:168px;padding:10px 28px;border:1px solid #b9c3cf;border-radius:2px;background:#fff;color:#8d99a9;font-size:14px;transition:color .2s ease,border-color .2s ease,background .2s ease}
+.back:hover{color:#1b5a93;border-color:#1b5a93;background:#f7fbff}
+.ghost{display:inline-flex;align-items:center;gap:6px;padding:10px 14px;border:0;border-radius:2px;background:none;color:#9aa7b8;font-family:inherit;font-size:12.5px;cursor:pointer;transition:color .2s ease}
+.ghost:hover{color:#1b5a93}
+.ghost svg{width:12px;height:12px;transition:transform .25s ease}
+.ghost[aria-expanded="true"] svg{transform:rotate(180deg)}
+.ghost:focus-visible,.back:focus-visible,.submit:focus-visible,input:focus-visible,.bypass a:focus-visible,.bypass button:focus-visible{outline:2px solid #3778e5;outline-offset:3px}
+.admin{width:min(420px,100%);margin:18px auto 0;padding:22px 22px 18px;border:1px solid #e1e9f2;border-radius:6px;background:#fff;box-shadow:0 18px 50px rgba(27,90,147,.08);text-align:left}
+.admin[hidden]{display:none}
+.admin-head h2{margin:0 0 5px;font-size:15px;font-weight:700;color:#1b3a5c}
+.admin-head p{margin:0 0 15px;font-size:12px;line-height:1.8;color:#93a1b3}
+.admin-head b{color:#3f5877;font-weight:600}
+.admin form{display:flex;flex-direction:column;gap:0}
+.admin label{display:block;margin:0 0 5px;font-size:11.5px;font-weight:600;letter-spacing:.04em;color:#7f8ea3}
+.admin input{display:block;width:100%;height:40px;margin:0 0 13px;padding:0 12px;border:1px solid #dbe4ee;border-radius:3px;background:#fbfdff;color:#1b3a5c;font-family:inherit;font-size:13.5px;transition:border-color .2s ease,background .2s ease}
+.admin input::placeholder{color:#b5c1cf}
+.admin input:focus{border-color:#7ea9e8;background:#fff;outline:none}
+.submit{display:block;width:100%;height:42px;margin-top:4px;border:0;border-radius:3px;background:#1b5a93;color:#fff;font-family:inherit;font-size:13.5px;font-weight:700;letter-spacing:.06em;cursor:pointer;transition:background .2s ease,opacity .2s ease}
+.submit:hover{background:#164c7e}
+.submit:disabled{opacity:.6;cursor:default}
+.msg{min-height:18px;margin-top:9px;font-size:12px;line-height:1.7;color:#b42335}
+.msg.ok{color:#178a5b}
+.admin-foot{margin:11px 0 0;padding-top:10px;border-top:1px dashed #e6edf5;font-size:11px;line-height:1.8;color:#a7b3c1}
+.bypass{display:inline-flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:10px;margin-top:20px;padding:10px 16px;border:1px solid #cfe0f4;border-radius:3px;background:#f7fbff;font-size:12.5px;color:#3f5877;line-height:1.6}
+.bypass[hidden]{display:none}
+.bypass .dot{width:6px;height:6px;border-radius:50%;background:#2d9a6c;flex:none}
+.bypass a{color:#1b5a93;font-weight:700;border-bottom:1px solid rgba(27,90,147,.35);padding-bottom:1px}
+.bypass button{border:1px solid #d7e2ee;border-radius:2px;background:#fff;color:#7f8ea3;padding:4px 9px;font-family:inherit;font-size:11.5px;cursor:pointer}
+.bypass button:hover{color:#b42335;border-color:#e3b6bc}
+.hint{margin:30px 0 0;font-size:11px;color:#c0c9d4;line-height:2;letter-spacing:.02em}
+@media(max-width:560px){
+  .logo{top:14px;left:14px}.logo img{height:25px}
+  .wrap{padding:76px 16px 34px;justify-content:flex-start;padding-top:15vh}
+  .code{font-size:clamp(116px,36vw,160px)}
+  .ooops{font-size:14px;margin-top:10px}
+  .line{font-size:12px}
+  .status{margin-top:16px;font-size:12px;padding:7px 13px}
+  .actions{margin-top:18px;gap:6px}
+  .back{min-width:146px;padding:9px 22px;font-size:13px}
+  .admin{padding:18px 16px 14px;margin-top:12px}
+  .hint{margin-top:22px;font-size:10px}
+}
+@media(prefers-reduced-motion:reduce){body.maint .status .dot{animation:none}.ghost svg{transition:none}}
+</style>
+</head>
+<body>
+<a class="logo" href="/" aria-label="返回星创学社官网"><img src="/stsg/logo-xingchuangxueshe.png" alt="星创学社"></a>
+<main class="wrap">
+  <div class="eyebrow"><i></i>Weekly Maintenance</div>
+  <div class="code" aria-label="503 维护中">503</div>
+  <div class="ooops">Ooops! We'll be right back.</div>
+  <h1 class="title">每周三 12:00 – 15:00，站点例行维护</h1>
+  <p class="line">这段时间，我们在整理内容、检查服务。<br>全站暂时打烊，维护结束后会自动恢复，无需手动刷新。</p>
+  <div class="status" role="status" aria-live="polite"><span class="dot"></span><span id="statusText">正在确认维护状态…</span></div>
+  <div class="actions">
+    <a class="back" id="homeLink" href="/">访问官网</a>
+    <button class="ghost" id="adminToggle" type="button" aria-expanded="false" aria-controls="adminPanel">
+      管理员入口
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+    </button>
+  </div>
+  <div class="bypass" id="bypassBox" hidden>
+    <span class="dot"></span><span id="bypassText">已为当前浏览器放行全站</span>
+    <a href="/">进入主站 →</a>
+    <button type="button" id="maintLock">结束放行</button>
+  </div>
+  <section class="admin" id="adminPanel" hidden aria-labelledby="adminTitle">
+    <div class="admin-head">
+      <h2 id="adminTitle">管理员验证</h2>
+      <p>使用管理员账号密码验证后，当前浏览器会获得 <b>12 小时</b>的全站放行。普通账号无法通过。</p>
+    </div>
+    <form id="adminForm" novalidate>
+      <label for="maintUser">管理员账号 / 邮箱</label>
+      <input id="maintUser" name="username" type="text" autocomplete="username" placeholder="输入管理员账号或邮箱" spellcheck="false" autocapitalize="off">
+      <label for="maintPass">密码</label>
+      <input id="maintPass" name="password" type="password" autocomplete="current-password" placeholder="输入密码">
+      <button class="submit" id="maintSubmit" type="submit">验证并开启服务</button>
+    </form>
+    <div class="msg" id="maintMsg" role="status" aria-live="polite"></div>
+    <p class="admin-foot">验证通过后，本浏览器访问主站、动态站与管理平台都不再显示维护页。Cookie 过期或更换设备后需重新验证。</p>
+  </section>
+  <p class="hint">维护时间：每周三 12:00 – 15:00（北京时间） · 如遇特殊情况可能延长或临时调整<br>状态说明：404 页面不存在 · 405 请求方式不被允许 · 503 站点维护中</p>
+</main>
+<script>
+(function () {
+  'use strict';
+  var $ = function (id) { return document.getElementById(id); };
+  var statusText = $('statusText'), adminToggle = $('adminToggle'), adminPanel = $('adminPanel'),
+      bypassBox = $('bypassBox'), bypassText = $('bypassText'), maintMsg = $('maintMsg'),
+      maintUser = $('maintUser'), maintPass = $('maintPass'), maintSubmit = $('maintSubmit'), homeLink = $('homeLink');
+  var state = null, tick = null, poll = null, wasMaintenance = false, redirecting = false;
+
+  function fmt(ms) {
+    ms = Math.max(0, Math.floor(ms / 1000));
+    var h = Math.floor(ms / 3600), m = Math.floor((ms % 3600) / 60), s = ms % 60;
+    return (h < 10 ? '0' : '') + h + ':' + (m < 10 ? '0' : '') + m + ':' + (s < 10 ? '0' : '') + s;
+  }
+  function hhmm(ts) {
+    try { return new Date(ts).toLocaleTimeString('zh-CN', { timeZone: 'Asia/Shanghai', hour12: false, hour: '2-digit', minute: '2-digit' }); }
+    catch (e) { return ''; }
+  }
+  function setMsg(text, ok) { maintMsg.textContent = text || ''; maintMsg.className = 'msg' + (ok ? ' ok' : ''); }
+  function toggleAdmin(open) {
+    var next = open === undefined ? adminPanel.hidden : !!open;
+    adminPanel.hidden = !next;
+    adminToggle.setAttribute('aria-expanded', next ? 'true' : 'false');
+    if (next && !adminPanel.hidden) setTimeout(function () { try { maintUser.focus(); } catch (e) {} }, 60);
+  }
+
+  function render(now) {
+    if (!state) return;
+    var active = !!state.active, bypass = !!state.bypass && active;
+    document.body.classList.toggle('maint', active && !bypass);
+    adminToggle.hidden = !active || bypass;
+
+    if (!active) {
+      clearInterval(tick); tick = null;
+      statusText.innerHTML = '当前不在维护时段 · 站点正常运行';
+      bypassBox.hidden = true;
+      adminToggle.hidden = true;
+      homeLink.textContent = '访问星创学社';
+      if (wasMaintenance && !redirecting) {
+        redirecting = true;
+        statusText.innerHTML = '维护已结束，正在返回主站…';
+        setTimeout(function () { location.replace('/'); }, 700);
+      }
+      return;
+    }
+
+    if (bypass) {
+      clearInterval(tick); tick = null;
+      statusText.innerHTML = '已为当前浏览器放行 · 全站正常访问';
+      bypassBox.hidden = false;
+      var exp = state.bypassExpiresAt ? ('有效期至 ' + hhmm(state.bypassExpiresAt)) : '';
+      bypassText.textContent = '已为当前浏览器放行全站' + (exp ? ' · ' + exp : '');
+      homeLink.textContent = '进入主站';
+      adminToggle.hidden = true;
+      adminPanel.hidden = true;
+      return;
+    }
+
+    wasMaintenance = true;
+    bypassBox.hidden = true;
+    homeLink.textContent = '刷新试试';
+    if (state.inWindow && state.remainMs != null) {
+      var endAt = Date.now() + state.remainMs;
+      var paint = function () {
+        var left = endAt - Date.now();
+        if (left <= 0) {
+          clearInterval(tick); tick = null;
+          statusText.innerHTML = '维护即将结束，正在返回主站…';
+          setTimeout(function () { if (!redirecting) { redirecting = true; location.replace('/'); } }, 500);
+          return;
+        }
+        statusText.innerHTML = '维护中 · 预计 15:00 结束 · 剩余 <b>' + fmt(left) + '</b>';
+      };
+      clearInterval(tick); paint(); tick = setInterval(paint, 1000);
+    } else {
+      clearInterval(tick); tick = null;
+      statusText.innerHTML = '维护进行中 · 完成后将自动恢复';
+    }
+  }
+
+  function refresh() {
+    fetch('/__maint/status', { cache: 'no-store', credentials: 'same-origin' })
+      .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+      .then(function (j) { state = j; render(); })
+      .catch(function () { if (!state) statusText.textContent = '暂时无法确认维护状态，请稍后重试'; });
+  }
+
+  adminToggle.addEventListener('click', function () {
+    var open = adminPanel.hidden;
+    toggleAdmin(open);
+    if (open) setMsg('');
+  });
+
+  $('adminForm').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var id = (maintUser.value || '').trim(), pw = maintPass.value || '';
+    if (!id || !pw) { setMsg('请输入管理员账号和密码。'); (id ? maintPass : maintUser).focus(); return; }
+    if (maintSubmit.disabled) return;
+    maintSubmit.disabled = true;
+    setMsg('正在验证管理账号…', true);
+    fetch('/api/auth/login', {
+      method: 'POST', credentials: 'same-origin',
+      headers: { 'Content-Type': 'application/json', 'X-Client-Mode': 'native', 'Accept': 'application/json' },
+      body: JSON.stringify({ identifier: id, password: pw })
+    }).then(function (r) {
+      return r.json().catch(function () { return {}; }).then(function (j) {
+        if (!r.ok) throw new Error((j.error && j.error.message) || ('登录失败（HTTP ' + r.status + '）'));
+        return j;
+      });
+    }).then(function (j) {
+      var token = j.sessionToken || j.token;
+      if (!token) throw new Error('登录返回缺少令牌，请稍后再试。');
+      return fetch('/__maint/unlock', {
+        method: 'POST', credentials: 'same-origin',
+        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json', 'Authorization': 'Bearer ' + token },
+        body: '{}'
+      }).then(function (r) {
+        return r.json().catch(function () { return {}; }).then(function (k) {
+          if (!r.ok) throw new Error((k.error && k.error.message) || ('验证失败（HTTP ' + r.status + '）'));
+          return k;
+        });
+      });
+    }).then(function () {
+      setMsg('验证成功，正在为你开启全站…', true);
+      setTimeout(function () { location.replace('/'); }, 450);
+    }).catch(function (err) {
+      maintSubmit.disabled = false;
+      setMsg(err && err.message ? err.message : '验证失败，请稍后再试。');
+    });
+  });
+
+  $('maintLock').addEventListener('click', function () {
+    fetch('/__maint/lock', { method: 'POST', credentials: 'same-origin', headers: { 'Accept': 'application/json' } })
+      .then(function () { location.reload(); })
+      .catch(function () { location.reload(); });
+  });
+
+  refresh();
+  poll = setInterval(refresh, 15000);
+  window.addEventListener('pageshow', function () { refresh(); });
+})();
+</script>
+</body>
+</html>

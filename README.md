@@ -25,6 +25,20 @@ stsg/               安装包、APK、协议、操作指导
 
 https://stsge.cn/
 
+## 状态页与例行维护
+
+| 文件 | 用途 |
+|---|---|
+| [`404.html`](404.html) | 页面不存在（HTTP 404） |
+| [`405.html`](405.html) | 请求方式不被允许（HTTP 405，仅接受 GET / HEAD；`Allow: GET, HEAD, OPTIONS`） |
+| [`maintenance.html`](maintenance.html) | 例行维护页（HTTP 503，`Retry-After` 指向维护结束） |
+
+- 例行维护：**每周三 12:00–15:00（Asia/Shanghai）**，由根代理 `stsge-site-proxy.mjs` 判定，维护期间全站页面返回 503 维护页；API 保持可用，供维护页登录验证。
+- 管理员放行：在维护页点「管理员入口」，用管理员账号密码登录 → 带上登录令牌请求 `POST /__maint/unlock` → 代理向 `/api/auth/me` 确认 `role === 'admin'` 后写入 `xc_maint_bypass` HttpOnly Cookie（有效期 12 小时）。凭该 Cookie 本浏览器全站放行；`POST /__maint/lock` 可结束放行。
+- 运维开关（位于代理同目录，通常为 `E:\星创社_Server`）：`maint-force` 文件强制维护（便于演练/验证），`maint-off` 文件跳过维护；`.maint-secret` 为放行 Cookie 的 HMAC 密钥（首次启动自动生成，勿公开）。
+- 子站「返回官网」悬浮按钮由代理在输出 HTML 时统一注入，不修改子站源文件；首页、隐私/条款、下载说明、404/405/维护页不注入；iframe 内不显示；页面已有 `id="xcBackHome"` / `data-xc-back-home` 时不重复注入。
+- 首页/「下载」页不再提供星创社应用（客户端、工作台、班级壁纸）入口，应用作品只在「学社作品」中展示；`download/` 保留为网页版入口与停止服务说明。页尾邮箱入口统一为「投稿箱」`/inbox/`。
+
 ## 说明
 
 - 安装包与分卷单文件均小于 24MB。

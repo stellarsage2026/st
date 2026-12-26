@@ -1,9 +1,9 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<title>星创学社 STELLARSAGE — 以星为引，以创为宸</title>
+<title>星创学社 STELLARSAGE — 让我们创造自己的世界</title>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css">
 <style>
 :root{
@@ -80,16 +80,16 @@ body.is-home .nav-burger span{background:#fff;}
 [data-anim][data-anim-delay="4"]{transition-delay:.56s;}
 
 .slide-home{display:flex;align-items:center;justify-content:center;background-size:cover;background-position:center;position:relative;}
-.slide-home::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(6,14,24,.22) 0%,rgba(6,14,24,.34) 42%,rgba(6,14,24,.76) 100%);z-index:1;}
+.slide-home::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(6,14,24,.30) 0%,rgba(6,14,24,.48) 42%,rgba(6,14,24,.80) 100%);z-index:1;}
 .slide-home::after{content:"";position:absolute;inset:0;background:radial-gradient(600px 400px at 75% 25%,rgba(55,120,229,.10),transparent 60%),radial-gradient(500px 400px at 15% 80%,rgba(55,120,229,.08),transparent 60%);z-index:1;}
 .home-video{position:absolute;inset:0;z-index:0;overflow:hidden;pointer-events:none;background:#070A12;}
 .home-video iframe{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(82vw, calc(82vh * 1.7778));height:min(calc(82vw / 1.7778), 82vh);border:0;opacity:0;transition:opacity 1.2s var(--ease);}
 .home-video iframe.is-ready{opacity:1;}
 .home-content{position:relative;z-index:2;text-align:center;padding:0 32px;max-width:100%;}
-.home-title{font-size:clamp(18px,2.4vw,36px);font-weight:700;letter-spacing:.05em;line-height:1.5;text-transform:uppercase;overflow-wrap:break-word;text-shadow:0 2px 26px rgba(0,0,0,.45);}
+.home-title{font-size:clamp(18px,2.4vw,36px);font-weight:700;letter-spacing:.05em;line-height:1.5;text-transform:uppercase;overflow-wrap:break-word;text-shadow:0 1px 2px rgba(4,10,20,.55),0 4px 30px rgba(4,10,20,.6);}
 .home-title .line{display:block;}
 .home-title .w{color:#FFFFFF;}
-.home-title .b{color:var(--blue-light);}
+.home-title .b{color:#CFE6FF;text-shadow:0 1px 2px rgba(4,10,20,.5),0 4px 28px rgba(14,52,110,.55);}
 .home-index-action{position:absolute;right:clamp(20px,4vw,58px);bottom:calc(42px + env(safe-area-inset-bottom,0px));z-index:3;}
 .home-index-btn{position:relative;display:grid;place-items:center;width:58px;height:58px;border:1px solid rgba(255,255,255,.5);background:rgba(8,12,22,.24);color:#fff;cursor:pointer;transition:background .35s var(--ease),border-color .35s var(--ease),transform .35s var(--ease);-webkit-tap-highlight-color:transparent;}
 .home-index-btn::before{content:"";position:absolute;inset:5px;border:1px solid rgba(255,255,255,.2);transition:border-color .35s var(--ease);}
@@ -903,53 +903,6 @@ body.is-home .page-indicator,.page-indicator.is-last{opacity:0;pointer-events:no
   .work-scroll-arrow:hover:not(:disabled){transform:none;background:#fff;color:var(--text-2);border-color:var(--border);box-shadow:none;}
   .work-scroll-arrow:active:not(:disabled){transform:scale(.9);background:var(--blue);color:#fff;border-color:var(--blue);}
 }
-/* ===== 星学应用 下载卡片 ===== */
-.apps-wrap{display:flex;flex-direction:column;gap:18px;}
-.apps-head h3{font-size:clamp(18px,2vw,24px);font-weight:700;margin-bottom:6px;}
-.apps-head p{font-size:13px;color:var(--muted);}
-.apps-grid{display:flex;flex-direction:column;gap:14px;}
-.app-card{display:flex;align-items:center;gap:16px;padding:16px 18px;border:1px solid var(--border);
-  border-radius:16px;background:var(--card,rgba(255,255,255,.03));flex-wrap:wrap;}
-.app-icon{width:52px;height:52px;border-radius:14px;display:grid;place-items:center;font-weight:800;font-size:22px;color:#fff;flex:none;}
-.app-icon{overflow:hidden;background:#0f1b33;}
-.app-icon img{width:100%;height:100%;object-fit:cover;display:block;}
-.app-icon.blue{background:linear-gradient(135deg,#2f6bff,#6f9dff);}
-.app-icon.green{background:linear-gradient(135deg,#1b2b22,#2f6b4f);}
-.app-info{flex:1;min-width:180px;}
-.app-info h4{font-size:16px;font-weight:700;margin-bottom:4px;}
-.app-info p{font-size:12.5px;color:var(--muted);line-height:1.6;}
-.app-meta{display:inline-block;margin-top:6px;font-size:11px;color:var(--blue);background:rgba(47,107,255,.1);
-  padding:2px 9px;border-radius:20px;}
-.app-actions{display:flex;flex-direction:column;gap:8px;flex:none;}
-.app-actions .btn-slide-x{justify-content:center;text-align:center;}
-.app-actions .btn-slide-x.ghost{opacity:.82;}
-.apps-note p{font-size:11.5px;color:var(--muted);line-height:1.7;}
-@media (max-width:860px){
-  .app-card{flex-direction:column;align-items:flex-start;}
-  .app-actions{width:100%;flex-direction:row;}
-  .app-actions .btn-slide-x{flex:1;}
-}
-/* ===== 星学应用页背景氛围 ===== */
-.about-panel[data-panel="3"]{position:relative;overflow:hidden;border-radius:20px;
-  padding:clamp(16px,2.4vw,26px);border:1px solid rgba(47,107,255,.14);
-  background:
-    radial-gradient(circle at 8% 0%, rgba(47,107,255,.16), transparent 46%),
-    radial-gradient(circle at 94% 104%, rgba(111,157,255,.14), transparent 48%),
-    linear-gradient(165deg,#F8FBFF 0%,#EEF4FD 100%);}
-.about-panel[data-panel="3"]::before{content:"";position:absolute;inset:0;pointer-events:none;
-  background-image:
-    linear-gradient(rgba(47,107,255,.055) 1px,transparent 1px),
-    linear-gradient(90deg,rgba(47,107,255,.055) 1px,transparent 1px);
-  background-size:34px 34px;
-  -webkit-mask-image:radial-gradient(circle at 50% 40%,#000 35%,transparent 78%);
-  mask-image:radial-gradient(circle at 50% 40%,#000 35%,transparent 78%);}
-.about-panel[data-panel="3"]::after{content:"";position:absolute;right:-70px;top:-70px;width:240px;height:240px;
-  border-radius:50%;pointer-events:none;
-  background:radial-gradient(circle,rgba(47,107,255,.22),transparent 70%);}
-.about-panel[data-panel="3"]>*{position:relative;z-index:1;}
-.about-panel[data-panel="3"] .app-card{background:#fff;border-color:rgba(47,107,255,.12);
-  box-shadow:0 10px 28px rgba(24,49,102,.08);transition:transform .25s ease,box-shadow .25s ease;}
-.about-panel[data-panel="3"] .app-card:hover{transform:translateY(-3px);box-shadow:0 18px 40px rgba(24,49,102,.14);}
 /* 首页背景视频：容器裁切 B 站播放器界面，只留画面 */
 .hv-box{position:absolute;inset:0;width:100vw;height:100vh;overflow:hidden;background:#070A12;z-index:0;}
 .hv-box iframe{position:absolute;left:50%;top:50%;width:100%!important;height:100%!important;border:0;transform:translate(-50%,-50%) scale(1.18)!important;transform-origin:center center;display:block;}
@@ -1033,8 +986,8 @@ body.is-home .page-indicator,.page-indicator.is-last{opacity:0;pointer-events:no
       <div class="slide slide-home" style="background-image:url('stsg/home-winter.jpg')">
         <div class="home-content">
           <h1 class="home-title" data-anim="up">
-            <span class="line"><span class="w">GUIDED BY</span> <span class="b">STARS</span></span>
-            <span class="line"><span class="b">CREATING</span> <span class="w">FOR THE PALACE</span></span>
+            <span class="line"><span class="w">LET'S</span> <span class="b">CREATE</span></span>
+            <span class="line"><span class="w">OUR OWN</span> <span class="b">WORLD</span></span>
           </h1>
         </div>
         <div class="scroll-hint" data-anim="up" data-anim-delay="2">
@@ -1129,7 +1082,6 @@ body.is-home .page-indicator,.page-indicator.is-last{opacity:0;pointer-events:no
               <button class="about-tab seg-btn on" data-tab="0" type="button">关于我们</button>
               <button class="about-tab seg-btn" data-tab="1" type="button">学社档案</button>
               <button class="about-tab seg-btn" data-tab="2" type="button">成员档案</button>
-              <button class="about-tab seg-btn" data-tab="3" type="button">星创社应用</button>
             </div>
             <div class="about-grid">
               <div class="about-content" data-anim="left" data-anim-delay="2">
@@ -1168,44 +1120,6 @@ body.is-home .page-indicator,.page-indicator.is-last{opacity:0;pointer-events:no
                     </div>
                   </div>
                 </div>
-        <div class="about-panel" data-panel="3">
-          <div class="apps-wrap">
-            <div class="apps-head">
-              <h3>星创社应用</h3>
-              <p>学社出品的学习与课堂工具，可直接下载安装。</p>
-            </div>
-            <div class="apps-grid">
-              <article class="app-card">
-                <div class="app-icon"><img src="https://stsge.cn/stsg/icon.png" alt="星创社"></div>
-                <div class="app-info">
-                  <h4>星创社</h4>
-                  <p>社团社区客户端与内部工作台 · 作品发布 · 视频弹幕 · 审核与成员管理</p>
-                  <span class="app-meta">Windows · Android</span>
-                </div>
-                <div class="app-actions">
-                  <a class="btn-slide-x" href="https://raw.githubusercontent.com/stellarsage2026/st/main/stsg/xingchuang-setup.exe" download><span>下载客户端 .exe</span></a>
-                  <a class="btn-slide-x ghost" href="https://raw.githubusercontent.com/stellarsage2026/st/main/stsg/xingchuang.apk" download><span>下载客户端 .apk</span></a>
-                  <a class="btn-slide-x ghost" href="https://raw.githubusercontent.com/stellarsage2026/st/main/stsg/xingchuang-work-setup.exe" download><span>下载工作台 .exe</span></a>
-                  <a class="btn-slide-x ghost" href="https://raw.githubusercontent.com/stellarsage2026/st/main/stsg/xingchuang-work.apk" download><span>下载工作台 .apk</span></a>
-                </div>
-              </article>
-              <article class="app-card">
-                <div class="app-icon"><img src="https://stsge.cn/stsg/icon.png" alt="星创社班级壁纸"></div>
-                <div class="app-info">
-                  <h4>星创社班级壁纸</h4>
-                  <p>班级背景播放器：在桌面图标后方循环播放班级视频/动态壁纸，可改班级名、标语、主题色。</p>
-                  <span class="app-meta">Windows 10/11 · 约 100 MB</span>
-                </div>
-                <div class="app-actions">
-                  <a class="btn-slide-x" href="https://stsge.cn/download/"><span>前往下载</span></a>
-                </div>
-              </article>
-            </div>
-            <div class="apps-note">
-              <p>电脑版为免安装/安装两种形式，安卓版下载后需允许「安装未知来源应用」。版本更新请以应用内检测为准。</p>
-            </div>
-          </div>
-        </div>
               </div>
               <aside class="about-values" data-anim="right" data-anim-delay="3">
                 <h3 class="values-title">Our Values / 价值观</h3>
@@ -1349,9 +1263,9 @@ body.is-home .page-indicator,.page-indicator.is-last{opacity:0;pointer-events:no
                   <svg viewBox="0 0 24 24" fill="currentColor"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-2.88 2.5 2.89 2.89 0 0 1-2.89-2.89 2.89 2.89 0 0 1 2.89-2.89c.28 0 .54.04.79.1v-3.5a6.37 6.37 0 0 0-.79-.05A6.34 6.34 0 0 0 3.15 15a6.34 6.34 0 0 0 6.34 6.34 6.34 6.34 0 0 0 6.34-6.34V8.97a8.18 8.18 0 0 0 4.76 1.52V7a4.83 4.83 0 0 1-1-.31z"/></svg>
                   DOUYIN
                 </a>
-                <a id="footerEmail" href="mailto:stellarsage2023@hotmail.com">
+                <a id="footerEmail" href="/inbox/" data-inbox="1" title="投稿箱 · 直达管理平台">
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16"/><polyline points="22,6 12,13 2,6"/></svg>
-                  <span>EMAIL</span>
+                  <span>投稿箱</span>
                 </a>
               </div>
             </div>

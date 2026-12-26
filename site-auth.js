@@ -127,7 +127,7 @@
       .then(function (j) {
         var s = (j && j.site) || {};
         var em = $('footerEmail');
-        if (em && s.contactEmail) { em.href = 'mailto:' + s.contactEmail; var label = em.querySelector('span'); if (label) label.textContent = s.contactEmail; else em.lastChild.textContent = s.contactEmail; }
+        if (em && em.getAttribute('data-inbox') !== '1' && s.contactEmail) { em.href = 'mailto:' + s.contactEmail; var label = em.querySelector('span'); if (label) label.textContent = s.contactEmail; else em.lastChild.textContent = s.contactEmail; }
         var sn = $('footerSiteName');
         if (sn && s.siteName) sn.textContent = '© 2026 StellarSage · ' + s.siteName;
         var note = $('siteAnnouncement');

@@ -1,219 +1,2350 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
 <title>管理平台 · 星创学社</title>
 <link rel="icon" type="image/png" href="../stsg/logo-xingchuangxueshe.png">
-<style>
-:root{--blue:#1b5a93;--deep:#123f68;--cyan:#2aa6b8;--ink:#12233a;--muted:#65788a;--line:#dce7f1;--bg:#f4f8fc;--paper:#fff}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;line-height:1.65}
-a{color:inherit;text-decoration:none}button,input,textarea,select{font:inherit}
-.btn{border:0;border-radius:8px;padding:8px 13px;font-size:12px;font-weight:700;cursor:pointer;background:var(--blue);color:#fff}
-.btn.ghost{background:#fff;border:1px solid var(--line);color:var(--blue)}.btn.gray{background:#eef4fa;color:#53677b}.btn.red{background:#c8384a}.btn.green{background:#178a5b}
-.btn:disabled{opacity:.5;cursor:default}
-.top{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:20}.top-inner{max-width:1180px;margin:auto;height:60px;padding:0 18px;display:flex;align-items:center;gap:14px}.top-inner img{height:34px;width:auto}.top-inner b{font-size:15px}.top-inner .sp{margin-left:auto;font-size:12px;color:var(--muted)}
-.wrap{max-width:1180px;margin:auto;padding:22px 18px 60px}
-.login-wrap{min-height:calc(100vh - 60px);display:flex;align-items:center;justify-content:center;padding:18px}
-.login-card{width:min(430px,96vw);background:#fff;border:1px solid var(--line);border-radius:18px;padding:28px;box-shadow:0 20px 60px rgba(27,90,147,.12)}
-.login-card h1{margin:8px 0 4px;font-size:23px}.login-card .sub{font-size:12px;color:var(--muted);margin:0 0 16px}
-.tabs{display:flex;gap:4px;background:#eff5fb;border-radius:10px;padding:4px;margin-bottom:14px}.tabs button{flex:1;border:0;background:transparent;border-radius:7px;padding:8px;font-size:12px;color:#687b8e;cursor:pointer}.tabs button.on{background:#fff;color:var(--deep);font-weight:800;box-shadow:0 2px 6px rgba(30,70,140,.08)}
-.field{display:flex;flex-direction:column;gap:5px;margin-bottom:10px}.field label{font-size:11.5px;color:var(--muted)}.field input,.field textarea,.field select{border:1px solid var(--line);border-radius:9px;padding:10px;font-size:13px;outline:0;background:#fff;width:100%}.field textarea{min-height:70px;resize:vertical}.field input:focus,.field textarea:focus{border-color:#8fbcff}
-.row{display:flex;gap:8px}.row input{flex:1}
-.msg{font-size:12px;color:#b42335;min-height:18px;margin-top:8px}.msg.ok{color:#178a5b}
-.login-btn{width:100%;border:0;border-radius:9px;padding:11px;background:var(--blue);color:#fff;font-weight:800;font-size:13px;cursor:pointer;margin-top:6px}
-.ptop{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:14px}.ptop h1{font-size:22px;margin:0}.ptop .who{font-size:12px;color:var(--muted)}
-.ptabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:16px}.ptabs button{border:1px solid var(--line);background:#fff;border-radius:9px;padding:8px 14px;font-size:13px;color:#53677b;cursor:pointer}.ptabs button.on{background:var(--blue);border-color:var(--blue);color:#fff;font-weight:700}
-.panel{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px;margin-bottom:14px}.panel h2{font-size:16px;margin:0 0 4px}.panel .hint{font-size:11.5px;color:var(--muted);margin:0 0 12px}
-.card{border:1px solid #e4eef7;border-radius:10px;padding:12px;margin-bottom:10px;background:#fbfdff}.card h3{margin:0 0 4px;font-size:14px}.card .meta{font-size:11px;color:var(--muted);margin-bottom:6px}.card p{margin:0 0 8px;font-size:12.5px;white-space:pre-wrap;word-break:break-word;max-height:160px;overflow:auto}.card .ops{display:flex;gap:7px;flex-wrap:wrap}
-.empty{color:var(--muted);font-size:12.5px;padding:18px;text-align:center}
-.work{border:1px solid #e4eef7;border-radius:10px;padding:12px;margin-bottom:10px;background:#fbfdff}
-.work-head{display:flex;align-items:center;gap:10px;margin-bottom:8px}.work-head img{width:64px;height:40px;object-fit:cover;border-radius:6px;background:#dceaf6}.work-head b{font-size:13px;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.grid2{display:grid;grid-template-columns:1fr 1fr;gap:8px}.grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
-.savebar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:8px}.savebar .msg{margin:0}
-.footer{text-align:center;color:var(--muted);font-size:11px;padding:18px}
-@media(max-width:700px){.grid2,.grid3{grid-template-columns:1fr}.wrap{padding:14px 12px 46px}.login-wrap{padding:12px}.login-card{padding:22px 18px}}
-.img-mask{position:fixed;inset:0;z-index:500;background:rgba(8,20,32,.55);backdrop-filter:blur(4px);display:none;align-items:center;justify-content:center;padding:16px}.img-mask.show{display:flex}.img-box{width:min(860px,96vw);max-height:88vh;overflow:auto;background:#fff;border-radius:14px;padding:16px}.img-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}.img-head b{font-size:16px}.img-tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}.img-tabs button{border:1px solid var(--line);background:#fff;border-radius:8px;padding:7px 12px;font-size:12px;color:#53677b;cursor:pointer}.img-tabs button.on{background:var(--blue);border-color:var(--blue);color:#fff;font-weight:700}.img-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;min-height:120px}.img-item{border:1px solid var(--line);border-radius:8px;overflow:hidden;background:#f4f8fc;cursor:pointer;padding:0;text-align:left}.img-item img{width:100%;height:94px;object-fit:cover;display:block}.img-item span{display:block;font-size:9.5px;color:#53677b;padding:4px 5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.img-empty{grid-column:1/-1;text-align:center;color:var(--muted);padding:30px;font-size:12px}.img-upload{border-top:1px dashed var(--line);margin-top:12px;padding-top:10px;display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:12px;color:var(--muted)}.img-upload input{font-size:12px;max-width:240px}@media(max-width:700px){.img-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}</style>
 <script src="../config.js"></script>
+<style>
+:root{
+  --blue:#1b5a93;--deep:#123f68;--cyan:#2aa6b8;--ink:#12233a;--muted:#65788a;--line:#dce7f1;--bg:#f2f6fb;--paper:#fff;
+  --green:#178a5b;--red:#c8384a;--amber:#b8761a;--violet:#6a4fd0;--soft:#fbfdff;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei",system-ui,sans-serif;line-height:1.65;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+button,input,textarea,select{font:inherit;color:inherit}
+button{cursor:pointer}
+h1,h2,h3,h4{margin:0;font-weight:800;letter-spacing:-.01em}
+p{margin:0}
+code{font-family:Consolas,"SFMono-Regular",monospace;font-size:11px;background:#eef4fa;border-radius:5px;padding:1px 5px;color:#36536f}
+.muted{color:var(--muted);font-weight:400}
+.empty{color:var(--muted);font-size:12.5px;padding:26px 12px;text-align:center}
+.footer{text-align:center;color:#8fa0b1;font-size:11px;padding:22px 16px 30px}
+.footer a{color:var(--blue)}
+
+/* ── buttons / controls ─────────────────────────────── */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:5px;border:1px solid transparent;border-radius:9px;padding:7px 12px;font-size:12px;font-weight:700;line-height:1.45;background:var(--blue);color:#fff;white-space:nowrap;transition:filter .15s,box-shadow .15s}
+.btn:hover{filter:brightness(1.06)}
+.btn:disabled{opacity:.42;cursor:not-allowed;filter:none}
+.btn.ghost{background:#fff;border-color:var(--line);color:var(--blue)}
+.btn.ghost:hover{border-color:#b9d2e8;background:#f7fbff}
+.btn.gray{background:#eef4fa;color:#53677b}
+.btn.green{background:var(--green);color:#fff}
+.btn.red{background:var(--red);color:#fff}
+.btn.danger-outline{background:#fff;border-color:#f1ccd2;color:#b42335}
+.btn.danger-outline:hover{background:#fff5f6}
+.btn.blue{background:var(--blue);color:#fff}
+.btn.xs{padding:4px 9px;font-size:11px;border-radius:7px}
+.icon-btn{border:0;background:transparent;color:var(--muted);font-size:16px;line-height:1;padding:4px 6px;border-radius:7px}
+.icon-btn:hover{background:#eef4fa;color:var(--ink)}
+.link-btn{border:0;background:transparent;color:var(--blue);font-size:11.5px;font-weight:700;padding:2px 4px;border-radius:5px}
+.link-btn:hover{background:#eef4fa}
+.link-btn.danger{color:#b42335}
+.link-btn.danger:hover{background:#fff0f2}
+.ctl,select.ctl,input.ctl{height:36px;border:1px solid var(--line);border-radius:9px;padding:0 10px;font-size:12.5px;background:#fff;outline:0;min-width:0}
+select.ctl{padding-right:26px;cursor:pointer}
+.ctl:focus,.field input:focus,.field textarea:focus,.field select:focus,.search-box:focus-within{border-color:#8fbcff;box-shadow:0 0 0 3px rgba(80,140,230,.10)}
+select.ctl.mini{height:28px;padding:0 20px 0 7px;font-size:11px;border-radius:7px;width:auto}
+.checks{display:flex;gap:16px;flex-wrap:wrap;font-size:12.5px;color:#3a5068;padding:2px 0}
+.checks label{display:inline-flex;align-items:center;gap:6px;cursor:pointer}
+input[type=checkbox]{accent-color:var(--blue);width:14px;height:14px;cursor:pointer}
+
+/* ── login ──────────────────────────────────────────── */
+.login-wrap{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px 16px;background:radial-gradient(1100px 600px at 8% 0%,#d9ecff 0%,transparent 55%),radial-gradient(900px 520px at 100% 100%,#dcf5f2 0%,transparent 55%),linear-gradient(160deg,#eef5fc,#f8fbff)}
+.login-card{width:min(448px,96vw);background:#fff;border:1px solid var(--line);border-radius:22px;padding:30px 30px 22px;box-shadow:0 30px 90px rgba(18,63,104,.16)}
+.login-brand{display:flex;align-items:center;gap:11px;margin-bottom:22px}
+.login-brand img{width:44px;height:44px;border-radius:12px;object-fit:contain;background:#f2f8fd;padding:4px}
+.login-brand b{display:block;font-size:16px;letter-spacing:.02em}
+.login-brand span{display:block;font-size:9.5px;letter-spacing:.15em;color:#8a9aab}
+.login-card h1{font-size:23px;margin:0 0 4px}
+.login-card .sub{font-size:12px;color:var(--muted);margin:0 0 18px;line-height:1.7}
+.tabs{display:flex;gap:4px;background:#eff5fb;border-radius:11px;padding:4px;margin-bottom:16px}
+.tabs button{flex:1;border:0;background:transparent;border-radius:8px;padding:8px;font-size:12px;color:#687b8e;font-weight:600}
+.tabs button.on{background:#fff;color:var(--deep);font-weight:800;box-shadow:0 2px 8px rgba(30,70,140,.10)}
+.field{display:flex;flex-direction:column;gap:5px;margin-bottom:11px;min-width:0}
+.field>label{font-size:11.5px;color:#5d7186;font-weight:700}
+.field input,.field textarea,.field select{border:1px solid var(--line);border-radius:9px;padding:9px 10px;font-size:12.5px;outline:0;background:#fff;width:100%;min-width:0}
+.field textarea{min-height:72px;resize:vertical;line-height:1.7}
+.row{display:flex;gap:8px;align-items:center}
+.row input{flex:1;min-width:0}
+.msg{font-size:12px;color:#b42335;min-height:18px;margin-top:8px;line-height:1.6}
+.msg.ok{color:var(--green)}
+.login-btn{width:100%;border:0;border-radius:10px;padding:11px;background:linear-gradient(135deg,#1b5a93,#2474bd);color:#fff;font-weight:800;font-size:13px;margin-top:4px;box-shadow:0 8px 20px rgba(27,90,147,.22)}
+.login-btn:disabled{opacity:.6}
+.login-note{font-size:11px;color:#93a2b1;line-height:1.8;margin:12px 0 0}
+.login-foot{display:flex;justify-content:space-between;font-size:11.5px;color:var(--blue);margin-top:16px;border-top:1px solid #eef3f8;padding-top:12px}
+
+/* ── app shell ──────────────────────────────────────── */
+.side-mask{display:none;position:fixed;inset:0;background:rgba(8,22,38,.45);z-index:70;backdrop-filter:blur(2px)}
+.side{position:fixed;left:0;top:0;bottom:0;width:226px;z-index:80;display:flex;flex-direction:column;padding:18px 13px 14px;color:#fff;background:linear-gradient(178deg,#0d3255 0%,#12436f 55%,#1a5789 100%);box-shadow:4px 0 24px rgba(8,30,52,.14)}
+.brand{display:flex;gap:10px;align-items:center;padding:3px 5px 14px;border-bottom:1px solid rgba(255,255,255,.13);margin-bottom:10px}
+.brand img{width:39px;height:39px;border-radius:11px;background:#fff;padding:4px;object-fit:contain;flex:0 0 auto}
+.brand b{display:block;font-size:15px;letter-spacing:.03em;line-height:1.35}
+.brand span{display:block;font-size:9px;letter-spacing:.14em;opacity:.6;margin-top:1px}
+.nav{display:flex;flex-direction:column;gap:2px;flex:1;overflow:auto;padding:4px 0;scrollbar-width:thin}
+.nav button{display:flex;align-items:center;gap:9px;width:100%;border:0;background:transparent;color:rgba(255,255,255,.76);padding:9px 11px;border-radius:9px;font-size:12.5px;text-align:left;font-weight:600;transition:background .15s,color .15s}
+.nav button:hover{background:rgba(255,255,255,.09);color:#fff}
+.nav button.on{background:#fff;color:var(--deep);font-weight:800;box-shadow:0 6px 18px rgba(0,0,0,.18)}
+.nav .ico{width:17px;text-align:center;font-size:13px;opacity:.9;flex:0 0 auto}
+.nav .badge{margin-left:auto;display:none;align-items:center;justify-content:center;min-width:18px;height:18px;padding:0 5px;border-radius:9px;background:#ff6b7a;color:#fff;font-size:10px;font-weight:800;line-height:1}
+.nav .badge.show{display:inline-flex}
+.side-foot{border-top:1px solid rgba(255,255,255,.13);padding-top:11px;margin-top:6px;display:flex;flex-direction:column;gap:7px}
+.me{display:flex;align-items:center;gap:9px;padding:2px 4px 4px}
+.me b{display:block;font-size:12px;line-height:1.4;word-break:break-word}
+.me span{display:block;font-size:10px;opacity:.62;margin-top:1px;word-break:break-all}
+.side-btn{border:1px solid rgba(255,255,255,.24);background:rgba(255,255,255,.07);color:#fff;border-radius:8px;padding:7px;font-size:11.5px;font-weight:700}
+.side-btn:hover{background:rgba(255,255,255,.15)}
+.side-link{font-size:11px;color:rgba(255,255,255,.62);text-align:center;padding:3px}
+.side-link:hover{color:#fff}
+.main{margin-left:226px;min-height:100vh;display:flex;flex-direction:column;min-width:0}
+.topbar{position:sticky;top:0;z-index:30;display:flex;align-items:center;gap:12px;padding:12px 24px;background:rgba(242,246,251,.9);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.topbar h1{font-size:18px;line-height:1.3}
+.topbar .sub{font-size:11px;color:var(--muted);margin-top:2px}
+.top-actions{margin-left:auto;display:flex;align-items:center;gap:8px}
+.top-time{font-size:11px;color:#8b9bab;white-space:nowrap}
+.menu-btn{display:none;border:1px solid var(--line);background:#fff;border-radius:9px;width:36px;height:36px;font-size:16px;color:var(--deep)}
+.content{padding:20px 24px 36px;width:100%;max-width:1320px;margin:0 auto;flex:1}
+.footer{margin-top:0}
+
+/* ── panels / cards ─────────────────────────────────── */
+.panel{background:#fff;border:1px solid var(--line);border-radius:15px;padding:16px 18px;margin-bottom:14px;box-shadow:0 8px 26px rgba(20,60,100,.04)}
+.panel-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.panel-head h2{font-size:15px;display:flex;align-items:center;gap:7px}
+.hint{font-size:11.5px;color:var(--muted);line-height:1.7;margin-top:4px}
+.ops{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.hero{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;background:linear-gradient(120deg,#123f68,#1b5a93 60%,#2a7fb5);color:#fff;border:0;border-radius:16px;padding:20px 22px;margin-bottom:14px;box-shadow:0 16px 36px rgba(18,63,104,.18)}
+.hero h2{font-size:19px;margin:0 0 4px}
+.hero p{font-size:12px;color:rgba(255,255,255,.78);line-height:1.7;max-width:680px}
+.hero .btn{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.3);color:#fff}
+.hero .btn:hover{background:rgba(255,255,255,.24)}
+.stat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(148px,1fr));gap:10px;margin-bottom:14px}
+.stat{background:#fff;border:1px solid var(--line);border-radius:13px;padding:12px 14px;min-width:0}
+.stat .k{font-size:11px;color:var(--muted);display:flex;align-items:center;gap:5px}
+.stat .v{font-size:23px;font-weight:800;letter-spacing:-.02em;line-height:1.35;margin-top:2px}
+.stat .v small{font-size:11px;font-weight:600;color:var(--muted);letter-spacing:0}
+.stat .s{font-size:10.5px;color:#8b9bab;margin-top:1px}
+.two-col{display:grid;grid-template-columns:1.15fr .85fr;gap:14px;align-items:start}
+.two-col .panel{margin-bottom:0;height:100%}
+.queue-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.qcard{display:flex;flex-direction:column;align-items:flex-start;gap:1px;border:1px solid var(--line);border-radius:11px;padding:10px 12px;background:var(--soft);text-align:left;transition:.15s;min-width:0}
+.qcard:hover{border-color:#b9d2e8;box-shadow:0 5px 14px rgba(20,60,100,.06);transform:translateY(-1px)}
+.qcard .n{font-size:21px;font-weight:800;line-height:1.3}
+.qcard .l{font-size:11px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.qcard.hot{border-color:#f2c5cb;background:#fff8f9}
+.qcard.hot .n{color:var(--red)}
+.audit-row{display:flex;align-items:center;gap:8px;padding:7px 0;border-bottom:1px dashed #edf2f7;font-size:11.5px;color:#3d5368}
+.audit-row:last-child{border-bottom:0}
+.audit-row .a{font-family:Consolas,monospace;font-size:10px;background:#eef4fa;color:#42648a;border-radius:5px;padding:1px 5px;flex:0 0 auto;max-width:160px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.audit-row .who{color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.audit-row time{margin-left:auto;color:#98a8b8;font-size:10.5px;white-space:nowrap}
+.sys-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:8px}
+.sys-item{border:1px solid #e9f0f6;border-radius:9px;padding:8px 10px;background:var(--soft);font-size:11.5px}
+.sys-item b{display:block;font-size:10px;color:var(--muted);font-weight:600;letter-spacing:.03em;margin-bottom:1px;text-transform:uppercase}
+
+/* ── filter bar / pills / pager ─────────────────────── */
+.filterbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.search-box{flex:1;min-width:210px;display:flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:9px;padding:0 10px;background:#fff;height:36px}
+.search-box>span{color:#9aa9b8;font-size:14px;line-height:1}
+.search-box input{border:0;outline:0;background:transparent;flex:1;font-size:12.5px;padding:0;height:100%;min-width:0}
+.status-pills{display:flex;gap:6px;flex-wrap:wrap;margin-top:11px}
+.status-pill{border:1px solid var(--line);background:#fff;border-radius:999px;padding:4px 10px;font-size:11px;color:#53677b;line-height:1.55;transition:.12s}
+.status-pill b{margin-left:3px;font-weight:700;opacity:.85}
+.status-pill:hover{border-color:#b9d2e8}
+.status-pill.on{background:var(--blue);border-color:var(--blue);color:#fff;font-weight:700}
+.pill{display:inline-flex;align-items:center;gap:3px;padding:1px 8px;border-radius:999px;font-size:10.5px;font-weight:700;line-height:1.75;background:#eef4fa;color:#53677b;white-space:nowrap}
+.pill.published,.pill.green,.pill.active,.pill.handled,.pill.approved,.pill.exhibited,.pill.selected{background:#e5f6ee;color:#147a50}
+.pill.pending,.pill.amber,.pill.limited,.pill.read,.pill.escalated{background:#fff3df;color:#a4650c}
+.pill.rejected,.pill.banned,.pill.red{background:#fdebee;color:#b42335}
+.pill.removed,.pill.archived,.pill.draft,.pill.gray{background:#eef0f4;color:#5d6b7d}
+.pill.new,.pill.blue,.pill.member,.pill.post,.pill.info{background:#e8f1fb;color:#1b5a93}
+.pill.admin,.pill.violet{background:#efeafd;color:#5b44ba}
+.pill.reviewer{background:#e4f5f8;color:#177487}
+.pill.gold{background:#fff5d9;color:#946a00}
+.pill.low{background:#eef4fa;color:#5d738a}
+.pill.normal{background:#eef4fa;color:#5d738a}
+.pill.high{background:#fff0e0;color:#a35d0e}
+.pill.urgent{background:#fdebee;color:#b42335}
+.pill.study{background:#e9f1ff;color:#2456a8}
+.pill.work{background:#e8f6f4;color:#136f65}
+.pill.other{background:#f1eefe;color:#5b44ba}
+.pager{display:flex;align-items:center;justify-content:center;gap:10px;padding:14px 0 2px;flex-wrap:wrap}
+.pager-info{font-size:11px;color:var(--muted)}
+.list-meta{font-size:11px;color:var(--muted);margin-bottom:8px}
+
+/* ── post / content cards ───────────────────────────── */
+.post-card{display:flex;gap:13px;padding:13px 14px;border:1px solid #e4eef7;border-radius:12px;background:var(--soft);margin-bottom:9px;transition:border-color .15s}
+.post-card:hover{border-color:#cfe0ef}
+.post-main{flex:1;min-width:0}
+.post-head{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.post-head h3{font-size:13.5px;font-weight:700;line-height:1.5;word-break:break-word}
+.post-id{font-size:9.5px;color:#9aa9b8;font-family:Consolas,monospace;flex:0 0 auto}
+.meta-line{display:flex;flex-wrap:wrap;gap:3px 9px;font-size:11px;color:var(--muted);margin:4px 0 6px;align-items:center}
+.meta-line .dot{opacity:.45}
+.author-chip{display:inline-flex;align-items:center;gap:5px;color:#3d5368;font-weight:600}
+.av{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:50%;background:linear-gradient(135deg,#d9ebff,#bfe8e2);color:#1b5a93;font-size:10px;font-weight:800;flex:0 0 auto;line-height:1}
+.av-big{width:32px;height:32px;font-size:13px;background:rgba(255,255,255,.18);color:#fff}
+.post-excerpt{font-size:12.5px;line-height:1.75;color:#3a4f64;margin:0 0 8px;white-space:pre-wrap;word-break:break-word;max-height:78px;overflow:hidden}
+.post-foot{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;align-items:center}
+.mini-stat{font-size:10.5px;color:#93a3b3;white-space:nowrap}
+.post-thumb{width:100px;height:76px;border-radius:9px;object-fit:cover;background:#e8f0f8;flex:0 0 auto;border:1px solid #e4eef7}
+.review-media{max-width:260px;max-height:170px;border-radius:10px;display:block;margin:6px 0;border:1px solid #e4eef7;object-fit:contain;background:#f7fafd}
+.text-block{font-size:12.5px;line-height:1.8;color:#33475c;white-space:pre-wrap;word-break:break-word;background:#fff;border:1px solid #edf3f8;border-radius:9px;padding:9px 11px;margin:6px 0;max-height:220px;overflow:auto}
+.review-card{border:1px solid #e4eef7;border-radius:12px;background:var(--soft);padding:13px 14px;margin-bottom:9px}
+.review-card .rc-head{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin-bottom:4px}
+.review-card .rc-head h3{font-size:13.5px}
+.review-card .rc-ops{margin-top:8px;display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.kv{display:grid;grid-template-columns:104px 1fr;gap:3px 10px;font-size:12px;line-height:1.75}
+.kv dt{color:var(--muted);font-size:11px;padding-top:1px}
+.kv dd{margin:0;word-break:break-word;white-space:pre-wrap}
+.qa-row{display:flex;gap:8px;align-items:flex-start;font-size:12px;line-height:1.7;border-bottom:1px dashed #eaf0f6;padding:6px 0}
+.qa-row:last-child{border-bottom:0}
+.qa-row b{flex:0 0 96px;color:var(--muted);font-size:10.5px;font-weight:700;word-break:break-all;padding-top:2px}
+.qa-row span{flex:1;white-space:pre-wrap;word-break:break-word;color:#33475c}
+
+/* ── users table ────────────────────────────────────── */
+.table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:11px}
+table.tbl{width:100%;border-collapse:collapse;min-width:820px}
+.tbl th{font-size:10px;color:var(--muted);text-align:left;letter-spacing:.04em;padding:9px 10px;background:#f7fafd;border-bottom:1px solid var(--line);font-weight:700;white-space:nowrap}
+.tbl td{padding:9px 10px;border-bottom:1px solid #eef3f8;font-size:12px;vertical-align:middle}
+.tbl tr:last-child td{border-bottom:0}
+.tbl tr:hover td{background:#fbfdff}
+.u-cell{display:flex;align-items:center;gap:8px;min-width:180px}
+.u-cell .un{font-weight:700;font-size:12.5px;display:flex;align-items:center;gap:4px;flex-wrap:wrap}
+.u-cell .uh{font-size:10.5px;color:var(--muted);word-break:break-all}
+.u-cell .ue{font-size:10.5px;color:#7890a6;word-break:break-all}
+.u-ops{display:flex;gap:5px;flex-wrap:wrap;align-items:center;max-width:250px}
+.add-form{border:1px dashed #cfe0ef;background:#f8fbfe;border-radius:12px;padding:14px;margin-bottom:12px}
+.form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 12px}
+.form-grid .full{grid-column:1/-1}
+.savebar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:6px}
+.savebar .hint{margin:0}
+
+/* ── work plans ─────────────────────────────────────── */
+.plan-card{border:1px solid #e4eef7;border-radius:13px;background:var(--soft);padding:14px 15px;margin-bottom:10px}
+.plan-top{display:flex;justify-content:space-between;gap:10px;align-items:flex-start;flex-wrap:wrap}
+.plan-title-row{display:flex;align-items:center;gap:6px;flex-wrap:wrap;min-width:0}
+.plan-title-row h3{font-size:14px;line-height:1.5;word-break:break-word}
+.plan-desc{font-size:12.5px;line-height:1.8;color:#3a4f64;white-space:pre-wrap;word-break:break-word;margin:7px 0}
+.plan-tags{display:flex;gap:5px;flex-wrap:wrap;margin:7px 0 2px}
+.tag{font-size:10px;background:#eef4fa;color:#4f6c87;border-radius:5px;padding:1px 7px}
+.progress-row{display:flex;align-items:center;gap:8px;margin:8px 0 4px}
+.progress{flex:1;height:7px;border-radius:99px;background:#e8eff6;overflow:hidden;max-width:420px}
+.progress span{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#2a8f8f,#2aa6b8)}
+.progress-row b{font-size:11px;color:#3d6a8d;min-width:34px}
+.plan-notes{margin-top:8px;border-top:1px dashed #e4edf5;padding-top:7px}
+.notes-box{margin-top:6px;display:flex;flex-direction:column;gap:6px}
+.note-item{background:#fff;border:1px solid #eaf1f7;border-radius:9px;padding:8px 10px}
+.note-head{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:11px;color:var(--muted);margin-bottom:3px}
+.note-head b{color:#33475c;font-size:11.5px}
+.note-head .ops{margin-left:auto}
+.note-item p{font-size:12px;line-height:1.75;color:#3a4f64;white-space:pre-wrap;word-break:break-word;margin:0}
+
+/* ── inbox ──────────────────────────────────────────── */
+.inbox-card{border:1px solid #e4eef7;border-radius:13px;background:var(--soft);padding:14px 15px;margin-bottom:10px}
+.inbox-card.is-new{border-color:#b9d7f2;background:#f8fcff;box-shadow:0 6px 18px rgba(30,100,180,.05)}
+.inbox-body{font-size:13px;line-height:1.85;color:#2f4459;white-space:pre-wrap;word-break:break-word;background:#fff;border:1px solid #edf3f8;border-radius:10px;padding:10px 12px;margin:7px 0}
+.staff-note{font-size:12px;line-height:1.75;color:#1c664d;background:#f0faf5;border:1px solid #d4efe1;border-radius:9px;padding:7px 10px;margin:7px 0;white-space:pre-wrap;word-break:break-word}
+.contact-line{font-size:11.5px;color:#4d6680;margin:5px 0}
+.contact-line b{color:var(--muted);font-weight:600}
+
+/* ── mail ───────────────────────────────────────────── */
+.mail-grid{display:grid;grid-template-columns:1.08fr .92fr;gap:14px;align-items:start}
+.mail-grid .panel{margin-bottom:0}
+.check-list{max-height:210px;overflow:auto;border:1px solid var(--line);border-radius:10px;padding:4px 8px;background:#fbfdff;margin-bottom:10px}
+.check-row{display:flex;align-items:center;gap:8px;padding:6px 3px;font-size:12px;border-bottom:1px dashed #edf2f7;cursor:pointer}
+.check-row:last-child{border-bottom:0}
+.check-row .cr-name{font-weight:600;color:#34495e}
+.check-row .cr-meta{margin-left:auto;font-size:10.5px;color:var(--muted);text-align:right;word-break:break-all}
+.result-box{border:1px solid #d4efe1;background:#f0faf5;border-radius:10px;padding:10px 12px;margin-top:10px;font-size:12px;line-height:1.8;color:#205a44}
+.result-box.info{border-color:#cfe0ef;background:#f5faff;color:#2a5070}
+.result-box.error{border-color:#f1ccd2;background:#fff5f6;color:#b42335}
+.result-box b{display:block;margin-bottom:2px}
+.result-box .fail-list{margin:4px 0 0;padding-left:16px;font-size:11px;color:#8a3a44}
+.mail-item{border-bottom:1px dashed #e8eff6;padding:9px 0}
+.mail-item:last-child{border-bottom:0}
+.mail-item .mi-head{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:12.5px;font-weight:700}
+.mail-item p{font-size:11.5px;line-height:1.7;color:#62788e;margin-top:3px;white-space:pre-wrap;word-break:break-word;max-height:60px;overflow:hidden}
+
+/* ── works (legacy editor, restyled) ───────────────── */
+.work{border:1px solid #e4eef7;border-radius:12px;padding:13px;margin-bottom:11px;background:var(--soft)}
+.work-head{display:flex;align-items:center;gap:10px;margin-bottom:9px}
+.work-head img{width:70px;height:44px;object-fit:cover;border-radius:7px;background:#dceaf6;flex:0 0 auto}
+.work-head b{font-size:13px;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.work .grid2{display:grid;grid-template-columns:1fr 1fr;gap:0 10px}
+.work .grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:0 10px}
+.work .dlbox{border-top:1px dashed var(--line);margin-top:8px;padding-top:8px}
+.work .dlhead{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px;font-size:12px}
+.work .dlrow{display:grid;grid-template-columns:1fr 1.6fr 1fr auto;gap:6px;margin-bottom:6px}
+.work .dlrow input{border:1px solid var(--line);border-radius:8px;padding:7px 8px;font-size:11.5px;min-width:0;width:100%}
+.work .checks{margin:6px 0}
+.img-mask{position:fixed;inset:0;z-index:200;background:rgba(8,20,32,.55);backdrop-filter:blur(4px);display:none;align-items:center;justify-content:center;padding:16px}
+.img-mask.show{display:flex}
+.img-box{width:min(860px,96vw);max-height:88vh;overflow:auto;background:#fff;border-radius:15px;padding:16px}
+.img-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+.img-head b{font-size:15px}
+.img-tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.img-tabs button{border:1px solid var(--line);background:#fff;border-radius:8px;padding:6px 11px;font-size:11.5px;color:#53677b}
+.img-tabs button.on{background:var(--blue);border-color:var(--blue);color:#fff;font-weight:700}
+.img-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;min-height:110px}
+.img-item{border:1px solid var(--line);border-radius:8px;overflow:hidden;background:#f4f8fc;padding:0;text-align:left}
+.img-item img{width:100%;height:88px;object-fit:cover;display:block}
+.img-item span{display:block;font-size:9.5px;color:#53677b;padding:4px 5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.img-empty{grid-column:1/-1;text-align:center;color:var(--muted);padding:28px;font-size:12px}
+.img-upload{border-top:1px dashed var(--line);margin-top:12px;padding-top:10px;display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:12px;color:var(--muted)}
+.img-upload input{font-size:12px;max-width:240px}
+
+/* ── modal / toast ──────────────────────────────────── */
+.modal-mask{position:fixed;inset:0;z-index:300;background:rgba(8,22,38,.5);backdrop-filter:blur(4px);display:none;align-items:flex-start;justify-content:center;padding:6vh 14px 20px;overflow:auto}
+.modal-mask.show{display:flex}
+.modal{width:min(620px,100%);background:#fff;border-radius:16px;box-shadow:0 30px 90px rgba(4,20,40,.35);overflow:hidden;animation:pop .16s ease-out}
+@keyframes pop{from{opacity:0;transform:translateY(8px) scale(.985)}to{opacity:1;transform:none}}
+.modal-head{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:15px 18px 12px;border-bottom:1px solid #edf2f7}
+.modal-head b{font-size:15px}
+.modal-body{padding:14px 18px 4px;max-height:72vh;overflow:auto}
+.modal-foot{display:flex;justify-content:flex-end;gap:8px;padding:12px 18px 16px}
+.dialog-text{font-size:12.5px;line-height:1.85;color:#3a4f64;word-break:break-word}
+.dialog-err{color:#b42335;font-size:11.5px;min-height:17px;margin-top:6px;white-space:pre-wrap}
+.modal .field:last-child{margin-bottom:8px}
+.toast-wrap{position:fixed;right:18px;bottom:18px;z-index:500;display:flex;flex-direction:column;gap:7px;align-items:flex-end;pointer-events:none}
+.toast{background:#123f68;color:#fff;font-size:12px;line-height:1.6;border-radius:10px;padding:9px 13px;box-shadow:0 14px 34px rgba(8,30,52,.28);max-width:min(380px,86vw);animation:toastin .18s ease-out;word-break:break-word}
+.toast.ok{background:#126e4b}
+.toast.error{background:#b42335}
+@keyframes toastin{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+/* ── responsive ─────────────────────────────────────── */
+@media(max-width:1080px){
+  .two-col{grid-template-columns:1fr}
+  .mail-grid{grid-template-columns:1fr}
+}
+@media(max-width:900px){
+  .side{transform:translateX(-105%);transition:transform .22s ease;width:240px}
+  .side.open{transform:none}
+  .side-mask.show{display:block}
+  .main{margin-left:0}
+  .menu-btn{display:inline-flex;align-items:center;justify-content:center}
+  .topbar{padding:10px 13px}
+  .content{padding:13px 12px 30px}
+  .queue-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .form-grid{grid-template-columns:1fr}
+  .work .grid2,.work .grid3{grid-template-columns:1fr}
+  .work .dlrow{grid-template-columns:1fr}
+  .img-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .login-card{padding:24px 20px 18px}
+}
+@media(max-width:560px){
+  .top-time{display:none}
+  .panel{padding:13px 12px}
+  .post-thumb{width:72px;height:58px}
+  .stat .v{font-size:20px}
+  .modal-foot{padding:10px 14px 14px}
+  .modal-body{padding:12px 14px 4px}
+}
+</style>
 </head>
 <body>
-<header class="top"><div class="top-inner"><a href="../"><img src="../stsg/logo-xingchuangxueshe.png" alt="星创学社"></a><b>管理平台</b><span class="sp">管理员审核 · 网站内容编辑</span></div></header>
+<!-- ══════════ 登录 ══════════ -->
+<div id="loginView" class="login-wrap">
+  <div class="login-card">
+    <div class="login-brand"><img src="../stsg/logo-xingchuangxueshe.png" alt=""><div><b>星创学社</b><span>STELLAR SAGE · 管理平台</span></div></div>
+    <h1>登录管理平台</h1>
+    <p class="sub">管理员与审核员使用星创社账号登录；普通成员无法进入。</p>
+    <div class="tabs">
+      <button type="button" data-ltab="password" class="on">密码登录</button>
+      <button type="button" data-ltab="email">邮箱验证码</button>
+    </div>
+    <div id="lPassword">
+      <div class="field"><label>账号 / 邮箱</label><input id="lIdInput" autocomplete="username" placeholder="例如 xingchuang 或 admin@stsge.cn"></div>
+      <div class="field"><label>密码</label><input id="lPassInput" type="password" autocomplete="current-password" placeholder="输入登录密码"></div>
+      <button class="login-btn" id="lPassLogin" type="button">登录</button>
+    </div>
+    <div id="lEmail" hidden>
+      <div class="field"><label>管理员邮箱</label><input id="lEmailInput" type="email" autocomplete="email" placeholder="name@example.com"></div>
+      <div class="field"><label>验证码</label><div class="row"><input id="lCodeInput" inputmode="numeric" maxlength="6" placeholder="6 位验证码"><button class="btn ghost" id="lSend" type="button">发送验证码</button></div></div>
+      <button class="login-btn" id="lEmailLogin" type="button">验证并进入</button>
+    </div>
+    <div class="msg" id="lMsg"></div>
+    <p class="login-note">仅管理员 / 审核员可进入。登录状态保存在本机浏览器，公共设备使用后请及时退出。</p>
+    <div class="login-foot"><a href="../">← 返回官网</a><a href="../inbox/" target="_blank" rel="noopener">投稿箱 ↗</a></div>
+  </div>
+</div>
 
-<div id="loginView" class="login-wrap"><div class="login-card"><h1>管理员登录</h1><p class="sub">使用管理员邮箱验证码或账号密码登录；普通账号无法进入。</p><div class="tabs"><button type="button" data-ltab="email" class="on">邮箱验证码</button><button type="button" data-ltab="password">密码登录</button></div>
-<div id="lEmail"><div class="field"><label>管理员邮箱</label><input id="lEmailInput" type="email" autocomplete="email" placeholder="name@example.com"></div><div class="field"><label>验证码</label><div class="row"><input id="lCodeInput" inputmode="numeric" maxlength="6" placeholder="6 位验证码"><button class="btn ghost" id="lSend" type="button">发送验证码</button></div></div><button class="login-btn" id="lEmailLogin" type="button">验证并进入</button></div>
-<div id="lPassword" style="display:none"><div class="field"><label>账号 / 邮箱</label><input id="lIdInput" autocomplete="username"></div><div class="field"><label>密码</label><input id="lPassInput" type="password" autocomplete="current-password"></div><button class="login-btn" id="lPassLogin" type="button">登录</button></div>
-<div class="msg" id="lMsg"></div><p style="font-size:11px;color:var(--muted);line-height:1.8;margin-top:12px">仅管理员账号可进入；登录后可在「待审核」处理动态与留言，在「作品」和「站点信息」中编辑网站展示内容。</p></div></div>
+<!-- ══════════ 管理后台 ══════════ -->
+<div id="appView" hidden>
+  <div class="side-mask" id="sideMask"></div>
+  <aside class="side" id="side">
+    <a class="brand" href="../" target="_blank" rel="noopener">
+      <img src="../stsg/logo-xingchuangxueshe.png" alt="">
+      <div><b>星创学社</b><span>管理平台 · ADMIN</span></div>
+    </a>
+    <nav class="nav" id="nav">
+      <button type="button" data-tab="overview" class="on"><span class="ico">▦</span>总览</button>
+      <button type="button" data-tab="posts"><span class="ico">▤</span>动态管理</button>
+      <button type="button" data-tab="users"><span class="ico">◉</span>成员与管理员</button>
+      <button type="button" data-tab="review"><span class="ico">✓</span>审核中心<span class="badge"></span></button>
+      <button type="button" data-tab="work"><span class="ico">◷</span>工作 / 计划</button>
+      <button type="button" data-tab="inbox"><span class="ico">✉</span>投稿箱<span class="badge"></span></button>
+      <button type="button" data-tab="mail"><span class="ico">➤</span>官方邮件</button>
+      <button type="button" data-tab="works"><span class="ico">◫</span>作品管理</button>
+      <button type="button" data-tab="site"><span class="ico">⚙</span>站点信息</button>
+    </nav>
+    <div class="side-foot">
+      <div class="me"><span class="av av-big" id="whoAvatar">星</span><div><b id="whoName">—</b><span id="whoRole">—</span></div></div>
+      <button class="side-btn" id="logoutBtn" type="button">退出登录</button>
+      <a class="side-link" href="../" target="_blank" rel="noopener">返回官网 ↗</a>
+    </div>
+  </aside>
 
-<div id="appView" style="display:none"><div class="wrap">
-<div class="ptop"><h1>星创学社管理平台</h1><div class="who"><span id="whoName"></span> · <button class="btn gray" id="logoutBtn" type="button">退出登录</button></div></div>
-<div class="ptabs"><button type="button" data-tab="review" class="on">待审核</button><button type="button" data-tab="works">作品管理</button><button type="button" data-tab="site">站点信息</button></div>
+  <div class="main">
+    <header class="topbar">
+      <button class="menu-btn" id="menuBtn" type="button" aria-label="打开菜单">☰</button>
+      <div><h1 id="pageTitle">总览</h1><div class="sub" id="pageSub">管理平台运行概览与待办</div></div>
+      <div class="top-actions">
+        <span class="top-time" id="topTime"></span>
+        <button class="btn ghost btn-xs" id="refreshBtn" type="button">↻ 刷新</button>
+      </div>
+    </header>
+    <main class="content">
 
-<section data-pane="review">
-<div class="panel"><h2>待审核动态 <span id="postCount" style="font-size:12px;color:var(--muted);font-weight:400"></span></h2><p class="hint">普通用户发布的动态先进入这里，审核通过后才会出现在动态站和首页。</p><div id="pendingPosts"><div class="empty">加载中…</div></div></div>
-<div class="panel"><h2>待审核留言 <span id="wallCount" style="font-size:12px;color:var(--muted);font-weight:400"></span></h2><p class="hint">留言墙的新留言先进入这里，审核通过后才会公开展示。</p><div id="pendingWall"><div class="empty">加载中…</div></div></div>
-</section>
+      <!-- 总览 -->
+      <section data-pane="overview" class="active">
+        <div class="hero">
+          <div><h2>欢迎回来，<span id="ovName">管理员</span></h2><p>在这里检索并处理动态、管理成员与白名单账号、审核各类投稿、维护工作 / 学习计划、查看投稿箱与发送官方邮件。</p></div>
+          <button class="btn" id="ovRefresh" type="button">↻ 刷新数据</button>
+        </div>
+        <div class="stat-grid" id="ovStats"><div class="empty" style="grid-column:1/-1">加载中…</div></div>
+        <div class="two-col">
+          <div class="panel"><div class="panel-head"><div><h2>待办队列</h2><p class="hint">点击卡片可直达对应处理入口。</p></div></div><div class="queue-grid" id="ovQueues"></div></div>
+          <div class="panel"><div class="panel-head"><h2>最近操作</h2></div><div id="ovAudit"><div class="empty">加载中…</div></div></div>
+        </div>
+        <div class="panel" style="margin-top:14px"><div class="panel-head"><h2>系统信息</h2></div><div class="sys-grid" id="ovSystem"></div></div>
+      </section>
 
-<section data-pane="works" style="display:none"><div class="panel"><h2>作品管理</h2><p class="hint">编辑首页「学社作品」展示内容；保存后刷新首页即可看到。可新增、删除、调整顺序。</p><div id="worksEditor"><div class="empty">加载中…</div></div><div class="savebar"><button class="btn green" id="saveWorks" type="button">保存作品</button><button class="btn ghost" id="addWork" type="button">＋ 新增作品</button><span class="msg" id="worksMsg"></span></div></div></section>
+      <!-- 动态管理 -->
+      <section data-pane="posts" hidden>
+        <div class="panel">
+          <div class="panel-head"><div><h2>动态检索</h2><p class="hint">可按标题、正文、作者昵称 / 账号 / 动态 ID 搜索，按状态筛选并直接复制链接、打开、审核、移除或封禁作者。</p></div><button class="btn ghost btn-xs" id="postsReset" type="button">重置筛选</button></div>
+          <form class="filterbar" id="postsFilter">
+            <div class="search-box"><span>⌕</span><input id="postQ" placeholder="搜索标题 / 正文 / 作者 / 动态 ID" autocomplete="off"></div>
+            <select id="postStatus" class="ctl"><option value="">全部状态</option><option value="published">已发布</option><option value="pending">待审核</option><option value="rejected">已驳回</option><option value="removed">已移除</option><option value="draft">草稿</option></select>
+            <select id="postSort" class="ctl"><option value="new">最新优先</option><option value="old">最早优先</option></select>
+            <button class="btn" type="submit">搜索</button>
+          </form>
+          <div class="status-pills" id="postCounts"></div>
+        </div>
+        <div class="panel">
+          <div class="panel-head"><div><h2>动态列表 <span class="muted" id="postTotal" style="font-size:11px;font-weight:400"></span></h2></div></div>
+          <div id="postList"><div class="empty">加载中…</div></div>
+          <div class="pager" id="postPager"></div>
+        </div>
+      </section>
 
-<section data-pane="site" style="display:none"><div class="panel"><h2>站点信息</h2><p class="hint">这些信息会展示在主站页脚与公告位置。</p>
-<div class="field"><label>站点名称</label><input id="siteNameInput" maxlength="80"></div>
-<div class="field"><label>联系邮箱</label><input id="siteEmailInput" type="email" maxlength="120"></div>
-<div class="field"><label>页脚标语</label><input id="siteFooterInput" maxlength="120"></div>
-<div class="savebar"><button class="btn green" id="saveSite" type="button">保存站点信息</button><span class="msg" id="siteMsg"></span></div></div></section>
-</div></div>
-<div class="img-mask" id="imgPicker"><div class="img-box"><div class="img-head"><b>选择图片</b><button class="btn gray" id="imgClose" type="button">关闭</button></div><div class="img-tabs"><button type="button" data-pick-source="site" class="on">站点图片</button><button type="button" data-pick-source="uploads">已上传图片</button><button type="button" data-pick-source="gallery">图库（未使用）</button></div><div class="img-grid" id="imgGrid"><div class="img-empty">加载中…</div></div><div class="img-upload"><label>上传新图片：</label><input type="file" id="imgFile" accept="image/*"><span id="imgMsg"></span></div></div></div>
-<footer class="footer">星创学社管理平台 · 仅授权管理员使用 · <a href="../" style="color:var(--blue)">返回主站</a></footer>
+      <!-- 成员与管理员 -->
+      <section data-pane="users" hidden>
+        <div class="panel">
+          <div class="panel-head"><div><h2>成员与管理员</h2><p class="hint">新增成员 / 管理员、调整角色与状态、删除账号。<b>白名单账号</b>（xingchuang、2409970184、官方账号等）与当前登录账号不可被删除、封禁、限制或降级。</p></div><button class="btn green" id="addUserBtn" type="button">＋ 新增成员 / 管理员</button></div>
+          <form id="addUserForm" class="add-form" hidden>
+            <div class="form-grid">
+              <div class="field"><label>账号（handle）*</label><input name="handle" placeholder="小写字母开头，3–20 位，如 xiaoming" autocomplete="off"></div>
+              <div class="field"><label>昵称 *</label><input name="nickname" placeholder="显示名称，至少 2 个字符" autocomplete="off"></div>
+              <div class="field"><label>邮箱</label><input name="email" type="email" placeholder="用于登录与官方邮件，可留空"></div>
+              <div class="field"><label>初始密码 *</label><input name="password" type="password" placeholder="至少 8 位，需含字母和数字" autocomplete="new-password"></div>
+              <div class="field"><label>角色</label><select name="role"><option value="member">普通成员</option><option value="reviewer">审核员</option><option value="admin">管理员</option></select></div>
+            </div>
+            <div class="savebar"><button class="btn green" type="submit" id="addUserSubmit">创建账号</button><button class="btn gray" type="button" id="addUserCancel">取消</button><span class="hint">创建后立即可登录；账号与初始密码请通过安全渠道交给成员。</span></div>
+          </form>
+          <form class="filterbar" id="userFilter">
+            <div class="search-box"><span>⌕</span><input id="userQ" placeholder="搜索昵称 / 账号 / 邮箱" autocomplete="off"></div>
+            <select id="userRole" class="ctl"><option value="">全部角色</option><option value="admin">管理员</option><option value="reviewer">审核员</option><option value="member">成员</option></select>
+            <select id="userStatus" class="ctl"><option value="">全部状态</option><option value="active">正常</option><option value="limited">受限</option><option value="banned">已封禁</option></select>
+            <button class="btn" type="submit">筛选</button>
+          </form>
+          <div class="hint" id="usersMeta"></div>
+        </div>
+        <div class="panel"><div id="userList"><div class="empty">加载中…</div></div></div>
+      </section>
+
+      <!-- 审核中心 -->
+      <section data-pane="review" hidden>
+        <div class="panel">
+          <div class="subtabs" id="reviewTabs"></div>
+          <div class="panel-head" style="margin:13px 0 10px"><div><h2 id="reviewTitle">待审动态</h2><p class="hint" id="reviewHint"></p></div><div class="ops" id="reviewTools"></div></div>
+          <div id="reviewBody"><div class="empty">加载中…</div></div>
+        </div>
+      </section>
+
+      <!-- 工作 / 学习计划 -->
+      <section data-pane="work" hidden>
+        <div class="panel">
+          <div class="panel-head"><div><h2>工作 / 学习计划</h2><p class="hint">管理员可新建、编辑、删除计划与进展；动态站通过公开接口 <code>GET /api/work-plans</code> 读取公开计划，详情 <code>GET /api/work-plans/:id</code> 含进展记录。</p></div><div class="ops"><button class="btn ghost btn-xs" id="workRefresh" type="button">↻ 刷新</button><button class="btn green" data-action="work-new" type="button">＋ 新建计划</button></div></div>
+          <form class="filterbar" id="workFilter">
+            <div class="search-box"><span>⌕</span><input id="workQ" placeholder="搜索计划标题 / 描述 / 负责人" autocomplete="off"></div>
+            <select id="workCategory" class="ctl"><option value="">全部类别</option><option value="work">工作</option><option value="study">学习</option><option value="other">其他</option></select>
+            <select id="workStatus" class="ctl"><option value="">全部状态</option><option value="planned">计划中</option><option value="doing">进行中</option><option value="done">已完成</option><option value="paused">已暂停</option><option value="cancelled">已取消</option></select>
+            <button class="btn" type="submit">筛选</button>
+          </form>
+          <div class="status-pills" id="workCounts"></div>
+        </div>
+        <div id="workList"><div class="empty">加载中…</div></div>
+      </section>
+
+      <!-- 投稿箱 -->
+      <section data-pane="inbox" hidden>
+        <div class="panel">
+          <div class="panel-head"><div><h2>投稿箱</h2><p class="hint">普通用户提交的投稿直达这里：<b>不是动态、不进审核队列、不做违规词 / AI 过滤</b>。可标记已读 / 已处理 / 归档、填写回复并删除。</p></div><div class="ops"><a class="btn ghost btn-xs" href="../inbox/" target="_blank" rel="noopener">打开公开投稿页 ↗</a><button class="btn ghost btn-xs" data-action="inbox-refresh" type="button">↻ 刷新</button></div></div>
+          <form class="filterbar" id="inboxFilter">
+            <div class="search-box"><span>⌕</span><input id="inboxQ" placeholder="搜索标题 / 正文 / 联系方式 / 用户" autocomplete="off"></div>
+            <select id="inboxStatus" class="ctl"><option value="all">全部状态</option><option value="new">新消息</option><option value="read">已读</option><option value="handled">已处理</option><option value="archived">已归档</option></select>
+            <button class="btn" type="submit">搜索</button>
+          </form>
+          <div class="status-pills" id="inboxCounts"></div>
+        </div>
+        <div id="inboxList"><div class="empty">加载中…</div></div>
+      </section>
+
+      <!-- 官方邮件 -->
+      <section data-pane="mail" hidden>
+        <div class="mail-grid">
+          <div class="panel">
+            <div class="panel-head"><div><h2>发送官方邮件</h2><p class="hint">通过服务器现有 SMTP 发送官方邮件，支持统一发送或按用户发送；也可同时发送站内官方信。单次最多 200 封。</p></div><span class="pill" id="smtpState">检查中…</span></div>
+            <form id="mailForm" autocomplete="off">
+              <div class="field"><label>收件范围</label><select id="mailAudience" class="ctl"><option value="all">全部活跃成员</option><option value="members">仅普通成员</option><option value="reviewers">审核员 + 管理员</option><option value="admins">仅管理员</option><option value="selected">指定用户 / 额外邮箱</option></select></div>
+              <div id="mailSelectedWrap" hidden>
+                <div class="field"><label>搜索并勾选成员（可多选，无邮箱的成员仅可收站内信）</label><div class="search-box"><span>⌕</span><input id="mailUserQ" placeholder="搜索昵称 / 账号 / 邮箱" autocomplete="off"></div></div>
+                <div class="check-list" id="mailUserList"><div class="empty">加载中…</div></div>
+                <div class="field"><label>额外邮箱（可选，逗号、分号或换行分隔）</label><textarea id="mailExtraEmails" rows="2" placeholder="someone@example.com"></textarea></div>
+              </div>
+              <div class="field"><label>邮件标题 *</label><input id="mailTitle" maxlength="120" placeholder="例如：星创学社 2026 年寒假安排"></div>
+              <div class="field"><label>邮件正文 *</label><textarea id="mailBody" rows="8" placeholder="支持换行；纯文本发送，并自动套用星创学社官方邮件版式。"></textarea></div>
+              <div class="field"><label>发送渠道</label><div class="checks"><label><input type="checkbox" id="mailChannelEmail" checked> 官方邮箱（SMTP）</label><label><input type="checkbox" id="mailChannelSite"> 站内官方信</label></div></div>
+              <div class="hint" id="mailAudienceHint"></div>
+              <div class="savebar" style="margin-top:10px"><button class="btn ghost" type="button" id="mailDryBtn">试算收件人</button><button class="btn green" type="button" id="mailSendBtn">发送官方邮件</button><span class="msg" id="mailMsg" style="margin:0"></span></div>
+            </form>
+            <div id="mailResult"></div>
+          </div>
+          <div class="panel">
+            <div class="panel-head"><div><h2>发送记录</h2><p class="hint">最近 50 条官方邮件 / 站内信记录。</p></div><button class="btn ghost btn-xs" id="mailHistoryRefresh" type="button">↻ 刷新</button></div>
+            <div id="mailHistory"><div class="empty">加载中…</div></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 作品管理 -->
+      <section data-pane="works" hidden>
+        <div class="panel">
+          <div class="panel-head"><div><h2>作品管理</h2><p class="hint">编辑首页「学社作品」展示内容；保存后刷新首页即可看到。可新增、删除、调整顺序、选择封面图与上传图片。</p></div></div>
+          <div id="worksEditor"><div class="empty">加载中…</div></div>
+          <div class="savebar"><button class="btn green" id="saveWorks" type="button">保存作品</button><button class="btn ghost" id="addWork" type="button">＋ 新增作品</button><span class="msg" id="worksMsg" style="margin:0"></span></div>
+        </div>
+      </section>
+
+      <!-- 站点信息 -->
+      <section data-pane="site" hidden>
+        <div class="panel">
+          <div class="panel-head"><div><h2>站点信息</h2><p class="hint">这些信息会展示在主站页脚与公告位置。</p></div></div>
+          <div class="field"><label>站点名称</label><input id="siteNameInput" maxlength="80"></div>
+          <div class="field"><label>联系邮箱</label><input id="siteEmailInput" type="email" maxlength="120"></div>
+          <div class="field"><label>页脚标语</label><input id="siteFooterInput" maxlength="120"></div>
+          <div class="savebar"><button class="btn green" id="saveSite" type="button">保存站点信息</button><span class="msg" id="siteMsg" style="margin:0"></span></div>
+        </div>
+      </section>
+
+    </main>
+    <footer class="footer">星创学社管理平台 · 仅授权管理员与审核员使用 · <a href="../" target="_blank" rel="noopener">官网</a> · <a href="../inbox/" target="_blank" rel="noopener">投稿箱</a></footer>
+  </div>
+
+  <!-- 图片选择器 -->
+  <div class="img-mask" id="imgPicker"><div class="img-box"><div class="img-head"><b>选择图片</b><button class="btn gray" id="imgClose" type="button">关闭</button></div><div class="img-tabs"><button type="button" data-pick-source="site" class="on">站点图片</button><button type="button" data-pick-source="uploads">已上传图片</button><button type="button" data-pick-source="gallery">图库（未使用）</button></div><div class="img-grid" id="imgGrid"><div class="img-empty">加载中…</div></div><div class="img-upload"><label>上传新图片：</label><input type="file" id="imgFile" accept="image/*"><span id="imgMsg"></span></div></div></div>
+</div>
+
+<!-- 弹窗 / 提示 -->
+<div class="modal-mask" id="modalMask"></div>
+<div class="toast-wrap" id="toastWrap"></div>
 
 <script>
-(function(){
+(function () {
   'use strict';
-  var API=(window.XC_CONFIG&&window.XC_CONFIG.API_BASE)||'https://api.stsge.cn';
-  var TOKEN_KEY='xc_token';
-  function $(s){return document.querySelector(s)}
-  function token(){return localStorage.getItem(TOKEN_KEY)||''}
-  function setToken(t){if(t)localStorage.setItem(TOKEN_KEY,t);else localStorage.removeItem(TOKEN_KEY)}
-  function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
-  function abs(u){if(!u)return '';return /^https?:\/\//.test(u)?u:API+u}
-  function api(path,opt){opt=opt||{};var h={Accept:'application/json','X-Client-Mode':'native'};if(token())h.Authorization='Bearer '+token();if(opt.body)h['Content-Type']='application/json';return fetch(API+path,{method:opt.method||'GET',headers:h,body:opt.body?JSON.stringify(opt.body):null}).then(function(r){return r.json().catch(function(){return{}}).then(function(j){if(!r.ok)throw new Error((j.error&&j.error.message)||('HTTP '+r.status));return j})})}
-  var state={works:[],site:{},tab:'review'};
-  var lmsg=$('#lMsg');
 
-  Array.prototype.forEach.call(document.querySelectorAll('[data-ltab]'),function(b){b.onclick=function(){var t=b.getAttribute('data-ltab');Array.prototype.forEach.call(document.querySelectorAll('[data-ltab]'),function(x){x.classList.toggle('on',x===b)});$('#lEmail').style.display=t==='email'?'':'none';$('#lPassword').style.display=t==='password'?'':'none';lmsg.textContent=''}});
-  $('#lSend').onclick=function(){var e=$('#lEmailInput').value.trim();if(!e){lmsg.textContent='请输入管理员邮箱';return}this.disabled=true;var btn=this;api('/api/auth/email/send',{method:'POST',body:{email:e}}).then(function(){lmsg.className='msg ok';lmsg.textContent='验证码已发送，请查收邮箱';setTimeout(function(){btn.disabled=false},60000)}).catch(function(x){lmsg.className='msg';lmsg.textContent=x.message;btn.disabled=false})};
-  function onLogin(j){var t=j.sessionToken||j.token;if(!t)throw new Error('登录返回缺少令牌');setToken(t);lmsg.className='msg';lmsg.textContent='';enter();}
-  $('#lEmailLogin').onclick=function(){var e=$('#lEmailInput').value.trim(),c=$('#lCodeInput').value.replace(/\D/g,'');if(!e||c.length!==6){lmsg.className='msg';lmsg.textContent='请输入邮箱和 6 位验证码';return}this.disabled=true;var b=this;api('/api/auth/email/login',{method:'POST',body:{email:e,code:c}}).then(onLogin).catch(function(x){lmsg.className='msg';lmsg.textContent=x.message;b.disabled=false})};
-  $('#lPassLogin').onclick=function(){var id=$('#lIdInput').value.trim(),pw=$('#lPassInput').value;if(!id||!pw){lmsg.className='msg';lmsg.textContent='请输入账号和密码';return}this.disabled=true;var b=this;api('/api/auth/login',{method:'POST',body:{identifier:id,password:pw}}).then(onLogin).catch(function(x){lmsg.className='msg';lmsg.textContent=x.message;b.disabled=false})};
-  $('#logoutBtn').onclick=function(){setToken('');$('#appView').style.display='none';$('#loginView').style.display='flex';};
+  var API = (window.XC_CONFIG && window.XC_CONFIG.API_BASE) || 'https://api.stsge.cn';
+  var TOKEN_KEY = 'xc_token';
+  var SITE = 'https://stsge.cn';
+  var NEWS_URL = SITE + '/news/';
 
-  function enter(){
-    if(!token()){$('#loginView').style.display='flex';$('#appView').style.display='none';return}
-    api('/api/auth/me').then(function(j){
-      var u=j.user;
-      if(!u||u.role!=='admin'){setToken('');$('#loginView').style.display='flex';$('#appView').style.display='none';lmsg.className='msg';lmsg.textContent='该账号不是管理员，无法进入管理平台';return}
-      $('#whoName').textContent=u.nickname+'（'+u.handle+'）';
-      $('#loginView').style.display='none';$('#appView').style.display='block';
-      loadReview();loadContent();
-    }).catch(function(){setToken('');$('#loginView').style.display='flex';$('#appView').style.display='none';});
-  }
+  var PROTECTED_HANDLES = ['xingchuang', '2409970184', 'stellar', 'stsg_xiaochuang', 'stsg_xiaoxia', 'jianchen_school'];
+  var PROTECTED_IDS = ['u_xingchuang', '14f7fa2c-5990-492f-81bd-a44aa01f3a97', 'u_stsg_xiaochuang', 'u_stsg_xiaoxia', 'u_jianchen_school'];
 
-  Array.prototype.forEach.call(document.querySelectorAll('[data-tab]'),function(b){b.onclick=function(){state.tab=b.getAttribute('data-tab');Array.prototype.forEach.call(document.querySelectorAll('[data-tab]'),function(x){x.classList.toggle('on',x===b)});Array.prototype.forEach.call(document.querySelectorAll('[data-pane]'),function(p){p.style.display=p.getAttribute('data-pane')===state.tab?'':'none'})}});
+  var ROLE_OPTS = [['member', '成员'], ['reviewer', '审核员'], ['admin', '管理员']];
+  var ROLE_LABEL = { admin: '管理员', reviewer: '审核员', member: '成员' };
+  var USER_STATUS_LABEL = { active: '正常', limited: '受限', banned: '已封禁' };
+  var POST_STATUS_LABEL = { published: '已发布', pending: '待审核', rejected: '已驳回', removed: '已移除', draft: '草稿' };
+  var REPORT_STATUS_LABEL = { open: '待处理', resolved: '已处理', dismissed: '已驳回' };
+  var TARGET_LABEL = { post: '动态', comment: '评论', message: '消息', wall: '留言', user: '用户' };
+  var BIRTHDAY_STATUS_LABEL = { pending: '待审核', selected: '已入选', exhibited: '已展出', rejected: '已驳回' };
+  var MUSIC_STATUS_LABEL = { pending: '待审核', published: '已发布', rejected: '已驳回', removed: '已移除' };
+  var CREATOR_STATUS_LABEL = { pending: '待审核', approved: '已通过', rejected: '已驳回' };
+  var QUESTION_STATUS_LABEL = { pending: '待审核', approved: '已通过', rejected: '已驳回' };
+  var REVIEW_TASK_STATUS_LABEL = { pending: '待处理', approved: '已通过', rejected: '已驳回', escalated: '已升级' };
+  var INBOX_STATUS_LABEL = { new: '新消息', read: '已读', handled: '已处理', archived: '已归档' };
+  var CHANNEL_LABEL = { email: '官方邮件', site: '站内信', both: '邮件 + 站内信' };
+  var AUDIENCE_LABEL = { all: '全部活跃成员', members: '普通成员', reviewers: '审核员 + 管理员', admins: '管理员', selected: '指定用户' };
 
-  function loadReview(){
-    $('#pendingPosts').innerHTML='<div class="empty">加载中…</div>';$('#pendingWall').innerHTML='<div class="empty">加载中…</div>';
-    api('/api/admin/review?limit=50').then(function(j){
-      var ps=j.pending||[];$('#postCount').textContent='（'+ps.length+'）';
-      $('#pendingPosts').innerHTML=ps.length?ps.map(function(p){
-        var m=p.media&&p.media.url?'<img src="'+esc(abs(p.media.url)+'?variant=thumb')+'" style="max-width:180px;border-radius:6px;margin:6px 0;display:block" alt="">':'';
-        return '<div class="card"><h3>'+esc(p.title||'（无标题）')+'</h3><div class="meta">'+esc(p.author&&p.author.nickname||'用户')+' · '+esc((p.createdAt||'').slice(0,16).replace('T',' '))+' · '+esc(p.kind||'post')+'</div>'+(m)+'<p>'+esc(p.body||p.excerpt||'')+'</p><div class="ops"><button class="btn green" data-pact="approve" data-pid="'+esc(p.id)+'" type="button">通过发布</button><button class="btn red" data-pact="reject" data-pid="'+esc(p.id)+'" type="button">拒绝</button></div></div>';
-      }).join(''):'<div class="empty">没有待审核动态</div>';
-    }).catch(function(e){$('#pendingPosts').innerHTML='<div class="empty">加载失败：'+esc(e.message)+'</div>'});
-    api('/api/admin/wall?status=hidden').then(function(j){
-      var ws=j.messages||[];$('#wallCount').textContent='（'+ws.length+'）';
-      $('#pendingWall').innerHTML=ws.length?ws.map(function(w){
-        return '<div class="card"><div class="meta">'+esc(w.author&&w.author.nickname||'用户')+' · '+esc((w.createdAt||'').slice(0,16).replace('T',' '))+'</div><p>'+esc(w.content||'')+'</p><div class="ops"><button class="btn green" data-wact="approve" data-wid="'+esc(w.id)+'" type="button">通过发布</button><button class="btn red" data-wact="reject" data-wid="'+esc(w.id)+'" type="button">拒绝</button></div></div>';
-      }).join(''):'<div class="empty">没有待审核留言</div>';
-    }).catch(function(e){$('#pendingWall').innerHTML='<div class="empty">加载失败：'+esc(e.message)+'</div>'});
-  }
-  document.addEventListener('click',function(e){
-    var b=e.target.closest?e.target.closest('[data-pact]'):null;
-    if(b){var id=b.getAttribute('data-pid'),act=b.getAttribute('data-pact');b.disabled=true;api('/api/admin/posts/'+id+'/action',{method:'POST',body:{action:act}}).then(function(){loadReview()}).catch(function(x){alert(x.message);b.disabled=false});return}
-    var w=e.target.closest?e.target.closest('[data-wact]'):null;
-    if(w){var wid=w.getAttribute('data-wid'),wa=w.getAttribute('data-wact');w.disabled=true;api('/api/admin/wall/'+wid+'/action',{method:'POST',body:{action:wa}}).then(function(){loadReview()}).catch(function(x){alert(x.message);w.disabled=false});}
-  });
-
-  function dlRows(w,i){
-    var ds=Array.isArray(w.downloads)?w.downloads:[];
-    return ds.map(function(d,j){
-      return '<div class="dlrow" data-di="'+j+'"><input data-dl="name" placeholder="下载名称" value="'+esc(d.name||'')+'"><input data-dl="url" placeholder="下载地址 https://..." value="'+esc(d.url||'')+'"><input data-dl="save" placeholder="保存文件名（可选）" value="'+esc(d.save||'')+'"><button class="btn red" data-rmdl="'+j+'" type="button">删除</button></div>';
-    }).join('');
-  }
-  function workRow(w,i){
-    var tags=Array.isArray(w.tags)?w.tags.join(','):'';
-    var labels=Array.isArray(w.labels)?w.labels.join(','):'';
-    return '<div class="work" data-wi="'+i+'">'+
-      '<div class="work-head"><img src="'+esc(w.cover||w.pano||'')+'" alt=""><b>'+esc(w.title||'未命名')+'</b><button class="btn red" data-remove="'+i+'" type="button">删除</button></div>'+
-      '<div class="grid2"><div class="field"><label>标题</label><input data-wf="title" value="'+esc(w.title||'')+'"></div><div class="field"><label>分类 / 标签名（cat）</label><input data-wf="cat" value="'+esc(w.cat||'')+'"></div></div>'+
-      '<div class="field"><label>描述</label><textarea data-wf="desc">'+esc(w.desc||'')+'</textarea></div>'+
-      '<div class="grid3"><div class="field"><label>作者</label><input data-wf="author" value="'+esc(w.author||'')+'"></div><div class="field"><label>年份</label><input data-wf="year" value="'+esc(w.year||'')+'"></div><div class="field"><label>日期</label><input data-wf="date" value="'+esc(w.date||'')+'"></div></div>'+
-      '<div class="grid3"><div class="field"><label>角标文字</label><input data-wf="badge" value="'+esc(w.badge||'')+'"></div><div class="field"><label>角标样式（blue/white/gold/orange/green）</label><input data-wf="badgeStyle" value="'+esc(w.badgeStyle||'')+'"></div><div class="field"><label>分组</label><input data-wf="group" value="'+esc(w.group||'')+'"></div></div>'+
-      '<div class="grid2"><div class="field"><label>封面图 URL</label><input data-wf="cover" value="'+esc(w.cover||'')+'"></div><div class="field"><label>全景图 / 视频封面 URL</label><input data-wf="pano" value="'+esc(w.pano||'')+'"></div></div>'+
-      '<div class="field"><label>图片选择</label><div style="display:flex;gap:8px;flex-wrap:wrap"><button type="button" class="btn ghost" data-pick="cover">选择封面图</button><button type="button" class="btn ghost" data-pick="pano">选择全景 / 视频图</button></div></div>'+
-      '<div class="grid2"><div class="field"><label>跳转链接</label><input data-wf="link" value="'+esc(w.link||'')+'"></div><div class="field"><label>链接文字</label><input data-wf="linkText" value="'+esc(w.linkText||'')+'"></div></div>'+
-      '<div class="grid2"><div class="field"><label>复制文本（copyText）</label><input data-wf="copyText" value="'+esc(w.copyText||'')+'"></div><div class="field"><label>渐变背景（grad）</label><input data-wf="grad" value="'+esc(w.grad||'')+'"></div></div>'+
-      '<div class="grid2"><div class="field"><label>标签（逗号分隔）</label><input data-wlist="tags" value="'+esc(tags)+'"></div><div class="field"><label>分类标识 labels（逗号分隔）</label><input data-wlist="labels" value="'+esc(labels)+'"></div></div>'+
-      '<div class="grid2"><div class="field"><label>B 站视频 BV 号（bvid）</label><input data-wf="bvid" value="'+esc(w.bvid||'')+'"></div><div class="field"><label>B 站嵌入地址（biliEmbed）</label><input data-wf="biliEmbed" value="'+esc(w.biliEmbed||'')+'"></div></div>'+
-      '<div class="checks"><label><input type="checkbox" data-wf="isPano"'+(w.isPano?' checked':'')+'> 全景项目</label><label><input type="checkbox" data-wf="isVideo"'+(w.isVideo?' checked':'')+'> 视频项目</label></div>'+
-      '<div class="dlbox"><div class="dlhead"><b>下载文件</b><button class="btn ghost" data-adddl="'+i+'" type="button">＋ 添加下载</button></div>'+dlRows(w,i)+'</div>'+
-      '</div>';
-  }
-  function renderWorks(){$('#worksEditor').innerHTML=state.works.length?state.works.map(workRow).join(''):'<div class="empty">还没有作品，点击「新增作品」添加</div>'}
-  function findWork(el){var box=el.closest('.work');if(!box)return null;var i=Number(box.getAttribute('data-wi'));return {box:box,i:i,w:state.works[i]};}
-  var ed=$('#worksEditor');
-  ed.addEventListener('input',function(e){
-    var t=e.target;var x=findWork(t);if(!x||!x.w)return;
-    if(t.hasAttribute('data-wlist')){x.w[t.getAttribute('data-wlist')]=t.value.split(/[,，]/).map(function(v){return v.trim()}).filter(Boolean);return}
-    if(t.hasAttribute('data-dl')){var row=t.closest('.dlrow');if(!row)return;var j=Number(row.getAttribute('data-di'));if(!Array.isArray(x.w.downloads))x.w.downloads=[];if(!x.w.downloads[j])x.w.downloads[j]={};x.w.downloads[j][t.getAttribute('data-dl')]=t.value;return}
-    if(t.hasAttribute('data-wf')){var f=t.getAttribute('data-wf');x.w[f]=t.type==='checkbox'?t.checked:t.value;if(f==='title'){var b=x.box.querySelector('.work-head b');if(b)b.textContent=t.value||'未命名'}if(f==='cover'){var im=x.box.querySelector('.work-head img');if(im)im.src=t.value||''}}
-  });
-  ed.addEventListener('change',function(e){
-    var t=e.target;var x=findWork(t);if(!x||!x.w)return;
-    if(t.getAttribute&&t.getAttribute('data-upload')==='cover'&&t.files&&t.files[0]){
-      var f=t.files[0];var fd=new FormData();fd.append('file',f);
-      var h={'X-Client-Mode':'native'};if(token())h.Authorization='Bearer '+token();
-      $('#worksMsg').className='msg ok';$('#worksMsg').textContent='封面上传中…';
-      fetch(API+'/api/media',{method:'POST',headers:h,body:fd}).then(function(r){return r.json().then(function(j){if(!r.ok)throw new Error((j.error&&j.error.message)||('HTTP '+r.status));return j})}).then(function(j){
-        var id=j.media&&j.media.id;if(!id)throw new Error('上传返回缺少媒体 id');
-        x.w.cover=API+'/api/media/'+id;renderWorks();$('#worksMsg').className='msg ok';$('#worksMsg').textContent='封面上传成功，记得点保存作品';
-      }).catch(function(err){$('#worksMsg').className='msg';$('#worksMsg').textContent='封面上传失败：'+err.message});
-    }
-  });
-  ed.addEventListener('click',function(e){
-    var rm=e.target.closest?e.target.closest('[data-remove]'):null;if(rm){state.works.splice(Number(rm.getAttribute('data-remove')),1);renderWorks();return}
-    var add=e.target.closest?e.target.closest('[data-adddl]'):null;if(add){var x=findWork(add);if(x&&x.w){if(!Array.isArray(x.w.downloads))x.w.downloads=[];x.w.downloads.push({name:'',url:'',save:''});renderWorks()}return}
-    var rmdl=e.target.closest?e.target.closest('[data-rmdl]'):null;if(rmdl){var y=findWork(rmdl);if(y&&y.w){y.w.downloads.splice(Number(rmdl.getAttribute('data-rmdl')),1);renderWorks()}}
-  });
-  $('#addWork').onclick=function(){var max=0;state.works.forEach(function(w){if(Number(w.id)>max)max=Number(w.id)});state.works.unshift({id:max+1,title:'新作品',desc:'',author:'星创学社',cat:'WEB APP',year:'2026-12',date:new Date().toISOString().slice(0,10),tags:[],cover:'https://stsge.cn/stsg/logo-xingchuangxueshe.png',pano:'',link:'https://stsge.cn/',linkText:'查看',copyText:'',badge:'',badgeStyle:'blue',grad:'linear-gradient(135deg,#2f6ad9,#3778e5 45%,#6FA8FF)',isPano:false,isVideo:false,downloads:[],labels:[],group:'',bvid:'',biliEmbed:''});renderWorks();};
-  function loadContent(){api('/api/admin/site-content').then(function(j){state.works=j.works||[];state.site=j.site||{};renderWorks();$('#siteNameInput').value=state.site.siteName||'';$('#siteEmailInput').value=state.site.contactEmail||'';$('#siteFooterInput').value=state.site.footerText||'';}).catch(function(e){$('#worksEditor').innerHTML='<div class="empty">加载失败：'+esc(e.message)+'</div>'})}
-  function saveAll(msgEl,okText){msgEl.className='msg';msgEl.textContent='保存中…';api('/api/admin/site-content',{method:'PUT',body:{works:state.works,site:state.site}}).then(function(j){msgEl.className='msg ok';msgEl.textContent=okText||'已保存';}).catch(function(e){msgEl.className='msg';msgEl.textContent=e.message})}
-  $('#saveWorks').onclick=function(){var b=this;b.disabled=true;saveAll($('#worksMsg'),'作品已保存，首页刷新后生效');setTimeout(function(){b.disabled=false},600)};
-  function collectSite(){state.site.siteName=$('#siteNameInput').value.trim();state.site.contactEmail=$('#siteEmailInput').value.trim();state.site.footerText=$('#siteFooterInput').value.trim()}
-  $('#saveSite').onclick=function(){collectSite();var b=this;b.disabled=true;saveAll($('#siteMsg'),'站点信息已保存');setTimeout(function(){b.disabled=false},600)};
-
-  var pickTarget=null;
-  function pickerMessage(text,ok){var m=$('#imgMsg');m.style.color=ok?'#178a5b':'#b42335';m.textContent=text}
-  function loadPicker(source){
-    Array.prototype.forEach.call(document.querySelectorAll('[data-pick-source]'),function(b){b.classList.toggle('on',b.getAttribute('data-pick-source')===source)});
-    $('#imgGrid').innerHTML='<div class="img-empty">加载中…</div>';pickerMessage('',true);
-    api('/api/admin/images?source='+encodeURIComponent(source)).then(function(j){
-      var list=j.images||[];
-      $('#imgGrid').innerHTML=list.length?list.map(function(im){return '<button type="button" class="img-item" data-pick-url="'+esc(im.url)+'"><img src="'+esc(im.url)+'" alt="" loading="lazy"><span>'+esc(im.label||'')+'</span></button>'}).join(''):'<div class="img-empty">这个分类还没有图片</div>';
-    }).catch(function(e){$('#imgGrid').innerHTML='<div class="img-empty">加载失败：'+esc(e.message)+'</div>'});
-  }
-  function openPicker(wi,field){pickTarget={wi:wi,field:field};$('#imgPicker').classList.add('show');loadPicker('site')}
-  function closePicker(){$('#imgPicker').classList.remove('show');pickTarget=null}
-  document.addEventListener('click',function(e){
-    var pick=e.target.closest?e.target.closest('[data-pick]'):null;
-    if(pick){var x=findWork(pick);if(x){openPicker(x.i,pick.getAttribute('data-pick'))}return}
-    var src=e.target.closest?e.target.closest('[data-pick-source]'):null;
-    if(src){loadPicker(src.getAttribute('data-pick-source'));return}
-    var item=e.target.closest?e.target.closest('[data-pick-url]'):null;
-    if(item&&pickTarget&&state.works[pickTarget.wi]){state.works[pickTarget.wi][pickTarget.field]=item.getAttribute('data-pick-url');renderWorks();$('#worksMsg').className='msg ok';$('#worksMsg').textContent='已选择图片，记得保存作品';closePicker();return}
-    if(e.target.closest&&e.target.closest('#imgClose'))closePicker();
-  });
-  $('#imgPicker').addEventListener('click',function(e){if(e.target===$('#imgPicker'))closePicker()});
-  $('#imgFile').onchange=function(){
-    var f=this.files&&this.files[0];if(!f||!pickTarget)return;
-    pickerMessage('上传中…',true);var input=this;
-    var fd=new FormData();fd.append('file',f);
-    var h={'X-Client-Mode':'native'};if(token())h.Authorization='Bearer '+token();
-    fetch(API+'/api/media',{method:'POST',headers:h,body:fd}).then(function(r){return r.json().then(function(j){if(!r.ok)throw new Error((j.error&&j.error.message)||('HTTP '+r.status));return j})}).then(function(j){
-      var id=j.media&&j.media.id;if(!id)throw new Error('上传返回缺少媒体 id');
-      var url=API+'/api/media/'+id;
-      if(pickTarget&&state.works[pickTarget.wi])state.works[pickTarget.wi][pickTarget.field]=url;
-      renderWorks();$('#worksMsg').className='msg ok';$('#worksMsg').textContent='图片已上传并选中，记得保存作品';closePicker();input.value='';
-    }).catch(function(e){pickerMessage('上传失败：'+e.message,false)});
+  var TABS = ['overview', 'posts', 'users', 'review', 'work', 'inbox', 'mail', 'works', 'site'];
+  var TAB_META = {
+    overview: { title: '总览', sub: '管理平台运行概览与待办' },
+    posts: { title: '动态管理', sub: '检索、筛选、复制链接与处理动态' },
+    users: { title: '成员与管理员', sub: '新增、角色、状态与删除（白名单受保护）' },
+    review: { title: '审核中心', sub: '动态、留言、举报、生日会、音乐、认证、问卷与 AI 复审' },
+    work: { title: '工作 / 学习计划', sub: '计划表与进展；公开接口 /api/work-plans' },
+    inbox: { title: '投稿箱', sub: '直达工作人员的投稿，非动态、不过审' },
+    mail: { title: '官方邮件', sub: 'SMTP 群发 / 按用户发送与发送记录' },
+    works: { title: '作品管理', sub: '首页「学社作品」展示内容' },
+    site: { title: '站点信息', sub: '站点名称、联系邮箱与页脚标语' }
   };
 
-  enter();
+  var REVIEW_SUBS = [
+    { key: 'posts', label: '待审动态', hint: '用户发布后先进入待审队列，通过后才会出现在动态站与首页；驳回会通知作者。' },
+    { key: 'wall', label: '留言墙', hint: '留言墙的待审 / 已发布 / 已移除内容；通过后公开展示。' },
+    { key: 'reports', label: '举报', hint: '用户举报统一在这里处理：可驳回、标记已处理或移除被举报内容。' },
+    { key: 'birthday', label: '生日会', hint: '生日会投稿审核：入选 / 展出 / 驳回，直接对齐现有 /api/admin/birthday/:id 接口。' },
+    { key: 'music', label: '音乐', hint: '音乐站投稿审核，对齐 /api/admin/music/:id/approve 接口。' },
+    { key: 'creator', label: '创作者认证', hint: '创作者认证申请审核，通过后自动授予黄 V 创作者标识。' },
+    { key: 'questionnaire', label: '问卷', hint: '创作者 15 问问卷审核，通过后激活 LV1 创作者权限。' },
+    { key: 'ai', label: 'AI 递稿复审', hint: 'AI 初审不确定、被举报或升级的人工复审任务；同一任务最多复核 2 次。' }
+  ];
+  var REVIEW_SUB_MAP = {};
+  REVIEW_SUBS.forEach(function (s) { REVIEW_SUB_MAP[s.key] = s; });
+  var REVIEW_FILTERS = {
+    wall: { default: 'hidden', options: [['hidden', '待审核'], ['published', '已发布'], ['removed', '已移除']] },
+    birthday: { default: 'pending', options: [['pending', '待审核'], ['selected', '已入选'], ['exhibited', '已展出'], ['rejected', '已驳回'], ['all', '全部']] },
+    music: { default: 'pending', options: [['pending', '待审核'], ['published', '已发布'], ['rejected', '已驳回'], ['removed', '已移除'], ['all', '全部']] },
+    creator: { default: 'pending', options: [['pending', '待审核'], ['approved', '已通过'], ['rejected', '已驳回'], ['all', '全部']] },
+    questionnaire: { default: 'pending', options: [['pending', '待审核'], ['approved', '已通过'], ['rejected', '已驳回']] },
+    ai: { default: 'pending', options: [['pending', '待处理'], ['approved', '已通过'], ['rejected', '已驳回'], ['escalated', '已升级'], ['all', '全部']] }
+  };
+
+  var state = {
+    user: null,
+    tab: 'overview',
+    reviewSub: 'posts',
+    reviewFilter: '',
+    summary: null,
+    posts: { q: '', status: '', sort: 'new', page: 1, data: null },
+    users: { q: '', role: '', status: '' },
+    usersData: null,
+    work: { q: '', category: '', status: '' },
+    workData: null,
+    notesOpen: {},
+    planNotes: {},
+    inbox: { q: '', status: 'all', offset: 0 },
+    inboxData: null,
+    mail: { audience: 'all', users: [], audienceInfo: null, userQuery: '', selected: {} },
+    contentLoaded: false,
+    works: [],
+    site: {}
+  };
+
+  /* ───────────────────────── helpers ───────────────────────── */
+  function $(sel, root) { return (root || document).querySelector(sel); }
+  function $$(sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); }
+  function token() { return localStorage.getItem(TOKEN_KEY) || ''; }
+  function setToken(t) { try { if (t) localStorage.setItem(TOKEN_KEY, t); else localStorage.removeItem(TOKEN_KEY); } catch (e) { /* ignore */ } }
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+  function initial(name) { return esc(String(name || '?').trim().slice(0, 1) || '?'); }
+  function absUrl(u) {
+    if (!u) return '';
+    if (/^https?:\/\//i.test(u) || /^data:/i.test(u)) return u;
+    return API + (u.charAt(0) === '/' ? u : '/' + u);
+  }
+  function fmtTime(ts) {
+    if (!ts) return '—';
+    var d = new Date(ts);
+    if (isNaN(d.getTime())) return String(ts).slice(0, 16).replace('T', ' ');
+    function p(n) { return n < 10 ? '0' + n : '' + n; }
+    return d.getFullYear() + '-' + p(d.getMonth() + 1) + '-' + p(d.getDate()) + ' ' + p(d.getHours()) + ':' + p(d.getMinutes());
+  }
+  function optionsHtml(pairs, current) {
+    return pairs.map(function (p) {
+      return '<option value="' + esc(p[0]) + '"' + (String(p[0]) === String(current) ? ' selected' : '') + '>' + esc(p[1]) + '</option>';
+    }).join('');
+  }
+  function postLink(id) { return NEWS_URL + '#/post/' + encodeURIComponent(String(id || '')); }
+  function isProtectedAuthor(a) {
+    if (!a) return false;
+    if (a.protected === true) return true;
+    if (PROTECTED_IDS.indexOf(String(a.id || '')) >= 0) return true;
+    return PROTECTED_HANDLES.indexOf(String(a.handle || '').toLowerCase()) >= 0;
+  }
+
+  function toast(message, type) {
+    var wrap = $('#toastWrap');
+    if (!wrap) return;
+    var el = document.createElement('div');
+    el.className = 'toast' + (type ? ' ' + type : '');
+    el.textContent = String(message == null ? '' : message);
+    wrap.appendChild(el);
+    setTimeout(function () { try { el.remove(); } catch (e) { /* ignore */ } }, 3600);
+  }
+
+  function copyText(text) {
+    try {
+      if (navigator.clipboard && window.isSecureContext) {
+        return navigator.clipboard.writeText(text).then(function () { return true; }, function () { return legacyCopy(text); });
+      }
+    } catch (e) { /* fallthrough */ }
+    return Promise.resolve(legacyCopy(text));
+  }
+  function legacyCopy(text) {
+    try {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.top = '-1000px';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      var ok = document.execCommand('copy');
+      ta.remove();
+      return ok;
+    } catch (e) { return false; }
+  }
+
+  /* ───────────────────────── API ───────────────────────── */
+  function api(path, options) {
+    options = options || {};
+    var headers = { Accept: 'application/json', 'X-Client-Mode': 'native' };
+    if (token()) headers.Authorization = 'Bearer ' + token();
+    var init = { method: options.method || 'GET', headers: headers };
+    if (options.body !== undefined) {
+      headers['Content-Type'] = 'application/json';
+      init.body = JSON.stringify(options.body);
+    }
+    return fetch(API + path, init).then(function (res) {
+      return res.text().then(function (txt) {
+        var data = null;
+        try { data = txt ? JSON.parse(txt) : null; } catch (e) { /* non-json */ }
+        if (!res.ok) {
+          var err = new Error((data && data.error && data.error.message) || ('请求失败（HTTP ' + res.status + '）'));
+          err.status = res.status;
+          err.code = data && data.error && data.error.code;
+          throw err;
+        }
+        return data || {};
+      });
+    }, function () {
+      var err = new Error('网络请求失败，请检查网络后重试');
+      err.status = 0;
+      throw err;
+    });
+  }
+  function reportError(err) {
+    toast((err && err.message) || '操作失败', 'error');
+    if (err && err.status === 401) doLogout();
+  }
+
+  /* ───────────────────────── dialogs ───────────────────────── */
+  function showDialog(opts) {
+    return new Promise(function (resolve) {
+      var mask = $('#modalMask');
+      mask.innerHTML = '<div class="modal" role="dialog" aria-modal="true">' +
+        '<div class="modal-head"><b>' + esc(opts.title || '') + '</b><button class="icon-btn" type="button" data-dialog-close aria-label="关闭">✕</button></div>' +
+        '<div class="modal-body">' + (opts.body || '') + '<div class="dialog-err" data-dialog-err></div></div>' +
+        '<div class="modal-foot"><button class="btn gray" type="button" data-dialog-cancel>' + esc(opts.cancelText || '取消') + '</button><button class="btn ' + (opts.danger ? 'red' : 'green') + '" type="button" data-dialog-ok>' + esc(opts.okText || '确定') + '</button></div>' +
+        '</div>';
+      mask.classList.add('show');
+      var okBtn = $('[data-dialog-ok]', mask);
+      var errEl = $('[data-dialog-err]', mask);
+      function finish(value) {
+        mask.classList.remove('show');
+        mask.innerHTML = '';
+        document.removeEventListener('keydown', onKey);
+        resolve(value);
+      }
+      function onKey(e) { if (e.key === 'Escape') { e.preventDefault(); finish(null); } }
+      document.addEventListener('keydown', onKey);
+      $('[data-dialog-close]', mask).onclick = function () { finish(null); };
+      $('[data-dialog-cancel]', mask).onclick = function () { finish(null); };
+      mask.onclick = function (e) { if (e.target === mask) finish(null); };
+      okBtn.onclick = function () {
+        errEl.textContent = '';
+        if (opts.validate) { var msg = opts.validate(mask); if (msg) { errEl.textContent = msg; return; } }
+        if (opts.onOk) {
+          okBtn.disabled = true;
+          var p;
+          try { p = opts.onOk(mask); } catch (e) { okBtn.disabled = false; errEl.textContent = e.message || '操作失败'; return; }
+          Promise.resolve(p).then(function (result) {
+            if (result === false) { okBtn.disabled = false; return; }
+            finish(result === undefined ? true : result);
+          }).catch(function (e) {
+            okBtn.disabled = false;
+            errEl.textContent = (e && e.message) || '操作失败';
+            if (e && e.status === 401) { finish(null); doLogout(); }
+          });
+          return;
+        }
+        finish(true);
+      };
+      if (opts.onOpen) opts.onOpen(mask);
+    });
+  }
+  function confirmDialog(title, messageHtml, okText, danger) {
+    return showDialog({
+      title: title,
+      body: '<p class="dialog-text">' + (messageHtml || '') + '</p>',
+      okText: okText || '确定',
+      danger: danger !== false,
+      onOk: function () { return true; }
+    }).then(function (r) { return r === true; });
+  }
+  function promptDialog(opts) {
+    var body = '<div class="field"><label>' + esc(opts.label || '') + '</label>' +
+      (opts.multiline === false
+        ? '<input class="ctl" data-prompt-input value="' + esc(opts.value || '') + '" placeholder="' + esc(opts.placeholder || '') + '">'
+        : '<textarea data-prompt-input rows="' + (opts.rows || 4) + '" placeholder="' + esc(opts.placeholder || '') + '">' + esc(opts.value || '') + '</textarea>') +
+      '</div>' + (opts.hint ? '<p class="hint">' + esc(opts.hint) + '</p>' : '');
+    return showDialog({
+      title: opts.title,
+      body: body,
+      okText: opts.okText || '确定',
+      danger: !!opts.danger,
+      onOk: function (root) {
+        var v = $('[data-prompt-input]', root).value;
+        if (opts.required && !String(v).trim()) throw new Error('内容不能为空');
+        return String(v);
+      },
+      onOpen: function (root) { setTimeout(function () { var el = $('[data-prompt-input]', root); if (el) el.focus(); }, 40); }
+    });
+  }
+
+  /* ───────────────────────── login / enter ───────────────────────── */
+  var lmsg = null;
+  function setLoginMsg(text, ok) {
+    if (!lmsg) lmsg = $('#lMsg');
+    if (!lmsg) return;
+    lmsg.className = 'msg' + (ok ? ' ok' : '');
+    lmsg.textContent = text || '';
+  }
+  function showLoginView() {
+    $('#appView').hidden = true;
+    $('#loginView').hidden = false;
+    closeSide();
+  }
+  function doLogout() {
+    setToken('');
+    state.user = null;
+    state.contentLoaded = false;
+    state.summary = null;
+    state.notesOpen = {};
+    state.planNotes = {};
+    state.mail.selected = {};
+    try { history.replaceState(null, '', location.pathname); } catch (e) { /* ignore */ }
+    showLoginView();
+    setLoginMsg('');
+  }
+  function onLogin(j) {
+    var t = j.sessionToken || j.token;
+    if (!t) throw new Error('登录返回缺少令牌，请重试');
+    setToken(t);
+    setLoginMsg('');
+    enter();
+  }
+  function loginWithPassword() {
+    var id = $('#lIdInput').value.trim();
+    var pw = $('#lPassInput').value;
+    if (!id || !pw) { setLoginMsg('请输入账号和密码'); return; }
+    var btn = $('#lPassLogin');
+    btn.disabled = true;
+    api('/api/auth/login', { method: 'POST', body: { identifier: id, password: pw } }).then(onLogin).catch(function (e) {
+      setLoginMsg(e.message || '登录失败');
+      btn.disabled = false;
+    });
+  }
+  function loginWithEmail() {
+    var email = $('#lEmailInput').value.trim();
+    var code = $('#lCodeInput').value.replace(/\D/g, '');
+    if (!email || code.length !== 6) { setLoginMsg('请输入邮箱和 6 位验证码'); return; }
+    var btn = $('#lEmailLogin');
+    btn.disabled = true;
+    api('/api/auth/email/login', { method: 'POST', body: { email: email, code: code } }).then(onLogin).catch(function (e) {
+      setLoginMsg(e.message || '登录失败');
+      btn.disabled = false;
+    });
+  }
+  function sendEmailCode() {
+    var email = $('#lEmailInput').value.trim();
+    if (!email) { setLoginMsg('请输入管理员邮箱'); return; }
+    var btn = $('#lSend');
+    btn.disabled = true;
+    api('/api/auth/email/send', { method: 'POST', body: { email: email } }).then(function () {
+      setLoginMsg('验证码已发送，请查收邮箱（5 分钟内有效）', true);
+      setTimeout(function () { btn.disabled = false; }, 60000);
+    }).catch(function (e) {
+      setLoginMsg(e.message || '发送失败');
+      btn.disabled = false;
+    });
+  }
+  function enter() {
+    if (!token()) { showLoginView(); return; }
+    api('/api/auth/me').then(function (j) {
+      var u = j.user;
+      if (!u || (u.role !== 'admin' && u.role !== 'reviewer')) {
+        setToken('');
+        showLoginView();
+        setLoginMsg('该账号没有管理平台权限（仅管理员 / 审核员可进入）。');
+        return;
+      }
+      state.user = u;
+      $('#whoName').textContent = u.nickname || u.handle;
+      $('#whoRole').textContent = (u.role === 'admin' ? '管理员' : '审核员') + ' · @' + (u.handle || '');
+      $('#whoAvatar').textContent = String(u.nickname || u.handle || '管').trim().slice(0, 1);
+      $('#loginView').hidden = true;
+      $('#appView').hidden = false;
+      var initialTab = currentHashTab();
+      setTab(initialTab, { fromHash: true });
+      refreshSummary();
+    }).catch(function () {
+      setToken('');
+      showLoginView();
+    });
+  }
+  function currentHashTab() {
+    var h = String(location.hash || '').replace(/^#\/?/, '').split(':')[0];
+    return TABS.indexOf(h) >= 0 ? h : 'overview';
+  }
+
+  /* ───────────────────────── nav / tabs ───────────────────────── */
+  function closeSide() {
+    var side = $('#side'); if (side) side.classList.remove('open');
+    var mask = $('#sideMask'); if (mask) mask.classList.remove('show');
+  }
+  function setBadge(tab, n) {
+    var el = $('#nav [data-tab="' + tab + '"] .badge');
+    if (!el) return;
+    n = Number(n) || 0;
+    el.textContent = n > 99 ? '99+' : String(n);
+    el.classList.toggle('show', n > 0);
+  }
+  function updateBadges(q) {
+    q = q || {};
+    var reviewCount = (q.pendingPosts || 0) + (q.pendingWall || 0) + (q.openReports || 0) + (q.reviewTasks || 0) + (q.birthdayPending || 0) + (q.musicPending || 0) + (q.creatorPending || 0) + (q.questionnairesPending || 0);
+    setBadge('review', reviewCount);
+    setBadge('inbox', q.inboxNew || 0);
+    var subMap = { posts: q.pendingPosts, wall: q.pendingWall, reports: q.openReports, ai: q.reviewTasks, birthday: q.birthdayPending, music: q.musicPending, creator: q.creatorPending, questionnaire: q.questionnairesPending };
+    $$('[data-rvbadge]').forEach(function (el) {
+      var n = Number(subMap[el.getAttribute('data-rvbadge')] || 0);
+      el.textContent = n > 99 ? '99+' : String(n);
+      el.classList.toggle('show', n > 0);
+    });
+  }
+  function gotoQueue(value) {
+    if (!value) return;
+    if (value.indexOf('review:') === 0) { openReview(value.slice(7)); return; }
+    setTab(value);
+  }
+  function setTab(tab, opts) {
+    opts = opts || {};
+    if (TABS.indexOf(tab) < 0) tab = 'overview';
+    state.tab = tab;
+    $$('#nav [data-tab]').forEach(function (b) { b.classList.toggle('on', b.getAttribute('data-tab') === tab); });
+    $$('[data-pane]').forEach(function (p) { p.hidden = p.getAttribute('data-pane') !== tab; });
+    var meta = TAB_META[tab] || TAB_META.overview;
+    $('#pageTitle').textContent = meta.title;
+    $('#pageSub').textContent = meta.sub;
+    if (!opts.fromHash) {
+      try { history.replaceState(null, '', '#' + tab); } catch (e) { /* ignore */ }
+    }
+    closeSide();
+    try { window.scrollTo(0, 0); } catch (e) { /* ignore */ }
+    loadTab(tab);
+  }
+  function loadTab(tab) {
+    if (tab === 'overview') loadOverview();
+    else if (tab === 'posts') loadPosts(1);
+    else if (tab === 'users') loadUsers();
+    else if (tab === 'review') loadReviewSub();
+    else if (tab === 'work') loadWork();
+    else if (tab === 'inbox') loadInbox();
+    else if (tab === 'mail') loadMail();
+    else if (tab === 'works' || tab === 'site') { if (!state.contentLoaded) loadContent(); }
+  }
+  function refreshSummary() {
+    return api('/api/admin/summary').then(function (j) {
+      state.summary = j;
+      updateBadges(j.queues || {});
+      if (state.tab === 'overview') renderOverview(j);
+      return j;
+    }).catch(function (e) { if (e && e.status === 401) doLogout(); });
+  }
+
+  /* ───────────────────────── overview ───────────────────────── */
+  function loadOverview() {
+    if (!state.summary) {
+      $('#ovStats').innerHTML = '<div class="empty" style="grid-column:1/-1">加载中…</div>';
+      $('#ovQueues').innerHTML = '';
+      $('#ovAudit').innerHTML = '<div class="empty">加载中…</div>';
+      $('#ovSystem').innerHTML = '';
+    }
+    api('/api/admin/summary').then(function (j) {
+      state.summary = j;
+      updateBadges(j.queues || {});
+      renderOverview(j);
+    }).catch(function (e) {
+      reportError(e);
+      $('#ovStats').innerHTML = '<div class="empty" style="grid-column:1/-1">加载失败：' + esc(e.message) + '</div>';
+    });
+  }
+  function statHtml(label, value, sub) {
+    return '<div class="stat"><div class="k">' + esc(label) + '</div><div class="v">' + esc(value) + '</div>' + (sub ? '<div class="s">' + esc(sub) + '</div>' : '') + '</div>';
+  }
+  function renderOverview(j) {
+    var stats = j.stats || {};
+    var storage = j.storage || {};
+    var queues = j.queues || {};
+    var sys = j.system || {};
+    $('#ovName').textContent = state.user ? (state.user.nickname || state.user.handle) : '管理员';
+    $('#ovStats').innerHTML = [
+      statHtml('用户总数', stats.users || 0, '今日新增 ' + (stats.newUsersToday || 0) + ' 人'),
+      statHtml('已发布动态', stats.posts || 0, '今日新增 ' + (stats.postsToday || 0) + ' 条'),
+      statHtml('待审核动态', stats.pending || 0, '留言待审 ' + (queues.pendingWall || 0) + ' 条'),
+      statHtml('待处理举报', stats.openReports || 0, '复审任务 ' + (queues.reviewTasks || 0) + ' 条'),
+      statHtml('投稿箱新消息', queues.inboxNew || 0, '未读新消息'),
+      statHtml('工作 / 学习计划', queues.workPlans || 0, '未完成 ' + (queues.workPlansOpen || 0) + ' 项'),
+      statHtml('受限 / 封禁', (stats.limited || 0) + ' / ' + (stats.banned || 0), '评论 ' + (stats.comments || 0) + ' 条'),
+      statHtml('存储使用', storage.usedLabel || '—', '上限 ' + (storage.limitLabel || '—'))
+    ].join('');
+    var cards = [
+      ['待审动态', queues.pendingPosts || 0, 'review:posts'],
+      ['待审留言', queues.pendingWall || 0, 'review:wall'],
+      ['待处理举报', queues.openReports || 0, 'review:reports'],
+      ['AI 递稿复审', queues.reviewTasks || 0, 'review:ai'],
+      ['生日会待审', queues.birthdayPending || 0, 'review:birthday'],
+      ['音乐待审', queues.musicPending || 0, 'review:music'],
+      ['创作者认证', queues.creatorPending || 0, 'review:creator'],
+      ['问卷待审', queues.questionnairesPending || 0, 'review:questionnaire'],
+      ['投稿箱新消息', queues.inboxNew || 0, 'inbox'],
+      ['未完成计划', queues.workPlansOpen || 0, 'work']
+    ];
+    $('#ovQueues').innerHTML = cards.map(function (c) {
+      return '<button type="button" class="qcard' + (c[1] > 0 ? ' hot' : '') + '" data-action="goto" data-goto="' + esc(c[2]) + '"><span class="n">' + (c[1] > 99 ? '99+' : c[1]) + '</span><span class="l">' + esc(c[0]) + '</span></button>';
+    }).join('');
+    var audits = j.recentAudit || [];
+    $('#ovAudit').innerHTML = audits.length ? audits.map(function (a) {
+      return '<div class="audit-row"><span class="a" title="' + esc(a.action) + '">' + esc(a.action) + '</span><span class="who">' + esc(a.actor || '系统') + ' · ' + esc(a.targetType || '') + '</span><time>' + esc(fmtTime(a.createdAt)) + '</time></div>';
+    }).join('') : '<div class="empty">暂无操作记录</div>';
+    var up = '—';
+    if (Number.isFinite(Number(sys.uptime))) {
+      var s = Number(sys.uptime);
+      up = s >= 3600 ? Math.floor(s / 3600) + ' 小时 ' + Math.floor((s % 3600) / 60) + ' 分' : s >= 60 ? Math.floor(s / 60) + ' 分 ' + (s % 60) + ' 秒' : s + ' 秒';
+    }
+    var items = [
+      ['平台版本', 'v' + (sys.version || '—')],
+      ['Node.js', sys.node || '—'],
+      ['已运行', up],
+      ['时区', sys.timezone || 'Asia/Shanghai'],
+      ['普通上传上限', sys.maxUpload || '—'],
+      ['管理员上传上限', sys.adminMaxUpload || '—']
+    ];
+    $('#ovSystem').innerHTML = items.map(function (it) { return '<div class="sys-item"><b>' + esc(it[0]) + '</b>' + esc(it[1]) + '</div>'; }).join('');
+  }
+
+  /* ───────────────────────── posts ───────────────────────── */
+  function loadPosts(page) {
+    var st = state.posts;
+    if (page) st.page = page;
+    var qs = '?limit=20&page=' + st.page + '&sort=' + encodeURIComponent(st.sort || 'new');
+    if (st.q) qs += '&q=' + encodeURIComponent(st.q);
+    if (st.status) qs += '&status=' + encodeURIComponent(st.status);
+    $('#postList').innerHTML = '<div class="empty">加载中…</div>';
+    return api('/api/admin/posts' + qs).then(function (j) {
+      st.data = j;
+      renderPosts();
+    }).catch(function (e) {
+      reportError(e);
+      $('#postList').innerHTML = '<div class="empty">加载失败：' + esc(e.message) + '</div>';
+    });
+  }
+  function statusPills(defs, counts, current, action, extraAttr) {
+    return defs.map(function (d) {
+      var val = d[0];
+      var n = counts[val === '' ? 'all' : val] || 0;
+      var on = String(current || '') === String(val);
+      return '<button type="button" class="status-pill' + (on ? ' on' : '') + '" data-action="' + action + '" data-status="' + esc(val) + '"' + (extraAttr || '') + '>' + esc(d[1]) + '<b>' + n + '</b></button>';
+    }).join('');
+  }
+  function pagerHtml(j, action) {
+    var total = j.total || 0;
+    var limit = j.limit || 20;
+    var page = j.page || 1;
+    var pages = Math.max(1, Math.ceil(total / limit));
+    if (pages <= 1) return total ? '<span class="pager-info">共 ' + total + ' 条</span>' : '';
+    return '<button type="button" class="btn ghost btn-xs" data-action="' + action + '" data-page="' + (page - 1) + '"' + (page <= 1 ? ' disabled' : '') + '>← 上一页</button>' +
+      '<span class="pager-info">第 ' + page + ' / ' + pages + ' 页 · 共 ' + total + ' 条</span>' +
+      '<button type="button" class="btn ghost btn-xs" data-action="' + action + '" data-page="' + (page + 1) + '"' + (page >= pages ? ' disabled' : '') + '>下一页 →</button>';
+  }
+  function offsetPagerHtml(j, action) {
+    var total = j.total || 0;
+    var limit = j.limit || 20;
+    var offset = j.offset || 0;
+    var pages = Math.max(1, Math.ceil(total / limit));
+    var page = Math.floor(offset / limit) + 1;
+    if (pages <= 1) return total ? '<span class="pager-info">共 ' + total + ' 条</span>' : '';
+    return '<button type="button" class="btn ghost btn-xs" data-action="' + action + '" data-offset="' + Math.max(0, offset - limit) + '"' + (page <= 1 ? ' disabled' : '') + '>← 上一页</button>' +
+      '<span class="pager-info">第 ' + page + ' / ' + pages + ' 页 · 共 ' + total + ' 条</span>' +
+      '<button type="button" class="btn ghost btn-xs" data-action="' + action + '" data-offset="' + (offset + limit) + '"' + (page >= pages ? ' disabled' : '') + '>下一页 →</button>';
+  }
+  function postCard(p) {
+    var status = p.status || 'published';
+    var author = p.author || {};
+    var pAuthor = p.authorProtected === true || isProtectedAuthor(author);
+    var isSelfAuthor = state.user && author.id === state.user.id;
+    var ops = '<button type="button" class="btn ghost btn-xs" data-action="post-copy" data-id="' + esc(p.id) + '">复制链接</button>' +
+      '<button type="button" class="btn ghost btn-xs" data-action="post-open" data-id="' + esc(p.id) + '">打开 ↗</button>';
+    if (status === 'pending' || status === 'draft') {
+      ops += '<button type="button" class="btn green btn-xs" data-action="post-approve" data-id="' + esc(p.id) + '">通过发布</button>' +
+        '<button type="button" class="btn danger-outline btn-xs" data-action="post-reject" data-id="' + esc(p.id) + '">拒绝</button>';
+    } else if (status === 'rejected') {
+      ops += '<button type="button" class="btn green btn-xs" data-action="post-approve" data-id="' + esc(p.id) + '">通过发布</button>' +
+        '<button type="button" class="btn danger-outline btn-xs" data-action="post-remove" data-id="' + esc(p.id) + '">移除</button>';
+    } else if (status === 'published') {
+      ops += '<button type="button" class="btn danger-outline btn-xs" data-action="post-remove" data-id="' + esc(p.id) + '">移除</button>';
+    } else if (status === 'removed') {
+      ops += '<button type="button" class="btn green btn-xs" data-action="post-restore" data-id="' + esc(p.id) + '">恢复</button>' +
+        '<button type="button" class="btn red btn-xs" data-action="post-hard-delete" data-id="' + esc(p.id) + '">永久删除</button>';
+    }
+    if (author.id && author.status !== 'banned') {
+      var banDisabled = pAuthor || isSelfAuthor;
+      ops += '<button type="button" class="btn danger-outline btn-xs" data-action="post-ban" data-id="' + esc(author.id) + '" data-name="' + esc(author.nickname || author.handle || '用户') + '"' + (banDisabled ? ' disabled title="白名单账号 / 当前登录账号不可封禁"' : '') + '>封禁作者</button>';
+    }
+    var rolePill = author.role === 'admin' ? '<span class="pill admin">管理员</span>' : author.role === 'reviewer' ? '<span class="pill reviewer">审核员</span>' : '';
+    var verifyPill = author.verificationType === 'green' ? '<span class="pill gold">蓝V官号</span>' : author.verificationType === 'yellow' ? '<span class="pill gold">黄V创作者</span>' : '';
+    var bannedPill = author.status === 'banned' ? '<span class="pill banned">已封禁</span>' : (author.status === 'limited' ? '<span class="pill limited">受限</span>' : '');
+    var thumb = p.media && p.media.thumbUrl ? '<img class="post-thumb" src="' + esc(absUrl(p.media.thumbUrl)) + '" alt="" loading="lazy">' : '';
+    var counts = p.counts || {};
+    return '<article class="post-card" data-post-id="' + esc(p.id) + '">' +
+      '<div class="post-main">' +
+        '<div class="post-head"><span class="pill ' + esc(status) + '">' + esc(POST_STATUS_LABEL[status] || status) + '</span>' +
+          '<h3>' + esc(p.title || '（无标题）') + '</h3>' +
+          '<span class="post-id">' + esc(p.id) + '</span></div>' +
+        '<div class="meta-line"><span class="author-chip"><span class="av">' + initial(author.nickname || author.handle) + '</span>' + esc(author.nickname || '未知作者') + ' <span class="muted">@' + esc(author.handle || '') + '</span></span>' +
+          rolePill + verifyPill + bannedPill + (pAuthor ? '<span class="pill gold">白名单</span>' : '') +
+          '<span class="dot">·</span><span>' + esc(p.channel && p.channel.name || '动态') + '</span>' +
+          '<span class="dot">·</span><span>' + esc(fmtTime(p.createdAt)) + '</span></div>' +
+        '<p class="post-excerpt">' + esc(String(p.excerpt || p.body || '').replace(/\s+/g, ' ').slice(0, 220)) + '</p>' +
+        (p.reviewNote ? '<div class="hint" style="margin:-2px 0 6px">审核备注：' + esc(p.reviewNote) + '</div>' : '') +
+        '<div class="post-foot"><span class="mini-stat">赞 ' + (counts.likes || 0) + ' · 评 ' + (counts.comments || 0) + ' · 藏 ' + (counts.favorites || 0) + ' · 阅 ' + (counts.views || 0) + '</span>' +
+          '<div class="ops">' + ops + '</div></div>' +
+      '</div>' + thumb + '</article>';
+  }
+  function renderPosts() {
+    var j = state.posts.data || {};
+    var st = state.posts;
+    $('#postCounts').innerHTML = statusPills([['', '全部'], ['published', '已发布'], ['pending', '待审核'], ['rejected', '已驳回'], ['removed', '已移除'], ['draft', '草稿']], j.counts || {}, st.status, 'post-status');
+    $('#postTotal').textContent = '共 ' + (j.total || 0) + ' 条' + (st.q ? ' · 关键词「' + st.q + '」' : '');
+    var ps = j.posts || [];
+    $('#postList').innerHTML = ps.length ? ps.map(postCard).join('') : '<div class="empty">没有找到符合条件的动态' + (st.q ? '（关键词：' + esc(st.q) + '）' : '') + '</div>';
+    $('#postPager').innerHTML = pagerHtml(j, 'post-page');
+  }
+  async function copyPostLink(id) {
+    var link = postLink(id);
+    var ok = await copyText(link);
+    if (ok) { toast('动态链接已复制：' + link, 'ok'); return; }
+    await showDialog({
+      title: '复制动态链接',
+      body: '<p class="dialog-text">浏览器不允许自动复制，请手动复制下面的链接：</p><div class="field"><input class="ctl" data-copy-fallback readonly value="' + esc(link) + '"></div>',
+      okText: '关闭',
+      onOk: function () { return true; },
+      onOpen: function (root) {
+        setTimeout(function () { var i = $('[data-copy-fallback]', root); if (i) { i.focus(); i.select(); } }, 50);
+      }
+    });
+  }
+  async function reloadAfterPostChange() {
+    await Promise.all([loadPosts(state.posts.page), refreshSummary()]);
+  }
+
+  /* ───────────────────────── users ───────────────────────── */
+  function loadUsers() {
+    var st = state.users;
+    var qs = '?limit=200';
+    if (st.q) qs += '&q=' + encodeURIComponent(st.q);
+    if (st.role) qs += '&role=' + encodeURIComponent(st.role);
+    if (st.status) qs += '&status=' + encodeURIComponent(st.status);
+    $('#userList').innerHTML = '<div class="empty">加载中…</div>';
+    return api('/api/admin/users' + qs).then(function (j) {
+      state.usersData = j;
+      renderUsers();
+    }).catch(function (e) {
+      reportError(e);
+      $('#userList').innerHTML = '<div class="empty">加载失败：' + esc(e.message) + '</div>';
+    });
+  }
+  function renderUsers() {
+    var data = state.usersData || { users: [], total: 0 };
+    var us = data.users || [];
+    var st = state.users;
+    $('#usersMeta').textContent = '共 ' + (data.total || us.length) + ' 位成员' + ((st.q || st.role || st.status) ? '（当前为筛选结果）' : '') + '；最多显示最近创建的前 200 位。白名单账号会显示「白名单」标记。';
+    if (!us.length) { $('#userList').innerHTML = '<div class="empty">没有符合条件的成员</div>'; return; }
+    var rows = us.map(function (u) {
+      var isSelf = state.user && u.id === state.user.id;
+      var pAuthor = u.protected === true;
+      var canChange = !pAuthor && !isSelf;
+      var roleSel = '<select class="ctl mini" data-user-role="' + esc(u.id) + '" data-current="' + esc(u.role) + '" data-name="' + esc(u.nickname || u.handle) + '"' + (canChange ? '' : ' disabled title="' + (isSelf ? '不能变更自己的角色' : '白名单账号受保护，不可变更角色') + '"') + '>' + optionsHtml(ROLE_OPTS, u.role) + '</select>';
+      var ops = roleSel;
+      if (u.status === 'active') {
+        ops += '<button type="button" class="btn ghost btn-xs" data-action="user-action" data-act="limit" data-id="' + esc(u.id) + '" data-name="' + esc(u.nickname || u.handle) + '"' + (canChange ? '' : ' disabled title="' + (isSelf ? '不能限制自己' : '白名单账号受保护，不可限制') + '"') + '>限制</button>' +
+          '<button type="button" class="btn danger-outline btn-xs" data-action="user-action" data-act="ban" data-id="' + esc(u.id) + '" data-name="' + esc(u.nickname || u.handle) + '"' + (canChange ? '' : ' disabled title="' + (isSelf ? '不能封禁自己' : '白名单账号受保护，不可封禁') + '"') + '>封禁</button>';
+      } else {
+        ops += '<button type="button" class="btn green btn-xs" data-action="user-action" data-act="restore" data-id="' + esc(u.id) + '" data-name="' + esc(u.nickname || u.handle) + '">恢复</button>';
+      }
+      var canDelete = u.canDelete === true && !pAuthor && !isSelf;
+      ops += '<button type="button" class="btn danger-outline btn-xs" data-action="user-delete" data-id="' + esc(u.id) + '" data-name="' + esc(u.nickname || u.handle) + '" data-handle="' + esc(u.handle || '') + '"' + (canDelete ? '' : ' disabled title="' + (isSelf ? '不能删除自己' : '白名单账号受保护，禁止删除') + '"') + '>删除</button>';
+      return '<tr>' +
+        '<td><div class="u-cell"><span class="av" style="width:28px;height:28px;font-size:12px">' + initial(u.nickname || u.handle) + '</span><div><div class="un">' + esc(u.nickname || u.handle) + (pAuthor ? '<span class="pill gold">白名单</span>' : '') + (isSelf ? '<span class="pill blue">我</span>' : '') + '</div><div class="uh">@' + esc(u.handle || '') + ' · UID ' + esc(u.uid == null ? '—' : u.uid) + '</div>' + (u.email ? '<div class="ue">' + esc(u.email) + '</div>' : '<div class="ue">未填写邮箱</div>') + '</div></div></td>' +
+        '<td>' + roleSel + '</td>' +
+        '<td><span class="pill ' + esc(u.status) + '">' + esc(USER_STATUS_LABEL[u.status] || u.status) + '</span>' + (u.openReports ? '<div class="hint" style="margin-top:3px">被举报 ' + u.openReports + ' 次</div>' : '') + '</td>' +
+        '<td><div style="font-size:12px;font-weight:700">' + (u.postCount || 0) + ' <span class="muted" style="font-weight:400;font-size:10.5px">条已发布动态</span></div><div class="hint" style="margin-top:1px">等级 ' + esc(u.levelName || ('LV' + (u.level || 0))) + ' · 经验 ' + (u.xp || 0) + '</div></td>' +
+        '<td><div style="font-size:11.5px">' + esc(fmtTime(u.createdAt)) + '</div><div class="hint" style="margin-top:1px">最近登录 ' + esc(u.lastLoginAt ? fmtTime(u.lastLoginAt) : '—') + '</div></td>' +
+        '<td><div class="u-ops">' + ops + '</div></td>' +
+        '</tr>';
+    }).join('');
+    $('#userList').innerHTML = '<div class="table-wrap"><table class="tbl"><thead><tr><th>成员</th><th>角色</th><th>状态</th><th>内容</th><th>创建 / 登录</th><th>操作</th></tr></thead><tbody>' + rows + '</tbody></table></div>';
+  }
+
+  /* ───────────────────────── review center ───────────────────────── */
+  function initReviewTabs() {
+    $('#reviewTabs').innerHTML = REVIEW_SUBS.map(function (s) {
+      return '<button type="button" data-review-sub="' + s.key + '">' + esc(s.label) + '<span class="badge" data-rvbadge="' + s.key + '"></span></button>';
+    }).join('');
+    $('#reviewTabs').addEventListener('click', function (e) {
+      var b = e.target.closest ? e.target.closest('[data-review-sub]') : null;
+      if (b) openReview(b.getAttribute('data-review-sub'));
+    });
+  }
+  function openReview(sub) {
+    if (REVIEW_SUB_MAP[sub]) {
+      state.reviewSub = sub;
+      state.reviewFilter = REVIEW_FILTERS[sub] ? REVIEW_FILTERS[sub].default : '';
+    }
+    if (state.tab === 'review') loadReviewSub(); else setTab('review');
+  }
+  function renderReviewTools() {
+    var f = REVIEW_FILTERS[state.reviewSub];
+    $('#reviewTools').innerHTML = f
+      ? '<label class="hint" for="reviewFilter" style="margin:0">状态</label><select id="reviewFilter" class="ctl">' + optionsHtml(f.options, state.reviewFilter || f.default) + '</select>'
+      : '';
+  }
+  function loadReviewSub() {
+    var sub = state.reviewSub;
+    if (!REVIEW_SUB_MAP[sub]) { sub = 'posts'; state.reviewSub = 'posts'; }
+    var meta = REVIEW_SUB_MAP[sub];
+    $$('#reviewTabs [data-review-sub]').forEach(function (b) { b.classList.toggle('on', b.getAttribute('data-review-sub') === sub); });
+    $('#reviewTitle').textContent = meta.label;
+    $('#reviewHint').textContent = meta.hint;
+    renderReviewTools();
+    $('#reviewBody').innerHTML = '<div class="empty">加载中…</div>';
+    var loaders = {
+      posts: loadReviewPosts, wall: loadReviewWall, reports: loadReviewReports, birthday: loadReviewBirthday,
+      music: loadReviewMusic, creator: loadReviewCreator, questionnaire: loadReviewQuestionnaire, ai: loadReviewAi
+    };
+    return (loaders[sub] || loadReviewPosts)().catch(function (e) {
+      reportError(e);
+      $('#reviewBody').innerHTML = '<div class="empty">加载失败：' + esc(e.message) + '</div>';
+    });
+  }
+  async function reloadReview() {
+    await Promise.all([loadReviewSub(), refreshSummary()]);
+  }
+  function reviewEmpty(text) { $('#reviewBody').innerHTML = '<div class="empty">' + esc(text) + '</div>'; }
+
+  async function loadReviewPosts() {
+    var j = await api('/api/admin/review?limit=50');
+    var ps = j.pending || [];
+    if (!ps.length) { reviewEmpty('没有待审核动态'); return; }
+    $('#reviewBody').innerHTML = '<div class="list-meta">待审核 ' + (j.totalPending != null ? j.totalPending : ps.length) + ' 条动态；通过后发布到动态站，拒绝会通知作者。</div>' + ps.map(postCard).join('');
+  }
+
+  async function loadReviewWall() {
+    var status = state.reviewFilter || 'hidden';
+    var j = await api('/api/admin/wall?status=' + encodeURIComponent(status));
+    var ws = j.messages || [];
+    if (!ws.length) { reviewEmpty({ hidden: '没有待审核留言', published: '还没有已发布留言', removed: '没有已移除留言' }[status] || '暂无留言'); return; }
+    $('#reviewBody').innerHTML = ws.map(function (w) {
+      var author = w.author || {};
+      var ops = '';
+      if (w.status === 'hidden') ops += '<button type="button" class="btn green btn-xs" data-action="wall-act" data-act="approve" data-id="' + esc(w.id) + '">通过发布</button><button type="button" class="btn danger-outline btn-xs" data-action="wall-act" data-act="reject" data-id="' + esc(w.id) + '">拒绝</button>';
+      else if (w.status === 'published') ops += '<button type="button" class="btn danger-outline btn-xs" data-action="wall-act" data-act="remove" data-id="' + esc(w.id) + '">移除</button>';
+      else ops += '<button type="button" class="btn green btn-xs" data-action="wall-act" data-act="restore" data-id="' + esc(w.id) + '">恢复</button>';
+      return '<article class="review-card"><div class="rc-head"><span class="pill ' + esc(w.status === 'hidden' ? 'pending' : w.status === 'published' ? 'published' : 'removed') + '">' + esc(w.status === 'hidden' ? '待审核' : w.status === 'published' ? '已发布' : '已移除') + '</span>' +
+        '<span class="author-chip"><span class="av">' + initial(author.nickname) + '</span>' + esc(author.nickname || '用户') + ' <span class="muted">@' + esc(author.handle || '') + '</span></span><span class="muted" style="font-size:11px">' + esc(fmtTime(w.createdAt)) + '</span></div>' +
+        '<div class="text-block">' + esc(w.content || '') + '</div><div class="rc-ops">' + ops + '</div></article>';
+    }).join('');
+  }
+
+  async function loadReviewReports() {
+    var j = await api('/api/admin/reports');
+    var rs = j.reports || [];
+    if (!rs.length) { reviewEmpty('暂无举报记录'); return; }
+    $('#reviewBody').innerHTML = rs.map(function (r) {
+      var pv = r.preview;
+      var link = '';
+      if (r.targetType === 'post') link = postLink(r.targetId);
+      else if (pv && pv.link) link = String(pv.link).replace(/^\.\/index\.html/, SITE + '/news/index.html');
+      var ops = '';
+      if (r.status === 'open') {
+        ops += '<button type="button" class="btn red btn-xs" data-action="report-act" data-act="remove_content" data-id="' + esc(r.id) + '">移除内容并处理</button>' +
+          '<button type="button" class="btn green btn-xs" data-action="report-act" data-act="resolve" data-id="' + esc(r.id) + '">标记已处理</button>' +
+          '<button type="button" class="btn ghost btn-xs" data-action="report-act" data-act="dismiss" data-id="' + esc(r.id) + '">驳回举报</button>';
+      } else {
+        ops += '<span class="muted" style="font-size:11px">处理结果：' + esc(r.resolution || '—') + ' · ' + esc(fmtTime(r.resolvedAt)) + '</span>';
+      }
+      return '<article class="review-card"><div class="rc-head"><span class="pill ' + esc(r.status === 'open' ? 'pending' : r.status === 'resolved' ? 'published' : 'removed') + '">' + esc(REPORT_STATUS_LABEL[r.status] || r.status) + '</span>' +
+        '<span class="pill blue">举报 ' + esc(TARGET_LABEL[r.targetType] || r.targetType) + '</span><h3>' + esc(r.reason || '未填写原因') + '</h3>' +
+        '<span class="muted" style="font-size:11px">' + esc(r.reporter ? (r.reporter.nickname + ' @' + r.reporter.handle) : '匿名举报') + ' · ' + esc(fmtTime(r.createdAt)) + '</span></div>' +
+        (r.detail ? '<div class="hint">补充说明：' + esc(r.detail) + '</div>' : '') +
+        (pv ? '<div class="text-block">' + (pv.title ? '<b>' + esc(pv.title) + '</b>\n' : '') + esc(pv.body || '') + (pv.status ? '\n状态：' + esc(pv.status) : '') + '</div>' : '<div class="hint">被举报内容已不存在或无法预览（目标 ID：' + esc(r.targetId) + '）</div>') +
+        '<div class="rc-ops">' + ops + (link ? '<a class="btn ghost btn-xs" href="' + esc(link) + '" target="_blank" rel="noopener">查看原内容 ↗</a>' : '') + '</div></article>';
+    }).join('');
+  }
+
+  async function loadReviewBirthday() {
+    var status = state.reviewFilter || 'pending';
+    var qs = '?limit=100' + (status && status !== 'all' ? '&status=' + encodeURIComponent(status) : '');
+    var j = await api('/api/admin/birthday' + qs);
+    var subs = j.submissions || [];
+    var counts = j.counts || {};
+    var meta = '<div class="list-meta">共 ' + (counts.all || subs.length) + ' 条投稿 · 待审核 ' + (counts.pending || 0) + ' · 已入选 ' + (counts.selected || 0) + ' · 已展出 ' + (counts.exhibited || 0) + ' · 已驳回 ' + (counts.rejected || 0) + '</div>';
+    if (!subs.length) { $('#reviewBody').innerHTML = meta + '<div class="empty">当前状态下没有生日会投稿</div>'; return; }
+    $('#reviewBody').innerHTML = meta + subs.map(function (s) {
+      var u = s.user || {};
+      var ops = '';
+      if (s.status !== 'selected' && s.status !== 'exhibited') ops += '<button type="button" class="btn green btn-xs" data-action="birthday-act" data-act="select" data-id="' + esc(s.id) + '">入选</button>';
+      if (s.status !== 'exhibited') ops += '<button type="button" class="btn green btn-xs" data-action="birthday-act" data-act="exhibit" data-id="' + esc(s.id) + '">展出</button>';
+      if (s.status !== 'rejected') ops += '<button type="button" class="btn danger-outline btn-xs" data-action="birthday-act" data-act="reject" data-id="' + esc(s.id) + '">驳回</button>';
+      var media = s.media;
+      var mediaHtml = '';
+      if (media && media.kind === 'image') mediaHtml = '<img class="review-media" src="' + esc(absUrl(media.url)) + '" alt="" loading="lazy">';
+      else if (media) mediaHtml = '<a class="btn ghost btn-xs" href="' + esc(absUrl(media.url)) + '" target="_blank" rel="noopener">查看媒体文件 ↗</a>';
+      if (s.videoUrl) mediaHtml += '<a class="btn ghost btn-xs" href="' + esc(s.videoUrl) + '" target="_blank" rel="noopener">查看视频 ↗</a>';
+      return '<article class="review-card"><div class="rc-head"><span class="pill ' + esc(s.status) + '">' + esc(BIRTHDAY_STATUS_LABEL[s.status] || s.status) + '</span>' +
+        '<h3>' + esc(s.title || '（无标题）') + '</h3><span class="pill blue">' + esc(s.className || '未填班级') + '</span>' +
+        '<span class="muted" style="font-size:11px">' + esc(s.studentName || '') + ' · ' + esc(u.nickname || u.handle || '用户') + ' · ' + esc(fmtTime(s.createdAt)) + '</span></div>' +
+        (s.body ? '<div class="text-block">' + esc(s.body) + '</div>' : '') + mediaHtml +
+        (s.note ? '<div class="hint">审核备注：' + esc(s.note) + '</div>' : '') +
+        '<div class="rc-ops">' + ops + '</div></article>';
+    }).join('');
+  }
+
+  async function loadReviewMusic() {
+    var status = state.reviewFilter || 'pending';
+    var qs = status && status !== 'all' ? '?status=' + encodeURIComponent(status) : '';
+    var j = await api('/api/admin/music' + qs);
+    var tracks = j.tracks || [];
+    var meta = '<div class="list-meta">共 ' + tracks.length + ' 首（待审核 ' + (j.pending || 0) + ' 首）</div>';
+    if (!tracks.length) { $('#reviewBody').innerHTML = meta + '<div class="empty">当前状态下没有音乐投稿</div>'; return; }
+    $('#reviewBody').innerHTML = meta + tracks.map(function (t) {
+      var u = t.uploader || {};
+      var ops = '';
+      if (t.status === 'pending') {
+        ops += '<button type="button" class="btn green btn-xs" data-action="music-act" data-id="' + esc(t.id) + '" data-approve="1">通过上架</button>' +
+          '<button type="button" class="btn danger-outline btn-xs" data-action="music-act" data-id="' + esc(t.id) + '" data-approve="0">驳回</button>';
+      } else if (t.status === 'published') {
+        ops += '<button type="button" class="btn danger-outline btn-xs" data-action="music-act" data-id="' + esc(t.id) + '" data-approve="0">下架</button>';
+      } else {
+        ops += '<button type="button" class="btn green btn-xs" data-action="music-act" data-id="' + esc(t.id) + '" data-approve="1">重新上架</button>';
+      }
+      return '<article class="review-card"><div class="rc-head"><span class="pill ' + esc(t.status) + '">' + esc(MUSIC_STATUS_LABEL[t.status] || t.status) + '</span>' +
+        '<h3>' + esc(t.title || '（无标题）') + '</h3><span class="muted">' + esc(t.artist || '未知艺人') + '</span>' +
+        '<span class="muted" style="font-size:11px">上传者 ' + esc(u.nickname || u.handle || '—') + ' · ' + esc(fmtTime(t.createdAt)) + ' · 赞 ' + (t.likes || 0) + '</span></div>' +
+        (t.url ? '<audio controls preload="none" src="' + esc(absUrl(t.url)) + '" style="width:100%;max-width:340px;height:34px;margin-top:4px"></audio>' : '') +
+        '<div class="rc-ops">' + ops + '</div></article>';
+    }).join('');
+  }
+
+  async function loadReviewCreator() {
+    var status = state.reviewFilter || 'pending';
+    var qs = status && status !== 'all' ? '?status=' + encodeURIComponent(status) : '';
+    var j = await api('/api/admin/creator-applications' + qs);
+    var apps = j.applications || [];
+    var meta = '<div class="list-meta">共 ' + apps.length + ' 份申请（待审核 ' + (j.pending || 0) + ' 份）</div>';
+    if (!apps.length) { $('#reviewBody').innerHTML = meta + '<div class="empty">当前状态下没有创作者认证申请</div>'; return; }
+    $('#reviewBody').innerHTML = meta + apps.map(function (a) {
+      var u = a.user || {};
+      var ops = '';
+      if (a.status === 'pending') {
+        ops += '<button type="button" class="btn green btn-xs" data-action="creator-act" data-id="' + esc(a.id) + '" data-approve="1">通过认证</button>' +
+          '<button type="button" class="btn danger-outline btn-xs" data-action="creator-act" data-id="' + esc(a.id) + '" data-approve="0">驳回</button>';
+      } else {
+        ops += '<span class="muted" style="font-size:11px">' + esc(a.reviewNote || '') + ' · ' + esc(fmtTime(a.reviewedAt)) + '</span>';
+      }
+      return '<article class="review-card"><div class="rc-head"><span class="pill ' + esc(a.status) + '">' + esc(CREATOR_STATUS_LABEL[a.status] || a.status) + '</span>' +
+        '<span class="author-chip"><span class="av">' + initial(u.nickname) + '</span>' + esc(u.nickname || '用户') + ' <span class="muted">@' + esc(u.handle || '') + '</span></span>' +
+        '<span class="pill blue">LV' + esc(u.level == null ? 0 : u.level) + '</span>' +
+        '<span class="muted" style="font-size:11px">' + esc(u.institution || '') + ' · ' + esc(fmtTime(a.createdAt)) + '</span></div>' +
+        '<dl class="kv"><dt>申请理由</dt><dd>' + esc(a.reason || '—') + '</dd><dt>作品集 / 经历</dt><dd>' + esc(a.portfolio || '—') + '</dd></dl>' +
+        '<div class="rc-ops">' + ops + '</div></article>';
+    }).join('');
+  }
+
+  async function loadReviewQuestionnaire() {
+    var status = state.reviewFilter || 'pending';
+    var j = await api('/api/workbench/questionnaires?status=' + encodeURIComponent(status));
+    var qs = j.questionnaires || [];
+    if (!qs.length) { reviewEmpty('当前状态下没有待处理的问卷'); return; }
+    $('#reviewBody').innerHTML = qs.map(function (q) {
+      var u = q.user || {};
+      var answers = q.answers || {};
+      var keys = Object.keys(answers);
+      var ansHtml = keys.length ? keys.map(function (k) {
+        var v = answers[k];
+        var text = typeof v === 'string' ? v : (Array.isArray(v) ? v.join('、') : (v && typeof v === 'object' ? JSON.stringify(v) : String(v == null ? '' : v)));
+        return '<div class="qa-row"><b>' + esc(k) + '</b><span>' + esc(text) + '</span></div>';
+      }).join('') : '<div class="hint">没有填写内容</div>';
+      var ops = '';
+      if (q.status === 'pending') {
+        ops += '<button type="button" class="btn green btn-xs" data-action="questionnaire-act" data-id="' + esc(q.id) + '" data-approve="1">通过并激活 LV1</button>' +
+          '<button type="button" class="btn danger-outline btn-xs" data-action="questionnaire-act" data-id="' + esc(q.id) + '" data-approve="0">驳回</button>';
+      } else {
+        ops += '<span class="muted" style="font-size:11px">状态：' + esc(QUESTION_STATUS_LABEL[q.status] || q.status) + '</span>';
+      }
+      return '<article class="review-card"><div class="rc-head"><span class="pill ' + esc(q.status) + '">' + esc(QUESTION_STATUS_LABEL[q.status] || q.status) + '</span>' +
+        '<span class="author-chip"><span class="av">' + initial(u.nickname) + '</span>' + esc(u.nickname || '用户') + ' <span class="muted">@' + esc(u.handle || '') + '</span></span>' +
+        '<span class="pill blue">LV' + esc(u.level == null ? 0 : u.level) + '</span>' +
+        '<span class="muted" style="font-size:11px">' + esc(u.email || '') + ' · ' + esc(fmtTime(q.createdAt)) + '</span></div>' + ansHtml +
+        '<div class="rc-ops">' + ops + '</div></article>';
+    }).join('');
+  }
+
+  async function loadReviewAi() {
+    var status = state.reviewFilter || 'pending';
+    var j = await api('/api/admin/review-tasks?status=' + encodeURIComponent(status) + '&limit=50');
+    var tasks = j.tasks || [];
+    var c = j.counts || {};
+    var meta = '<div class="list-meta">待处理 ' + (c.pending || 0) + ' · 已升级 ' + (c.escalated || 0) + ' · 已通过 ' + (c.approved || 0) + ' · 已驳回 ' + (c.rejected || 0) + ' · 共 ' + (c.all || tasks.length) + ' 条人工复审任务</div>';
+    if (!tasks.length) { $('#reviewBody').innerHTML = meta + '<div class="empty">当前状态下没有复审任务</div>'; return; }
+    $('#reviewBody').innerHTML = meta + tasks.map(function (t) {
+      var a = t.author || {};
+      var open = t.status === 'pending' || t.status === 'escalated';
+      var ops = '';
+      if (open) {
+        ops += '<button type="button" class="btn green btn-xs" data-action="review-task-act" data-act="approve" data-id="' + esc(t.id) + '">通过复审</button>' +
+          '<button type="button" class="btn danger-outline btn-xs" data-action="review-task-act" data-act="reject" data-id="' + esc(t.id) + '">驳回</button>' +
+          '<button type="button" class="btn ghost btn-xs" data-action="review-task-act" data-act="escalate" data-id="' + esc(t.id) + '">升级复核</button>';
+      } else {
+        ops += '<span class="muted" style="font-size:11px">复核人：' + esc(t.reviewer ? (t.reviewer.nickname || t.reviewer.handle) : '—') + ' · ' + esc(fmtTime(t.reviewedAt)) + (t.reviewNote ? ' · 备注：' + esc(t.reviewNote) : '') + '</span>';
+      }
+      var link = t.targetType === 'post' ? postLink(t.targetId) : '';
+      var cats = (t.aiCategories || []).map(function (x) { return '<span class="pill red">' + esc(x) + '</span>'; }).join('');
+      return '<article class="review-card"><div class="rc-head"><span class="pill ' + esc(t.status === 'pending' ? 'pending' : t.status === 'escalated' ? 'amber' : t.status) + '">' + esc(REVIEW_TASK_STATUS_LABEL[t.status] || t.status) + '</span>' +
+        '<span class="pill blue">' + esc(TARGET_LABEL[t.targetType] || t.targetType) + '</span><h3>AI 递稿复审</h3>' +
+        '<span class="pill ' + ((t.aiScore || 0) >= 60 ? 'red' : (t.aiScore || 0) >= 30 ? 'amber' : 'gray') + '">AI 评分 ' + (t.aiScore || 0) + '</span>' + cats +
+        '<span class="muted" style="font-size:11px">已复核 ' + (t.attempts || 0) + ' 次 · ' + esc(fmtTime(t.createdAt)) + '</span></div>' +
+        '<div class="meta-line">' + (a.id ? '<span class="author-chip"><span class="av">' + initial(a.nickname) + '</span>' + esc(a.nickname || '') + ' <span class="muted">@' + esc(a.handle || '') + '</span></span>' : '<span class="muted">无作者信息</span>') + '<span class="dot">·</span>目标 ID <code>' + esc(t.targetId) + '</code>' + (t.source ? '<span class="dot">·</span>来源 ' + esc(t.source) : '') + '</div>' +
+        (t.aiReason ? '<div class="hint"><b>AI 理由：</b>' + esc(t.aiReason) + '</div>' : '') +
+        (t.text ? '<div class="text-block">' + esc(t.text) + '</div>' : '<div class="hint">（无文本内容）</div>') +
+        '<div class="rc-ops">' + ops + (link ? '<a class="btn ghost btn-xs" href="' + esc(link) + '" target="_blank" rel="noopener">查看动态 ↗</a>' : '') + '</div></article>';
+    }).join('');
+  }
+
+  /* ───────────────────────── work plans ───────────────────────── */
+  function loadWork() {
+    var st = state.work;
+    var qs = '?limit=200';
+    if (st.q) qs += '&q=' + encodeURIComponent(st.q);
+    if (st.category) qs += '&category=' + encodeURIComponent(st.category);
+    if (st.status) qs += '&status=' + encodeURIComponent(st.status);
+    $('#workList').innerHTML = '<div class="empty">加载中…</div>';
+    return api('/api/work-plans' + qs).then(function (j) {
+      state.workData = j;
+      renderWork();
+      Object.keys(state.notesOpen).forEach(function (id) {
+        if (state.notesOpen[id] && !state.planNotes[id]) fetchPlanNotes(id);
+      });
+    }).catch(function (e) {
+      reportError(e);
+      $('#workList').innerHTML = '<div class="empty">加载失败：' + esc(e.message) + '</div>';
+    });
+  }
+  function fetchPlanNotes(id) {
+    return api('/api/work-plans/' + encodeURIComponent(id) + '/notes').then(function (j) {
+      state.planNotes[id] = j.notes || [];
+      if (state.tab === 'work') renderWork();
+    }).catch(reportError);
+  }
+  function renderWork() {
+    var j = state.workData || { plans: [], counts: {} };
+    var st = state.work;
+    $('#workCounts').innerHTML = statusPills([['', '全部'], ['planned', '计划中'], ['doing', '进行中'], ['done', '已完成'], ['paused', '已暂停'], ['cancelled', '已取消']], j.counts || {}, st.status, 'work-status');
+    var plans = j.plans || [];
+    if (!plans.length) {
+      $('#workList').innerHTML = '<div class="panel"><div class="empty">还没有' + (st.q || st.category || st.status ? '符合条件的' : '') + '计划。点击右上角「新建计划」创建第一条工作 / 学习计划。</div></div>';
+      return;
+    }
+    $('#workList').innerHTML = plans.map(function (p) {
+      var open = !!state.notesOpen[p.id];
+      var notes = state.planNotes[p.id];
+      var notesHtml = '';
+      if (open) {
+        if (!notes) notesHtml = '<div class="note-item"><span class="muted">进展加载中…</span></div>';
+        else if (!notes.length) notesHtml = '<div class="note-item"><span class="muted">还没有进展记录，点击「＋ 添加进展」写第一条。</span></div>';
+        else notesHtml = notes.map(function (n) {
+          return '<div class="note-item"><div class="note-head"><b>' + esc(n.title || '进展') + '</b><span>' + esc(n.author ? (n.author.nickname || n.author.handle) : '') + ' · ' + esc(fmtTime(n.createdAt)) + '</span>' +
+            '<span class="ops"><button type="button" class="link-btn" data-action="work-note-edit" data-id="' + esc(n.id) + '" data-plan="' + esc(p.id) + '">编辑</button><button type="button" class="link-btn danger" data-action="work-note-delete" data-id="' + esc(n.id) + '" data-plan="' + esc(p.id) + '">删除</button></span></div>' +
+            (n.title ? '' : '') + '<p>' + esc(n.body || '') + '</p></div>';
+        }).join('');
+      }
+      var tags = (p.tags || []).map(function (t) { return '<span class="tag">#' + esc(t) + '</span>'; }).join('');
+      var owner = p.owner ? (p.owner.nickname || p.owner.handle || '管理员') : '管理员';
+      var dateBits = [];
+      if (p.startDate) dateBits.push('开始 ' + p.startDate);
+      if (p.dueDate) dateBits.push('截止 ' + p.dueDate);
+      if (!dateBits.length) dateBits.push('未设置日期');
+      return '<article class="plan-card"><div class="plan-top"><div class="plan-title-row">' +
+        '<span class="pill ' + esc(p.category) + '">' + esc(p.categoryLabel || p.category) + '</span>' +
+        '<span class="pill ' + esc(p.status) + '">' + esc(p.statusLabel || p.status) + '</span>' +
+        (p.priority && p.priority !== 'normal' ? '<span class="pill ' + esc(p.priority) + '">' + esc(p.priorityLabel || p.priority) + '优先级</span>' : '') +
+        (p.pinned ? '<span class="pill gold">★ 置顶</span>' : '') +
+        '<h3>' + esc(p.title) + '</h3></div>' +
+        '<div class="ops"><button type="button" class="btn ghost btn-xs" data-action="work-edit" data-id="' + esc(p.id) + '">编辑</button>' +
+        '<button type="button" class="btn ghost btn-xs" data-action="work-note-add" data-id="' + esc(p.id) + '">＋ 进展</button>' +
+        '<button type="button" class="btn danger-outline btn-xs" data-action="work-delete" data-id="' + esc(p.id) + '" data-title="' + esc(p.title) + '">删除</button></div></div>' +
+        '<div class="meta-line"><span>负责人：' + esc(p.assignee || '未指定') + '</span><span class="dot">·</span><span>' + esc(dateBits.join(' / ')) + '</span><span class="dot">·</span><span>创建者：' + esc(owner) + '</span><span class="dot">·</span><span>更新于 ' + esc(fmtTime(p.updatedAt)) + '</span><span class="dot">·</span><span>' + esc(p.visibilityLabel || p.visibility || '公开') + '</span></div>' +
+        (p.description ? '<p class="plan-desc">' + esc(p.description) + '</p>' : '') +
+        '<div class="progress-row"><div class="progress"><span style="width:' + Math.max(0, Math.min(100, Number(p.progress) || 0)) + '%"></span></div><b>' + (Number(p.progress) || 0) + '%</b></div>' +
+        (tags ? '<div class="plan-tags">' + tags + '</div>' : '') +
+        '<div class="plan-notes"><button type="button" class="link-btn" data-action="work-notes-toggle" data-id="' + esc(p.id) + '">' + (open ? '收起进展 ▴' : '进展记录') + ' ' + (p.notesCount ? '（' + p.notesCount + '）' : '') + '</button>' +
+        (open ? '<div class="notes-box" id="wnotes-' + esc(p.id) + '">' + notesHtml + '</div>' : '') + '</div></article>';
+    }).join('');
+  }
+  function workEditorHtml(p) {
+    p = p || {};
+    var v = function (k, d) { return p[k] !== undefined && p[k] !== null ? p[k] : (d === undefined ? '' : d); };
+    return '<div class="form-grid">' +
+      '<div class="field full"><label>计划标题 *</label><input data-wf="title" maxlength="80" value="' + esc(v('title')) + '" placeholder="例如：2027 春季学期工作安排"></div>' +
+      '<div class="field"><label>类别</label><select data-wf="category">' + optionsHtml([['work', '工作'], ['study', '学习'], ['other', '其他']], v('category', 'work')) + '</select></div>' +
+      '<div class="field"><label>状态</label><select data-wf="status">' + optionsHtml([['planned', '计划中'], ['doing', '进行中'], ['done', '已完成'], ['paused', '已暂停'], ['cancelled', '已取消']], v('status', 'planned')) + '</select></div>' +
+      '<div class="field"><label>优先级</label><select data-wf="priority">' + optionsHtml([['low', '低'], ['normal', '普通'], ['high', '高'], ['urgent', '紧急']], v('priority', 'normal')) + '</select></div>' +
+      '<div class="field"><label>负责人 / 团队</label><input data-wf="assignee" maxlength="60" value="' + esc(v('assignee')) + '" placeholder="例如：宣传部 / 全体成员"></div>' +
+      '<div class="field"><label>开始日期</label><input data-wf="startDate" type="date" value="' + esc(v('startDate')) + '"></div>' +
+      '<div class="field"><label>截止日期</label><input data-wf="dueDate" type="date" value="' + esc(v('dueDate')) + '"></div>' +
+      '<div class="field"><label>进度（0–100，完成时自动 100）</label><input data-wf="progress" type="number" min="0" max="100" value="' + esc(v('progress', 0)) + '"></div>' +
+      '<div class="field"><label>可见性</label><select data-wf="visibility">' + optionsHtml([['public', '公开（动态站可读取）'], ['staff', '仅工作人员'], ['private', '仅管理员']], v('visibility', 'public')) + '</select></div>' +
+      '<div class="field"><label>标签（逗号分隔）</label><input data-wf="tags" maxlength="200" value="' + esc((p.tags || []).join('，')) + '" placeholder="例如：学期计划，宣传"></div>' +
+      '<div class="field full"><label class="checks" style="padding-top:4px"><input type="checkbox" data-wf="pinned"' + (p.pinned ? ' checked' : '') + '> 置顶该计划</label></div>' +
+      '<div class="field full"><label>描述 / 目标</label><textarea data-wf="description" rows="4" maxlength="5000" placeholder="计划的目标、内容与验收标准…">' + esc(v('description')) + '</textarea></div>' +
+      '</div>';
+  }
+  function openWorkEditor(plan) {
+    showDialog({
+      title: plan ? '编辑计划' : '新建计划',
+      body: workEditorHtml(plan || {}),
+      okText: plan ? '保存修改' : '创建计划',
+      onOk: async function (root) {
+        var val = function (name) { var el = $('[data-wf="' + name + '"]', root); return el ? el.value : ''; };
+        var title = String(val('title') || '').trim();
+        if (!title) throw new Error('请填写计划标题');
+        var progress = Number(val('progress'));
+        if (!Number.isFinite(progress)) progress = 0;
+        var payload = {
+          title: title,
+          category: val('category'),
+          status: val('status'),
+          priority: val('priority'),
+          assignee: String(val('assignee') || '').trim(),
+          startDate: val('startDate') || null,
+          dueDate: val('dueDate') || null,
+          progress: Math.min(100, Math.max(0, Math.round(progress))),
+          visibility: val('visibility'),
+          tags: String(val('tags') || '').split(/[,，、#]/).map(function (x) { return x.trim(); }).filter(Boolean),
+          pinned: !!($('[data-wf="pinned"]', root) || {}).checked,
+          description: String(val('description') || '')
+        };
+        if (payload.startDate && payload.dueDate && payload.startDate > payload.dueDate) throw new Error('开始日期不能晚于截止日期');
+        var j = plan
+          ? await api('/api/work-plans/' + encodeURIComponent(plan.id), { method: 'PATCH', body: payload })
+          : await api('/api/work-plans', { method: 'POST', body: payload });
+        toast(j.message || (plan ? '计划已更新' : '计划已创建'), 'ok');
+        return true;
+      }
+    }).then(function (ok) {
+      if (!ok) return;
+      if (plan) { delete state.planNotes[plan.id]; }
+      Promise.all([loadWork(), refreshSummary()]).catch(reportError);
+    });
+  }
+  function openWorkNoteEditor(planId, note) {
+    promptDialog({
+      title: note ? '编辑进展' : '添加进展',
+      label: note ? '进展内容' : '进展内容（可只填正文）',
+      value: note ? note.body : '',
+      placeholder: '记录这次进展、完成情况或下一步…',
+      rows: 4,
+      required: true,
+      okText: note ? '保存进展' : '添加进展'
+    }).then(function (text) {
+      if (text === null) return;
+      var req = note
+        ? api('/api/work-notes/' + encodeURIComponent(note.id), { method: 'PATCH', body: { body: text } })
+        : api('/api/work-notes', { method: 'POST', body: { planId: planId, body: text } });
+      req.then(function (j) {
+        toast(j.message || '进展已保存', 'ok');
+        state.notesOpen[planId] = true;
+        delete state.planNotes[planId];
+        Promise.all([loadWork(), refreshSummary()]).catch(reportError);
+      }).catch(reportError);
+    });
+  }
+
+  /* ───────────────────────── inbox ───────────────────────── */
+  function loadInbox(offset) {
+    if (offset !== undefined) state.inbox.offset = offset;
+    var st = state.inbox;
+    var qs = '?limit=20&offset=' + (st.offset || 0) + '&status=' + encodeURIComponent(st.status || 'all');
+    if (st.q) qs += '&q=' + encodeURIComponent(st.q);
+    $('#inboxList').innerHTML = '<div class="empty">加载中…</div>';
+    return api('/api/admin/inbox' + qs).then(function (j) {
+      state.inboxData = j;
+      renderInbox();
+    }).catch(function (e) {
+      reportError(e);
+      $('#inboxList').innerHTML = '<div class="empty">加载失败：' + esc(e.message) + '</div>';
+    });
+  }
+  function renderInbox() {
+    var j = state.inboxData || { items: [], counts: {} };
+    var st = state.inbox;
+    $('#inboxCounts').innerHTML = statusPills([['all', '全部'], ['new', '新消息'], ['read', '已读'], ['handled', '已处理'], ['archived', '已归档']], j.counts || {}, st.status || 'all', 'inbox-status');
+    var items = j.items || [];
+    if (!items.length) { $('#inboxList').innerHTML = '<div class="panel"><div class="empty">' + (st.q ? '没有找到匹配的投稿' : '投稿箱是空的') + '</div></div>'; return; }
+    $('#inboxList').innerHTML = items.map(function (it) {
+      var u = it.user || {};
+      var ops = '';
+      if (it.status === 'new') ops += '<button type="button" class="btn ghost btn-xs" data-action="inbox-read" data-id="' + esc(it.id) + '">标记已读</button>';
+      if (it.status !== 'handled') ops += '<button type="button" class="btn green btn-xs" data-action="inbox-handle" data-id="' + esc(it.id) + '">标记已处理</button>';
+      if (it.status !== 'archived') ops += '<button type="button" class="btn gray btn-xs" data-action="inbox-archive" data-id="' + esc(it.id) + '">归档</button>';
+      if (it.status !== 'new') ops += '<button type="button" class="btn ghost btn-xs" data-action="inbox-reopen" data-id="' + esc(it.id) + '">设为新消息</button>';
+      ops += '<button type="button" class="btn ghost btn-xs" data-action="inbox-note" data-id="' + esc(it.id) + '">' + (it.staffNote ? '编辑回复' : '写回复') + '</button>';
+      ops += '<button type="button" class="btn danger-outline btn-xs" data-action="inbox-delete" data-id="' + esc(it.id) + '" data-title="' + esc(it.title || '（无标题）') + '">删除</button>';
+      var atts = (it.attachments || []).map(function (a) { return '<a class="link-btn" href="' + esc(a.url) + '" target="_blank" rel="noopener">' + esc(a.name || '附件') + ' ↗</a>'; }).join(' ');
+      return '<article class="inbox-card' + (it.status === 'new' ? ' is-new' : '') + '"><div class="rc-head"><span class="pill ' + esc(it.status) + '">' + esc(it.statusLabel || INBOX_STATUS_LABEL[it.status] || it.status) + '</span>' +
+        '<span class="pill blue">' + esc(it.categoryLabel || it.category || '一般') + '</span><h3>' + esc(it.title || '（无标题投稿）') + '</h3>' +
+        '<span class="muted" style="font-size:11px;margin-left:auto">' + esc(fmtTime(it.createdAt)) + '</span></div>' +
+        '<div class="meta-line">来自 <span class="author-chip"><span class="av">' + initial(u.nickname || u.handle) + '</span>' + esc(u.nickname || '用户') + ' <span class="muted">@' + esc(u.handle || '') + '</span></span>' + (u.email ? '<span class="dot">·</span><span>' + esc(u.email) + '</span>' : '') + (it.handledAt ? '<span class="dot">·</span><span>处理于 ' + esc(fmtTime(it.handledAt)) + '</span>' : '') + '</div>' +
+        '<div class="inbox-body">' + esc(it.body || '') + '</div>' +
+        (it.contact ? '<div class="contact-line"><b>联系方式：</b>' + esc(it.contact) + '</div>' : '') +
+        (atts ? '<div class="contact-line"><b>附件：</b>' + atts + '</div>' : '') +
+        (it.staffNote ? '<div class="staff-note"><b>工作人员回复：</b>' + esc(it.staffNote) + '</div>' : '') +
+        '<div class="rc-ops">' + ops + '</div></article>';
+    }).join('');
+  }
+
+  /* ───────────────────────── mail ───────────────────────── */
+  function parseExtraEmails() {
+    var el = $('#mailExtraEmails');
+    if (!el) return [];
+    return String(el.value || '').split(/[\s,;，；]+/).map(function (x) { return x.trim().toLowerCase(); }).filter(Boolean);
+  }
+  function renderMailSetup() {
+    var info = state.mail.audienceInfo || { counts: {}, smtpConfigured: false, maxRecipients: 200 };
+    var pill = $('#smtpState');
+    pill.textContent = info.smtpConfigured ? 'SMTP 已就绪' : 'SMTP 未配置';
+    pill.className = 'pill ' + (info.smtpConfigured ? 'green' : 'red');
+    pill.title = info.smtpFrom ? ('发件人：' + info.smtpFrom) : '';
+  }
+  function renderMailUsers() {
+    var box = $('#mailUserList');
+    if (!box) return;
+    var q = String(state.mail.userQuery || '').trim().toLowerCase();
+    var list = (state.mail.users || []).filter(function (u) {
+      if (u.status !== 'active') return false;
+      if (!q) return true;
+      return String(u.nickname || '').toLowerCase().indexOf(q) >= 0 || String(u.handle || '').toLowerCase().indexOf(q) >= 0 || String(u.email || '').toLowerCase().indexOf(q) >= 0;
+    });
+    list.sort(function (a, b) { return (b.email ? 1 : 0) - (a.email ? 1 : 0); });
+    if (!list.length) { box.innerHTML = '<div class="empty">没有匹配的活跃成员</div>'; return; }
+    box.innerHTML = list.map(function (u) {
+      var checked = state.mail.selected[u.id] ? ' checked' : '';
+      return '<label class="check-row"><input type="checkbox" data-mail-user="' + esc(u.id) + '"' + checked + (u.email ? '' : ' disabled') + '>' +
+        '<span class="av">' + initial(u.nickname || u.handle) + '</span><span class="cr-name">' + esc(u.nickname || u.handle) + ' <span class="muted" style="font-weight:400">@' + esc(u.handle || '') + '</span></span>' +
+        '<span class="cr-meta">' + esc(u.email || '未填写邮箱（仅站内信）') + '</span></label>';
+    }).join('');
+  }
+  function renderMailHint() {
+    var el = $('#mailAudienceHint');
+    if (!el) return;
+    var info = state.mail.audienceInfo || { counts: {}, maxRecipients: 200 };
+    var aud = state.mail.audience;
+    var users = state.mail.users || [];
+    var text = '';
+    if (aud === 'selected') {
+      var picked = users.filter(function (u) { return state.mail.selected[u.id]; });
+      var pickedEmail = picked.filter(function (u) { return u.email; }).length;
+      var extra = parseExtraEmails();
+      text = '已勾选 ' + picked.length + ' 位成员（其中 ' + pickedEmail + ' 位有邮箱）；额外邮箱 ' + extra.length + ' 个。单次邮件最多 ' + info.maxRecipients + ' 封，超出请分批。';
+    } else {
+      var list = users.filter(function (u) {
+        if (u.status !== 'active') return false;
+        if (aud === 'members') return u.role === 'member';
+        if (aud === 'reviewers') return u.role === 'reviewer' || u.role === 'admin';
+        if (aud === 'admins') return u.role === 'admin';
+        return true;
+      });
+      var withEmail = list.filter(function (u) { return u.email; }).length;
+      text = '该范围共 ' + list.length + ' 位活跃成员，其中 ' + withEmail + ' 位填写了邮箱；仅发邮件时，未填写邮箱的成员会被跳过（0 封时接口会报错）。';
+    }
+    el.textContent = text;
+  }
+  function updateMailAudienceUI() {
+    var selected = state.mail.audience === 'selected';
+    $('#mailSelectedWrap').hidden = !selected;
+    renderMailUsers();
+    renderMailHint();
+  }
+  function loadMailHistory() {
+    return api('/api/admin/mails').then(function (j) {
+      var ms = j.mails || [];
+      $('#mailHistory').innerHTML = ms.length ? ms.map(function (m) {
+        return '<div class="mail-item"><div class="mi-head">' + esc(m.title || '（无标题）') + '<span class="pill ' + (m.channel === 'email' ? 'blue' : m.channel === 'both' ? 'violet' : 'gray') + '">' + esc(CHANNEL_LABEL[m.channel] || m.channel || '站内信') + '</span></div>' +
+          '<div class="meta-line">' + esc(AUDIENCE_LABEL[m.audience] || m.audience || '') + '<span class="dot">·</span>送达 ' + (m.recipientCount || 0) + (m.failedCount ? ' · 失败 ' + m.failedCount : '') + '<span class="dot">·</span>' + esc(m.sender || '管理员') + '<span class="dot">·</span>' + esc(fmtTime(m.createdAt)) + '</div>' +
+          '<p>' + esc(m.body || '') + '</p></div>';
+      }).join('') : '<div class="empty">还没有发送记录</div>';
+    }).catch(function (e) { reportError(e); $('#mailHistory').innerHTML = '<div class="empty">加载失败：' + esc(e.message) + '</div>'; });
+  }
+  function loadMail() {
+    return api('/api/admin/mail/audience').then(function (info) {
+      state.mail.audienceInfo = info;
+      renderMailSetup();
+      return api('/api/admin/users?limit=200');
+    }).then(function (uj) {
+      state.mail.users = uj.users || [];
+      updateMailAudienceUI();
+      loadMailHistory();
+    }).catch(function (e) {
+      reportError(e);
+      $('#mailHistory').innerHTML = '<div class="empty">加载失败：' + esc(e.message) + '</div>';
+    });
+  }
+  function buildMailPayload(dryRun) {
+    var title = $('#mailTitle').value.trim();
+    var body = $('#mailBody').value.trim();
+    if (!title) throw new Error('请填写邮件标题');
+    if (!body) throw new Error('请填写邮件正文');
+    var channels = [];
+    if ($('#mailChannelEmail').checked) channels.push('email');
+    if ($('#mailChannelSite').checked) channels.push('site');
+    if (!channels.length) throw new Error('请至少选择一种发送渠道');
+    var audience = state.mail.audience;
+    var payload = { title: title, body: body, channels: channels, audience: audience };
+    if (audience === 'selected') {
+      var ids = Object.keys(state.mail.selected).filter(function (k) { return state.mail.selected[k]; });
+      var extra = parseExtraEmails();
+      if (!ids.length && !extra.length) throw new Error('请先勾选成员或填写额外邮箱');
+      payload.userIds = ids;
+      if (extra.length) payload.emails = extra;
+    }
+    if (dryRun) payload.dryRun = true;
+    return payload;
+  }
+  function mailError(msg) {
+    $('#mailMsg').className = 'msg';
+    $('#mailMsg').textContent = '';
+    $('#mailResult').innerHTML = '<div class="result-box error"><b>发送未完成</b>' + esc(msg || '操作失败') + '</div>';
+    toast(msg || '操作失败', 'error');
+  }
+  function renderMailResult(j, dry) {
+    var email = j.email || { total: 0, sent: 0, failed: [] };
+    var site = j.site || { total: 0, sent: 0 };
+    var failed = email.failed || [];
+    var html = '<div class="result-box ' + (dry ? 'info' : 'ok') + '"><b>' + (dry ? '试算结果（尚未发送）' : '发送结果') + '</b>';
+    html += '<div>渠道：' + (j.channels || []).map(function (c) { return CHANNEL_LABEL[c] || c; }).join(' + ') + '</div>';
+    if ((j.channels || []).indexOf('email') >= 0) {
+      html += '<div>邮件：' + (dry ? ('将发送 ' + email.total + ' 封') : ('已发送 ' + email.sent + ' / ' + email.total + ' 封' + (failed.length ? '，失败 ' + failed.length + ' 封' : ''))) + '</div>';
+    }
+    if ((j.channels || []).indexOf('site') >= 0) {
+      html += '<div>站内信：' + (dry ? ('将通知 ' + site.total + ' 人') : ('已送达 ' + site.sent + ' / ' + site.total + ' 人')) + '</div>';
+    }
+    if (j.skippedNoEmail) html += '<div>有 ' + j.skippedNoEmail + ' 位所选用户未填写邮箱，已跳过邮件。</div>';
+    if (j.invalidEmails && j.invalidEmails.length) html += '<div>格式无效的邮箱：' + esc(j.invalidEmails.join('、')) + '</div>';
+    if (failed.length) html += '<div>失败明细：<ul class="fail-list">' + failed.map(function (f) { return '<li>' + esc(f.email) + ' — ' + esc(f.error || '') + '</li>'; }).join('') + '</ul></div>';
+    if (dry && j.smtpConfigured === false) html += '<div>注意：服务器未配置 SMTP，正式发送会失败。</div>';
+    html += '</div>';
+    $('#mailResult').innerHTML = html;
+  }
+  async function mailDryRun() {
+    try {
+      var payload = buildMailPayload(true);
+      var j = await api('/api/admin/mail/send', { method: 'POST', body: payload });
+      renderMailResult(j, true);
+      $('#mailMsg').className = 'msg ok';
+      $('#mailMsg').textContent = j.message || '试算完成';
+    } catch (e) { mailError(e.message); }
+  }
+  async function mailSendNow() {
+    var payload;
+    try { payload = buildMailPayload(false); } catch (e) { mailError(e.message); return; }
+    var btn = $('#mailSendBtn');
+    btn.disabled = true;
+    try {
+      var dryPayload = Object.assign({}, payload, { dryRun: true });
+      var dry = await api('/api/admin/mail/send', { method: 'POST', body: dryPayload });
+      var parts = [];
+      if ((payload.channels || []).indexOf('email') >= 0) parts.push('向 <b>' + dry.email.total + '</b> 个邮箱发送官方邮件');
+      if ((payload.channels || []).indexOf('site') >= 0) parts.push('向 <b>' + dry.site.total + '</b> 位成员发送站内官方信');
+      if (dry.skippedNoEmail) parts.push('另有 ' + dry.skippedNoEmail + ' 位所选用户无邮箱，已跳过邮件');
+      var ok = await confirmDialog('确认发送官方邮件', '即将' + parts.join('，并') + '。<br><br>标题：<b>' + esc(payload.title) + '</b><br>发送后无法撤回，请确认收件范围和内容无误。', '确认发送', false);
+      if (!ok) { btn.disabled = false; return; }
+      var j = await api('/api/admin/mail/send', { method: 'POST', body: payload });
+      renderMailResult(j, false);
+      $('#mailMsg').className = 'msg ok';
+      $('#mailMsg').textContent = '发送完成';
+      toast(j.message || '官方邮件已发送', 'ok');
+      loadMailHistory();
+    } catch (e) {
+      mailError(e.message);
+    } finally { btn.disabled = false; }
+  }
+
+  /* ───────────────────────── works / site (legacy editor) ───────────────────────── */
+  function dlRows(w) {
+    var ds = Array.isArray(w.downloads) ? w.downloads : [];
+    return ds.map(function (d, j) {
+      return '<div class="dlrow" data-di="' + j + '"><input data-dl="name" placeholder="下载名称" value="' + esc(d.name || '') + '"><input data-dl="url" placeholder="下载地址 https://..." value="' + esc(d.url || '') + '"><input data-dl="save" placeholder="保存文件名（可选）" value="' + esc(d.save || '') + '"><button class="btn red btn-xs" data-rmdl="' + j + '" type="button">删除</button></div>';
+    }).join('');
+  }
+  function workRow(w, i) {
+    var tags = Array.isArray(w.tags) ? w.tags.join(',') : '';
+    var labels = Array.isArray(w.labels) ? w.labels.join(',') : '';
+    return '<div class="work" data-wi="' + i + '">' +
+      '<div class="work-head"><img src="' + esc(w.cover || w.pano || '') + '" alt=""><b>' + esc(w.title || '未命名') + '</b><button class="btn red btn-xs" data-remove="' + i + '" type="button">删除</button></div>' +
+      '<div class="grid2"><div class="field"><label>标题</label><input data-wf="title" value="' + esc(w.title || '') + '"></div><div class="field"><label>分类 / 标签名（cat）</label><input data-wf="cat" value="' + esc(w.cat || '') + '"></div></div>' +
+      '<div class="field"><label>描述</label><textarea data-wf="desc">' + esc(w.desc || '') + '</textarea></div>' +
+      '<div class="grid3"><div class="field"><label>作者</label><input data-wf="author" value="' + esc(w.author || '') + '"></div><div class="field"><label>年份</label><input data-wf="year" value="' + esc(w.year || '') + '"></div><div class="field"><label>日期</label><input data-wf="date" value="' + esc(w.date || '') + '"></div></div>' +
+      '<div class="grid3"><div class="field"><label>角标文字</label><input data-wf="badge" value="' + esc(w.badge || '') + '"></div><div class="field"><label>角标样式（blue/white/gold/orange/green）</label><input data-wf="badgeStyle" value="' + esc(w.badgeStyle || '') + '"></div><div class="field"><label>分组</label><input data-wf="group" value="' + esc(w.group || '') + '"></div></div>' +
+      '<div class="grid2"><div class="field"><label>封面图 URL</label><input data-wf="cover" value="' + esc(w.cover || '') + '"></div><div class="field"><label>全景图 / 视频封面 URL</label><input data-wf="pano" value="' + esc(w.pano || '') + '"></div></div>' +
+      '<div class="field"><label>图片选择</label><div style="display:flex;gap:8px;flex-wrap:wrap"><button type="button" class="btn ghost btn-xs" data-pick="cover">选择封面图</button><button type="button" class="btn ghost btn-xs" data-pick="pano">选择全景 / 视频图</button></div></div>' +
+      '<div class="grid2"><div class="field"><label>跳转链接</label><input data-wf="link" value="' + esc(w.link || '') + '"></div><div class="field"><label>链接文字</label><input data-wf="linkText" value="' + esc(w.linkText || '') + '"></div></div>' +
+      '<div class="grid2"><div class="field"><label>复制文本（copyText）</label><input data-wf="copyText" value="' + esc(w.copyText || '') + '"></div><div class="field"><label>渐变背景（grad）</label><input data-wf="grad" value="' + esc(w.grad || '') + '"></div></div>' +
+      '<div class="grid2"><div class="field"><label>标签（逗号分隔）</label><input data-wlist="tags" value="' + esc(tags) + '"></div><div class="field"><label>分类标识 labels（逗号分隔）</label><input data-wlist="labels" value="' + esc(labels) + '"></div></div>' +
+      '<div class="grid2"><div class="field"><label>B 站视频 BV 号（bvid）</label><input data-wf="bvid" value="' + esc(w.bvid || '') + '"></div><div class="field"><label>B 站嵌入地址（biliEmbed）</label><input data-wf="biliEmbed" value="' + esc(w.biliEmbed || '') + '"></div></div>' +
+      '<div class="checks"><label><input type="checkbox" data-wf="isPano"' + (w.isPano ? ' checked' : '') + '> 全景项目</label><label><input type="checkbox" data-wf="isVideo"' + (w.isVideo ? ' checked' : '') + '> 视频项目</label></div>' +
+      '<div class="dlbox"><div class="dlhead"><b>下载文件</b><button class="btn ghost btn-xs" data-adddl="' + i + '" type="button">＋ 添加下载</button></div>' + dlRows(w) + '</div>' +
+      '</div>';
+  }
+  function renderWorks() {
+    var ed = $('#worksEditor');
+    if (!ed) return;
+    ed.innerHTML = state.works.length ? state.works.map(workRow).join('') : '<div class="empty">还没有作品，点击「新增作品」添加</div>';
+  }
+  function findWork(el) {
+    var box = el.closest ? el.closest('.work') : null;
+    if (!box) return null;
+    var i = Number(box.getAttribute('data-wi'));
+    return { box: box, i: i, w: state.works[i] };
+  }
+  function loadContent() {
+    api('/api/admin/site-content').then(function (j) {
+      state.works = j.works || [];
+      state.site = j.site || {};
+      state.contentLoaded = true;
+      renderWorks();
+      $('#siteNameInput').value = state.site.siteName || '';
+      $('#siteEmailInput').value = state.site.contactEmail || '';
+      $('#siteFooterInput').value = state.site.footerText || '';
+    }).catch(function (e) {
+      reportError(e);
+      $('#worksEditor').innerHTML = '<div class="empty">加载失败：' + esc(e.message) + '</div>';
+    });
+  }
+  function saveAll(msgEl, okText) {
+    msgEl.className = 'msg';
+    msgEl.textContent = '保存中…';
+    api('/api/admin/site-content', { method: 'PUT', body: { works: state.works, site: state.site } }).then(function () {
+      msgEl.className = 'msg ok';
+      msgEl.textContent = okText || '已保存';
+      toast(okText || '已保存', 'ok');
+    }).catch(function (e) {
+      msgEl.className = 'msg';
+      msgEl.textContent = e.message;
+      reportError(e);
+    });
+  }
+  function collectSite() {
+    state.site.siteName = $('#siteNameInput').value.trim();
+    state.site.contactEmail = $('#siteEmailInput').value.trim();
+    state.site.footerText = $('#siteFooterInput').value.trim();
+  }
+
+  /* image picker (legacy) */
+  var pickTarget = null;
+  function pickerMessage(text, ok) {
+    var m = $('#imgMsg');
+    if (!m) return;
+    m.style.color = ok ? '#178a5b' : '#b42335';
+    m.textContent = text;
+  }
+  function loadPicker(source) {
+    $$('[data-pick-source]').forEach(function (b) { b.classList.toggle('on', b.getAttribute('data-pick-source') === source); });
+    $('#imgGrid').innerHTML = '<div class="img-empty">加载中…</div>';
+    pickerMessage('', true);
+    api('/api/admin/images?source=' + encodeURIComponent(source)).then(function (j) {
+      var list = j.images || [];
+      $('#imgGrid').innerHTML = list.length ? list.map(function (im) {
+        return '<button type="button" class="img-item" data-pick-url="' + esc(im.url) + '"><img src="' + esc(im.url) + '" alt="" loading="lazy"><span>' + esc(im.label || '') + '</span></button>';
+      }).join('') : '<div class="img-empty">这个分类还没有图片</div>';
+    }).catch(function (e) { $('#imgGrid').innerHTML = '<div class="img-empty">加载失败：' + esc(e.message) + '</div>'; });
+  }
+  function openPicker(wi, field) { pickTarget = { wi: wi, field: field }; $('#imgPicker').classList.add('show'); loadPicker('site'); }
+  function closePicker() { $('#imgPicker').classList.remove('show'); pickTarget = null; }
+
+  /* ───────────────────────── action dispatch ───────────────────────── */
+  async function doAction(action, el) {
+    var id, act, name, j, note, text;
+    switch (action) {
+      case 'goto': gotoQueue(el.getAttribute('data-goto')); return;
+      case 'post-status': {
+        state.posts.status = el.getAttribute('data-status') || '';
+        state.posts.page = 1;
+        var ps = $('#postStatus'); if (ps) ps.value = state.posts.status;
+        await loadPosts(1); return;
+      }
+      case 'post-page': await loadPosts(Number(el.getAttribute('data-page')) || 1); return;
+      case 'post-copy': await copyPostLink(el.getAttribute('data-id')); return;
+      case 'post-open': window.open(postLink(el.getAttribute('data-id')), '_blank', 'noopener'); return;
+      case 'post-approve': {
+        id = el.getAttribute('data-id');
+        j = await api('/api/admin/posts/' + encodeURIComponent(id) + '/action', { method: 'POST', body: { action: 'approve' } });
+        toast(j.message || '已通过发布', 'ok'); await reloadAfterPostChange(); return;
+      }
+      case 'post-reject': {
+        id = el.getAttribute('data-id');
+        note = await promptDialog({ title: '拒绝发布', label: '拒绝原因（可选，会通知作者）', placeholder: '例如：内容不完整 / 含有不合适的信息…', required: false, danger: true, okText: '确认拒绝' });
+        if (note === null) return;
+        j = await api('/api/admin/posts/' + encodeURIComponent(id) + '/action', { method: 'POST', body: { action: 'reject', note: note } });
+        toast(j.message || '已拒绝', 'ok'); await reloadAfterPostChange(); return;
+      }
+      case 'post-remove': {
+        id = el.getAttribute('data-id');
+        if (!(await confirmDialog('移除动态', '移除后该动态将从动态站与首页隐藏（软删除），仍可在「已移除」中恢复。<br>确定移除这条动态吗？', '确认移除'))) return;
+        j = await api('/api/admin/posts/' + encodeURIComponent(id) + '/action', { method: 'POST', body: { action: 'remove' } });
+        toast(j.message || '已移除', 'ok'); await reloadAfterPostChange(); return;
+      }
+      case 'post-restore': {
+        id = el.getAttribute('data-id');
+        j = await api('/api/admin/posts/' + encodeURIComponent(id) + '/action', { method: 'POST', body: { action: 'restore' } });
+        toast(j.message || '已恢复发布', 'ok'); await reloadAfterPostChange(); return;
+      }
+      case 'post-hard-delete': {
+        id = el.getAttribute('data-id');
+        if (!(await confirmDialog('永久删除动态', '永久删除后不可恢复，相关评论与互动也会一并清除。<br>确定永久删除这条动态吗？', '永久删除'))) return;
+        j = await api('/api/admin/posts/' + encodeURIComponent(id) + '?hard=1', { method: 'DELETE' });
+        toast(j.message || '已永久删除', 'ok'); await reloadAfterPostChange(); return;
+      }
+      case 'post-ban': {
+        id = el.getAttribute('data-id'); name = el.getAttribute('data-name') || '该用户';
+        if (!(await confirmDialog('封禁作者', '封禁后 <b>' + esc(name) + '</b> 将被强制退出所有会话且无法继续访问社区，其已发布动态仍会保留。<br>确定封禁该账号吗？', '确认封禁'))) return;
+        j = await api('/api/admin/users/' + encodeURIComponent(id) + '/action', { method: 'POST', body: { action: 'ban' } });
+        toast(j.message || '账号已封禁', 'ok'); await reloadAfterPostChange(); return;
+      }
+      case 'user-action': {
+        id = el.getAttribute('data-id'); act = el.getAttribute('data-act'); name = el.getAttribute('data-name') || '该成员';
+        if (act === 'limit') {
+          if (!(await confirmDialog('限制账号', '限制后 <b>' + esc(name) + '</b> 将进入只读状态，不能发布动态、评论或互动。<br>确定限制该账号吗？', '确认限制', false))) return;
+        } else if (act === 'ban') {
+          if (!(await confirmDialog('封禁账号', '封禁后 <b>' + esc(name) + '</b> 将被强制退出所有会话且无法访问社区。<br>确定封禁该账号吗？', '确认封禁'))) return;
+        } else if (act === 'restore') {
+          if (!(await confirmDialog('恢复账号', '确定将 <b>' + esc(name) + '</b> 恢复为正常状态吗？', '确认恢复', false))) return;
+        }
+        j = await api('/api/admin/users/' + encodeURIComponent(id) + '/action', { method: 'POST', body: { action: act } });
+        toast(j.message || '操作成功', 'ok'); await Promise.all([loadUsers(), refreshSummary()]); return;
+      }
+      case 'user-delete': {
+        id = el.getAttribute('data-id'); name = el.getAttribute('data-name') || '该成员';
+        if (!(await confirmDialog('删除成员', '将删除 <b>' + esc(name) + '</b> 的账号，并移除其已发布内容，操作不可恢复。<br>白名单账号与当前登录账号会被后端拒绝删除。<br>确定删除吗？', '确认删除'))) return;
+        j = await api('/api/admin/users/' + encodeURIComponent(id), { method: 'DELETE' });
+        toast(j.message || '成员已删除', 'ok'); await Promise.all([loadUsers(), refreshSummary()]); return;
+      }
+      case 'wall-act': {
+        id = el.getAttribute('data-id'); act = el.getAttribute('data-act');
+        if (act === 'reject' || act === 'remove') { if (!(await confirmDialog('移除留言', '确定将该留言' + (act === 'reject' ? '拒绝并移除' : '移除') + '吗？', '确认'))) return; }
+        j = await api('/api/admin/wall/' + encodeURIComponent(id) + '/action', { method: 'POST', body: { action: act } });
+        toast(j.message || '留言状态已更新', 'ok'); await reloadReview(); return;
+      }
+      case 'report-act': {
+        id = el.getAttribute('data-id'); act = el.getAttribute('data-act');
+        if (act === 'remove_content') { if (!(await confirmDialog('移除被举报内容', '将移除被举报内容并把举报标记为已处理，确定继续吗？', '确认移除'))) return; }
+        note = '';
+        if (act === 'resolve' || act === 'dismiss') {
+          note = await promptDialog({ title: act === 'dismiss' ? '驳回举报' : '标记已处理', label: '处理备注（可选）', placeholder: act === 'dismiss' ? '例如：经核实内容不违规' : '例如：已提醒作者修改', required: false, danger: false });
+          if (note === null) return;
+        }
+        j = await api('/api/admin/reports/' + encodeURIComponent(id) + '/resolve', { method: 'POST', body: { action: act, note: note } });
+        toast(j.message || '举报已处理', 'ok'); await reloadReview(); return;
+      }
+      case 'birthday-act': {
+        id = el.getAttribute('data-id'); act = el.getAttribute('data-act'); note = '';
+        if (act === 'reject') { note = await promptDialog({ title: '驳回生日会投稿', label: '驳回原因（可选，会通知作者）', placeholder: '例如：素材不清晰 / 不符合本期主题…', required: false, danger: true }); if (note === null) return; }
+        j = await api('/api/admin/birthday/' + encodeURIComponent(id), { method: 'POST', body: { action: act, note: note } });
+        toast(j.message || '已更新', 'ok'); await reloadReview(); return;
+      }
+      case 'music-act': {
+        id = el.getAttribute('data-id'); var approve = el.getAttribute('data-approve') === '1'; note = '';
+        if (!approve) { note = await promptDialog({ title: '音乐驳回 / 下架', label: '原因（可选）', placeholder: '例如：音质不达标 / 版权不明…', required: false, danger: true }); if (note === null) return; }
+        j = await api('/api/admin/music/' + encodeURIComponent(id) + '/approve', { method: 'POST', body: { approve: approve, note: note } });
+        toast(j.message || '音乐状态已更新', 'ok'); await reloadReview(); return;
+      }
+      case 'creator-act': {
+        id = el.getAttribute('data-id'); approve = el.getAttribute('data-approve') === '1'; note = '';
+        if (!approve) { note = await promptDialog({ title: '驳回创作者认证', label: '驳回原因（会通知申请人）', placeholder: '例如：请补充作品集后再次申请…', required: false, danger: true }); if (note === null) return; }
+        j = await api('/api/admin/creator-applications/' + encodeURIComponent(id), { method: 'POST', body: { approve: approve, note: note } });
+        toast(j.message || '认证申请已处理', 'ok'); await reloadReview(); return;
+      }
+      case 'questionnaire-act': {
+        id = el.getAttribute('data-id'); approve = el.getAttribute('data-approve') === '1'; note = '';
+        if (!approve) { note = await promptDialog({ title: '驳回问卷', label: '驳回原因（会通知申请人）', placeholder: '例如：请补充创作经历后再次提交…', required: false, danger: true }); if (note === null) return; }
+        j = await api('/api/workbench/questionnaires/' + encodeURIComponent(id) + '/review', { method: 'POST', body: { approve: approve, note: note } });
+        toast(j.message || (approve ? '问卷已通过并激活 LV1' : '问卷已驳回'), 'ok'); await reloadReview(); return;
+      }
+      case 'review-task-act': {
+        id = el.getAttribute('data-id'); act = el.getAttribute('data-act'); note = '';
+        if (act === 'reject' || act === 'escalate') { note = await promptDialog({ title: act === 'escalate' ? '升级复核' : '驳回复审', label: act === 'escalate' ? '升级说明（可选）' : '驳回原因（可选，会通知作者）', placeholder: act === 'escalate' ? '需要更高级别审核员确认…' : '例如：内容不符合社区规范…', required: false, danger: act === 'reject' }); if (note === null) return; }
+        j = await api('/api/admin/review-tasks/' + encodeURIComponent(id), { method: 'POST', body: { action: act, note: note } });
+        toast(j.message || '复审任务已处理', 'ok'); await reloadReview(); return;
+      }
+      /* work */
+      case 'work-new': openWorkEditor(null); return;
+      case 'work-edit': {
+        id = el.getAttribute('data-id');
+        var plan = ((state.workData || {}).plans || []).filter(function (p) { return p.id === id; })[0];
+        if (!plan) { toast('计划不存在，请刷新后重试', 'error'); return; }
+        openWorkEditor(plan); return;
+      }
+      case 'work-delete': {
+        id = el.getAttribute('data-id'); var title = el.getAttribute('data-title') || '该计划';
+        if (!(await confirmDialog('删除计划', '确定删除计划「<b>' + esc(title) + '</b>」吗？<br>该计划下的进展记录也会一并删除，且不可恢复。', '确认删除'))) return;
+        j = await api('/api/work-plans/' + encodeURIComponent(id), { method: 'DELETE' });
+        toast(j.message || '计划已删除', 'ok'); delete state.planNotes[id]; delete state.notesOpen[id]; await Promise.all([loadWork(), refreshSummary()]); return;
+      }
+      case 'work-notes-toggle': {
+        id = el.getAttribute('data-id');
+        if (state.notesOpen[id]) { delete state.notesOpen[id]; renderWork(); }
+        else { state.notesOpen[id] = true; if (state.planNotes[id]) renderWork(); else fetchPlanNotes(id); }
+        return;
+      }
+      case 'work-note-add': { id = el.getAttribute('data-id'); openWorkNoteEditor(id, null); return; }
+      case 'work-note-edit': {
+        id = el.getAttribute('data-id'); var planId = el.getAttribute('data-plan');
+        var noteObj = (state.planNotes[planId] || []).filter(function (n) { return n.id === id; })[0];
+        if (!noteObj) { toast('进展不存在，请展开后重试', 'error'); return; }
+        openWorkNoteEditor(planId, noteObj); return;
+      }
+      case 'work-note-delete': {
+        id = el.getAttribute('data-id'); planId = el.getAttribute('data-plan');
+        if (!(await confirmDialog('删除进展', '确定删除这条进展记录吗？删除后不可恢复。', '确认删除'))) return;
+        j = await api('/api/work-notes/' + encodeURIComponent(id), { method: 'DELETE' });
+        toast(j.message || '进展已删除', 'ok'); delete state.planNotes[planId]; state.notesOpen[planId] = true; await Promise.all([loadWork(), refreshSummary()]); return;
+      }
+      case 'work-status': {
+        state.work.status = el.getAttribute('data-status') || '';
+        var wc = $('#workStatus'); if (wc) wc.value = state.work.status;
+        await loadWork(); return;
+      }
+      /* inbox */
+      case 'inbox-refresh': await loadInbox(); return;
+      case 'inbox-status': {
+        state.inbox.status = el.getAttribute('data-status') || 'all';
+        state.inbox.offset = 0;
+        var isel = $('#inboxStatus'); if (isel) isel.value = state.inbox.status;
+        await loadInbox(0); return;
+      }
+      case 'inbox-page': await loadInbox(Number(el.getAttribute('data-offset')) || 0); return;
+      case 'inbox-read': {
+        id = el.getAttribute('data-id');
+        j = await api('/api/admin/inbox/' + encodeURIComponent(id), { method: 'PATCH', body: { status: 'read' } });
+        toast(j.message || '已标记为已读', 'ok'); await Promise.all([loadInbox(), refreshSummary()]); return;
+      }
+      case 'inbox-handle': {
+        id = el.getAttribute('data-id');
+        var cur = ((state.inboxData || {}).items || []).filter(function (x) { return x.id === id; })[0];
+        note = await promptDialog({ title: '标记已处理', label: '给投稿人的回复（可选，会展示在投稿人「我的投稿」中）', value: cur ? (cur.staffNote || '') : '', placeholder: '感谢你的投稿，我们已经收到并处理…', required: false, rows: 4, okText: '标记已处理' });
+        if (note === null) return;
+        j = await api('/api/admin/inbox/' + encodeURIComponent(id), { method: 'PATCH', body: { status: 'handled', staffNote: note } });
+        toast(j.message || '已标记为已处理', 'ok'); await Promise.all([loadInbox(), refreshSummary()]); return;
+      }
+      case 'inbox-archive': {
+        id = el.getAttribute('data-id');
+        j = await api('/api/admin/inbox/' + encodeURIComponent(id), { method: 'PATCH', body: { status: 'archived' } });
+        toast(j.message || '已归档', 'ok'); await Promise.all([loadInbox(), refreshSummary()]); return;
+      }
+      case 'inbox-reopen': {
+        id = el.getAttribute('data-id');
+        j = await api('/api/admin/inbox/' + encodeURIComponent(id), { method: 'PATCH', body: { status: 'new' } });
+        toast(j.message || '已设为新消息', 'ok'); await Promise.all([loadInbox(), refreshSummary()]); return;
+      }
+      case 'inbox-note': {
+        id = el.getAttribute('data-id');
+        cur = ((state.inboxData || {}).items || []).filter(function (x) { return x.id === id; })[0];
+        note = await promptDialog({ title: '编辑回复', label: '工作人员回复（会展示给投稿人）', value: cur ? (cur.staffNote || '') : '', placeholder: '写一条回复…', required: false, rows: 4, okText: '保存回复' });
+        if (note === null) return;
+        j = await api('/api/admin/inbox/' + encodeURIComponent(id), { method: 'PATCH', body: { staffNote: note } });
+        toast(j.message || '回复已保存', 'ok'); await Promise.all([loadInbox(), refreshSummary()]); return;
+      }
+      case 'inbox-delete': {
+        id = el.getAttribute('data-id'); title = el.getAttribute('data-title') || '（无标题）';
+        if (!(await confirmDialog('删除投稿', '确定删除投稿「<b>' + esc(title) + '</b>」吗？删除后不可恢复，投稿人也不再看到这条记录。', '确认删除'))) return;
+        j = await api('/api/admin/inbox/' + encodeURIComponent(id), { method: 'DELETE' });
+        toast(j.message || '投稿已删除', 'ok'); await Promise.all([loadInbox(), refreshSummary()]); return;
+      }
+      default: return;
+    }
+  }
+  var actionBusy = {};
+  function dispatchClick(e) {
+    var el = e.target && e.target.closest ? e.target.closest('[data-action]') : null;
+    if (!el || el.disabled) return;
+    var action = el.getAttribute('data-action');
+    if (!action) return;
+    var key = action + '|' + (el.getAttribute('data-id') || '') + '|' + (el.getAttribute('data-page') || el.getAttribute('data-offset') || '');
+    if (actionBusy[key]) return;
+    actionBusy[key] = true;
+    Promise.resolve().then(function () { return doAction(action, el); }).catch(reportError).then(function () { actionBusy[key] = false; });
+  }
+
+  /* ───────────────────────── event wiring ───────────────────────── */
+  function initEvents() {
+    /* login tabs + buttons */
+    $$('[data-ltab]').forEach(function (b) {
+      b.onclick = function () {
+        var t = b.getAttribute('data-ltab');
+        $$('[data-ltab]').forEach(function (x) { x.classList.toggle('on', x === b); });
+        $('#lPassword').hidden = t !== 'password';
+        $('#lEmail').hidden = t !== 'email';
+        setLoginMsg('');
+      };
+    });
+    $('#lPassLogin').onclick = loginWithPassword;
+    $('#lEmailLogin').onclick = loginWithEmail;
+    $('#lSend').onclick = sendEmailCode;
+    $('#lPassInput').addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); loginWithPassword(); } });
+    $('#lIdInput').addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); loginWithPassword(); } });
+    $('#lCodeInput').addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); loginWithEmail(); } });
+    $('#logoutBtn').onclick = function () { doLogout(); toast('已退出登录', 'ok'); };
+
+    /* nav */
+    $('#nav').addEventListener('click', function (e) {
+      var b = e.target.closest ? e.target.closest('[data-tab]') : null;
+      if (b) setTab(b.getAttribute('data-tab'));
+    });
+    $('#menuBtn').onclick = function () { $('#side').classList.add('open'); $('#sideMask').classList.add('show'); };
+    $('#sideMask').onclick = closeSide;
+    $('#refreshBtn').onclick = function () {
+      refreshSummary();
+      if (state.tab === 'works' || state.tab === 'site') loadContent();
+      else if (state.tab === 'overview') loadOverview();
+      else loadTab(state.tab);
+    };
+    $('#ovRefresh').onclick = function () { loadOverview(); };
+
+    /* forms and filter controls */
+    $('#postsFilter').addEventListener('submit', function (e) {
+      e.preventDefault();
+      state.posts.q = $('#postQ').value.trim();
+      state.posts.status = $('#postStatus').value;
+      state.posts.sort = $('#postSort').value;
+      loadPosts(1);
+    });
+    $('#postStatus').addEventListener('change', function () { state.posts.status = this.value; state.posts.page = 1; loadPosts(1); });
+    $('#postSort').addEventListener('change', function () { state.posts.sort = this.value; state.posts.page = 1; loadPosts(1); });
+    $('#postsReset').onclick = function () {
+      state.posts = { q: '', status: '', sort: 'new', page: 1, data: null };
+      $('#postQ').value = ''; $('#postStatus').value = ''; $('#postSort').value = 'new';
+      loadPosts(1);
+    };
+
+    $('#userFilter').addEventListener('submit', function (e) {
+      e.preventDefault();
+      state.users.q = $('#userQ').value.trim();
+      state.users.role = $('#userRole').value;
+      state.users.status = $('#userStatus').value;
+      loadUsers();
+    });
+    $('#userRole').addEventListener('change', function () { state.users.role = this.value; loadUsers(); });
+    $('#userStatus').addEventListener('change', function () { state.users.status = this.value; loadUsers(); });
+    $('#addUserBtn').onclick = function () { var f = $('#addUserForm'); f.hidden = !f.hidden; if (!f.hidden) { var i = f.querySelector('input[name="handle"]'); if (i) i.focus(); } };
+    $('#addUserCancel').onclick = function () { $('#addUserForm').hidden = true; };
+    $('#addUserForm').addEventListener('submit', function (e) {
+      e.preventDefault();
+      var f = this;
+      var fd = new FormData(f);
+      var payload = {
+        handle: String(fd.get('handle') || '').trim().toLowerCase(),
+        nickname: String(fd.get('nickname') || '').trim(),
+        email: String(fd.get('email') || '').trim().toLowerCase(),
+        password: String(fd.get('password') || ''),
+        role: String(fd.get('role') || 'member')
+      };
+      if (!/^[a-z][a-z0-9_]{2,19}$/.test(payload.handle)) { toast('账号需为 3–20 位小写字母、数字或下划线，并以字母开头', 'error'); return; }
+      if (payload.nickname.length < 2) { toast('昵称至少 2 个字符', 'error'); return; }
+      if (payload.password.length < 8 || !/[A-Za-z]/.test(payload.password) || !/\d/.test(payload.password)) { toast('密码至少 8 位，且同时包含字母和数字', 'error'); return; }
+      var btn = $('#addUserSubmit'); btn.disabled = true;
+      api('/api/admin/users', { method: 'POST', body: payload }).then(function (j) {
+        toast(j.message || '成员已录入', 'ok');
+        f.reset(); f.hidden = true;
+        state.users = { q: '', role: '', status: '' };
+        $('#userQ').value = ''; $('#userRole').value = ''; $('#userStatus').value = '';
+        return Promise.all([loadUsers(), refreshSummary()]);
+      }).catch(reportError).then(function () { btn.disabled = false; });
+    });
+    document.addEventListener('change', function (e) {
+      var t = e.target;
+      if (!t || !t.matches) return;
+      if (t.matches('[data-user-role]')) {
+        var id = t.getAttribute('data-user-role');
+        var next = t.value;
+        var cur = t.getAttribute('data-current');
+        var nm = t.getAttribute('data-name') || '该成员';
+        if (next === cur) return;
+        confirmDialog('变更角色', '确定将 <b>' + esc(nm) + '</b> 的角色从「' + esc(ROLE_LABEL[cur] || cur) + '」改为「' + esc(ROLE_LABEL[next] || next) + '」吗？' + (next === 'admin' ? '<br>管理员可进入管理平台并拥有全部管理权限，请谨慎授予。' : ''), '确认变更', next !== 'admin').then(function (ok) {
+          if (!ok) { t.value = cur; return; }
+          api('/api/admin/users/' + encodeURIComponent(id) + '/action', { method: 'POST', body: { action: 'role', role: next } }).then(function (j) {
+            toast(j.message || '角色已更新', 'ok');
+            return Promise.all([loadUsers(), refreshSummary()]);
+          }).catch(function (err) { t.value = cur; reportError(err); });
+        });
+        return;
+      }
+      if (t.id === 'reviewFilter') { state.reviewFilter = t.value; loadReviewSub().catch(reportError); return; }
+      if (t.id === 'mailAudience') { state.mail.audience = t.value; updateMailAudienceUI(); return; }
+      if (t.matches('[data-mail-user]')) { state.mail.selected[t.getAttribute('data-mail-user')] = t.checked; renderMailHint(); return; }
+    });
+    document.addEventListener('click', dispatchClick);
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') { closeSide(); if ($('#imgPicker').classList.contains('show')) closePicker(); }
+    });
+
+    /* work filters */
+    $('#workFilter').addEventListener('submit', function (e) {
+      e.preventDefault();
+      state.work.q = $('#workQ').value.trim();
+      state.work.category = $('#workCategory').value;
+      state.work.status = $('#workStatus').value;
+      loadWork();
+    });
+    $('#workCategory').addEventListener('change', function () { state.work.category = this.value; loadWork(); });
+    $('#workStatus').addEventListener('change', function () { state.work.status = this.value; loadWork(); });
+    $('#workRefresh').onclick = function () { loadWork(); };
+
+    /* inbox filters */
+    $('#inboxFilter').addEventListener('submit', function (e) {
+      e.preventDefault();
+      state.inbox.q = $('#inboxQ').value.trim();
+      state.inbox.status = $('#inboxStatus').value;
+      state.inbox.offset = 0;
+      loadInbox(0);
+    });
+    $('#inboxStatus').addEventListener('change', function () { state.inbox.status = this.value; state.inbox.offset = 0; loadInbox(0); });
+
+    /* mail */
+    $('#mailAudience').addEventListener('change', function () { state.mail.audience = this.value; updateMailAudienceUI(); });
+    $('#mailUserQ').addEventListener('input', function () { state.mail.userQuery = this.value; renderMailUsers(); });
+    $('#mailExtraEmails').addEventListener('input', function () { renderMailHint(); });
+    $('#mailDryBtn').onclick = mailDryRun;
+    $('#mailSendBtn').onclick = mailSendNow;
+    $('#mailHistoryRefresh').onclick = function () { loadMailHistory(); };
+    $('#mailForm').addEventListener('submit', function (e) { e.preventDefault(); mailSendNow(); });
+
+    /* works editor */
+    var ed = $('#worksEditor');
+    ed.addEventListener('input', function (e) {
+      var t = e.target;
+      var x = findWork(t);
+      if (!x || !x.w) return;
+      if (t.hasAttribute('data-wlist')) { x.w[t.getAttribute('data-wlist')] = t.value.split(/[,，]/).map(function (v) { return v.trim(); }).filter(Boolean); return; }
+      if (t.hasAttribute('data-dl')) { var row = t.closest('.dlrow'); if (!row) return; var j = Number(row.getAttribute('data-di')); if (!Array.isArray(x.w.downloads)) x.w.downloads = []; if (!x.w.downloads[j]) x.w.downloads[j] = {}; x.w.downloads[j][t.getAttribute('data-dl')] = t.value; return; }
+      if (t.hasAttribute('data-wf')) {
+        var f = t.getAttribute('data-wf');
+        x.w[f] = t.type === 'checkbox' ? t.checked : t.value;
+        if (f === 'title') { var b = x.box.querySelector('.work-head b'); if (b) b.textContent = t.value || '未命名'; }
+        if (f === 'cover') { var im = x.box.querySelector('.work-head img'); if (im) im.src = t.value || ''; }
+      }
+    });
+    ed.addEventListener('click', function (e) {
+      var rm = e.target.closest ? e.target.closest('[data-remove]') : null;
+      if (rm) { state.works.splice(Number(rm.getAttribute('data-remove')), 1); renderWorks(); return; }
+      var add = e.target.closest ? e.target.closest('[data-adddl]') : null;
+      if (add) { var x = findWork(add); if (x && x.w) { if (!Array.isArray(x.w.downloads)) x.w.downloads = []; x.w.downloads.push({ name: '', url: '', save: '' }); renderWorks(); } return; }
+      var rmdl = e.target.closest ? e.target.closest('[data-rmdl]') : null;
+      if (rmdl) { var y = findWork(rmdl); if (y && y.w) { y.w.downloads.splice(Number(rmdl.getAttribute('data-rmdl')), 1); renderWorks(); } }
+    });
+    $('#addWork').onclick = function () {
+      var max = 0;
+      state.works.forEach(function (w) { if (Number(w.id) > max) max = Number(w.id); });
+      state.works.unshift({ id: max + 1, title: '新作品', desc: '', author: '星创学社', cat: 'WEB APP', year: '2026-12', date: new Date().toISOString().slice(0, 10), tags: [], cover: 'https://stsge.cn/stsg/logo-xingchuangxueshe.png', pano: '', link: 'https://stsge.cn/', linkText: '查看', copyText: '', badge: '', badgeStyle: 'blue', grad: 'linear-gradient(135deg,#2f6ad9,#3778e5 45%,#6FA8FF)', isPano: false, isVideo: false, downloads: [], labels: [], group: '', bvid: '', biliEmbed: '' });
+      renderWorks();
+    };
+    $('#saveWorks').onclick = function () { var b = this; b.disabled = true; saveAll($('#worksMsg'), '作品已保存，首页刷新后生效'); setTimeout(function () { b.disabled = false; }, 600); };
+    $('#saveSite').onclick = function () { collectSite(); var b = this; b.disabled = true; saveAll($('#siteMsg'), '站点信息已保存'); setTimeout(function () { b.disabled = false; }, 600); };
+
+    /* image picker */
+    document.addEventListener('click', function (e) {
+      var pick = e.target.closest ? e.target.closest('[data-pick]') : null;
+      if (pick) { var x = findWork(pick); if (x) openPicker(x.i, pick.getAttribute('data-pick')); return; }
+      var src = e.target.closest ? e.target.closest('[data-pick-source]') : null;
+      if (src) { loadPicker(src.getAttribute('data-pick-source')); return; }
+      var item = e.target.closest ? e.target.closest('[data-pick-url]') : null;
+      if (item && pickTarget && state.works[pickTarget.wi]) { state.works[pickTarget.wi][pickTarget.field] = item.getAttribute('data-pick-url'); renderWorks(); var wm = $('#worksMsg'); if (wm) { wm.className = 'msg ok'; wm.textContent = '已选择图片，记得保存作品'; } closePicker(); return; }
+      if (e.target.closest && e.target.closest('#imgClose')) closePicker();
+    });
+    $('#imgPicker').addEventListener('click', function (e) { if (e.target === $('#imgPicker')) closePicker(); });
+    $('#imgFile').onchange = function () {
+      var f = this.files && this.files[0];
+      if (!f || !pickTarget) return;
+      pickerMessage('上传中…', true);
+      var input = this;
+      var fd = new FormData();
+      fd.append('file', f);
+      var headers = { 'X-Client-Mode': 'native' };
+      if (token()) headers.Authorization = 'Bearer ' + token();
+      fetch(API + '/api/media', { method: 'POST', headers: headers, body: fd }).then(function (r) {
+        return r.json().then(function (j) { if (!r.ok) throw new Error((j.error && j.error.message) || ('HTTP ' + r.status)); return j; });
+      }).then(function (j) {
+        var mid = j.media && j.media.id;
+        if (!mid) throw new Error('上传返回缺少媒体 id');
+        var url = API + '/api/media/' + mid;
+        if (pickTarget && state.works[pickTarget.wi]) state.works[pickTarget.wi][pickTarget.field] = url;
+        renderWorks();
+        var wm = $('#worksMsg'); if (wm) { wm.className = 'msg ok'; wm.textContent = '图片已上传并选中，记得保存作品'; }
+        closePicker(); input.value = '';
+      }).catch(function (err) { pickerMessage('上传失败：' + err.message, false); });
+    };
+  }
+
+  function tick() {
+    var t = $('#topTime');
+    if (t) t.textContent = fmtTime(new Date().toISOString());
+  }
+  function init() {
+    lmsg = $('#lMsg');
+    initEvents();
+    initReviewTabs();
+    tick();
+    setInterval(tick, 30000);
+    window.addEventListener('hashchange', function () {
+      if (!state.user) return;
+      var t = currentHashTab();
+      if (t !== state.tab) setTab(t, { fromHash: true });
+    });
+    enter();
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
 })();
+
 </script>
-</body></html>
+</body>
+</html>
