@@ -983,6 +983,12 @@ body.is-home .page-indicator,.page-indicator.is-last{opacity:0;pointer-events:no
 .slide-news .news-arrows button:hover{background:rgba(255,255,255,.22)}
 .slide-news .news-label{font-family:var(--mono);font-size:10px;letter-spacing:.1em;color:rgba(255,255,255,.72);margin-left:5px}
 @media(max-width:760px){.slide-news .news-feature{grid-template-columns:1fr;gap:10px;padding:10px}.slide-news .feature-media{height:170px}.slide-news .feature-body p{-webkit-line-clamp:2}.slide-news .news-title{font-size:24px}.slide-news .news-carousel{margin-top:9px}}
+
+/* 学社动态：没有封面时不显示封面区域，只保留文字详情 */
+.slide-news .news-feature.no-cover{grid-template-columns:1fr}
+.slide-news .news-feature.no-cover .feature-media{display:none}
+.slide-news .news-feature.no-cover .feature-body{padding:8px 10px}
+.slide-news .news-feature.no-cover .feature-body h3{font-size:clamp(24px,2.6vw,38px)}
 </style>
   <noscript><style>[data-anim]{opacity:1!important;transform:none!important;filter:none!important}
 </style></noscript><script src="config.js?v=20261212"></script><link rel="stylesheet" href="site-auth.css?v=20261220c"><link rel="icon" href="/favicon.ico" sizes="any">
@@ -3065,10 +3071,10 @@ function setFeatureCover(coverUrl, index){
   newsFeatureImg.style.backgroundPosition = 'center';
   newsFeatureImg.style.backgroundRepeat = 'no-repeat';
   if (newsBgEl) {
-    newsBgEl.style.backgroundImage = fallbackGrad;
-    newsBgEl.style.backgroundSize = 'cover';
+    newsBgEl.style.backgroundImage = 'linear-gradient(rgba(255,255,255,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.06) 1px,transparent 1px)';
+    newsBgEl.style.backgroundSize = '44px 44px';
     newsBgEl.style.backgroundPosition = 'center';
-    newsBgEl.style.backgroundRepeat = 'no-repeat';
+    newsBgEl.style.backgroundRepeat = 'repeat';
     newsBgEl.classList.remove('has-photo');
   }
 
@@ -3081,6 +3087,7 @@ function setFeatureCover(coverUrl, index){
     if (!newsFeatureImg) return;
     newsFeatureImg.style.backgroundImage = 'url("' + url.replace(/"/g, '\\"') + '")';
     newsFeatureImg.classList.add('has-photo');
+    newsFeatureEl.classList.remove('no-cover');
     if (newsBgEl) {
       newsBgEl.style.backgroundImage = 'url("' + url.replace(/"/g, '\\"') + '")';
       newsBgEl.style.backgroundSize = 'cover';
@@ -3090,7 +3097,7 @@ function setFeatureCover(coverUrl, index){
     }
   };
   probe.onerror = function(){
-
+    if (newsFeatureEl) newsFeatureEl.classList.add('no-cover');
     console.warn('封面加载失败：', url);
   };
   probe.src = url;
@@ -3099,6 +3106,8 @@ function setFeatureCover(coverUrl, index){
 function renderNews(index){
   var n = newsItems[index];
   if (!n || !newsFeatureEl) return;
+  var hasCover = !!(n.cover && String(n.cover).trim());
+  newsFeatureEl.classList.toggle('no-cover', !hasCover);
   newsFeatureTagText.textContent = n.tag || n.category || 'NEW';
   newsFeatureDate.textContent = (n.date || '').replace(/-/g, '.');
   newsFeatureTitle.textContent = n.title;
