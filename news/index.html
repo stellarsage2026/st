@@ -341,6 +341,39 @@ body{background-color:#eaf1f8!important;background-image:linear-gradient(rgba(24
 .side-toggle,.side-expand{background:rgba(255,255,255,.7)!important;backdrop-filter:blur(14px);border-color:rgba(255,255,255,.8)!important}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important}}
 @media(max-width:760px){.top-actions{margin-left:auto!important}.tabs{gap:0}.tabs a{padding:6px 9px;font-size:11.5px}}
+
+/* B站式布局参考：横幅头图 / 顶部透明导航与居中搜索 / 分类胶囊 / 大卡+3×2网格 / 右侧换一换 */
+body.home .wrap{padding-top:0!important}
+body.home .top{position:fixed!important;left:0;right:0;top:0;z-index:80;background:linear-gradient(180deg,rgba(7,18,34,.64),rgba(7,18,34,.18) 78%,rgba(7,18,34,0))!important;border-bottom:0!important;box-shadow:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+body.home .top .logo img{filter:brightness(0) invert(1) drop-shadow(0 2px 10px rgba(0,0,0,.35))!important}
+body.home .top .tabs a{color:rgba(255,255,255,.9)!important}
+body.home .top .tabs a.active,body.home .top .tabs a:hover{background:rgba(255,255,255,.2)!important;color:#fff!important}
+body.home .top .top-actions,body.home .top .top-icon{color:rgba(255,255,255,.9)!important}
+body.home .top .top-user-info b{color:#fff!important}body.home .top .top-user-info small{color:rgba(255,255,255,.72)!important}
+body.home .top #loginBtn{background:rgba(255,255,255,.18)!important;color:#fff!important;border:1px solid rgba(255,255,255,.35)!important}
+body.home .top #composeBtn{background:linear-gradient(135deg,#ff7eb6,#ff5c9b)!important;box-shadow:0 8px 22px rgba(255,92,155,.35)!important}
+body.home .top .search{display:flex!important;order:3;width:min(430px,32vw);margin:0 auto!important;background:rgba(255,255,255,.22)!important;border:1px solid rgba(255,255,255,.36)!important;backdrop-filter:blur(18px) saturate(170%);-webkit-backdrop-filter:blur(18px) saturate(170%);box-shadow:inset 0 1px 0 rgba(255,255,255,.35)!important;padding:6px 8px 6px 15px!important;border-radius:999px!important}
+body.home .top .search input{color:#fff!important;font-size:12px}body.home .top .search input::placeholder{color:rgba(255,255,255,.78)!important}body.home .top .search span,body.home .top .search i{color:rgba(255,255,255,.9)!important}
+body.home .top .logo{order:1}body.home .top .tabs{order:2}body.home .top .top-actions{order:4;margin-left:0!important}body.home #composeBtn{order:5}body.home #loginBtn{order:6}body.home .top-user{order:7}
+.bili-banner{margin:0 calc(50% - 50vw);width:100vw;height:188px;background:linear-gradient(180deg,rgba(8,19,35,.12),rgba(8,19,35,.44)),url('/stsg/home-winter-3.webp') center 38%/cover no-repeat;position:relative;overflow:hidden}
+.bili-banner-inner{max-width:1180px;margin:0 auto;height:100%;padding:86px 16px 16px;display:flex;align-items:flex-end}
+.bili-banner-brand{display:flex;flex-direction:column;gap:3px;color:#fff;text-shadow:0 2px 14px rgba(0,0,0,.4)}
+.bili-banner-brand b{font-family:"Noto Serif SC",serif;font-size:32px;letter-spacing:.06em;line-height:1.1}
+.bili-banner-brand small{font-family:var(--mono);font-size:9.5px;letter-spacing:.2em;color:rgba(255,255,255,.8)}
+body.home .home-cats{margin-top:14px;display:flex;align-items:center;gap:5px;flex-wrap:wrap;padding:9px 11px;background:rgba(255,255,255,.78)!important;backdrop-filter:blur(22px) saturate(175%)!important;border:1px solid var(--glass-border)!important;border-radius:20px!important;box-shadow:var(--glass-shadow)!important}
+body.home .home-cats>b{font-size:11px;color:#40566e;margin-right:5px;white-space:nowrap}
+body.home .home-cats a{font-size:11.5px;color:#40566e;background:rgba(241,246,252,.92);border:1px solid rgba(255,255,255,.75);border-radius:10px;padding:6px 10px;text-decoration:none;white-space:nowrap;transition:.25s var(--apple-ease)}
+body.home .home-cats a:hover{background:#fff;color:#1d5da9;transform:translateY(-2px);box-shadow:0 6px 14px rgba(27,90,147,.12)}
+body.home .home-cats button{margin-left:4px;border:1px solid var(--line);background:#fff;border-radius:10px;padding:6px 9px;font-size:10.5px;color:#43648a;cursor:pointer;white-space:nowrap}
+.bili-cats-right{display:grid;grid-template-columns:repeat(3,auto);gap:5px 10px;margin-left:auto;font-size:10.5px;border-left:1px solid #e4edf7;padding-left:12px}
+.bili-cats-right a{background:none!important;border:0!important;padding:0!important;font-size:10.5px!important;color:#5b7087!important;border-radius:0!important}
+.bili-cats-right a:hover{color:#2f7cf6!important;transform:none!important;box-shadow:none!important}
+body.home .home-main{margin-top:14px}
+body.home .home-top-cover{aspect-ratio:4/3.05}
+body.home .home-grid-cover{aspect-ratio:16/10}
+body.home .home-badge{background:rgba(255,255,255,.94);color:#1d5da9}
+@media(max-width:1100px){.bili-cats-right{display:none}}
+@media(max-width:760px){body.home .top .search{display:none!important}.bili-banner{height:150px}.bili-banner-inner{padding-top:72px}.bili-banner-brand b{font-size:24px}body.home .home-cats{flex-wrap:nowrap;overflow:auto;white-space:nowrap}}
 </style>
 <script src="/media/manifest.js"></script><script src="../config.js?v=20261212"></script><link rel="stylesheet" href="../rich-text.css"><script src="../rich-text.js"></script><link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png">
@@ -354,7 +387,7 @@ body{background-color:#eaf1f8!important;background-image:linear-gradient(rgba(24
 <header class="top"><div class="top-inner">
 <a class="logo" href="#/home"><img src="../stsg/logo-xingchuangxueshe-2.webp" alt="星创学社"></a>
 <nav class="tabs" id="tabs"><a href="#/home">首页</a><a href="#/feed">动态</a><a href="#/birthday">活动</a><a href="#/messages">消息</a><a href="#/me">我的</a></nav>
-<div class="top-actions"><a class="top-icon" href="#/me" title="收藏"><i class="fa-regular fa-star"></i></a><a class="top-icon" href="#/me" title="历史"><i class="fa-solid fa-clock-rotate-left"></i></a><a class="top-icon" href="#/me" title="草稿"><i class="fa-regular fa-file-lines"></i></a></div><form class="search" id="searchForm"><i class="fa-solid fa-magnifying-glass" style="font-size:12px"></i><input id="q" placeholder="搜作品、圈子、同学" autocomplete="off"></form>
+<div class="top-actions"><a class="top-icon" href="#/me" title="收藏"><i class="fa-regular fa-star"></i></a><a class="top-icon" href="#/me" title="历史"><i class="fa-solid fa-clock-rotate-left"></i></a><a class="top-icon" href="#/me" title="草稿"><i class="fa-regular fa-file-lines"></i></a></div><form class="search" id="searchForm"><i class="fa-solid fa-magnifying-glass" style="font-size:12px"></i><input id="q" placeholder="搜索作品、同学、月度生日会…" autocomplete="off"></form>
 <button class="btn blue" id="composeBtn">投稿</button>
 <button class="btn ghost" id="loginBtn">登录</button>
 <div class="top-user" id="topUser"><div class="avatar" id="meAvatar" style="cursor:pointer"></div><span class="top-user-info"><b id="topUserName"></b><small id="topUserUid"></small></span></div>
@@ -664,8 +697,8 @@ function renderHome(){
         $all('[data-hpage]',nav).forEach(function(b){b.onclick=function(){page=+b.getAttribute('data-hpage');paint()}});
       }
     }
-    function catsHTML(){return '<div class="home-cats"><b>你可能感兴趣</b>'+catOrder.map(homeCatLink).join('')+'<button type="button" id="homeShuffle">换一换 ↻</button></div>'}
-    var h='<div class="home-searchband"><form class="home-search" id="homeSearchForm"><input id="homeQ" placeholder="搜索作品、同学、月度生日会…" autocomplete="off"><button type="submit" aria-label="搜索"><i class="fa-solid fa-magnifying-glass"></i></button></form></div>';
+    function catsHTML(){return '<div class="home-cats"><b>你可能感兴趣</b>'+catOrder.map(homeCatLink).join('')+'<button type="button" id="homeShuffle">换一换 ↻</button><span class="bili-cats-right"><a href="#/feed">专栏</a><a href="#/birthday">活动</a><a href="#/forum">论坛</a><a href="/jianchen/" target="_blank" rel="noopener">校园网</a><a href="/jc/" target="_blank" rel="noopener">全景</a><a href="/gallery/" target="_blank" rel="noopener">图库</a></span></div>'}
+    var h='<div class="bili-banner"><div class="bili-banner-inner"><div class="bili-banner-brand"><b>星创学社</b><small>STELLARSAGE · 让我们创造自己的世界</small></div></div></div>';
     h+='<div id="homeCatsWrap">'+catsHTML()+'</div>';
     h+='<div class="home-main"><div><a class="home-top-card" id="homeTopCard" href="#/home" target="_blank" rel="noopener"></a><div class="home-pager" id="homePager"></div></div><div class="home-side-grid" id="homeSideGrid"></div></div>';
     app.innerHTML=h;
