@@ -84,7 +84,7 @@ body.home .search{background:rgba(255,255,255,.2);border-color:rgba(255,255,255,
 body.home .search input{color:#fff}body.home .search input::placeholder{color:rgba(255,255,255,.72)}body.home .search span{color:#fff}
 body.home .btn.ghost{background:rgba(255,255,255,.18);color:#fff}body.home #loginBtn{background:rgba(255,255,255,.18);color:#fff}
 body.home .wrap{padding-top:0}
-body.home .bili-hero{margin:0 calc(50% - 50vw);width:100vw;height:34vh;min-height:230px;max-height:360px;border-radius:0;background:url('../stsg/home-winter.jpg') center 42%/cover no-repeat}
+body.home .bili-hero{margin:0 calc(50% - 50vw);width:100vw;height:34vh;min-height:230px;max-height:360px;border-radius:0;background:url('../stsg/home-sky-20261227.webp') center 42%/cover no-repeat}
 body.home .bili-hero .slide{background:transparent!important}
 body.home .bili-hero .slide::after{background:linear-gradient(90deg,rgba(7,20,38,.62),rgba(7,20,38,.10) 58%,rgba(7,20,38,.24))}
 body.home .bili-hero .hero-copy{left:max(24px,calc((100vw - 1400px)/2 + 22px));bottom:30px}
@@ -314,7 +314,7 @@ body.home .top-icon{color:var(--muted)}
 @keyframes glassSheen{0%{background-position:0% 50%}100%{background-position:100% 50%}}
 /* 常驻背景：与官网一致的冬雪画面，页面内容浮在液态玻璃上 */
 html{background:#eaf1f8}
-body{background-color:#eaf1f8!important;background-image:linear-gradient(rgba(242,247,253,.72),rgba(242,247,253,.84)),url('/stsg/home-winter-3.webp')!important;background-size:cover!important;background-position:center 40%!important;background-attachment:fixed!important;background-repeat:no-repeat!important}
+body{background-color:#eaf1f8!important;background-image:linear-gradient(rgba(242,247,253,.72),rgba(242,247,253,.84)),url('/stsg/home-sky-20261227.webp')!important;background-size:cover!important;background-position:center 40%!important;background-attachment:fixed!important;background-repeat:no-repeat!important}
 /* 顶部导航：液态玻璃 + 收藏起全部居右 */
 .top,body.home .top{background:rgba(255,255,255,.58)!important;backdrop-filter:blur(26px) saturate(190%)!important;-webkit-backdrop-filter:blur(26px) saturate(190%)!important;border-bottom:1px solid var(--glass-border)!important;box-shadow:0 10px 34px rgba(18,48,84,.10),inset 0 1px 0 rgba(255,255,255,.85)!important;transition:background .35s var(--apple-ease),box-shadow .35s var(--apple-ease)}
 .top-inner{gap:14px}
@@ -355,7 +355,7 @@ body.home .top #composeBtn{background:linear-gradient(135deg,#ff7eb6,#ff5c9b)!im
 body.home .top .search{display:flex!important;order:3;width:min(430px,32vw);margin:0 auto!important;background:rgba(255,255,255,.22)!important;border:1px solid rgba(255,255,255,.36)!important;backdrop-filter:blur(18px) saturate(170%);-webkit-backdrop-filter:blur(18px) saturate(170%);box-shadow:inset 0 1px 0 rgba(255,255,255,.35)!important;padding:6px 8px 6px 15px!important;border-radius:999px!important}
 body.home .top .search input{color:#fff!important;font-size:12px}body.home .top .search input::placeholder{color:rgba(255,255,255,.78)!important}body.home .top .search span,body.home .top .search i{color:rgba(255,255,255,.9)!important}
 body.home .top .logo{order:1}body.home .top .tabs{order:2}body.home .top .top-actions{order:4;margin-left:0!important}body.home #composeBtn{order:5}body.home #loginBtn{order:6}body.home .top-user{order:7}
-.bili-banner{margin:0 calc(50% - 50vw);width:100vw;height:188px;background:linear-gradient(180deg,rgba(8,19,35,.12),rgba(8,19,35,.44)),url('/stsg/home-winter-3.webp') center 38%/cover no-repeat;position:relative;overflow:hidden}
+.bili-banner{margin:0 calc(50% - 50vw);width:100vw;height:188px;background:linear-gradient(180deg,rgba(8,19,35,.12),rgba(8,19,35,.44)),url('/stsg/home-sky-20261227.webp') center 38%/cover no-repeat;position:relative;overflow:hidden}
 .bili-banner-inner{max-width:1180px;margin:0 auto;height:100%;padding:86px 16px 16px;display:flex;align-items:flex-end}
 .bili-banner-brand{display:flex;flex-direction:column;gap:3px;color:#fff;text-shadow:0 2px 14px rgba(0,0,0,.4)}
 .bili-banner-brand b{font-family:"Noto Serif SC",serif;font-size:32px;letter-spacing:.06em;line-height:1.1}
@@ -870,7 +870,7 @@ var PROFILE_POSTS=[],PROFILE_FILTER='all';
 var PROFILE_TAB_ICONS={works:'fa-file-lines',likes:'fa-heart',favorites:'fa-star',recommends:'fa-thumbs-up',history:'fa-clock-rotate-left',creator:'fa-wand-magic-sparkles',account:'fa-gear'};
 function renderProfileShell(u,stats,tabs,tab,self){
   var following=!!u.following;
-  var bg=u.background||u.cover||'/stsg/home-winter-3.webp';
+  var bg=u.background||u.cover||'/stsg/home-sky-20261227.webp';
   if(bg&&!/^(https?:)?\//.test(bg))bg='/'+bg;
   var active=tabs.filter(function(t){return t.k===tab})[0]||tabs[0];
   var title=tab==='works'?(self?'我的发布':'TA 的作品'):(active?active.label:'我的作品');
