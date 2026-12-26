@@ -1,5 +1,5 @@
 ﻿/* 星创学社前端加速 Service Worker：静态资源缓存优先，页面与公开 API 采用 stale-while-revalidate。 */
-const VERSION = 'stsg-20261226-4';
+const VERSION = 'stsg-20261226-5';
 const STATIC = VERSION + '-static';
 const PAGES = VERSION + '-pages';
 const API = VERSION + '-api';

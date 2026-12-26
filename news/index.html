@@ -245,7 +245,7 @@ body.home .btn.ghost,body.home #loginBtn{background:#fff;color:var(--ink);border
 body.home .top-icon{color:var(--muted)}
 @media(max-width:760px){body.home .wrap{padding-top:72px}body.home .bili-hero,.bili-hero{height:270px}.hero-inner{grid-template-columns:1fr;padding:15px 14px 54px;gap:8px}.hero-cover{display:none}body.home .bili-hero .hero-copy,.bili-hero .hero-copy{justify-self:stretch;max-width:none;padding:13px 14px}.bili-hero .hero-copy h2{font-size:17px}body.home .bili-hero .hero-copy p,.bili-hero .hero-copy p{-webkit-line-clamp:2;font-size:11px;margin-bottom:8px}.hero-controls{left:14px;right:14px;bottom:10px}}
 </style>
-<script src="../config.js?v=20261212"></script><link rel="stylesheet" href="../rich-text.css"><script src="../rich-text.js"></script></head>
+<script src="/media/manifest.js"></script><script src="../config.js?v=20261212"></script><link rel="stylesheet" href="../rich-text.css"><script src="../rich-text.js"></script></head>
 <body>
 <header class="top"><div class="top-inner">
 <a class="logo" href="#/home"><img src="../stsg/logo-xingchuangxueshe-2.webp" alt="星创学社"></a>
@@ -287,6 +287,7 @@ function $(s,root){return (root||document).querySelector(s)}
 function $all(s,root){return Array.prototype.slice.call((root||document).querySelectorAll(s))}
 function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
 function abs(u){if(!u)return '';return /^https?:\/\//.test(u)?u:API+u}
+function mediaThumbUrl(u){if(!u)return '';var st=String(u);var m=st.match(/\/api\/media\/([A-Za-z0-9_]+)/);if(m&&window.__MEDIA_THUMBS&&window.__MEDIA_THUMBS[m[1]])return '/media/'+m[1]+'.webp';return abs(st)+(st.indexOf('?')>=0?'':'?variant=thumb')}
 function plainMd(s){return String(s||'').replace(/```[\s\S]*?```/g,' ').replace(/!\[[^\]]*\]\([^)]*\)/g,' ').replace(/\[([^\]]*)\]\([^)]*\)/g,'$1').replace(/^\s{0,3}(#{1,6}|>|[-*+]|\d+\.)\s+/gm,'').replace(/[*_`~]+/g,'').replace(/\s+/g,' ').trim()}
 function titleOf(p){return plainMd(p.title||p.excerpt||String(p.body||'').slice(0,40))||'无标题'}
 function toast(t){var e=$('#toast');if(!e)return;e.textContent=t;e.classList.add('show');clearTimeout(toast.t);toast.t=setTimeout(function(){e.classList.remove('show')},2400)}
@@ -314,8 +315,8 @@ function vMini(a,channelSlug){
   if(vt==='yellow')return '<span class="vmini yellow" title="创作者"><i class="fa-solid fa-circle-check"></i></span>';
   return '';
 }
-function av(a,name,cls){var n=esc((name||'星').slice(0,1));return '<div class="avatar '+(cls||'')+'">'+(a?'<img src="'+esc(abs(a)+'?variant=thumb')+'" alt="" loading="lazy" onerror="this.style.display=\'none\'">':n)+'</div>'}
-function thumb(m){if(!m)return '';if(m.kind==='video'){var u=m.thumbUrl?abs(m.thumbUrl):'';if(u)return u.indexOf('?')>=0?u:u+'?variant=thumb';return ''}if(m.kind==='audio')return '';return m.url?abs(m.url)+'?variant=thumb':''}
+function av(a,name,cls){var n=esc((name||'星').slice(0,1));return '<div class="avatar '+(cls||'')+'">'+(a?'<img src="'+esc(mediaThumbUrl(a))+'" alt="" loading="lazy" onerror="this.style.display=\'none\'">':n)+'</div>'}
+function thumb(m){if(!m)return '';if(m.kind==='video'){var u=m.thumbUrl||m.url;if(u)return mediaThumbUrl(u);return ''}if(m.kind==='audio')return '';return mediaThumbUrl(m.thumbUrl||m.url)}
 function api(path,opt){
   opt=opt||{};var h=opt.headers||{};
   h['Accept']='application/json';h['X-Client-Mode']='native';
@@ -718,7 +719,7 @@ function renderProfileShell(u,stats,tabs,tab,self){
   var h='<div class="profile-layout"><aside class="profile-side"><div class="profile-card">';
   h+='<div class="profile-banner" style="background-image:linear-gradient(180deg,rgba(8,20,38,.06) 30%,rgba(8,20,38,.82)),url(\''+esc(bg)+'\')">';
   h+='<div class="profile-banner-top">'+(self?'<a class="profile-gear" href="#/me/account" title="个性化设置 / 隐私"><i class="fa-solid fa-gear"></i></a>':'')+'</div>';
-  h+='<div class="profile-identity"><div class="avatar profile-avatar">'+(u.avatar?'<img src="'+esc(abs(u.avatar)+'?variant=thumb')+'" alt="">':esc((u.nickname||'星').slice(0,1)))+'</div><div class="profile-name"><h2>'+esc((u.nickname||'星友').slice(0,7))+'</h2>'+vBadge(u)+'</div></div>';
+  h+='<div class="profile-identity"><div class="avatar profile-avatar">'+(u.avatar?'<img src="'+esc(mediaThumbUrl(u.avatar))+'" alt="">':esc((u.nickname||'星').slice(0,1)))+'</div><div class="profile-name"><h2>'+esc((u.nickname||'星友').slice(0,7))+'</h2>'+vBadge(u)+'</div></div>';
   h+='</div><div class="profile-body">';
   h+='<div class="profile-follow-row"><span><b id="pfFollowers">'+((stats.followers)||0)+'</b> 粉丝</span><span><b>'+((stats.following)||0)+'</b> 关注</span><span><b>'+((stats.posts)||0)+'</b> 作品</span></div>';
   h+='<div class="profile-uid">通行号 '+esc(u.uid!=null?u.uid:(u.handle||'—'))+' · '+esc(u.levelName||'LV0')+'</div>';
@@ -1130,7 +1131,7 @@ function doLogout(){
 function openProfileEdit(u){
   if(!u)return;
   var avatarId=null;
-  var avHtml=u.avatar?'<img src="'+esc(abs(u.avatar)+'?variant=thumb')+'" alt="">':esc((u.nickname||'星').slice(0,1));
+  var avHtml=u.avatar?'<img src="'+esc(mediaThumbUrl(u.avatar))+'" alt="">':esc((u.nickname||'星').slice(0,1));
   openModal('<div style="padding:22px"><h2 style="margin:0 0 4px;font-size:20px">编辑个人资料</h2><p style="margin:0 0 14px;font-size:12px;color:var(--muted)">修改头像、昵称和简介，保存后立即生效。</p>'
     +'<div style="display:flex;align-items:center;gap:14px;margin-bottom:14px"><div class="avatar" id="peAvatar" style="width:64px;height:64px;font-size:24px">'+avHtml+'</div><div><input type="file" id="peFile" accept="image/*" style="font-size:12px;max-width:210px"><p style="margin:4px 0 0;font-size:11px;color:var(--muted)">上传新头像（jpg/png/webp）</p></div></div>'
     +'<div class="field"><label style="font-size:11.5px;color:var(--muted);display:block;margin-bottom:4px">昵称</label><input id="peNick" maxlength="24" value="'+esc(u.nickname||'')+'" style="width:100%;border:1px solid var(--line);border-radius:9px;padding:10px"></div>'
@@ -1143,7 +1144,7 @@ function openProfileEdit(u){
     var fd=new FormData();fd.append('file',f);
     api('/api/media',{method:'POST',body:fd}).then(function(j){
       avatarId=j.media&&j.media.id;if(!avatarId)throw new Error('上传返回缺少媒体 id');
-      $('#peAvatar').innerHTML='<img src="'+esc(abs(j.media.url||('/api/media/'+avatarId))+'?variant=thumb')+'" alt="">';
+      $('#peAvatar').innerHTML='<img src="'+esc(mediaThumbUrl(j.media.url||('/api/media/'+avatarId)))+'" alt="">';
       msg.style.color='#178a5b';msg.textContent='头像已上传，点击保存资料生效';
     }).catch(function(e){msg.style.color='#b42335';msg.textContent='上传失败：'+e.message});
   };
@@ -1227,7 +1228,7 @@ function renderPost(id){
     h+='</div>';
     if(p.tags&&p.tags.length)h+='<div class="detail-tags">'+p.tags.map(function(t){return '<span class="detail-tag">#'+esc(t)+'</span>'}).join('')+'</div>';
     if(p.media&&p.media.kind==='image'){
-      h+='<div class="media"><img src="'+esc(abs(p.media.url))+'?variant=thumb" alt="" loading="lazy"></div>';
+    h+='<div class="media"><img src="'+esc(mediaThumbUrl(p.media.url))+'" alt="" loading="lazy"></div>';
     }else if(p.media&&p.media.kind==='video'){
       var pv='';if(p.media.thumbUrl){var tu=abs(p.media.thumbUrl);if(tu.indexOf('variant=thumb')>=0)pv=tu}
       h+='<div class="media"><video controls preload="metadata" playsinline'+(pv?' poster="'+esc(pv)+'"':'')+' src="'+esc(abs(p.media.url))+'" style="width:100%;max-height:56vh;display:block"></video></div>';
@@ -1535,7 +1536,7 @@ function buildComposeUI(st,channels){
     var fd=new FormData();fd.append('file',f);
     api('/api/media',{method:'POST',body:fd}).then(function(up){
       var m=up.media;if(!m)throw new Error('上传返回缺少媒体信息');
-      st.customCoverId=m.id;st.customCoverUrl=abs(m.url||('/api/media/'+m.id))+'?variant=thumb';
+      st.customCoverId=m.id;st.customCoverUrl=mediaThumbUrl(m.url||('/api/media/'+m.id));
       refreshCoverCustom();scheduleSave();toast('自定义封面已上传');
     }).catch(function(e){if(handleErr(e))return;toast('封面上传失败：'+e.message)});
   };
@@ -1705,7 +1706,7 @@ function loadBirthday(sel,all){
     if(!s.length){root.innerHTML='<div class="empty">本学期还没有生日会作品，去 <a href="/birthday/" target="_blank" rel="noopener" style="color:#3b7cd6">生日会主页</a> 投稿吧</div>';return}
     root.innerHTML=s.map(function(x){
       var m=x.media;var kind=(m&&m.kind)||x.mediaKind||x.kind||'video';var url=m&&m.url?abs(m.url):(x.videoUrl||'');
-      var cover=url&&kind!=='video'?'<img src="'+esc(url)+'?variant=thumb" alt="" loading="lazy">':'';
+      var cover=url&&kind!=='video'?'<img src="'+esc(mediaThumbUrl(url))+'" alt="" loading="lazy">':'';
       var bd='<div class="card" data-bday="'+esc(x.id)+'"><div class="cover">'+cover+'<div class="play">▶</div><span class="badge">'+(kind==='text'?'文字':kind==='music'?'音乐':'生日会')+'</span></div><div class="card-body"><div class="title">'+esc(x.title||'生日会投稿')+'</div><div class="excerpt">'+esc(x.body||'')+'</div><div class="meta"><span class="name">'+esc(x.studentName||x.className||'星友')+'</span><span class="stats">'+(x.cycle?'<span>'+esc(x.cycle)+'</span>':'')+'</span></div></div></div>';
       return bd;
     }).join('');
@@ -1754,7 +1755,7 @@ function updateMe(){
   var a=$('#meAvatar');a.style.display='grid';
   api('/api/auth/me').then(function(j){
     ME_INFO=j;me=j.user;renderSecurityBanner();
-    a.innerHTML=j.user&&j.user.avatar?'<img src="'+esc(abs(j.user.avatar)+'?variant=thumb')+'" alt="">':esc((j.user&&j.user.nickname||'星').slice(0,1));
+    a.innerHTML=j.user&&j.user.avatar?'<img src="'+esc(mediaThumbUrl(j.user.avatar))+'" alt="">':esc((j.user&&j.user.nickname||'星').slice(0,1));
     a.title=j.user&&j.user.nickname||'';
     a.onclick=function(){location.hash='#/me'};
     if(j.session&&j.session.environmentConfirmed===false&&!sessionStorage.getItem('xc_env_prompted')){
