@@ -309,8 +309,8 @@ body.home .top-icon{color:var(--muted)}
 
 /* ===== 苹果式连续曲率 + 液态玻璃（Liquid Glass） ===== */
 :root{--apple-ease:cubic-bezier(.22,1,.36,1);--apple-spring:cubic-bezier(.34,1.56,.64,1);--glass:rgba(255,255,255,.64);--glass-strong:rgba(255,255,255,.78);--glass-border:rgba(255,255,255,.72);--glass-shadow:0 12px 40px rgba(18,48,84,.12),inset 0 1px 0 rgba(255,255,255,.85),inset 0 -1px 0 rgba(255,255,255,.28)}
-@keyframes appleRise{from{opacity:0;transform:translateY(14px) scale(.985)}to{opacity:1;transform:translateY(0) scale(1)}}
-@keyframes applePop{from{opacity:0;transform:translateY(10px) scale(.94)}to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes appleRise{from{opacity:0;transform:translateY(14px) scale(.985)}to{opacity:1;transform:none}}
+@keyframes applePop{from{opacity:0;transform:translateY(10px) scale(.94)}to{opacity:1;transform:none}}
 @keyframes glassSheen{0%{background-position:0% 50%}100%{background-position:100% 50%}}
 /* 常驻背景：与官网一致的冬雪画面，页面内容浮在液态玻璃上 */
 html{background:#eaf1f8}
@@ -374,8 +374,57 @@ body.home .home-grid-cover{aspect-ratio:16/10}
 body.home .home-badge{background:rgba(255,255,255,.94);color:#1d5da9}
 @media(max-width:1100px){.bili-cats-right{display:none}}
 @media(max-width:760px){body.home .top .search{display:none!important}.bili-banner{height:150px}.bili-banner-inner{padding-top:72px}.bili-banner-brand b{font-size:24px}body.home .home-cats{flex-wrap:nowrap;overflow:auto;white-space:nowrap}}
+
+/* 详情页：侧栏收起后的固定展开按钮 + 互动栏响应式修正 */
+.detail-layout.side-collapsed{grid-template-columns:minmax(0,1fr)!important}
+.detail-layout.side-collapsed .detail-side{display:none!important}
+.side-expand{position:fixed!important;right:18px;top:46%;transform:translateY(-50%);z-index:960;display:inline-flex!important;align-items:center;gap:6px;padding:10px 12px;border-radius:14px!important;background:rgba(255,255,255,.93)!important;border:1px solid rgba(255,255,255,.92)!important;box-shadow:0 12px 32px rgba(18,48,84,.2)!important;backdrop-filter:blur(20px) saturate(170%);-webkit-backdrop-filter:blur(20px) saturate(170%);font-size:11px;font-weight:800;color:#215f9e;cursor:pointer;white-space:nowrap}
+.side-expand:hover{background:#fff!important;color:#2f7cf6;transform:translateY(-50%) scale(1.03)}
+.side-expand[hidden]{display:none!important}
+body.has-post-dock{padding-bottom:100px}
+.post-dock{width:min(960px,calc(100vw - 24px))!important;padding:9px 11px!important;gap:9px!important;border-radius:16px!important}
+.dock-actions{margin-left:4px}
+.dock-who b{max-width:96px}
+@media(max-width:900px){
+  .side-expand{top:auto!important;bottom:122px;right:10px;transform:none;padding:9px 11px;font-size:10.5px;border-radius:12px!important}
+  .side-expand:hover{transform:scale(1.03)}
+  body.has-post-dock{padding-bottom:136px}
+  .post-dock{width:calc(100vw - 8px)!important;bottom:4px;padding:7px 7px 8px!important;gap:4px 5px!important;border-radius:16px!important;flex-wrap:wrap;align-items:center}
+  .dock-author{flex:1 1 auto;min-width:0;gap:5px;order:1}
+  .dock-author .avatar{width:28px;height:28px}
+  .dock-who b{max-width:72px;font-size:10.5px}.dock-who small{font-size:8px}
+  .dock-follow{order:2;padding:4px 7px;font-size:9px;border-radius:6px}
+  .dock-actions{order:3;flex:0 0 auto;margin-left:auto;gap:0;justify-content:flex-end}
+  .dock-act{min-width:30px;padding:2px 3px;font-size:8px}.dock-act i{font-size:14px}
+  .dock-act#copyLink span{display:none}.dock-act#recBtn span{display:none}
+  .dock-comment{order:6;flex:1 1 100%;min-width:0;padding:2px 3px 2px 9px;border-radius:9px}
+  .dock-comment input{font-size:10.5px;padding:5px 0}
+  .dock-comment .btn{padding:5px 8px;font-size:10px}
+}
+
+/* 修复：入场动画结束后不能保留 transform（否则 fixed 互动栏/展开按钮会被锁在文章容器里） */
+/* 手机端详情两栏强制单栏（后置，覆盖桌面两栏规则） */
+@media(max-width:900px){.detail-layout{grid-template-columns:minmax(0,1fr)!important}.detail-side{position:static!important;max-height:none!important}.post-dock{transform:translateX(-50%)!important}}
+#app>*{animation-fill-mode:backwards!important}
+
+/* 手机端互动栏改为清晰三行：作者+关注 / 评论输入 / 五个互动按钮 */
+@media(max-width:900px){
+  .post-dock{display:grid!important;grid-template-columns:minmax(0,1fr) auto!important;gap:7px 8px!important;padding:9px 10px 10px!important;width:calc(100vw - 8px)!important;border-radius:16px!important}
+  .dock-author{grid-column:1;grid-row:1;min-width:0;flex:none!important}
+  .dock-who b{max-width:120px!important}
+  .dock-follow{grid-column:2;grid-row:1;justify-self:end;align-self:center;padding:5px 10px!important;font-size:10px!important}
+  .dock-comment{grid-column:1/-1;grid-row:2;width:100%;min-width:0;padding:3px 4px 3px 11px!important}
+  .dock-actions{grid-column:1/-1;grid-row:3;display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr))!important;gap:2px!important;width:100%!important;margin:0!important}
+  .dock-act{min-width:0!important;width:100%;padding:4px 2px!important;font-size:9px!important;flex-direction:row!important;justify-content:center;gap:4px!important}
+  .dock-act i{font-size:15px!important}
+  .dock-act#copyLink span{display:inline!important}
+  .dock-act#recBtn span{display:inline!important}
+  .side-expand{bottom:164px!important}
+  body.has-post-dock{padding-bottom:180px!important}
+}
+@media(max-width:900px){.dock-act#recBtn{display:none!important}.dock-actions{grid-template-columns:repeat(4,minmax(0,1fr))!important}}
 </style>
-<script src="/media/manifest.js"></script><script src="../config.js?v=20261212"></script><link rel="stylesheet" href="../rich-text.css"><script src="../rich-text.js"></script><link rel="icon" href="/favicon.ico" sizes="any">
+<script src="/media/manifest.js"></script><script src="../config.js?v=20261212"></script><link rel="stylesheet" href="../rich-text.css?v=20261227"><script src="../rich-text.js?v=20261227"></script><link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png">
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
 <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png">
