@@ -100,6 +100,7 @@
 
 ### 4.4 个人主页 `/news/#/me` / `#/user/:handle`（手稿）
 - 左栏（270px，玻璃卡）：
+  - 编辑资料（`编辑个人资料` 弹窗）字段：头像上传、昵称、性别、生日、所在地、学校、班级/年级、个性签名、简介、兴趣标签（≤5）、主页背景（云海天台/晴空/晨曦/冰蓝/深海预设 + 上传自定义背景图）、B站主页、抖音主页。昵称/简介/头像写入学社账号；背景与扩展资料因后端接口限制先保存在本机 `localStorage`（`xc_profile_extra_<handle>`），资料卡展示状态、所在地、学校、班级、标签、社交链接。
   - 顶部背景图（默认 `home-sky-20261227b.jpg`，可用 `u.background/u.cover` 覆盖），右上角齿轮 → `#/me/account`（个性化/隐私）
   - 背景底部：头像 + 昵称（最多 7 字）+ 蓝色/黄色认证勾+「官方号/创作者」
   - 粉丝 / 关注 / 作品 数字、通行号+等级、简介、发布作品/编辑资料（自己）或 +关注（他人）
@@ -108,6 +109,15 @@
 - 右栏：标题（我的发布 / TA 的作品 / 对应栏目）+ 子标签「我的发布 / 投稿 / 动态」（仅自己作品页）；3 列作品网格（手机 2/1 列）。
 - 作品卡：新标签打开详情；标题=作品标题；长按点赞=推荐。
 - 数据：`/api/auth/me`、`/api/users/:handle`、`/api/posts?author=:handle&limit=30`、`/api/me/{likes,favorites,recommendations,history}`、`/api/users/:handle/recommendations`、`/api/questionnaire`、`/api/questionnaire/questions`、`/api/auth/{sessions,login-activity,environment,password,password/email/send,password/email,security-code/send,delete,delete/cancel,sessions/revoke-others}`。
+
+### 4.4b 创作者中心 `/news/#/creator`
+- 独立创作者工作台（个人主页「创作中心」自动跳转）：
+  - 总览：已发布/获赞/收藏/投币/评论/被推荐统计、最近作品、创作待办（待审核、本机草稿、认证状态、关注者）、热门作品、快速开始。
+  - 作品管理：按全部/已发布/待审核/未通过筛选，查看/删除作品，发布入口。
+  - 数据分析：互动总量、篇均数据、作品互动排行、内容分布（不统计浏览量/播放量）。
+  - 认证与权益：创作者/官方号身份、15 题认证问卷状态、审核备注、认证权益与流程；调用 `/api/questionnaire`。
+  - 创作工具：发布作品、编辑资料、账号安全、工作·计划、投稿箱、认证中心、本机草稿箱继续编辑/删除。
+- 数据接口：`/api/auth/me`、`/api/posts?author=<handle>&limit=100`、`/api/questionnaire`、`/api/users/<handle>`、`DELETE /api/posts/:id`。
 
 ### 4.5 创作页 `/news/#/compose`
 - 字段：类型（动态/文章/视频·B站）、频道、标题（长文必填）、标签（≤5，逗号分隔）、正文 markdown 编辑器（H1/H2/H3、B、I、引用、列表、链接、插入图片、代码、分隔线；实时预览；草稿自动保存）。

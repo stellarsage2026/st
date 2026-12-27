@@ -477,6 +477,73 @@ body.home .home-top-card{background:rgba(255,255,255,.9)!important}
 .profile-banner{background:linear-gradient(120deg,#dbeafe,#eff6ff 45%,#e0f2fe)!important}
 .dock-act.on{color:#2f7cf6!important}
 @media(max-width:900px){.home-right-head{margin-top:2px}}
+
+/* 创作者中心平台（白 / 天蓝 / 深蓝黑，无粉色） */
+.cc-wrap{max-width:1180px;margin:0 auto;padding:8px 2px 20px}
+.cc-head{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:6px 2px 12px}
+.cc-eyebrow{font-family:var(--mono);font-size:9.5px;letter-spacing:.18em;color:#2f7cf6;margin-bottom:3px}
+.cc-head h1{margin:0 0 3px;font-size:25px;font-weight:900;color:#12233a;letter-spacing:.01em}
+.cc-head p{margin:0;font-size:11.5px;color:#7d8fa3}
+.cc-head-actions{display:flex;gap:7px;align-items:center}
+.cc-hero{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;padding:16px 18px;border-radius:20px!important;background:linear-gradient(120deg,#2f7cf6 0%,#4b91fb 55%,#7cc4ff 100%);color:#fff;box-shadow:0 16px 42px rgba(47,124,246,.2);margin-bottom:13px;corner-shape:superellipse(1.7)}
+.cc-me{display:flex;align-items:center;gap:12px;min-width:0}.cc-avatar{width:58px;height:58px;font-size:22px;border:2px solid rgba(255,255,255,.8);background:rgba(255,255,255,.2)!important;color:#fff!important;box-shadow:0 6px 18px rgba(0,0,0,.12)}
+.cc-me-name{display:flex;align-items:center;gap:6px;flex-wrap:wrap}.cc-me-name b{font-size:17px;font-weight:800}.cc-me-meta{display:flex;flex-wrap:wrap;gap:5px 10px;font-size:10px;color:rgba(255,255,255,.82);margin-top:3px}.cc-me-bio{font-size:11px;color:rgba(255,255,255,.86);margin-top:4px;line-height:1.6;max-width:520px}
+.cc-hero-stats{display:flex;gap:22px;flex:none}.cc-hero-stats div{display:flex;flex-direction:column;align-items:center;gap:1px}.cc-hero-stats b{font-family:var(--mono);font-size:21px;font-weight:800;line-height:1.1}.cc-hero-stats span{font-size:10px;color:rgba(255,255,255,.8)}
+.cc-tabs{display:flex;gap:5px;flex-wrap:wrap;margin:0 0 13px;padding:5px;background:rgba(255,255,255,.78);backdrop-filter:blur(20px) saturate(170%);border:1px solid var(--glass-border);border-radius:16px;box-shadow:0 8px 24px rgba(18,48,84,.06)}
+.cc-tabs button{display:inline-flex;align-items:center;gap:5px;border:0;background:transparent;color:#53677b;border-radius:11px;padding:7px 12px;font-size:11.5px;font-weight:700;cursor:pointer;transition:.25s var(--apple-ease)}
+.cc-tabs button:hover{background:#eef6ff;color:#1b5a93}.cc-tabs button.on{background:linear-gradient(135deg,#2f7cf6,#5b9eff);color:#fff;box-shadow:0 6px 16px rgba(47,124,246,.25)}
+.cc-stats{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:9px;margin-bottom:13px}
+.cc-stat{position:relative;display:flex;flex-direction:column;gap:2px;padding:13px 12px 11px;background:rgba(255,255,255,.86);backdrop-filter:blur(20px) saturate(170%);border:1px solid var(--glass-border);border-radius:16px;box-shadow:0 8px 24px rgba(18,48,84,.06);corner-shape:superellipse(1.7);min-width:0}
+.cc-stat-ico{width:26px;height:26px;border-radius:8px;background:#eef6ff;color:#2f7cf6;display:grid;place-items:center;font-size:11px;margin-bottom:4px}
+.cc-stat b{font-family:var(--mono);font-size:21px;line-height:1.15;color:#12233a;font-weight:800}
+.cc-stat-label{font-size:10.5px;color:#65788a}.cc-stat small{font-size:9px;color:#9aa9ba;margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cc-two{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:12px;align-items:start}.cc-col{display:flex;flex-direction:column;gap:12px;min-width:0}
+.cc-panel{background:rgba(255,255,255,.86);backdrop-filter:blur(22px) saturate(175%);border:1px solid var(--glass-border);border-radius:18px!important;box-shadow:0 10px 30px rgba(18,48,84,.07);padding:14px 16px;margin-bottom:12px;corner-shape:superellipse(1.7);min-width:0}
+.cc-two>.cc-panel,.cc-col>.cc-panel{margin-bottom:0}
+.cc-panel-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:7px;flex-wrap:wrap}
+.cc-panel-head h2{margin:0;font-size:13px;font-weight:800;color:#12233a;display:flex;align-items:center;gap:6px}.cc-panel-head h2 small{font-size:9.5px;color:#8a9aaa;font-weight:500}
+.cc-link{border:0;background:none;color:#2f7cf6;font-size:10.5px;font-weight:700;cursor:pointer;padding:0}
+.cc-work-row{display:flex;align-items:center;gap:7px;padding:8px 2px;border-bottom:1px dashed #e7eff8;font-size:11px;min-width:0}.cc-work-row:last-child{border-bottom:0}
+.cc-status{flex:none;font-size:9px;font-weight:700;padding:2px 6px;border-radius:6px;background:#eef6ff;color:#2368c4;border:1px solid #d7e8fb}.cc-status.pending{background:#fff6e6;color:#9b6a10;border-color:#f3e2be}.cc-status.rejected{background:#fff0f0;color:#b43b3b;border-color:#f3cccc}.cc-status.draft{background:#f2f5f9;color:#65788a;border-color:#e1e9f2}
+.cc-work-title{flex:1;min-width:0;color:#1b2e43;font-weight:600;text-decoration:none;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.cc-work-title:hover{color:#2f7cf6}
+.cc-work-date{flex:none;font-size:9.5px;color:#8a9aaa;font-family:var(--mono)}.cc-work-num{flex:none;display:inline-flex;align-items:center;gap:3px;font-size:9.5px;color:#7d8fa3;white-space:nowrap}
+.cc-work-ops{display:flex;gap:4px;flex:none}.cc-mini{border:1px solid #dbe7f5;background:#fff;color:#40566e;border-radius:7px;padding:3px 7px;font-size:9.5px;cursor:pointer;white-space:nowrap}.cc-mini:hover{border-color:#5b9eff;color:#2368c4;background:#f4f9ff}.cc-mini.danger{color:#b43b3b;border-color:#f0d0d0}.cc-mini.danger:hover{background:#fff4f4;border-color:#e0a8a8}
+.cc-todo{display:grid;grid-template-columns:1fr 1fr;gap:6px}.cc-todo>div{display:flex;align-items:center;gap:5px;font-size:10.5px;color:#53677b;background:#f7fbff;border:1px solid #e4eff9;border-radius:9px;padding:8px 9px}.cc-todo i{color:#5b9eff;font-size:10px}.cc-todo b{margin-left:auto;font-family:var(--mono);font-weight:800;color:#1b5a93}
+.cc-hot-list{display:flex;flex-direction:column;gap:4px}.cc-hot-list a{display:flex;align-items:center;gap:7px;font-size:11px;color:#2d4055;text-decoration:none;padding:5px 2px}.cc-hot-list a:hover{color:#2f7cf6}.cc-hot-list em{margin-left:auto;font-style:normal;font-size:9.5px;color:#8a9aaa;white-space:nowrap}.cc-rank{width:18px;height:18px;border-radius:6px;background:#eef6ff;color:#2368c4;font-family:var(--mono);font-size:9px;font-weight:800;display:inline-grid;place-items:center;flex:none}
+.cc-quick-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}.cc-quick-grid button,.cc-tool{display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:left;border:1px solid #e0ecf8;background:#f8fbff;border-radius:13px;padding:11px 11px;cursor:pointer;color:#1b2e43;text-decoration:none;transition:transform .3s var(--apple-spring),border-color .25s,box-shadow .25s;font-family:inherit}
+.cc-quick-grid button:hover,.cc-tool:hover{transform:translateY(-2px);border-color:#b9d8fb;box-shadow:0 8px 20px rgba(47,124,246,.1)}
+.cc-quick-grid i,.cc-tool i{width:28px;height:28px;border-radius:9px;background:#e8f3ff;color:#2f7cf6;display:grid;place-items:center;font-size:12px;margin-bottom:3px}.cc-quick-grid b,.cc-tool b{font-size:11.5px;font-weight:800}.cc-quick-grid span,.cc-tool span{font-size:9.5px;color:#8a9aaa;line-height:1.5}
+.cc-tools-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin-bottom:13px}
+.cc-filters{display:flex;gap:5px;flex-wrap:wrap;margin-bottom:6px}.cc-filters button{border:1px solid #dbe7f5;background:#fff;color:#53677b;border-radius:999px;padding:4px 10px;font-size:10px;cursor:pointer}.cc-filters button.on{background:#2f7cf6;color:#fff;border-color:#2f7cf6}.cc-filters button:hover:not(.on){background:#f2f8ff}
+.cc-small-btn{padding:5px 9px!important;font-size:10px!important;border-radius:8px!important}
+.cc-bar-row{display:flex;align-items:center;gap:6px;padding:5px 0;font-size:10.5px}.cc-bar-title{flex:0 0 38%;min-width:0;color:#2d4055;text-decoration:none;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.cc-bar-title:hover{color:#2f7cf6}.cc-bar-track{flex:1;height:7px;border-radius:99px;background:#eef4fb;overflow:hidden}.cc-bar-track i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#2f7cf6,#7cc4ff)}.cc-bar-row b{flex:none;min-width:22px;text-align:right;font-family:var(--mono);font-size:9.5px;color:#53677b}
+.cc-cert-card .cc-panel-head{margin-bottom:8px}.cc-cert-hero{display:flex;align-items:center;gap:12px;margin:6px 0 10px}.cc-cert-badge{width:52px;height:52px;border-radius:16px;background:linear-gradient(135deg,#2f7cf6,#7cc4ff);color:#fff;display:grid;place-items:center;font-size:22px;box-shadow:0 10px 24px rgba(47,124,246,.25);flex:none}.cc-cert-hero h3{margin:0 0 2px;font-size:15px;color:#12233a}.cc-cert-hero p{margin:0 0 4px;font-size:10.5px;color:#65788a;line-height:1.6}.cc-cert-meta{display:flex;gap:8px;flex-wrap:wrap;font-size:9.5px;color:#8a9aaa}.cc-cert-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:6px}.cc-note{font-size:10.5px;color:#53677b;background:#f7fbff;border:1px solid #e1eefb;border-radius:9px;padding:7px 9px;margin:4px 0 8px}
+.cc-rights{display:flex;flex-direction:column;gap:8px}.cc-rights>div{display:flex;gap:8px;align-items:flex-start}.cc-rights i{width:26px;height:26px;border-radius:8px;background:#eef6ff;color:#2f7cf6;display:grid;place-items:center;font-size:10px;flex:none}.cc-rights b{display:block;font-size:11px;color:#1b2e43}.cc-rights span{display:block;font-size:9.5px;color:#8a9aaa;line-height:1.55}
+.cc-steps{display:flex;flex-direction:column;gap:6px}.cc-steps>div{display:flex;align-items:center;gap:8px;font-size:10.5px;color:#53677b}.cc-steps b{width:19px;height:19px;border-radius:50%;background:#eef6ff;color:#2368c4;font-family:var(--mono);font-size:9px;display:grid;place-items:center;flex:none}
+@media(max-width:980px){.cc-stats{grid-template-columns:repeat(3,minmax(0,1fr))}.cc-two{grid-template-columns:1fr}.cc-quick-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.cc-tools-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.cc-stats{grid-template-columns:repeat(2,minmax(0,1fr))}.cc-hero-stats{gap:16px}.cc-work-num,.cc-work-date{display:none}.cc-head h1{font-size:21px}.cc-tabs{gap:2px;padding:4px}.cc-tabs button{padding:6px 8px;font-size:10px}.cc-work-ops{flex-wrap:wrap}}
+
+/* 个人资料扩展 + 编辑弹窗（白/天蓝，无粉色） */
+.profile-status-line{display:inline-flex;align-items:center;gap:5px;font-size:11px;color:#1d5da9;background:#eef6ff;border:1px solid #d7e8fb;border-radius:999px;padding:3px 9px;margin:2px 0 6px}
+.profile-extras{display:flex;flex-wrap:wrap;gap:5px 10px;font-size:10.5px;color:#65788a;margin:4px 0 6px}
+.profile-extras span{display:inline-flex;align-items:center;gap:3px}.profile-extras i{font-size:5px;color:#5b9eff}
+.profile-etags{display:flex;flex-wrap:wrap;gap:4px;margin:5px 0}.profile-etags span{font-size:10px;color:#2368c4;background:#f0f7ff;border:1px solid #d9eafa;border-radius:7px;padding:2px 7px}
+.profile-elinks{display:flex;gap:8px;margin:6px 0 2px;font-size:10.5px}.profile-elinks a{display:inline-flex;align-items:center;gap:4px;color:#2368c4;background:#f4f9ff;border:1px solid #dbeafd;border-radius:8px;padding:3px 8px;text-decoration:none}
+.pe-modal{padding:22px 26px;max-height:86vh;overflow:auto;width:100%!important;max-width:100%!important}
+.pe-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;margin-bottom:12px}.pe-head h2{margin:0 0 3px;font-size:20px;color:#12233a}.pe-head p{margin:0;font-size:11px;color:#7d8fa3;line-height:1.6}
+.pe-x{border:1px solid #dbe7f5;background:#fff;color:#65788a;border-radius:50%;width:28px;height:28px;flex:none;cursor:pointer}
+.pe-avatar-row{display:flex;align-items:center;gap:14px;margin:10px 0 14px}.pe-file{font-size:11px;max-width:240px;color:#65788a}.pe-hint{font-size:10px;color:#8a9aaa;margin:4px 0 0;display:block}
+.pe-section-title{display:flex;align-items:center;gap:6px;font-size:12px;font-weight:800;color:#1b5a93;margin:14px 0 8px;padding-bottom:5px;border-bottom:1px solid #e6eff8}.pe-section-title i{color:#5b9eff}
+.pe-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 12px}
+.pe-field{margin-bottom:10px}.pe-field label{display:block;font-size:11px;color:#5f7388;margin-bottom:4px;font-weight:600}.pe-field label small{font-weight:400;color:#93a3b5}
+.pe-field input,.pe-field select,.pe-field textarea{width:100%;border:1px solid #dbe7f5;border-radius:10px;padding:9px 10px;font-size:12px;font-family:inherit;color:#1b2e43;background:#fff;outline:none}
+.pe-field input:focus,.pe-field select:focus,.pe-field textarea:focus{border-color:#5b9eff;box-shadow:0 0 0 3px rgba(91,158,255,.14)}.pe-field textarea{min-height:76px;resize:vertical}
+.pe-bg-preview{height:110px;border-radius:14px;background-size:cover!important;background-position:center!important;border:1px solid #e3edf8;margin-bottom:8px}
+.pe-bg-presets{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}.pe-bg-btn{display:inline-flex;align-items:center;gap:5px;border:1px solid #dbe7f5;border-radius:9px;background:#fff;padding:4px 8px 4px 5px;font-size:10px;color:#53677b;cursor:pointer}.pe-bg-btn span{width:22px;height:22px;border-radius:6px;display:inline-block;border:1px solid rgba(0,0,0,.05)}.pe-bg-btn.on{border-color:#2f7cf6;color:#1b5a93;background:#f2f8ff;font-weight:700}
+.pe-bg-upload{display:flex;align-items:center;flex-wrap:wrap;gap:7px;margin-bottom:6px}.pe-bg-upload .pe-hint{margin:0}
+.pe-msg{font-size:11px;color:#53637a;margin-left:4px}.pe-msg.err{color:#b42335}.pe-msg.ok{color:#178a5b}
+.pe-foot{display:flex;align-items:center;gap:8px;margin-top:14px;padding-top:12px;border-top:1px solid #edf3fa}
+@media(max-width:560px){.pe-grid{grid-template-columns:1fr}.pe-modal{padding:18px 14px}.pe-bg-preview{height:86px}}
 </style>
 <script src="/media/manifest.js"></script><script src="../config.js?v=20261212"></script><link rel="stylesheet" href="../rich-text.css?v=20261227"><script src="../rich-text.js?v=20261227"></script><link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png">
@@ -707,6 +774,7 @@ function route(){
   if(page==='feed')return renderFeed(parts[1]||'');
   if(page==='forum')return parts[1]?renderCircle(parts[1]):renderForum();
   if(page==='messages')return renderMessages();
+  if(page==='creator')return renderCreatorCenter();
   if(page==='me')return renderProfile(null,parts[1]||'works');
   if(page==='user')return renderProfile(decodeURIComponent(parts[1]||''),parts[2]||'works');
   if(page==='music')return renderMusic();
@@ -964,6 +1032,7 @@ function renderProfile(handle,tab){
   }
   app.innerHTML='<div class="empty">加载个人主页…</div>';
   function start(u,stats){
+    mergeProfileExtras(u);
     var tabs=self?PROFILE_TABS:OTHER_TABS;
     if(!tabs.some(function(t){return t.k===tab}))tab='works';
     document.title=(u.nickname||'星友')+' 的主页 · 星创学社';
@@ -1000,6 +1069,12 @@ function renderProfileShell(u,stats,tabs,tab,self){
   h+='<div class="profile-follow-row"><span><b id="pfFollowers">'+((stats.followers)||0)+'</b> 粉丝</span><span><b>'+((stats.following)||0)+'</b> 关注</span><span><b>'+((stats.posts)||0)+'</b> 作品</span></div>';
   h+='<div class="profile-uid">通行号 '+esc(u.uid!=null?u.uid:(u.handle||'—'))+' · '+esc(u.levelName||'LV0')+'</div>';
   h+='<p class="profile-bio">'+esc(u.bio||(self?'这个人很懒，还没有写简介。':'TA 还没有写简介。'))+'</p>';
+  var ex=u._ex||{};
+  if(ex.status)h+='<div class="profile-status-line"><i class="fa-solid fa-circle-info"></i> '+esc(ex.status)+'</div>';
+  var exMeta=[];if(ex.gender)exMeta.push(ex.gender);if(ex.location)exMeta.push(ex.location);if(ex.school||ex.class)exMeta.push([ex.school,ex.class].filter(Boolean).join(' · '));if(ex.birthday)exMeta.push('生日 '+ex.birthday);
+  if(exMeta.length)h+='<div class="profile-extras">'+exMeta.map(function(x){return '<span><i class="fa-solid fa-circle-dot"></i>'+esc(x)+'</span>'}).join('')+'</div>';
+  if(ex.tags){var tg=String(ex.tags).split(/[,，\s]+/).filter(Boolean).slice(0,5);if(tg.length)h+='<div class="profile-etags">'+tg.map(function(x){return '<span>#'+esc(x)+'</span>'}).join('')+'</div>'}
+  if(ex.bili||ex.douyin)h+='<div class="profile-elinks">'+(ex.bili?'<a href="'+esc(ex.bili)+'" target="_blank" rel="noopener"><i class="fa-brands fa-bilibili"></i> B站</a>':'')+(ex.douyin?'<a href="'+esc(ex.douyin)+'" target="_blank" rel="noopener"><i class="fa-brands fa-tiktok"></i> 抖音</a>':'')+'</div>';
   h+='<div class="profile-actions">';
   if(self)h+='<button class="btn blue" id="pfCompose">发布作品</button><button class="btn line" id="editProfile">编辑资料</button>';
   else h+='<button class="btn '+(following?'line':'blue')+'" id="followBtn">'+(following?'已关注':'+ 关注')+'</button>';
@@ -1073,7 +1148,7 @@ function loadProfileTab(u,tab,self){
     }).catch(function(e){panel.innerHTML='<div class="empty">加载失败：'+esc(e.message)+'</div>'});
   }else if(tab==='creator'){
     if(!self)return loadProfileTab(u,'works',self);
-    renderCreatorTab(panel,u);
+    location.hash='#/creator';
   }else if(tab==='account'){
     if(!self)return loadProfileTab(u,'works',self);
     renderAccountTab(panel,u);
@@ -1132,6 +1207,114 @@ function renderCreatorTab(panel,u){
     $('#ccOpenQ').onclick=function(){openQuestionnaire(q)};
   }).catch(function(){var el=$('#ccQuestionnaire');if(el)el.innerHTML='<div class="hint-line">认证问卷接口暂未就绪，请稍后再试。</div>'});
 }
+/* ================= 创作者中心平台 ================= */
+function renderCreatorCenter(){
+  if(!TOKEN){app.innerHTML='<div class="empty">登录后进入创作者中心<br><button class="btn blue" style="margin-top:12px" id="ccLogin">登录</button></div>';var lb=$('#ccLogin');if(lb)lb.onclick=showLogin;return}
+  app.innerHTML='<div class="empty">正在加载创作者中心…</div>';
+  document.title='创作者中心 · 星创学社';
+  api('/api/auth/me').then(function(j){
+    me=j.user;ME_INFO=j;updateMe();
+    var hd=encodeURIComponent(me.handle||'');
+    return Promise.all([api('/api/posts?author='+hd+'&limit=100').catch(function(){return {posts:[]}}),api('/api/questionnaire').catch(function(){return null}),api('/api/users/'+hd).catch(function(){return null})]).then(function(r){
+      var posts=r[0].posts||[],qd=(r[1]&&r[1].questionnaire)||null,profile=(r[2]&&r[2].user)||null,pstats=(profile&&profile.stats)||{};
+      mergeProfileExtras(me);
+      var ccTab='overview',wfilter='all';
+      function sum(k){return posts.reduce(function(a,p){return a+Number((p.counts&&p.counts[k])||0)},0)}
+      var published=posts.filter(function(p){return !p.status||p.status==='published'});
+      var pending=posts.filter(function(p){return p.status==='pending'});
+      var rejected=posts.filter(function(p){return p.status==='rejected'});
+      var draftsLocal=getDrafts();
+      var totals={posts:published.length,likes:sum('likes'),favorites:sum('favorites'),coins:sum('coins'),comments:sum('comments'),recommends:sum('recommends'),followers:pstats.followers||0};
+      function stLabel(st){return st==='published'||!st?'已发布':st==='pending'?'待审核':st==='rejected'?'未通过':st==='draft'?'草稿':st}
+      function stClass(st){return st==='pending'?'pending':st==='rejected'?'rejected':st==='draft'?'draft':'published'}
+      function dateStr(p){return (p.createdAt||'').slice(0,10)}
+      function rowHTML(p){
+        var t=titleOf(p);var c=p.counts||{};
+        return '<div class="cc-work-row"><span class="cc-status '+stClass(p.status)+'">'+esc(stLabel(p.status))+'</span><a class="cc-work-title ell" href="#/post/'+encodeURIComponent(p.id)+'" target="_blank" rel="noopener">'+esc(t)+'</a><span class="cc-work-date">'+esc(dateStr(p))+'</span><span class="cc-work-num"><i class="fa-regular fa-heart"></i> '+(c.likes||0)+' <i class="fa-regular fa-comment"></i> '+(c.comments||0)+'</span><span class="cc-work-ops"><button class="cc-mini" data-ccview="'+esc(p.id)+'">查看</button><button class="cc-mini danger" data-ccdel="'+esc(p.id)+'">删除</button></span></div>';
+      }
+      function statCard(icon,label,val,note){return '<div class="cc-stat"><span class="cc-stat-ico"><i class="fa-solid '+icon+'"></i></span><b>'+val+'</b><span class="cc-stat-label">'+label+'</span>'+(note?'<small>'+note+'</small>':'')+'</div>'}
+      function overviewHTML(){
+        var recent=posts.slice().sort(function(a,b){return String(b.createdAt||'').localeCompare(String(a.createdAt||''))}).slice(0,5);
+        var hot=published.slice().sort(function(a,b){return ((b.counts&&b.counts.likes)||0)-((a.counts&&a.counts.likes)||0)}).slice(0,3);
+        var h='<div class="cc-stats">'+statCard('fa-file-lines','已发布作品',totals.posts,'审核中 '+(pending.length)+' 篇')+statCard('fa-heart','累计获赞',totals.likes,'')+statCard('fa-star','累计收藏',totals.favorites,'')+statCard('fa-coins','累计投币',totals.coins,'')+statCard('fa-comment','收到评论',totals.comments,'')+statCard('fa-thumbs-up','被推荐',totals.recommends,'')+'</div>';
+        h+='<div class="cc-two"><div class="cc-panel"><div class="cc-panel-head"><h2>最近作品</h2><button class="cc-link" data-cctab="works">全部作品 →</button></div>'+(recent.length?recent.map(rowHTML).join(''):'<div class="empty">还没有作品，发布第一篇吧。</div>')+'</div><div class="cc-col">';
+        h+='<div class="cc-panel"><div class="cc-panel-head"><h2>创作待办</h2></div><div class="cc-todo"><div><i class="fa-solid fa-hourglass-half"></i><span>待审核作品</span><b>'+pending.length+'</b></div><div><i class="fa-solid fa-pen-ruler"></i><span>本机草稿</span><b>'+draftsLocal.length+'</b></div><div><i class="fa-solid fa-shield-halved"></i><span>认证申请</span><b>'+(qd?(qd.status==='pending'?'审核中':qd.status==='approved'?'已通过':'未通过'):'未申请')+'</b></div><div><i class="fa-solid fa-users"></i><span>关注者</span><b>'+totals.followers+'</b></div></div></div>';
+        h+='<div class="cc-panel"><div class="cc-panel-head"><h2>热门作品</h2></div>'+(hot.length?'<div class="cc-hot-list">'+hot.map(function(p,i){return '<a href="#/post/'+encodeURIComponent(p.id)+'" target="_blank" rel="noopener"><span class="cc-rank">'+(i+1)+'</span><span class="ell">'+esc(titleOf(p))+'</span><em>'+((p.counts&&p.counts.likes)||0)+' 赞</em></a>'}).join('')+'</div>':'<div class="hint-line">发布作品后这里会显示最受欢迎的内容。</div>')+'</div>';
+        h+='</div></div>';
+        h+='<div class="cc-panel cc-quick"><div class="cc-panel-head"><h2>快速开始</h2></div><div class="cc-quick-grid"><button data-ccgo="compose"><i class="fa-solid fa-pen-nib"></i><b>发布作品</b><span>文章 / 动态 / 视频</span></button><button data-ccgo="edit"><i class="fa-solid fa-id-card"></i><b>编辑资料</b><span>头像、背景、兴趣标签</span></button><button data-ccgo="cert"><i class="fa-solid fa-circle-check"></i><b>创作者认证</b><span>15 题认证问卷</span></button><button data-ccgo="tools"><i class="fa-solid fa-toolbox"></i><b>创作工具</b><span>草稿箱与账号设置</span></button></div></div>';
+        return h;
+      }
+      function worksHTML(){
+        var list=posts.filter(function(p){if(wfilter==='all')return true;if(wfilter==='published')return !p.status||p.status==='published';return p.status===wfilter});
+        var h='<div class="cc-panel"><div class="cc-panel-head"><h2>作品管理 <small>共 '+posts.length+' 件</small></h2><button class="btn blue cc-small-btn" data-ccgo="compose">＋ 发布新作品</button></div>';
+        h+='<div class="cc-filters"><button type="button" class="'+(wfilter==='all'?'on':'')+'" data-ccfilter="all">全部 '+posts.length+'</button><button type="button" class="'+(wfilter==='published'?'on':'')+'" data-ccfilter="published">已发布 '+published.length+'</button><button type="button" class="'+(wfilter==='pending'?'on':'')+'" data-ccfilter="pending">待审核 '+pending.length+'</button><button type="button" class="'+(wfilter==='rejected'?'on':'')+'" data-ccfilter="rejected">未通过 '+rejected.length+'</button></div>';
+        h+=(list.length?list.map(rowHTML).join(''):'<div class="empty">'+(posts.length?'这个状态下还没有作品。':'还没有作品，点击右上角发布第一篇。')+'</div>')+'</div>';
+        return h;
+      }
+      function analyticsHTML(){
+        var top=published.slice().sort(function(a,b){return ((b.counts&&b.counts.likes)||0)-((a.counts&&a.counts.likes)||0)}).slice(0,5);
+        var max=Math.max.apply(null,[1].concat(top.map(function(p){return (p.counts&&p.counts.likes)||0})));
+        var cats={};published.forEach(function(p){var k=(p.channel&&p.channel.name)||((p.tags&&p.tags[0])||'动态');cats[k]=(cats[k]||0)+1});
+        var catArr=Object.keys(cats).map(function(k){return [k,cats[k]]}).sort(function(a,b){return b[1]-a[1]}).slice(0,6);
+        var maxCat=Math.max.apply(null,[1].concat(catArr.map(function(x){return x[1]})));
+        var h='<div class="cc-stats">'+statCard('fa-file-lines','公开作品',published.length,'')+statCard('fa-heart','平均获赞',published.length?((totals.likes/published.length).toFixed(1)):'0','每篇平均')+statCard('fa-star','平均收藏',published.length?((totals.favorites/published.length).toFixed(1)):'0','每篇平均')+statCard('fa-fire','最高单篇获赞',top.length?((top[0].counts&&top[0].counts.likes)||0):0,'')+'</div>';
+        h+='<div class="cc-two"><div class="cc-panel"><div class="cc-panel-head"><h2>作品互动排行</h2><small>按获赞数排序</small></div>'+(top.length?'<div class="cc-bars">'+top.map(function(p,i){var l=(p.counts&&p.counts.likes)||0;return '<div class="cc-bar-row"><span class="cc-rank">'+(i+1)+'</span><a class="cc-bar-title ell" href="#/post/'+encodeURIComponent(p.id)+'" target="_blank" rel="noopener">'+esc(titleOf(p))+'</a><span class="cc-bar-track"><i style="width:'+Math.max(4,Math.round(l/max*100))+'%"></i></span><b>'+l+'</b></div>'}).join('')+'</div>':'<div class="empty">发布作品后开始统计。</div>')+'</div>';
+        h+='<div class="cc-col"><div class="cc-panel"><div class="cc-panel-head"><h2>内容分布</h2><small>按频道/首个标签</small></div>'+(catArr.length?'<div class="cc-bars">'+catArr.map(function(x){return '<div class="cc-bar-row"><span class="cc-bar-title">'+esc(x[0])+'</span><span class="cc-bar-track"><i style="width:'+Math.max(6,Math.round(x[1]/maxCat*100))+'%"></i></span><b>'+x[1]+'</b></div>'}).join('')+'</div>':'<div class="empty">暂无数据。</div>')+'</div>';
+        h+='<div class="cc-panel"><div class="cc-panel-head"><h2>数据说明</h2></div><div class="hint-line" style="line-height:1.9">这里只统计你的公开作品的互动数据：点赞、收藏、评论、投币、推荐；不展示浏览量/播放量。数据由学社服务器实时计算，随页面刷新更新。</div></div></div></div>';
+        return h;
+      }
+      function certHTML(){
+        var isCreator=!!me.creator;var vt=me.verificationType||'none';
+        var qst=qd?qd.status:'none';
+        var stTxt=qst==='pending'?'审核中':qst==='approved'?'已通过':qst==='rejected'?'未通过':'尚未申请';
+        var h='<div class="cc-two"><div class="cc-panel cc-cert-card"><div class="cc-panel-head"><h2>创作者身份</h2><span class="cc-status '+(isCreator?'published':'draft')+'">'+(isCreator?'已认证创作者':'普通成员')+'</span></div>';
+        h+='<div class="cc-cert-hero"><div class="cc-cert-badge"><i class="fa-solid '+(vt==='official'?'fa-circle-check':'fa-wand-magic-sparkles')+'"></i></div><div><h3>'+esc(me.nickname||'创作者')+'</h3><p>'+(vt==='official'?'官方号认证':isCreator?'创作者认证（黄勾）':'完成认证问卷并通过审核后，可获得创作者认证与视频投稿权限。')+'</p><div class="cc-cert-meta"><span>通行号 '+(me.uid!=null?me.uid:me.handle)+'</span><span>'+(me.levelName||'LV0')+'</span><span>问卷：'+stTxt+'</span></div></div></div>';
+        if(qd&&qd.reviewNote)h+='<div class="cc-note">审核备注：'+esc(qd.reviewNote)+'</div>';
+        h+='<div class="cc-cert-actions"><button class="btn blue" id="ccApply">'+(qd&&qd.status==='pending'?'查看 / 修改认证问卷':'填写创作者认证问卷')+'</button>'+(qd?'<span class="hint-line">最近提交：'+esc((qd.createdAt||'').slice(0,10))+'</span>':'')+'</div></div>';
+        h+='<div class="cc-col"><div class="cc-panel"><div class="cc-panel-head"><h2>认证权益</h2></div><div class="cc-rights"><div><i class="fa-solid fa-circle-check"></i><div><b>创作者黄勾标识</b><span>主页、作品与评论展示认证标识</span></div></div><div><i class="fa-solid fa-video"></i><div><b>视频投稿权限</b><span>普通成员可先发布图文，认证后可发布视频</span></div></div><div><i class="fa-solid fa-shield-halved"></i><div><b>官方号认证</b><span>学社/班级/团队可申请官方号蓝勾</span></div></div><div><i class="fa-solid fa-star"></i><div><b>优先推荐</b><span>优质作品可进入每日推荐与首页展示</span></div></div></div></div>';
+        h+='<div class="cc-panel"><div class="cc-panel-head"><h2>认证流程</h2></div><div class="cc-steps"><div><b>1</b><span>完成 15 题认证问卷</span></div><div><b>2</b><span>工作台审核（人工 + AI 复审）</span></div><div><b>3</b><span>通过后自动展示身份标识</span></div></div><div class="hint-line" style="margin-top:8px">结果会通过站内通知告知；请如实填写，虚假信息可能被撤销认证。</div></div></div></div>';
+        return h;
+      }
+      function toolsHTML(){
+        var ds=draftsLocal;
+        var h='<div class="cc-tools-grid"><button class="cc-tool" data-ccgo="compose"><i class="fa-solid fa-pen-nib"></i><b>发布作品</b><span>图文 / 视频 / 动态</span></button><button class="cc-tool" data-ccgo="edit"><i class="fa-solid fa-id-card"></i><b>编辑资料</b><span>头像、背景、标签、社交链接</span></button><a class="cc-tool" href="#/me/account"><i class="fa-solid fa-gear"></i><b>账号安全</b><span>登录设备、环境、密码</span></a><a class="cc-tool" href="#/plans"><i class="fa-solid fa-list-check"></i><b>工作 · 计划</b><span>学习计划与工作笔记</span></a><a class="cc-tool" href="#/inbox"><i class="fa-solid fa-inbox"></i><b>投稿箱</b><span>向学社投稿</span></a><button class="cc-tool" id="ccToolApply"><i class="fa-solid fa-circle-check"></i><b>认证中心</b><span>创作者 / 官方号认证</span></button></div>';
+        h+='<div class="cc-panel" style="margin-top:14px"><div class="cc-panel-head"><h2>草稿箱 <small>本机保存 '+ds.length+' 份</small></h2><button class="btn blue cc-small-btn" data-ccgo="compose">＋ 新建草稿</button></div>'+(ds.length?ds.map(function(d){return '<div class="cc-work-row"><span class="cc-status draft">草稿</span><span class="cc-work-title ell">'+esc(d.title||String(d.body||'').replace(/\s+/g,' ').slice(0,30)||'未命名草稿')+'</span><span class="cc-work-date">'+esc(fmtDate(d.updatedAt).slice(0,10))+'</span><span class="cc-work-ops"><button class="cc-mini" data-ccdraft="'+esc(d.id)+'">继续编辑</button><button class="cc-mini danger" data-ccdraftdel="'+esc(d.id)+'">删除</button></span></div>'}).join(''):'<div class="empty">还没有草稿，去写一篇吧。</div>')+'</div>';
+        return h;
+      }
+      function bindPanel(){
+        $all('[data-cctab]').forEach(function(b){b.onclick=function(){ccTab=b.getAttribute('data-cctab');paint()}});
+        $all('[data-ccfilter]').forEach(function(b){b.onclick=function(){wfilter=b.getAttribute('data-ccfilter');paint()}});
+        $all('[data-ccgo]').forEach(function(b){b.onclick=function(){var g=b.getAttribute('data-ccgo');if(g==='compose')location.hash='#/compose';else if(g==='edit')openProfileEdit(me);else if(g==='cert'){ccTab='cert';paint()}else if(g==='tools'){ccTab='tools';paint()}}});
+        $all('[data-ccview]').forEach(function(b){b.onclick=function(){window.open('#/post/'+encodeURIComponent(b.getAttribute('data-ccview')),'_blank','noopener')}});
+        $all('[data-ccdel]').forEach(function(b){b.onclick=function(){
+          var id=b.getAttribute('data-ccdel');if(!confirm('确定删除这篇作品？删除后不再展示。'))return;
+          api('/api/posts/'+encodeURIComponent(id),{method:'DELETE'}).then(function(){posts=posts.filter(function(p){return p.id!==id});published=posts.filter(function(p){return !p.status||p.status==='published'});pending=posts.filter(function(p){return p.status==='pending'});rejected=posts.filter(function(p){return p.status==='rejected'});toast('作品已删除');paint()}).catch(function(e){toast(e.message)});
+        }});
+        var ap=$('#ccApply'),ta=$('#ccToolApply');if(ap)ap.onclick=function(){openQuestionnaire(qd)};if(ta)ta.onclick=function(){openQuestionnaire(qd)};
+        $all('[data-ccdraft]').forEach(function(b){b.onclick=function(){location.hash='#/compose?draft='+encodeURIComponent(b.getAttribute('data-ccdraft'))}});
+        $all('[data-ccdraftdel]').forEach(function(b){b.onclick=function(){if(!confirm('删除这份草稿？'))return;removeDraft(b.getAttribute('data-ccdraftdel'));draftsLocal=getDrafts();paint()}});
+      }
+      function paint(){
+        var t=ccTab;
+        var body=t==='works'?worksHTML():t==='analytics'?analyticsHTML():t==='cert'?certHTML():t==='tools'?toolsHTML():overviewHTML();
+        var h='<div class="cc-wrap"><div class="cc-head"><div><div class="cc-eyebrow">CREATOR CENTER · 星创学社</div><h1>创作者中心</h1><p>管理作品、查看数据、申请认证，让每一份创作被看见。</p></div><div class="cc-head-actions"><a class="btn line" href="#/me">个人主页</a><button class="btn blue" id="ccNew">＋ 发布作品</button></div></div>';
+        h+='<div class="cc-hero"><div class="cc-me"><div class="avatar cc-avatar">'+(me.avatar?'<img src="'+esc(mediaThumbUrl(me.avatar))+'" alt="">':esc((me.nickname||'星').slice(0,1)))+'</div><div><div class="cc-me-name"><b>'+esc(me.nickname||'创作者')+'</b>'+vBadge(me)+'</div><div class="cc-me-meta"><span>通行号 '+(me.uid!=null?me.uid:me.handle)+'</span><span>'+(me.levelName||'LV0')+'</span><span>'+(me.verificationType==='official'?'官方号':me.creator?'创作者':'普通成员')+'</span></div><div class="cc-me-bio">'+esc(me.bio||'写一句简介，让大家认识你。')+'</div></div></div>';
+        h+='<div class="cc-hero-stats"><div><b>'+totals.posts+'</b><span>已发布</span></div><div><b>'+totals.likes+'</b><span>获赞</span></div><div><b>'+totals.followers+'</b><span>关注者</span></div></div></div>';
+        h+='<div class="cc-tabs">'+[['overview','fa-chart-pie','总览'],['works','fa-file-lines','作品管理'],['analytics','fa-chart-simple','数据分析'],['cert','fa-circle-check','认证与权益'],['tools','fa-toolbox','创作工具']].map(function(x){return '<button type="button" data-cctab="'+x[0]+'" class="'+(ccTab===x[0]?'on':'')+'"><i class="fa-solid '+x[1]+'"></i> '+x[2]+'</button>'}).join('')+'</div>';
+        h+='<div id="ccPanel">'+body+'</div></div>';
+        app.innerHTML=h;
+        var nb=$('#ccNew');if(nb)nb.onclick=function(){location.hash='#/compose'};
+        $all('[data-cctab]').forEach(function(b){b.onclick=function(){ccTab=b.getAttribute('data-cctab');paint()}});
+        bindPanel();
+      }
+      paint();
+    });
+  }).catch(function(e){
+    if(e&&(e.status===401||e.code==='AUTH_REQUIRED')){TOKEN='';localStorage.removeItem('xc_token');app.innerHTML='<div class="empty">登录已过期<br><button class="btn blue" style="margin-top:12px" id="ccLogin2">登录</button></div>';var b=$('#ccLogin2');if(b)b.onclick=showLogin;return}
+    app.innerHTML='<div class="empty">创作者中心加载失败：'+esc(e.message)+'<br><button class="btn ghost" style="margin-top:10px" onclick="location.reload()">重试</button></div>';
+  });
+}
+
 function openQuestionnaire(q){
   if(!TOKEN)return needLogin();
   function show(qd){
@@ -1404,37 +1587,68 @@ function doLogout(){
 }
 
 /* ================= 编辑资料 ================= */
+var PROFILE_BG_PRESETS={
+  default:{name:'云海天台',v:'/stsg/home-sky-20261227b.jpg?v=3'},
+  blue:{name:'晴空',v:'linear-gradient(135deg,#2f7cf6,#7cc4ff)'},
+  dawn:{name:'晨曦',v:'linear-gradient(135deg,#8ec5ff,#eaf5ff)'},
+  ice:{name:'冰蓝',v:'linear-gradient(135deg,#dcebff,#f6fbff)'},
+  night:{name:'深海',v:'linear-gradient(135deg,#0f2a4a,#3b8ee8)'}
+};
+function resolveProfileBg(v){if(!v)return '';if(v==='default')return PROFILE_BG_PRESETS.default.v;if(PROFILE_BG_PRESETS[v])return PROFILE_BG_PRESETS[v].v;if(v.indexOf('custom:')===0)return v.slice(7);return v}
+function getProfileExtras(handle){try{return JSON.parse(localStorage.getItem('xc_profile_extra_'+(handle||''))||'{}')||{}}catch(e){return {}}}
+function saveProfileExtras(handle,o){try{localStorage.setItem('xc_profile_extra_'+(handle||''),JSON.stringify(o))}catch(e){}}
+function mergeProfileExtras(u){if(!u)return u;var ex=getProfileExtras(u.handle);u._ex=ex;if(ex.bg){var b=resolveProfileBg(ex.bg);if(b)u.background=b}return u}
 function openProfileEdit(u){
   if(!u)return;
-  var avatarId=null;
+  var ex=getProfileExtras(u.handle)||{};
+  var avatarId=null,bgValue=ex.bg||'default';
+  var presets=[['default','云海天台'],['blue','晴空'],['dawn','晨曦'],['ice','冰蓝'],['night','深海']];
   var avHtml=u.avatar?'<img src="'+esc(mediaThumbUrl(u.avatar))+'" alt="">':esc((u.nickname||'星').slice(0,1));
-  openModal('<div style="padding:22px"><h2 style="margin:0 0 4px;font-size:20px">编辑个人资料</h2><p style="margin:0 0 14px;font-size:12px;color:var(--muted)">修改头像、昵称和简介，保存后立即生效。</p>'
-    +'<div style="display:flex;align-items:center;gap:14px;margin-bottom:14px"><div class="avatar" id="peAvatar" style="width:64px;height:64px;font-size:24px">'+avHtml+'</div><div><input type="file" id="peFile" accept="image/*" style="font-size:12px;max-width:210px"><p style="margin:4px 0 0;font-size:11px;color:var(--muted)">上传新头像（jpg/png/webp）</p></div></div>'
-    +'<div class="field"><label style="font-size:11.5px;color:var(--muted);display:block;margin-bottom:4px">昵称</label><input id="peNick" maxlength="24" value="'+esc(u.nickname||'')+'" style="width:100%;border:1px solid var(--line);border-radius:9px;padding:10px"></div>'
-    +'<div class="field" style="margin-top:10px"><label style="font-size:11.5px;color:var(--muted);display:block;margin-bottom:4px">简介</label><textarea id="peBio" maxlength="160" placeholder="介绍一下自己…" style="width:100%;min-height:86px;border:1px solid var(--line);border-radius:9px;padding:10px;font:inherit;resize:vertical">'+esc(u.bio||'')+'</textarea></div>'
-    +'<div style="display:flex;gap:8px;margin-top:14px;align-items:center"><button class="btn blue" id="peSave" type="button">保存资料</button><button class="btn line" id="peCancel" type="button">取消</button><span id="peMsg" style="font-size:12px;color:#b42335"></span></div></div>',true);
+  function bgCss(v){return v.indexOf('custom:')===0?'url(\''+v.slice(7)+'\') center/cover no-repeat':resolveProfileBg(v)}
+  var fld=function(id,label,val,ph,max){return '<div class="pe-field"><label>'+label+'</label><input id="'+id+'" maxlength="'+(max||40)+'" value="'+esc(val||'')+'" placeholder="'+esc(ph||'')+'"></div>'};
+  var h='<div class="pe-modal"><div class="pe-head"><div><h2>编辑个人资料</h2><p>头像、昵称、简介会同步到学社账号；背景与扩展资料保存在本机。</p></div></div>';
+  h+='<div class="pe-avatar-row"><div class="avatar" id="peAvatar" style="width:64px;height:64px;font-size:24px">'+avHtml+'</div><div><input type="file" id="peFile" accept="image/*" class="pe-file"><p class="pe-hint">头像支持 JPG/PNG/WebP，上传后自动压缩。</p></div></div>';
+  h+='<div class="pe-section-title"><i class="fa-solid fa-id-card"></i> 基本信息</div>';
+  h+='<div class="pe-grid">'+fld('peNick','昵称 *',u.nickname,'2–24 个字符',24)+'<div class="pe-field"><label>性别</label><select id="peGender"><option value="">不展示</option><option value="女">女</option><option value="男">男</option><option value="保密">保密</option></select></div>'+fld('peBirthday','生日',ex.birthday,'YYYY-MM-DD',10)+fld('peLocation','所在地',ex.location,'例如 广东 · 深圳',30)+fld('peSchool','学校',ex.school,'例如 星创实验学校',30)+fld('peClass','班级 / 年级',ex.class,'例如 2602 班',20)+'</div>';
+  h+='<div class="pe-field"><label>个性签名</label><input id="peStatus" maxlength="60" value="'+esc(ex.status||'')+'" placeholder="写一句现在的心情或想说的话"></div>';
+  h+='<div class="pe-field"><label>简介</label><textarea id="peBio" maxlength="160" placeholder="介绍一下自己，最多 160 字">'+esc(u.bio||'')+'</textarea></div>';
+  h+='<div class="pe-field"><label>兴趣标签 <small>最多 5 个，用逗号分隔</small></label><input id="peTags" maxlength="80" value="'+esc(ex.tags||'')+'" placeholder="例如 摄影, 绘画, 写作, 天文"></div>';
+  h+='<div class="pe-section-title"><i class="fa-solid fa-image"></i> 主页背景</div>';
+  h+='<div class="pe-bg-preview" id="peBgPreview" style="background:'+bgCss(bgValue)+'"></div>';
+  h+='<div class="pe-bg-presets">'+presets.map(function(x){return '<button type="button" class="pe-bg-btn'+(bgValue===x[0]?' on':'')+'" data-pbg="'+x[0]+'"><span style="background:'+bgCss(x[0])+'"></span>'+x[1]+'</button>'}).join('')+'</div>';
+  h+='<div class="pe-bg-upload"><label class="btn line" for="peBgFile">上传背景图</label><input type="file" id="peBgFile" accept="image/*" hidden><button type="button" class="btn line" id="peBgReset">恢复默认</button><span class="pe-hint" id="peBgMsg">支持自定义上传，自动压缩为 1920 宽以内。</span></div>';
+  h+='<div class="pe-section-title"><i class="fa-solid fa-link"></i> 社交链接（可选）</div>';
+  h+='<div class="pe-grid">'+fld('peBili','B站主页',ex.bili,'https://space.bilibili.com/…',160)+fld('peDouyin','抖音主页',ex.douyin,'https://www.douyin.com/user/…',160)+'</div>';
+  h+='<div class="pe-foot"><button class="btn blue" id="peSave" type="button">保存资料</button><button class="btn line" id="peCancel" type="button">取消</button><span id="peMsg" class="pe-msg"></span></div></div>';
+  openModal(h,false);
+  $('#peGender').value=ex.gender||'';
+  function paintBg(){var el=$('#peBgPreview');if(el)el.style.background=bgCss(bgValue);$all('[data-pbg]',modalBody).forEach(function(b){b.classList.toggle('on',b.getAttribute('data-pbg')===bgValue)})}
+  $all('[data-pbg]',modalBody).forEach(function(b){b.onclick=function(){bgValue=b.getAttribute('data-pbg');paintBg()}});
   $('#peCancel').onclick=closeModal;
+  $('#peBgReset').onclick=function(){bgValue='default';paintBg()};
   $('#peFile').onchange=function(){
-    var f=this.files&&this.files[0];if(!f)return;
-    var msg=$('#peMsg');msg.style.color='#53637A';msg.textContent='头像上传中…';
+    var f=this.files&&this.files[0];if(!f)return;var msg=$('#peMsg');msg.className='pe-msg';msg.textContent='头像上传中…';
     var fd=new FormData();fd.append('file',f);
-    api('/api/media',{method:'POST',body:fd}).then(function(j){
-      avatarId=j.media&&j.media.id;if(!avatarId)throw new Error('上传返回缺少媒体 id');
-      $('#peAvatar').innerHTML='<img src="'+esc(mediaThumbUrl(j.media.url||('/api/media/'+avatarId)))+'" alt="">';
-      msg.style.color='#178a5b';msg.textContent='头像已上传，点击保存资料生效';
-    }).catch(function(e){msg.style.color='#b42335';msg.textContent='上传失败：'+e.message});
+    api('/api/media',{method:'POST',body:fd}).then(function(j){avatarId=j.media&&j.media.id;if(!avatarId)throw new Error('上传结果缺少媒体 id');$('#peAvatar').innerHTML='<img src="'+esc(mediaThumbUrl(j.media.url||('/api/media/'+avatarId)))+'" alt="">';msg.className='pe-msg ok';msg.textContent='头像已上传，保存后生效'}).catch(function(e){msg.className='pe-msg err';msg.textContent='上传失败：'+e.message});
+  };
+  $('#peBgFile').onchange=function(){
+    var f=this.files&&this.files[0];if(!f)return;var msg=$('#peBgMsg');msg.textContent='背景上传中…';
+    var fd=new FormData();fd.append('file',f);
+    api('/api/media',{method:'POST',body:fd}).then(function(j){var u=j.media&&(j.media.url||('/api/media/'+j.media.id));if(!u)throw new Error('上传结果缺少地址');bgValue='custom:'+u;paintBg();msg.textContent='背景已上传'}).catch(function(e){msg.textContent='上传失败：'+e.message});
   };
   $('#peSave').onclick=function(){
     var nick=$('#peNick').value.trim(),bio=$('#peBio').value.trim(),msg=$('#peMsg');
-    if(nick.length<2){msg.style.color='#b42335';msg.textContent='昵称至少 2 个字符';return}
+    if(nick.length<2){msg.className='pe-msg err';msg.textContent='昵称至少 2 个字符';return}
+    var exObj={bg:bgValue,gender:$('#peGender').value,birthday:$('#peBirthday').value.trim(),location:$('#peLocation').value.trim(),school:$('#peSchool').value.trim(),class:$('#peClass').value.trim(),status:$('#peStatus').value.trim(),tags:$('#peTags').value.trim(),bili:$('#peBili').value.trim(),douyin:$('#peDouyin').value.trim()};
+    if(exObj.bili&&!/^https?:\/\//i.test(exObj.bili)){msg.className='pe-msg err';msg.textContent='B站链接需要以 http(s):// 开头';return}
+    if(exObj.douyin&&!/^https?:\/\//i.test(exObj.douyin)){msg.className='pe-msg err';msg.textContent='抖音链接需要以 http(s):// 开头';return}
     var body={nickname:nick,bio:bio};if(avatarId)body.avatarMediaId=avatarId;
-    this.disabled=true;msg.style.color='#53637A';msg.textContent='保存中…';
-    var btn=this;
+    this.disabled=true;msg.className='pe-msg';msg.textContent='保存中…';var btn=this,handle=u.handle;
     api('/api/auth/profile',{method:'PATCH',body:body}).then(function(j){
-      me=j.user;ME_INFO=ME_INFO||{};ME_INFO.user=j.user;updateMe();
-      closeModal();toast('资料已更新');
-      if(CURRENT.page==='me')renderProfile(null,CURRENT.parts[1]||'works');else route();
-    }).catch(function(e){msg.style.color='#b42335';msg.textContent=e.message;btn.disabled=false});
+      me=j.user;ME_INFO=ME_INFO||{};ME_INFO.user=j.user;updateMe();saveProfileExtras(handle,exObj);mergeProfileExtras(me);
+      closeModal();toast('资料已保存');
+      if(CURRENT.page==='me')renderProfile(null,CURRENT.parts[1]||'works');else if(CURRENT.page==='creator')renderCreatorCenter();else route();
+    }).catch(function(e){msg.className='pe-msg err';msg.textContent=e.message;btn.disabled=false});
   };
 }
 
