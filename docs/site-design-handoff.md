@@ -143,7 +143,7 @@
 | `/nav/` | 网站导航（18 站点） |
 | `/gallery/`、`/weekly/` | 图库、周刊 |
 | `/status/`（状态数字页索引）、`/400.html`、`/401.html`、`/403.html`、`/408.html`、`/409.html`、`/410.html`、`/413.html`、`/418.html`、`/429.html`、`/500.html`、`/502.html`、`/504.html`、`/503/`、`/404.html`、`/405.html`、`/maintenance.html` | 自定义错误/维护页；数字空心描边、描边官网蓝 `#3778e5`，无渐变无高光无阴影；维护：每周三 12:00–15:00 |
-| `/admin/` | 管理平台：官网风格（云海背景 + 白色液态玻璃侧栏/顶栏/卡片、天蓝主色、无粉色，Logo 同步官网）；动态搜索/复制链接、成员/管理员管理、工作/学习计划、投稿箱、官方邮件、审核中心（生日会/音乐/问卷/举报/AI 复审）、站点内容 |
+| `/admin/` | 管理平台：官网风格（审核中心 subtabs 样式、学社成员档案管理）（云海背景 + 白色液态玻璃侧栏/顶栏/卡片、天蓝主色、无粉色，Logo 同步官网）；动态搜索/复制链接、成员/管理员管理、工作/学习计划、投稿箱、官方邮件、审核中心（生日会/音乐/问卷/举报/AI 复审）、站点内容 |
 | `/policies/*`、`/privacy.html`、`/terms.html` | 隐私、未成年人保护、条款 |
 
 ## 5. 数据与接口
@@ -180,6 +180,7 @@
 ### 数据库（SQLite `stellar.db`，仅供后端）
 `users, posts, comments, media, sessions, notifications, email_codes, reactions, post_recommends, post_history, post_review, creator_applications, questionnaires, classes, class_members, class_notices, class_accounts, events, official_mails, notes, work_plans, work_notes, inbox_messages, music, birthday_submissions, birthday_interactions, birthday_comments, birthday_signups, review_tasks, reports, wall_messages, circles, conversations, messages, xp_events, audit_logs, campus_* ...`
 - 管理员：`2409970184` / `2409970184@qq.com`，role admin，昵称 星创学社STSG。
+- 学社成员档案管理：管理平台「学社成员」可新增/编辑/删除官网首页「学社信息」展示的成员，保存写入 `/api/site-content`（作为 works 中 `__stsgMembers:true` 的成员载体，作品列表会自动过滤）；官网 `SS.loadMembers` 优先读取该数据，未保存过时回退 `data/members.json`。
 
 ## 6. 设计手稿要点归档
 1. **个人主页手稿**：左栏背景图+头像/名字（≤7字）+粉丝关注/通行号+竖向导航；右栏我的发布/投稿/动态 + 3列网格。

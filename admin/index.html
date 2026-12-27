@@ -421,6 +421,31 @@ input:focus,textarea:focus,select:focus{outline:none!important;border-color:#5b9
 .icon-btn{border:1px solid #dbe7f5;background:#fff;color:#53677b;border-radius:8px;padding:4px 7px;font-size:10.5px;cursor:pointer}
 .icon-btn:hover{border-color:#5b9eff;color:#2368c4;background:#f4f9ff}
 .btn.on{background:#2f7cf6!important;color:#fff!important;border-color:#2f7cf6!important}
+
+/* 审核中心子标签 + 学社成员管理样式（补齐缺失样式） */
+.subtabs{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:0 0 14px;padding:5px;background:rgba(255,255,255,.8);backdrop-filter:blur(20px) saturate(170%);border:1px solid rgba(255,255,255,.85);border-radius:15px;box-shadow:0 8px 24px rgba(18,48,84,.07)}
+.subtabs button{display:inline-flex;align-items:center;gap:5px;border:1px solid #dbe7f5;background:#fff;color:#465a70;border-radius:999px;padding:6px 12px;font-size:11.5px;font-weight:700;line-height:1.5;cursor:pointer;transition:background .2s,color .2s,border-color .2s,box-shadow .2s,transform .25s cubic-bezier(.34,1.56,.64,1);white-space:nowrap}
+.subtabs button:hover{background:#f2f8ff;border-color:#b9d8fb;color:#2368c4;transform:translateY(-1px)}
+.subtabs button.on{background:linear-gradient(135deg,#2f7cf6,#5b9eff);color:#fff;border-color:#2f7cf6;box-shadow:0 6px 16px rgba(47,124,246,.24)}
+.subtabs button .badge{display:inline-grid;place-items:center;min-width:16px;height:16px;padding:0 4px;border-radius:999px;background:#eef6ff;color:#2f7cf6;font-family:"JetBrains Mono",Consolas,monospace;font-size:9px;font-weight:700;line-height:1}
+.subtabs button .badge:empty{display:none}
+.subtabs button.on .badge{background:rgba(255,255,255,.28);color:#fff}
+.review-card .rc-head h3{color:#12233a!important}.review-card{border-color:#e4eef7!important;background:rgba(255,255,255,.86)!important}
+.review-card .rc-ops{gap:6px!important}
+.members-editor{display:flex;flex-direction:column;gap:8px;margin-top:10px}
+.member-row{display:flex;align-items:center;gap:11px;padding:10px 12px;border:1px solid #e3edf8;border-radius:14px;background:rgba(255,255,255,.86);transition:border-color .2s,box-shadow .2s}
+.member-row:hover{border-color:#bcd9fb;box-shadow:0 8px 22px rgba(47,124,246,.08)}
+.member-av{width:42px;height:42px;border-radius:50%;overflow:hidden;flex:none;display:grid;place-items:center;background:linear-gradient(135deg,#2f7cf6,#7cc4ff);color:#fff;font-weight:800;font-size:15px;box-shadow:0 4px 12px rgba(47,124,246,.22)}
+.member-av img{width:100%;height:100%;object-fit:cover;display:block}
+.member-info{flex:1;min-width:0}.member-name{display:flex;align-items:center;gap:6px;flex-wrap:wrap}.member-name b{font-size:12.5px;color:#12233a}.member-role{font-size:9px;color:#2368c4;background:#eef6ff;border:1px solid #d7e8fb;border-radius:6px;padding:1px 6px}
+.member-meta{display:flex;gap:10px;flex-wrap:wrap;font-size:9px;color:#8a9aaa;margin-top:2px}.member-bio{font-size:10.5px;color:#65788a;margin-top:3px;line-height:1.55;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.member-ops{display:flex;gap:5px;flex:none}
+.member-form .field{margin-bottom:10px}.member-form .field label{display:block;font-size:11px;color:#5f7388;margin-bottom:4px;font-weight:600}
+.member-form .ctl{width:100%;border:1px solid #dbe7f5!important;border-radius:10px!important;padding:8px 10px!important;font-size:12px!important;font-family:inherit!important;color:#1b2e43!important;background:#fff!important;outline:none}
+.member-form .ctl:focus{border-color:#5b9eff!important;box-shadow:0 0 0 3px rgba(91,158,255,.15)!important}
+.member-form textarea.ctl{resize:vertical;min-height:66px}
+.member-form-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}
+@media(max-width:640px){.member-row{align-items:flex-start;flex-wrap:wrap}.member-ops{margin-left:auto}.member-form-grid{grid-template-columns:1fr}}
 </style>
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png">
@@ -474,6 +499,7 @@ input:focus,textarea:focus,select:focus{outline:none!important;border-color:#5b9
       <button type="button" data-tab="inbox"><span class="ico">✉</span>投稿箱<span class="badge"></span></button>
       <button type="button" data-tab="mail"><span class="ico">➤</span>官方邮件</button>
       <button type="button" data-tab="works"><span class="ico">◫</span>作品管理</button>
+      <button type="button" data-tab="members"><span class="ico">♙</span>学社成员</button>
       <button type="button" data-tab="site"><span class="ico">⚙</span>站点信息</button>
     </nav>
     <div class="side-foot">
@@ -627,6 +653,15 @@ input:focus,textarea:focus,select:focus{outline:none!important;border-color:#5b9
       </section>
 
       <!-- 站点信息 -->
+      <!-- 学社成员 -->
+      <section data-pane="members" hidden>
+        <div class="panel">
+          <div class="panel-head"><div><h2>学社成员档案</h2><p class="hint">管理官网首页「学社信息」展示的成员；可新增、编辑、删除，保存后刷新官网即可看到最新成员。</p></div></div>
+          <div class="savebar"><button class="btn green" id="saveMembers" type="button">保存成员</button><button class="btn ghost" id="addMember" type="button">＋ 新增成员</button><span class="msg" id="membersMsg" style="margin:0"></span></div>
+          <div id="membersEditor" class="members-editor"><div class="empty">加载中…</div></div>
+        </div>
+      </section>
+
       <section data-pane="site" hidden>
         <div class="panel">
           <div class="panel-head"><div><h2>站点信息</h2><p class="hint">这些信息会展示在主站页脚与公告位置。</p></div></div>
@@ -676,7 +711,7 @@ input:focus,textarea:focus,select:focus{outline:none!important;border-color:#5b9
   var CHANNEL_LABEL = { email: '官方邮件', site: '站内信', both: '邮件 + 站内信' };
   var AUDIENCE_LABEL = { all: '全部活跃成员', members: '普通成员', reviewers: '审核员 + 管理员', admins: '管理员', selected: '指定用户' };
 
-  var TABS = ['overview', 'posts', 'users', 'review', 'work', 'inbox', 'mail', 'works', 'site'];
+  var TABS = ['overview', 'posts', 'users', 'review', 'work', 'inbox', 'mail', 'works', 'members', 'site'];
   var TAB_META = {
     overview: { title: '总览', sub: '管理平台运行概览与待办' },
     posts: { title: '动态管理', sub: '检索、筛选、复制链接与处理动态' },
@@ -686,6 +721,7 @@ input:focus,textarea:focus,select:focus{outline:none!important;border-color:#5b9
     inbox: { title: '投稿箱', sub: '直达工作人员的投稿，非动态、不过审' },
     mail: { title: '官方邮件', sub: 'SMTP 群发 / 按用户发送与发送记录' },
     works: { title: '作品管理', sub: '首页「学社作品」展示内容' },
+    members: { title: '学社成员', sub: '官网首页「学社信息」展示的成员档案' },
     site: { title: '站点信息', sub: '站点名称、联系邮箱与页脚标语' }
   };
 
@@ -728,6 +764,7 @@ input:focus,textarea:focus,select:focus{outline:none!important;border-color:#5b9
     mail: { audience: 'all', users: [], audienceInfo: null, userQuery: '', selected: {} },
     contentLoaded: false,
     works: [],
+    members: null,
     site: {}
   };
 
@@ -1057,7 +1094,7 @@ input:focus,textarea:focus,select:focus{outline:none!important;border-color:#5b9
     else if (tab === 'work') loadWork();
     else if (tab === 'inbox') loadInbox();
     else if (tab === 'mail') loadMail();
-    else if (tab === 'works' || tab === 'site') { if (!state.contentLoaded) loadContent(); }
+    else if (tab === 'works' || tab === 'site' || tab === 'members') { if (!state.contentLoaded) loadContent(); else if (tab === 'members') renderMembers(); }
   }
   function refreshSummary() {
     return api('/api/admin/summary').then(function (j) {
@@ -1303,6 +1340,63 @@ input:focus,textarea:focus,select:focus{outline:none!important;border-color:#5b9
   }
 
   /* ───────────────────────── review center ───────────────────────── */
+  /* ───────── 学社成员（官网成员档案）管理 ───────── */
+  function memberAvatarHtml(m) {
+    var av = String((m && m.avatar) || '').trim();
+    if (/^https?:\/\//i.test(av)) return '<img src="' + esc(av) + '" alt="" onerror="this.style.display=\'none\'">';
+    if (/^\/|^data:/.test(av)) return '<img src="' + esc(av) + '" alt="" onerror="this.style.display=\'none\'">';
+    return esc(String((m && m.name) || '成').slice(0, 1));
+  }
+  function renderMembers() {
+    var ed = $('#membersEditor');
+    if (!ed) return;
+    var list = Array.isArray(state.members) ? state.members : [];
+    if (!list.length) { ed.innerHTML = '<div class="empty">还没有成员档案，点击「＋ 新增成员」添加第一位。</div>'; return; }
+    ed.innerHTML = list.map(function (m, i) {
+      return '<div class="member-row" data-mi="' + i + '">' +
+        '<div class="member-av">' + memberAvatarHtml(m) + '</div>' +
+        '<div class="member-info"><div class="member-name"><b>' + esc(m.name || '未命名成员') + '</b><span class="member-role">' + esc(m.role || '成员') + '</span></div>' +
+        '<div class="member-meta"><span>ID：' + esc(m.id || '—') + '</span><span>类型：' + esc(m.type || '—') + '</span></div>' +
+        '<div class="member-bio">' + esc(m.bio || '暂无简介') + '</div></div>' +
+        '<div class="member-ops"><button class="btn ghost btn-xs" type="button" data-medit="' + i + '">编辑</button><button class="btn danger-outline btn-xs" type="button" data-mdel="' + i + '">删除</button></div></div>';
+    }).join('');
+    $$('[data-medit]', ed).forEach(function (b) { b.onclick = function () { openMemberEditor(Number(b.getAttribute('data-medit'))); }; });
+    $$('[data-mdel]', ed).forEach(function (b) {
+      b.onclick = function () {
+        var i = Number(b.getAttribute('data-mdel')); var m = state.members[i]; if (!m) return;
+        confirmDialog('删除成员', '确定删除「' + esc(m.name || '该成员') + '」吗？保存后将不再在官网展示。', '删除成员', true).then(function (ok) {
+          if (!ok) return;
+          state.members.splice(i, 1); renderMembers();
+          saveAll($('#membersMsg'), '成员已删除并保存').catch(function () {});
+        });
+      };
+    });
+  }
+  function openMemberEditor(idx) {
+    var isNew = idx === null || idx === undefined;
+    var m = isNew ? { name: '', role: '', type: '', id: '', avatar: '', contact: '', bio: '', honors: '', societyHonors: '', background: '', birthday: '' } : Object.assign({}, state.members[idx] || {});
+    function f(k, label, ph, multi) {
+      return '<div class="field"><label>' + label + '</label>' + (multi ? '<textarea class="ctl" data-mf="' + k + '" rows="3" placeholder="' + esc(ph || '') + '">' + esc(m[k] || '') + '</textarea>' : '<input class="ctl" data-mf="' + k + '" value="' + esc(m[k] || '') + '" placeholder="' + esc(ph || '') + '">') + '</div>';
+    }
+    var body = '<div class="member-form">' + f('name', '姓名 / 昵称 *', '例如 星小蓝') + '<div class="member-form-grid">' + f('role', '职位 / 身份', '例如 站长') + f('id', '成员编号', '例如 XC-260912-1002') + '</div>' + f('type', '类型标签（逗号分隔）', '例如 学社号,设计类,网页类') + f('avatar', '头像地址（可选）', 'https://… 或 media id') + f('contact', '联系方式', '例如 [邮箱] name@example.com') + f('bio', '简介', '一句话介绍这位成员', true) + '<div class="member-form-grid">' + f('honors', '个人荣誉', '[1]优质内容作者') + f('societyHonors', '学社荣誉', '[1]星创学社') + '</div>' + f('background', '背景说明', '例如 由星创学社成员共同维护') + f('birthday', '生日', 'MM-DD 或 YYYY-MM-DD') + '</div>';
+    showDialog({
+      title: isNew ? '新增学社成员' : '编辑学社成员',
+      body: body,
+      okText: '保存成员',
+      validate: function (mask) { var n = $('[data-mf="name"]', mask).value.trim(); if (!n) return '请填写成员姓名 / 昵称。'; return ''; },
+      onOk: function (mask) {
+        var out = {};
+        $$('[data-mf]', mask).forEach(function (el) { out[el.getAttribute('data-mf')] = el.value.trim(); });
+        if (state.members === null) state.members = [];
+        if (isNew) {
+          if (!out.id) out.id = 'XC-' + new Date().toISOString().slice(2, 10).replace(/-/g, '') + '-' + String(1000 + state.members.length);
+          state.members.push(out);
+        } else state.members[idx] = out;
+        renderMembers();
+        return saveAll($('#membersMsg'), isNew ? '成员已新增并保存' : '成员已保存');
+      }
+    });
+  }
   function initReviewTabs() {
     $('#reviewTabs').innerHTML = REVIEW_SUBS.map(function (s) {
       return '<button type="button" data-review-sub="' + s.key + '">' + esc(s.label) + '<span class="badge" data-rvbadge="' + s.key + '"></span></button>';
@@ -1934,29 +2028,51 @@ input:focus,textarea:focus,select:focus{outline:none!important;border-color:#5b9
   }
   function loadContent() {
     api('/api/admin/site-content').then(function (j) {
-      state.works = j.works || [];
+      var all = Array.isArray(j.works) ? j.works : [];
+      var sentinel = all.filter(function (w) { return w && w.__stsgMembers; })[0] || null;
+      state.works = all.filter(function (w) { return !(w && w.__stsgMembers); });
       state.site = j.site || {};
       state.contentLoaded = true;
       renderWorks();
       $('#siteNameInput').value = state.site.siteName || '';
       $('#siteEmailInput').value = state.site.contactEmail || '';
       $('#siteFooterInput').value = state.site.footerText || '';
+      if (sentinel && Array.isArray(sentinel.members)) {
+        state.members = sentinel.members;
+        renderMembers();
+      } else {
+        // 还没有后台成员数据时，先读取官网静态档案作为初始名单，避免首次保存清空成员
+        fetch('../data/members.json?v=' + Date.now(), { cache: 'no-store' }).then(function (r) { return r.ok ? r.json() : []; }).then(function (list) {
+          if (!Array.isArray(state.members)) state.members = Array.isArray(list) ? list : [];
+          renderMembers();
+        }).catch(function () {
+          if (!Array.isArray(state.members)) state.members = [];
+          renderMembers();
+        });
+      }
     }).catch(function (e) {
       reportError(e);
       $('#worksEditor').innerHTML = '<div class="empty">加载失败：' + esc(e.message) + '</div>';
     });
   }
+  function allWorksWithMembers() {
+    var arr = state.works.slice();
+    if (Array.isArray(state.members)) arr.push({ __stsgMembers: true, id: 0, title: '__STSG_MEMBERS__', members: state.members });
+    return arr;
+  }
   function saveAll(msgEl, okText) {
     msgEl.className = 'msg';
     msgEl.textContent = '保存中…';
-    api('/api/admin/site-content', { method: 'PUT', body: { works: state.works, site: state.site } }).then(function () {
+    return api('/api/admin/site-content', { method: 'PUT', body: { works: allWorksWithMembers(), site: state.site } }).then(function () {
       msgEl.className = 'msg ok';
       msgEl.textContent = okText || '已保存';
       toast(okText || '已保存', 'ok');
+      return true;
     }).catch(function (e) {
       msgEl.className = 'msg';
       msgEl.textContent = e.message;
       reportError(e);
+      throw e;
     });
   }
   function collectSite() {
@@ -2373,6 +2489,8 @@ input:focus,textarea:focus,select:focus{outline:none!important;border-color:#5b9
       renderWorks();
     };
     $('#saveWorks').onclick = function () { var b = this; b.disabled = true; saveAll($('#worksMsg'), '作品已保存，首页刷新后生效'); setTimeout(function () { b.disabled = false; }, 600); };
+  $('#saveMembers').onclick = function () { var b = this; b.disabled = true; saveAll($('#membersMsg'), '成员档案已保存').catch(function () {}).then(function () { b.disabled = false; }); };
+  $('#addMember').onclick = function () { openMemberEditor(null); };
     $('#saveSite').onclick = function () { collectSite(); var b = this; b.disabled = true; saveAll($('#siteMsg'), '站点信息已保存'); setTimeout(function () { b.disabled = false; }, 600); };
 
     /* image picker */

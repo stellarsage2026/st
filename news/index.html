@@ -544,6 +544,24 @@ body.home .home-top-card{background:rgba(255,255,255,.9)!important}
 .pe-msg{font-size:11px;color:#53637a;margin-left:4px}.pe-msg.err{color:#b42335}.pe-msg.ok{color:#178a5b}
 .pe-foot{display:flex;align-items:center;gap:8px;margin-top:14px;padding-top:12px;border-top:1px solid #edf3fa}
 @media(max-width:560px){.pe-grid{grid-template-columns:1fr}.pe-modal{padding:18px 14px}.pe-bg-preview{height:86px}}
+
+/* 详情页底部互动栏：真正水平居中、自适应，关注按钮样式完整 */
+.post-dock{left:50%!important;transform:translateX(-50%)!important;animation:none!important;box-sizing:border-box!important;max-width:calc(100vw - 24px)!important}
+.dock-author{min-width:0;flex:0 1 auto!important}
+.dock-who{min-width:0}
+.dock-follow{display:inline-flex;align-items:center;justify-content:center;gap:4px;border:1px solid #2f7cf6!important;background:linear-gradient(135deg,#2f7cf6,#5b9eff)!important;color:#fff!important;border-radius:999px!important;padding:5px 12px!important;font-size:10.5px!important;font-weight:700!important;line-height:1.4!important;cursor:pointer;white-space:nowrap;flex:none;box-shadow:0 4px 12px rgba(47,124,246,.22);transition:transform .28s var(--apple-spring),background .25s,color .25s,border-color .25s}
+.dock-follow:hover{transform:translateY(-1px);background:linear-gradient(135deg,#2469e0,#4b91fb)!important}
+.dock-follow.on{background:#f2f7fc!important;color:#53677b!important;border-color:#d5e2f0!important;box-shadow:none!important}
+.dock-follow.on:hover{background:#eaf2fa!important;color:#2f7cf6!important;border-color:#b9d8fb!important}
+.dock-actions{margin-left:auto!important}
+@media(max-width:900px){
+  .post-dock{left:50%!important;transform:translateX(-50%)!important;max-width:calc(100vw - 8px)!important;width:calc(100vw - 8px)!important}
+  .dock-follow{padding:6px 12px!important;font-size:10.5px!important}
+}
+@media(max-width:520px){
+  .post-dock{left:4px!important;right:4px!important;width:auto!important;max-width:none!important;transform:none!important}
+  .dock-author{flex:1 1 auto!important}
+}
 </style>
 <script src="/media/manifest.js"></script><script src="../config.js?v=20261212"></script><link rel="stylesheet" href="../rich-text.css?v=20261227"><script src="../rich-text.js?v=20261227"></script><link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png">
@@ -1846,11 +1864,11 @@ function bindDetail(p){
       var b=$('#follow');if(!b)return;
       if(u.user&&u.user.isSelf){b.style.display='none';return}
       var f=!!(u.user&&u.user.following);
-      b.textContent=f?'已关注':'关注作者';b.className=f?'on':'';
+      b.textContent=f?'已关注':'关注作者';b.className='dock-follow'+(f?' on':'');
       b.onclick=function(){
         if(!TOKEN)return needLogin();
         api('/api/users/'+encodeURIComponent(p.author.handle)+'/follow',{method:'POST'}).then(function(x){
-          b.textContent=x.following?'已关注':'关注作者';b.className=x.following?'on':'';
+          b.textContent=x.following?'已关注':'关注作者';b.className='dock-follow'+(x.following?' on':'');
           toast(x.following?'已关注作者':'已取消关注');
         }).catch(function(e){toast(e.message)});
       };

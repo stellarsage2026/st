@@ -1371,7 +1371,18 @@ body.is-home .page-indicator,.page-indicator.is-last{opacity:0;pointer-events:no
       });
   }
   global.SS = global.SS || {};
-  global.SS.loadMembers = function() { return loadLocalData('members.json'); };
+  global.SS.loadMembers = function() {
+    // 学社成员档案：优先读取管理平台保存在 /api/site-content 的成员数据；没有时回退静态 members.json
+    var base = (window.XC_CONFIG && window.XC_CONFIG.API_BASE) || 'https://api.stsge.cn';
+    return fetch(base + '/api/site-content?ts=' + Date.now(), { cache: 'no-store' })
+      .then(function(res) { if (!res.ok) throw new Error('site-content'); return res.json(); })
+      .then(function(j) {
+        var list = (j.works || []).filter(function(w) { return w && w.__stsgMembers; })[0];
+        if (list && Array.isArray(list.members)) return list.members;
+        return loadLocalData('members.json');
+      })
+      .catch(function() { return loadLocalData('members.json'); });
+  };
   global.SS.loadNews = function() { return loadLocalData('news.json'); };
   global.SS.loadMaps = function() {
     // 官网学社作品以管理平台保存的 /api/site-content 为准；接口失败或为空才回退静态 maps.json
@@ -1380,6 +1391,7 @@ body.is-home .page-indicator,.page-indicator.is-last{opacity:0;pointer-events:no
       .then(function(res) { if (!res.ok) throw new Error('site-content'); return res.json(); })
       .then(function(j) {
         var list = j && (j.works || (j.site && j.site.works));
+        if (Array.isArray(list)) list = list.filter(function(w) { return w && !w.__stsgMembers; });
         if (Array.isArray(list) && list.length) return list;
         return loadLocalData('maps.json');
       })
