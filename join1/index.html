@@ -247,6 +247,18 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
   .js .reveal{opacity:1!important;transform:none!important;transition:none!important}
   .btn,.card,.step,.footer-links a{transition:none}
 }
+
+/* 加入页主插图 · 入场动效（逐层浮现 + 星光/徽章轻动，尊重减少动效偏好） */
+.hero-art svg .ja{opacity:0;translate:0 20px;scale:.965;transform-box:fill-box;transform-origin:center bottom;animation:jaIn .82s cubic-bezier(.22,1,.36,1) forwards;animation-delay:calc(var(--i,0)*.042s + .12s)}
+@keyframes jaIn{0%{opacity:0;translate:0 22px;scale:.955}55%{opacity:var(--ja-o,1)}100%{opacity:var(--ja-o,1);translate:0 0;scale:1}}
+.hero-art svg .ja-sparkles > *{transform-box:fill-box;transform-origin:center;animation:jaTwinkle 2.7s ease-in-out infinite;animation-delay:calc(var(--i,0)*.042s + 1.25s)}
+@keyframes jaTwinkle{0%,100%{transform:scale(.68);opacity:.28}50%{transform:scale(1.18);opacity:1}}
+.hero-art svg .ja-badges circle{transform-box:fill-box;transform-origin:center;animation:jaBadge 3.4s ease-in-out infinite;animation-delay:1.5s}
+@keyframes jaBadge{0%,100%{transform:scale(1)}50%{transform:scale(1.08)}}
+.hero-art svg .ja-deco{animation-duration:.7s;animation-delay:calc(var(--i,0)*.042s + .3s)}
+@media(prefers-reduced-motion:reduce){
+  .hero-art svg .ja,.hero-art svg .ja-sparkles>*,.hero-art svg .ja-badges circle{animation:none!important;opacity:var(--ja-o,1)!important;translate:none!important;scale:none!important;transform:none!important}
+}
 </style>
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png">
@@ -722,6 +734,65 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
   }
   Array.prototype.forEach.call(document.querySelectorAll('[data-copy]'), function (btn) {
     btn.addEventListener('click', function (e) { e.preventDefault(); copyText(btn.getAttribute('data-copy') || '856272742'); });
+  });
+})();
+</script>
+
+<script>
+/* 加入页插图入场：按 SVG 注释分组逐层浮现，避免覆盖原有 transform 属性 */
+(function () {
+  var art = document.querySelector('.hero-art'); if (!art) return;
+  var svg = art.querySelector('svg'); if (!svg) return;
+  var root = svg.querySelector('[clip-path]') || svg;
+  var outer = root.parentElement && root.parentElement.tagName.toLowerCase() === 'g' ? root.parentElement : null;
+  var i = 0, cur = '';
+  function keyOf(text) {
+    var c = String(text || '').toLowerCase();
+    if (/stars?|moon/.test(c)) return 'sky';
+    if (/sun|cloud/.test(c)) return c.indexOf('cloud') >= 0 ? 'clouds' : 'sky';
+    if (/hill|ground/.test(c)) return 'ground';
+    if (/tree/.test(c)) return 'tree';
+    if (/school/.test(c)) return 'school';
+    if (/bench/.test(c)) return 'bench';
+    if (/person a/.test(c)) return 'personA';
+    if (/person b/.test(c)) return 'personB';
+    if (/camera/.test(c)) return 'camera';
+    if (/speech|bubble/.test(c)) return 'bubble';
+    if (/sparkle/.test(c)) return 'sparkles';
+    if (/window/.test(c)) return 'window';
+    if (/laptop/.test(c)) return 'laptop';
+    if (/mug/.test(c)) return 'mug';
+    if (/plant/.test(c)) return 'plant';
+    if (/desk/.test(c)) return 'desk';
+    if (/plane|connection/.test(c)) return 'plane';
+    if (/world/.test(c)) return 'world';
+    if (/connector/.test(c)) return 'connectors';
+    return '';
+  }
+  function apply(el, key) {
+    el.classList.add('ja');
+    if (key) el.classList.add('ja-' + key);
+    el.style.setProperty('--i', String(i++));
+    var o = el.getAttribute('opacity');
+    el.style.setProperty('--ja-o', o == null ? '1' : o);
+  }
+  Array.prototype.forEach.call(root.childNodes, function (n) {
+    if (n.nodeType === 8) { cur = keyOf(n.textContent); }
+    else if (n.nodeType === 1) { apply(n, cur); }
+  });
+  if (outer) {
+    Array.prototype.forEach.call(outer.childNodes, function (n) {
+      if (n.nodeType === 1 && n !== root && !n.classList.contains('ja')) {
+        apply(n, n.tagName.toLowerCase() === 'g' ? 'badges' : '');
+        n.classList.add('ja-deco');
+      }
+    });
+  }
+  // 兜底：如果注释映射遗漏，给 svg 内尚未标记的直接图形一个淡入
+  Array.prototype.forEach.call(svg.querySelectorAll(':scope > g > :not(.ja)'), function (el) {
+    if (el === root) return;
+    apply(el, '');
+    el.classList.add('ja-deco');
   });
 })();
 </script>
