@@ -134,7 +134,7 @@ input[type=checkbox]{accent-color:var(--blue);width:14px;height:14px;cursor:poin
 .qcard:hover{border-color:#b9d2e8;box-shadow:0 5px 14px rgba(20,60,100,.06);transform:translateY(-1px)}
 .qcard .n{font-size:21px;font-weight:800;line-height:1.3}
 .qcard .l{font-size:11px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
-.qcard.hot{border-color:#f2c5cb;background:#fff8f9}
+.qcard.hot{border-color:#cfe0f5;background:#f5faff}
 .qcard.hot .n{color:var(--red)}
 .audit-row{display:flex;align-items:center;gap:8px;padding:7px 0;border-bottom:1px dashed #edf2f7;font-size:11.5px;color:#3d5368}
 .audit-row:last-child{border-bottom:0}
@@ -343,6 +343,60 @@ table.tbl{width:100%;border-collapse:collapse;min-width:820px}
   .modal-foot{padding:10px 14px 14px}
   .modal-body{padding:12px 14px 4px}
 }
+
+/* ===== 管理平台 · 官网风格同步（白 / 天蓝 / 黑，液态玻璃，无粉色） ===== */
+html,body{background:#eef5fc!important}
+body{background-color:#eef5fc!important;background-image:linear-gradient(rgba(241,247,253,.72),rgba(241,247,253,.87)),url('/stsg/home-sky-20261227b.jpg?v=3')!important;background-size:cover!important;background-position:center 35%!important;background-attachment:fixed!important;background-repeat:no-repeat!important;color:#12233a!important}
+.login-wrap{background:transparent!important}
+.login-card{background:rgba(255,255,255,.8)!important;backdrop-filter:blur(28px) saturate(180%)!important;-webkit-backdrop-filter:blur(28px) saturate(180%)!important;border:1px solid rgba(255,255,255,.85)!important;border-radius:24px!important;corner-shape:superellipse(1.7);box-shadow:0 28px 80px rgba(18,48,84,.16),inset 0 1px 0 rgba(255,255,255,.9)!important}
+.login-brand img{height:34px;width:auto}
+.login-brand span{color:#65788a!important;letter-spacing:.14em}
+.login-card h1{color:#12233a!important}
+.login-card .sub,.login-note{color:#7d8fa3!important}
+.login-card .tabs{background:#edf4fb!important;border-radius:12px!important;padding:3px!important}
+.login-card .tabs button{border-radius:9px!important}
+.login-card .tabs button.on{background:#fff!important;color:#1b5a93!important;box-shadow:0 3px 10px rgba(18,48,84,.1)!important}
+.login-btn{background:linear-gradient(135deg,#2f7cf6,#5b9eff)!important;border-radius:12px!important;box-shadow:0 10px 24px rgba(47,124,246,.25)!important}
+.login-foot a{color:#2f7cf6!important}
+.side{width:232px!important;background:rgba(255,255,255,.84)!important;backdrop-filter:blur(26px) saturate(175%)!important;-webkit-backdrop-filter:blur(26px) saturate(175%)!important;color:#12233a!important;border-right:1px solid rgba(255,255,255,.85)!important;box-shadow:8px 0 38px rgba(18,48,84,.08)!important}
+.brand{border-bottom:1px solid rgba(18,48,84,.08)!important}
+.brand img{filter:none!important;height:36px!important;width:auto!important;max-width:150px}
+.brand span{color:#6b7f94!important;font-size:9px!important;letter-spacing:.12em!important}
+.nav{gap:3px!important}
+.nav button{color:#3e5268!important;border-radius:12px!important;corner-shape:superellipse(1.8);padding:9px 11px!important;margin-bottom:1px;font-size:12.5px!important}
+.nav button:hover{background:#eaf3ff!important;color:#1b5a93!important}
+.nav button.on{background:linear-gradient(135deg,#2f7cf6,#5b9eff)!important;color:#fff!important;box-shadow:0 8px 20px rgba(47,124,246,.28)!important}
+.nav button.on .ico{color:#fff!important}
+.nav .ico{color:#3778e5}
+.nav .badge{background:#3778e5!important;color:#fff!important}
+.side-foot{border-top:1px solid rgba(18,48,84,.08)!important}
+.side-foot .me b{color:#12233a!important}
+.side-foot .me span{color:#6b7f94!important}
+.side-foot .av{background:linear-gradient(135deg,#2f7cf6,#5b9eff)!important;color:#fff!important;box-shadow:0 4px 12px rgba(47,124,246,.28)}
+.side-btn{background:#fff!important;border:1px solid #dbe7f5!important;color:#3e5268!important;border-radius:11px!important}
+.side-btn:hover{border-color:#2f7cf6!important;color:#2f7cf6!important}
+.side-link{color:#2f7cf6!important}
+.main{margin-left:232px!important}
+.topbar{background:rgba(255,255,255,.82)!important;backdrop-filter:blur(24px) saturate(175%)!important;-webkit-backdrop-filter:blur(24px) saturate(175%)!important;border-bottom:1px solid rgba(255,255,255,.85)!important;box-shadow:0 8px 28px rgba(18,48,84,.07)!important;padding:14px 26px!important}
+.topbar h1{color:#12233a!important;font-weight:800!important;letter-spacing:.01em}
+.topbar .sub{color:#65788a!important}
+.topbar .top-time{color:#65788a!important}
+.content{padding:20px 26px 46px!important;max-width:1560px!important}
+.panel{background:rgba(255,255,255,.8)!important;backdrop-filter:blur(24px) saturate(175%)!important;-webkit-backdrop-filter:blur(24px) saturate(175%)!important;border:1px solid rgba(255,255,255,.85)!important;border-radius:20px!important;corner-shape:superellipse(1.7);box-shadow:0 12px 36px rgba(18,48,84,.08)!important;padding:18px 20px!important}
+.panel-head h2,.panel h2,.panel h3{color:#12233a!important}
+.hero{background:linear-gradient(135deg,#2f7cf6 0%,#4b91fb 55%,#5b9eff 100%)!important;border-radius:20px!important;corner-shape:superellipse(1.7);box-shadow:0 16px 42px rgba(47,124,246,.22)!important;padding:22px 24px!important}
+.hero h2{color:#fff!important}.hero p{color:rgba(255,255,255,.86)!important}
+.hero .btn{background:rgba(255,255,255,.16)!important;border:1px solid rgba(255,255,255,.35)!important;color:#fff!important}
+.btn{background:#2f7cf6!important;border-radius:11px!important;corner-shape:superellipse(1.8);box-shadow:0 4px 12px rgba(47,124,246,.18)}
+.btn:hover{background:#2469e0!important}
+.btn.ghost,.btn.ghost:hover{background:rgba(255,255,255,.82)!important;color:#3e5268!important;border-color:#dbe7f5!important;box-shadow:none!important}
+.hero .btn.ghost{background:rgba(255,255,255,.16)!important;color:#fff!important;border-color:rgba(255,255,255,.35)!important}
+.stat-grid>*{background:rgba(255,255,255,.8)!important;backdrop-filter:blur(20px) saturate(170%)!important;border:1px solid rgba(255,255,255,.85)!important;border-radius:18px!important;corner-shape:superellipse(1.7);box-shadow:0 10px 28px rgba(18,48,84,.07)!important}
+.queue-grid>*,.sys-grid>*{border-radius:14px!important}
+.empty,.hint{color:#8a9aaa!important}
+.tabs button.on,.chip.on{background:#2f7cf6!important;color:#fff!important;border-color:#2f7cf6!important}
+input:focus,textarea:focus,select:focus{outline:none!important;border-color:#5b9eff!important;box-shadow:0 0 0 3px rgba(91,158,255,.16)!important}
+@media(max-width:900px){.main{margin-left:0!important}.content{padding:14px 12px 36px!important}.topbar{padding:10px 13px!important}}
 </style>
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png">
