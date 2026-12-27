@@ -143,6 +143,9 @@ a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;cursor:po
 .sound-btn:hover{background:rgba(255,230,190,.12)!important;border-color:rgba(245,210,138,.65)!important;transform:translateY(-1px)}
 .sound-btn.off{opacity:.62;color:rgba(255,247,232,.65)!important;border-color:rgba(255,255,255,.22)!important}
 @media(max-width:680px){.sound-btn{padding:5px 9px!important;font-size:10px!important}}
+
+/* 终幕文字居中柔光遮罩：烟花从文字后方散开，保证祝福文字清晰可读 */
+.finale-inner::before{content:"";position:absolute;left:50%;top:47%;width:min(1000px,112vw);height:min(580px,74vh);transform:translate(-50%,-50%);background:radial-gradient(ellipse at center,rgba(6,10,22,.74) 0%,rgba(6,10,22,.52) 42%,rgba(6,10,22,0) 72%);z-index:-1;pointer-events:none;filter:blur(8px)}
 </style>
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png">
@@ -461,14 +464,14 @@ setDriveState('','等待连接班级电脑 D 盘',null,'连接班级电脑 D 盘
 
 /* intro */
 function startIntro(){
-  clearTimers();setScene('intro');FX.set('intro');
+  clearTimers();setScene('intro');FX.set('intro');try{SHOW.stop()}catch(e){}
   scenes.intro.classList.remove('play');void scenes.intro.offsetWidth;scenes.intro.classList.add('play');
   try{AUDIO.stopMusic(350);AUDIO.unlock();later(function(){AUDIO.text()},350);later(function(){AUDIO.text()},1050);later(function(){AUDIO.text()},1700);later(function(){AUDIO.text()},2500)}catch(e){}
   later(startPhotos,10800);
 }
 /* photos */
 function startPhotos(){
-  clearTimers();setScene('photos');FX.set('photos');photoIndex=0;caption.textContent='';photoStage.innerHTML='';try{AUDIO.stopMusic(350)}catch(e){}
+  clearTimers();setScene('photos');FX.set('photos');try{SHOW.stop()}catch(e){}photoIndex=0;caption.textContent='';photoStage.innerHTML='';try{AUDIO.stopMusic(350)}catch(e){}
   runPhoto();
 }
 function runPhoto(){
@@ -491,7 +494,7 @@ function showPhoto(i){
 }
 /* film */
 function startFilm(){
-  clearTimers();setScene('film');FX.set('off');photoStage.innerHTML='';try{AUDIO.stopMusic(250)}catch(e){}
+  clearTimers();setScene('film');FX.set('off');try{SHOW.stop()}catch(e){}photoStage.innerHTML='';try{AUDIO.stopMusic(250)}catch(e){}
   filmError.classList.remove('show');filmPlay.classList.remove('show');filmBuffer.classList.add('show');
   try{video.currentTime=0}catch(e){}
   try{var p=video.play();if(p&&p.catch)p.catch(function(){filmBuffer.classList.remove('show');filmPlay.classList.add('show')})}
@@ -516,7 +519,7 @@ video.addEventListener('dblclick',function(){filmFull.click()});
 /* finale */
 function startFinale(){
   if(current==='film')exitFullscreenSafely();
-  clearTimers();setScene('finale');FX.set('finale');try{video.pause()}catch(e){}
+  clearTimers();setScene('finale');FX.set('off');try{SHOW.stop();SHOW.start()}catch(e){};try{video.pause()}catch(e){}
   scenes.finale.classList.remove('play');void scenes.finale.offsetWidth;scenes.finale.classList.add('play');
   try{AUDIO.unlock();AUDIO.prepare();AUDIO.startMusic();later(function(){AUDIO.text()},220);later(function(){AUDIO.text()},780);later(function(){AUDIO.text()},1300);later(function(){AUDIO.text()},1900)}catch(e){}
 }
@@ -533,7 +536,7 @@ document.addEventListener('keydown',function(e){
 });
 /* 音效与背景音乐：WebAudio 合成烟花/文字音效；终幕播放《春风十里报新年》（用户点击开始后才播放，遵守自动播放策略） */
 var AUDIO=(function(){
-  var bgm=document.getElementById('bgm'),ctx=null,enabled=true,musicWanted=false,fadeRaf=null,lastBoom=0;
+  var bgm=document.getElementById('bgm'),ctx=null,enabled=true,musicWanted=false,fadeRaf=null,lastBoom=0;window.__BGM=bgm;
   try{enabled=localStorage.getItem('xc_2602_sound')!=='0'}catch(e){}
   function btn(){var b=document.getElementById('soundBtn');if(b){b.textContent=enabled?'🔊 音效 开':'🔇 音效 关';b.classList.toggle('off',!enabled);b.setAttribute('aria-pressed',enabled?'true':'false')}}
   function unlock(){try{if(!ctx){var AC=window.AudioContext||window.webkitAudioContext;if(AC)ctx=new AC()}if(ctx&&ctx.state==='suspended'){var pp=ctx.resume();if(pp&&pp.catch)pp.catch(function(){})}}catch(e){}}
@@ -555,6 +558,199 @@ var AUDIO=(function(){
 })();
 window.AUDIO=AUDIO;
 
+/* 2602 终幕烟花秀：按《春风十里报新年》真实节拍/起音点卡点，多弹型 + 升空拖尾 + 烟雾 + 学校剪影 */
+var SHOW_CUES=[[0.35,"willow",0.5,0.34,"gold",1.25,0.9],[2.1,"peony",0.28,0.34,"blue",0.85,0.75],[3.64,"willow",0.2,0.29,"gold",1.0,0.9],[4.1,"peony",0.72,0.3,"gold",0.9,0.8],[5.32,"peony",0.55,0.36,"blue",0.82,0.75],[5.78,"ring",0.5,0.3,"pink",0.95,0.8],[7.0,"peony",0.24,0.38,"blue",0.85,0.75],[8.54,"peony",0.76,0.34,"green",0.9,0.8],[9.46,"peony",0.39,0.38,"gold",0.82,0.75],[9.76,"willow",0.5,0.3,"gold",1.05,0.85],[11.44,"multi",0.5,0.34,"multi",0.95,0.8],[12.82,"peony",0.21,0.3,"blue",0.82,0.75],[14.66,"ring",0.37,0.3,"pink",0.82,0.75],[15.88,"peony",0.8,0.34,"gold",0.82,0.75],[17.72,"willow",0.34,0.31,"green",1.0,0.9],[20.02,"peony",0.65,0.36,"blue",0.82,0.75],[21.24,"crackle",0.47,0.3,"pink",0.75,0.55],[22.62,"peony",0.22,0.36,"blue",0.82,0.75],[23.84,"ring",0.57,0.33,"pink",0.82,0.75],[26.14,"peony",0.73,0.28,"gold",0.82,0.75],[27.36,"willow",0.39,0.26,"green",1.0,0.9],[28.74,"peony",0.62,0.3,"blue",0.82,0.75],[31.04,"crackle",0.52,0.31,"pink",0.75,0.55],[32.26,"peony",0.26,0.3,"blue",0.82,0.75],[33.64,"ring",0.55,0.32,"pink",0.82,0.75],[34.72,"peony",0.76,0.35,"gold",0.82,0.75],[35.94,"willow",0.38,0.28,"green",1.0,0.9],[37.16,"peony",0.68,0.34,"blue",0.82,0.75],[38.54,"crackle",0.5,0.29,"pink",0.75,0.55],[39.76,"peony",0.21,0.36,"blue",0.82,0.75],[41.6,"ring",0.36,0.32,"pink",0.82,0.75],[42.52,"peony",0.81,0.31,"gold",0.82,0.75],[43.74,"willow",0.39,0.27,"green",1.0,0.9],[45.78,"peony",0.6,0.38,"blue",0.82,0.75],[46.96,"crackle",0.48,0.32,"pink",0.75,0.55],[48.64,"peony",0.24,0.29,"blue",0.8,0.9],[49.56,"ring",0.53,0.31,"pink",0.82,0.9],[50.78,"peony",0.74,0.3,"gold",0.85,0.9],[52.0,"crackle",0.33,0.32,"green",0.75,0.55],[54.46,"willow",0.67,0.29,"gold",1.0,0.9],[55.68,"peony",0.48,0.33,"blue",0.91,0.9],[57.52,"ring",0.54,0.29,"pink",0.94,0.9],[59.2,"peony",0.51,0.3,"gold",0.96,0.9],[60.58,"crackle",0.75,0.33,"green",0.75,0.55],[61.64,"willow",0.35,0.29,"gold",1.0,0.9],[62.42,"peony",0.64,0.29,"blue",1.03,0.9],[63.34,"ring",0.64,0.3,"pink",1.05,0.9],[64.1,"multi",0.5,0.32,"multi",1.1,0.85],[64.86,"peony",0.49,0.34,"blue",0.95,0.7],[65.78,"willow",0.76,0.3,"gold",1.0,0.9],[66.5,"heart",0.36,0.32,"pink",1.05,0.8],[67.4,"crackle",0.2,0.27,"gold",0.7,0.5],[67.78,"heart",0.61,0.31,"pink",0.95,0.7],[68.54,"peony",0.47,0.3,"green",0.95,0.7],[68.72,"willow",0.56,0.3,"gold",1.12,0.9],[69.16,"crackle",0.26,0.38,"gold",0.75,0.55],[69.5,"crackle",0.8,0.4,"gold",0.7,0.5],[69.76,"ring",0.55,0.29,"blue",0.95,0.7],[70.38,"multi",0.79,0.35,"multi",1.02,0.7],[70.98,"peony",0.37,0.3,"blue",0.95,0.7],[71.6,"willow",0.6,0.28,"gold",1.0,0.9],[72.0,"ring",0.5,0.3,"blue",1.0,0.8],[72.52,"ring",0.63,0.32,"pink",0.95,0.7],[73.44,"heart",0.54,0.33,"pink",0.95,0.7],[74.04,"peony",0.49,0.37,"green",0.95,0.7],[74.66,"crackle",0.8,0.32,"gold",0.75,0.55],[75.0,"heart",0.66,0.34,"pink",1.05,0.8],[75.26,"ring",0.35,0.29,"blue",0.95,0.7],[75.88,"multi",0.62,0.29,"multi",1.02,0.7],[76.5,"peony",0.46,0.33,"blue",0.95,0.7],[76.7,"crackle",0.65,0.29,"gold",0.7,0.5],[77.42,"willow",0.25,0.3,"gold",1.0,0.9],[78.02,"ring",0.45,0.3,"pink",0.95,0.7],[78.3,"multi",0.5,0.34,"multi",1.05,0.85],[78.64,"heart",0.63,0.3,"pink",0.95,0.7],[79.24,"peony",0.31,0.37,"green",0.95,0.7],[79.4,"crackle",0.2,0.45,"gold",0.7,0.5],[79.86,"crackle",0.68,0.36,"gold",0.75,0.55],[80.6,"willow",0.44,0.3,"gold",1.15,0.9],[80.78,"ring",0.4,0.33,"blue",0.95,0.7],[81.4,"multi",0.19,0.29,"multi",1.02,0.7],[82.0,"peony",0.47,0.3,"blue",0.95,0.7],[82.3,"crackle",0.35,0.4,"gold",0.7,0.5],[82.62,"willow",0.71,0.31,"gold",1.0,0.9],[83.22,"ring",0.47,0.31,"pink",0.95,0.7],[83.84,"heart",0.53,0.31,"pink",0.95,0.7],[84.6,"multi",0.5,0.3,"multi",1.1,0.85],[84.76,"peony",0.46,0.33,"green",0.95,0.7],[85.38,"crackle",0.21,0.36,"gold",0.75,0.55],[85.7,"crackle",0.8,0.26,"gold",0.7,0.5],[86.3,"ring",0.49,0.31,"blue",0.95,0.7],[86.9,"multi",0.72,0.31,"multi",1.02,0.7],[87.52,"peony",0.36,0.28,"blue",0.95,0.7],[88.12,"peony",0.29,0.29,"pink",0.82,0.75],[89.04,"ring",0.59,0.34,"blue",0.82,0.75],[90.28,"peony",0.74,0.37,"green",0.82,0.75],[91.8,"willow",0.3,0.27,"gold",1.0,0.9],[92.72,"crackle",0.68,0.36,"pink",0.75,0.55],[95.48,"peony",0.51,0.37,"pink",0.82,0.75],[96.4,"ring",0.46,0.31,"blue",0.82,0.75],[97.62,"peony",0.48,0.35,"green",0.82,0.75],[99.76,"willow",0.8,0.32,"gold",1.0,0.9],[100.98,"crackle",0.3,0.29,"pink",0.75,0.55],[102.06,"peony",0.62,0.28,"pink",0.82,0.75],[103.28,"ring",0.45,0.31,"blue",0.82,0.75],[104.5,"peony",0.22,0.34,"green",0.82,0.75],[105.88,"willow",0.54,0.29,"gold",1.0,0.9],[106.96,"crackle",0.74,0.29,"pink",0.75,0.55],[108.64,"peony",0.34,0.34,"pink",0.82,0.75],[109.86,"ring",0.48,0.31,"blue",0.82,0.75],[110.78,"peony",0.52,0.33,"green",0.82,0.75],[111.98,"willow",0.27,0.27,"gold",1.0,0.9],[113.54,"crackle",0.48,0.29,"pink",0.75,0.55],[114.76,"peony",0.77,0.33,"pink",0.82,0.75],[115.68,"ring",0.47,0.29,"blue",0.82,0.75],[116.88,"peony",0.68,0.36,"green",0.82,0.75],[118.44,"willow",0.52,0.27,"gold",1.0,0.9],[119.66,"crackle",0.2,0.33,"pink",0.75,0.55],[120.88,"peony",0.52,0.33,"pink",0.82,0.75],[121.8,"ring",0.64,0.3,"blue",0.82,0.75],[123.5,"peony",0.3,0.29,"green",0.82,0.75],[124.56,"willow",0.69,0.29,"gold",1.0,0.9],[125.78,"crackle",0.48,0.33,"pink",0.75,0.55],[127.32,"peony",0.29,0.36,"pink",0.82,0.75],[128.54,"peony",0.19,0.34,"blue",0.8,0.9],[129.46,"ring",0.57,0.3,"pink",0.82,0.9],[130.22,"peony",0.72,0.3,"gold",0.83,0.9],[131.0,"crackle",0.3,0.32,"green",0.75,0.55],[132.22,"willow",0.68,0.26,"gold",1.0,0.9],[133.44,"peony",0.49,0.36,"blue",0.88,0.9],[134.66,"ring",0.54,0.32,"pink",0.9,0.9],[135.58,"peony",0.52,0.28,"gold",0.92,0.9],[136.4,"crackle",0.74,0.38,"green",0.75,0.55],[137.72,"willow",0.32,0.28,"gold",1.0,0.9],[139.56,"peony",0.66,0.33,"blue",0.97,0.9],[140.48,"ring",0.56,0.32,"pink",0.98,0.9],[141.24,"peony",0.23,0.34,"gold",1.0,0.9],[142.0,"crackle",0.46,0.3,"green",0.75,0.55],[142.92,"willow",0.8,0.27,"gold",1.03,0.9],[143.7,"peony",0.3,0.32,"blue",1.05,0.9],[144.16,"multi",0.29,0.3,"multi",1.02,0.7],[144.5,"heart",0.5,0.3,"pink",1.1,0.85],[144.76,"peony",0.55,0.29,"blue",0.95,0.7],[145.38,"heart",0.58,0.29,"pink",0.95,0.7],[145.6,"crackle",0.65,0.39,"gold",0.7,0.5],[145.98,"willow",0.29,0.27,"gold",1.0,0.9],[146.6,"ring",0.53,0.33,"green",0.95,0.7],[147.22,"peony",0.46,0.32,"pink",0.95,0.7],[147.82,"crackle",0.23,0.35,"gold",0.75,0.55],[148.1,"willow",0.62,0.3,"gold",1.12,0.9],[148.74,"heart",0.6,0.31,"pink",0.95,0.7],[149.36,"multi",0.73,0.36,"multi",1.02,0.7],[149.96,"peony",0.3,0.3,"blue",0.95,0.7],[150.2,"crackle",0.65,0.42,"gold",0.7,0.5],[150.58,"heart",0.55,0.33,"pink",0.95,0.7],[151.18,"willow",0.53,0.29,"gold",1.0,0.9],[151.8,"ring",0.36,0.32,"green",0.95,0.7],[152.0,"multi",0.5,0.36,"multi",1.05,0.85],[152.42,"peony",0.51,0.35,"pink",0.95,0.7],[153.34,"crackle",0.76,0.36,"gold",0.75,0.55],[153.96,"heart",0.52,0.34,"pink",0.95,0.7],[154.86,"multi",0.59,0.31,"multi",1.02,0.7],[155.1,"crackle",0.35,0.38,"gold",0.7,0.5],[155.48,"peony",0.46,0.38,"blue",0.95,0.7],[156.0,"heart",0.38,0.34,"pink",1.05,0.8],[156.7,"willow",0.49,0.26,"gold",1.0,0.9],[157.32,"ring",0.36,0.32,"green",0.95,0.7],[158.0,"willow",0.52,0.29,"gold",1.2,0.9],[158.54,"crackle",0.65,0.36,"gold",0.75,0.55],[159.14,"heart",0.59,0.29,"pink",0.95,0.7],[159.3,"crackle",0.35,0.37,"gold",0.7,0.5],[159.76,"multi",0.27,0.28,"multi",1.02,0.7],[160.5,"multi",0.5,0.34,"multi",1.05,0.85],[160.98,"heart",0.62,0.29,"pink",0.95,0.7],[161.6,"willow",0.3,0.27,"gold",1.0,0.9],[162.22,"ring",0.49,0.31,"green",0.95,0.7],[162.82,"peony",0.48,0.29,"pink",0.95,0.7],[163.44,"crackle",0.2,0.35,"gold",0.75,0.55],[164.0,"ring",0.5,0.3,"blue",1.0,0.8],[164.66,"multi",0.77,0.31,"multi",1.02,0.7],[165.0,"crackle",0.2,0.29,"gold",0.7,0.5],[165.28,"peony",0.32,0.34,"blue",0.95,0.7],[165.88,"heart",0.42,0.31,"pink",0.95,0.7],[166.6,"multi",0.5,0.32,"multi",1.05,0.85],[167.1,"ring",0.4,0.3,"green",0.95,0.7],[167.72,"peony",0.55,0.31,"pink",0.95,0.7],[168.02,"willow",0.25,0.32,"gold",1.0,0.9],[171.1,"peony",0.5,0.37,"blue",0.82,0.75],[175.58,"ring",0.54,0.3,"pink",0.82,0.75],[177.52,"peony",0.29,0.35,"green",0.82,0.75],[178.74,"crackle",0.64,0.36,"gold",0.75,0.55],[179.96,"peony",0.53,0.37,"blue",0.82,0.75],[181.04,"willow",0.21,0.29,"gold",1.0,0.9],[182.42,"peony",0.48,0.34,"blue",0.82,0.75],[183.64,"ring",0.43,0.32,"pink",0.82,0.75],[184.86,"peony",0.37,0.38,"green",0.82,0.75],[185.94,"crackle",0.68,0.29,"gold",0.75,0.55],[187.14,"peony",0.51,0.29,"blue",0.82,0.75],[188.54,"willow",0.2,0.31,"gold",1.0,0.9],[189.82,"peony",0.51,0.32,"blue",0.82,0.75],[190.98,"ring",0.52,0.32,"pink",0.82,0.75],[192.3,"multi",0.5,0.32,"multi",1.15,0.85],[193.0,"multi",0.5,0.3,"multi",1.1,0.85],[194.1,"crackle",0.65,0.43,"gold",0.7,0.5],[194.34,"heart",0.38,0.29,"pink",0.95,0.7],[194.8,"willow",0.29,0.3,"blue",1.0,0.9],[195.3,"crackle",0.8,0.27,"gold",0.7,0.5],[195.88,"ring",0.59,0.33,"pink",0.95,0.7],[196.2,"crackle",0.2,0.45,"gold",0.7,0.5],[196.8,"multi",0.54,0.36,"multi",1.02,0.7],[197.5,"heart",0.5,0.31,"pink",1.22,0.9],[198.0,"multi",0.5,0.34,"multi",1.15,0.85],[198.58,"willow",0.8,0.32,"gold",1.0,0.9],[199.24,"multi",0.37,0.36,"multi",1.02,0.7],[199.86,"peony",0.64,0.38,"gold",0.95,0.7],[200.5,"crackle",0.8,0.44,"gold",0.7,0.5],[200.78,"heart",0.42,0.31,"pink",0.95,0.7],[201.24,"willow",0.23,0.28,"blue",1.0,0.9],[201.7,"ring",0.65,0.32,"pink",0.95,0.7],[202.0,"multi",0.5,0.34,"multi",1.1,0.85],[203.22,"crackle",0.35,0.33,"gold",0.75,0.55],[203.68,"peony",0.68,0.29,"green",0.95,0.7],[204.14,"willow",0.53,0.28,"gold",1.0,0.9],[204.4,"crackle",0.65,0.32,"gold",0.7,0.5],[204.6,"multi",0.19,0.3,"multi",1.02,0.7],[205.06,"peony",0.47,0.34,"gold",0.95,0.7],[205.68,"heart",0.49,0.29,"pink",0.95,0.7],[206.0,"willow",0.5,0.28,"gold",1.4,0.95],[206.6,"ring",0.43,0.34,"pink",0.95,0.7],[207.06,"multi",0.54,0.37,"multi",1.02,0.7],[207.3,"crackle",0.2,0.38,"gold",0.7,0.5],[208.2,"crackle",0.8,0.28,"gold",0.7,0.5],[209.0,"crackle",0.65,0.35,"gold",0.7,0.5],[209.4,"multi",0.5,0.32,"multi",1.2,0.85],[210.4,"multi",0.5,0.3,"multi",1.25,0.85],[210.9,"crackle",0.2,0.38,"gold",0.7,0.5],[211.3,"willow",0.5,0.28,"gold",1.35,0.9]];
+var SHOW=(function(){
+  var cv=document.getElementById('fx'),ctx=cv&&cv.getContext('2d');
+  var W=0,H=0,DPR=1,running=false,raf=0,last=0,clock=0,audioPrev=-1,startedAt=0;
+  var parts=[],shells=[],smoke=[],flashes=[],conf=[],cues=SHOW_CUES||[];
+  var fired=[],launched=[];
+  var SOLID=true;
+  var PALS={
+    gold:['#ffd98a','#ffecc8','#ffbf5e','#fff6df'],
+    blue:['#7cc4ff','#a9d8ff','#3f8dff','#e8f4ff'],
+    pink:['#ff8fc4','#ff5fa8','#ffb3d9','#ffe0ef'],
+    green:['#8dffb0','#4fe08a','#c9ffd9','#2fd07a'],
+    red:['#ff8a75','#ffb199','#ff5a4f','#ffd6a8'],
+    multi:['#ffd98a','#8fc4ff','#ff8fc4','#8dffb0','#fff6df']
+  };
+  var confCols=['#ffd98a','#ffecc8','#ffb3c1','#9fe3ff','#ff9b8f','#cbb6ff','#fff4dc'];
+  function rnd(a,b){return a+Math.random()*(b-a)}
+  function easeOut(t){return 1-Math.pow(1-t,3)}
+  function resetCycle(){fired=cues.map(function(){return false});launched=cues.map(function(){return false});shells=[]}
+  function pal(name){return PALS[name]||PALS.gold}
+  function resize(){DPR=Math.min(2,window.devicePixelRatio||1);W=window.innerWidth;H=window.innerHeight;cv.width=W*DPR;cv.height=H*DPR;cv.style.width=W+'px';cv.style.height=H+'px';ctx.setTransform(DPR,0,0,DPR,0,0)}
+  window.addEventListener('resize',function(){if(running)resize()});
+  function addP(x,y,vx,vy,o){
+    parts.push({x:x,y:y,px:x,py:y,vx:vx,vy:vy,life:0,max:o.max||1600,size:o.size||1.8,col:o.col||'#ffd98a',g:o.g==null?70:o.g,drag:o.drag==null?.7:o.drag,fade:o.fade||1,strobe:o.strobe||0,tw:o.tw||0,seed:Math.random()*6.28,tail:o.tail==null?1:o.tail});
+  }
+  function flash(x,y,r,col){flashes.push({x:x,y:y,r:r||20,life:0,max:360,col:col||'#fff6df'})}
+  function smokePuff(x,y,r,col){if(smoke.length>26)return;smoke.push({x:x+rnd(-12,12),y:y+rnd(-8,8),r:r||50,life:0,max:rnd(2600,4400),vx:rnd(-.006,.006),vy:rnd(-.012,-.002),col:col||'#ffecc8'})}
+  function peony(x,y,p,sz,count,slow){
+    var n=Math.round((count||72)*sz),outer=Math.round(n*.6),i,a,s;
+    for(i=0;i<n;i++){
+      a=Math.random()*Math.PI*2;s=(i<outer?rnd(170,430):rnd(70,200))*sz*(slow?.72:1);
+      addP(x,y,Math.cos(a)*s,Math.sin(a)*s,{max:rnd(1500,2600),size:rnd(1.1,2.2),col:p[Math.floor(Math.random()*p.length)],g:rnd(52,86),drag:.55,fade:rnd(.7,1),tw:Math.random()<.3?1:0});
+    }
+    for(i=0;i<14;i++){a=Math.random()*Math.PI*2;s=rnd(20,120)*sz;addP(x,y,Math.cos(a)*s,Math.sin(a)*s,{max:rnd(500,1000),size:rnd(1.6,3.2),col:'#fff6df',g:30,drag:.8,tw:1})}
+  }
+  function ring(x,y,p,sz,ell){
+    var n=Math.round(70*sz),i,a,tilt=rnd(-.55,.55),base=rnd(165,230)*sz,sx=Math.sin(tilt*.5),sy=Math.cos(tilt);
+    for(i=0;i<n;i++){
+      a=i/n*Math.PI*2+rnd(-.035,.035);
+      var vx=Math.cos(a)*base+rnd(-8,8),vy=Math.sin(a)*base*sy*0.62+rnd(-8,8);
+      addP(x,y,vx,vy,{max:rnd(1800,2600),size:rnd(1.25,2.25),col:p[Math.floor(Math.random()*p.length)],g:40,drag:.55,tw:Math.random()<.3?1:0});
+    }
+    for(i=0;i<34;i++){a=Math.random()*Math.PI*2;var s=rnd(40,140)*sz;addP(x,y,Math.cos(a)*s,Math.sin(a)*s,{max:rnd(900,1700),size:rnd(1.1,2),col:p[2],g:55,drag:.6})}
+  }
+  function heart(x,y,p,sz){
+    var n=Math.round(86*sz),i,a,t=(Math.random()*6.28);
+    for(i=0;i<n;i++){
+      a=i/n*Math.PI*2;
+      var hx=16*Math.pow(Math.sin(a),3);
+      var hy=-(13*Math.cos(a)-5*Math.cos(2*a)-2*Math.cos(3*a)-Math.cos(4*a));
+      var sp=rnd(175,235)*sz*(1+Math.sin(a*3+0.4)*0.03);
+      addP(x+hx*1.2*sz,y+hy*1.2*sz,hx/17*sp+rnd(-10,10),hy/17*sp+rnd(-10,10),{max:rnd(1700,2400),size:rnd(1.4,2.5),col:p[Math.floor(Math.random()*Math.min(3,p.length))],g:42,drag:.5,tw:Math.random()<.35?1:0,fade:1});
+    }
+    for(i=0;i<26;i++){a=Math.random()*Math.PI*2;var s=rnd(40,160)*sz;addP(x,y,Math.cos(a)*s,Math.sin(a)*s,{max:rnd(700,1400),size:rnd(1.1,2.0),col:p[3]||'#ffe0ef',g:55,drag:.6})}
+  }
+  function willow(x,y,p,sz){
+    var n=Math.round(82*sz),i,a,s;
+    for(i=0;i<n;i++){
+      a=rnd(-Math.PI,0);s=rnd(45,255)*sz;
+      addP(x+rnd(-6,6),y+rnd(-4,4),Math.cos(a)*s,Math.sin(a)*s*1.1,{max:rnd(2500,3600),size:rnd(1.15,2.0),col:p[Math.floor(Math.random()*p.length)],g:rnd(78,112),drag:.42,fade:rnd(.75,1),tw:Math.random()<.45?1:0,tail:1});
+    }
+    for(i=0;i<18;i++){a=Math.random()*Math.PI*2;s=rnd(20,110)*sz;addP(x,y,Math.cos(a)*s,Math.sin(a)*s,{max:rnd(1000,2000),size:rnd(1.1,1.8),col:p[3]||'#fff6df',g:40,drag:.6,tw:1})}
+  }
+  function crackle(x,y,p,sz){
+    var n=Math.round(36*sz),i,a,s;
+    for(i=0;i<n;i++){a=Math.random()*Math.PI*2;s=rnd(25,150)*sz;addP(x,y,Math.cos(a)*s,Math.sin(a)*s,{max:rnd(380,1000),size:rnd(1.2,2.6),col:Math.random()<.5?'#fff6df':p[0],g:38,drag:.9,strobe:rnd(.5,1),tw:1})}
+    for(i=0;i<12;i++){a=Math.random()*Math.PI*2;s=rnd(10,45)*sz;addP(x,y,Math.cos(a)*s,Math.sin(a)*s,{max:rnd(700,1300),size:rnd(1,1.7),col:'#ffe2b0',g:15,drag:.8,tw:1})}
+  }
+  function multi(x,y,sz,palName){
+    var keys=['blue','pink','gold','green','pink'];var base=Math.random()*keys.length;
+    var offs=[[-0.17,-0.02],[0.17,0.02],[0,0.08]];
+    for(var k=0;k<3;k++){
+      var px=Math.max(.12,Math.min(.88,x+offs[k][0]+rnd(-.03,.03)))*W,py=Math.max(.16,Math.min(.56,y+offs[k][1]+rnd(-.04,.04)))*H;
+      var pname=(palName==='multi')?keys[(Math.floor(base)+k)%keys.length]:palName;var pp=pal(pname);
+      flash(px,py,20*sz,pp[0]);smokePuff(px,py,56*sz,pp[1]);peony(px,py,pp,sz*(k===2?.8:.9),66);
+    }
+  }
+  function explode(cue){
+    var typ=cue[1],x=cue[2]*W,y=cue[3]*H,palName=cue[4],sz=cue[5]||1,p=pal(palName);
+    if(typ==='crackle'){crackle(x,y,p,sz);if(window.AUDIO)AUDIO.cracker();return}
+    flash(x,y,20*sz,p[0]);smokePuff(x,y,74*sz,p[1]);
+    if(typ==='peony'){peony(x,y,p,sz);if(window.AUDIO)AUDIO.firework()}
+    else if(typ==='ring'){ring(x,y,p,sz);if(window.AUDIO)AUDIO.firework()}
+    else if(typ==='heart'){heart(x,y,p,sz);if(window.AUDIO)AUDIO.firework()}
+    else if(typ==='willow'){willow(x,y,p,sz);smokePuff(x,y,42*sz,p[1]);if(window.AUDIO)AUDIO.firework()}
+    else if(typ==='multi'){multi(x,y,sz,palName);if(window.AUDIO)AUDIO.firework()}
+    if((typ==='multi'||typ==='willow'||typ==='heart')&&clock>180&&Math.random()<.75)confetti(Math.round(rnd(10,24)));
+    if(typ==='multi'&&clock<75)confetti(10);
+  }
+  function confetti(n){for(var i=0;i<n;i++){if(conf.length>160)break;conf.push({x:rnd(-30,W+30),y:rnd(-50,-10),vx:rnd(-.3,.3),vy:rnd(.5,1.5),w:rnd(4,9),h:rnd(2,5),rot:rnd(0,6.28),vr:rnd(-.05,.05),sw:rnd(.3,.9),ph:rnd(0,6.28),col:confCols[Math.floor(Math.random()*confCols.length)],life:0,max:rnd(3000,6500)})}}
+  function drawBackdrop(){
+    // 远处天际微光
+    var g=ctx.createLinearGradient(0,H*.35,0,H);
+    g.addColorStop(0,'rgba(14,24,48,0)');g.addColorStop(.56,'rgba(10,17,35,.42)');g.addColorStop(1,'rgba(5,9,22,.94)');
+    ctx.fillStyle=g;ctx.fillRect(0,H*.35,W,H*.65);
+    // 校园剪影（参考视频的学校建筑背景）
+    var base=H*.93,alpha=.9;ctx.save();ctx.globalAlpha=alpha;
+    ctx.fillStyle='#070c18';
+    var blocks=[[.04,.13,.10],[.16,.09,.07],[.25,.16,.12],[.42,.11,.075],[.54,.14,.095],[.69,.12,.085],[.82,.17,.11],[.95,.10,.08]];
+    for(var i=0;i<blocks.length;i++){var b=blocks[i];var bw=b[2]*W,bh=b[1]*H,bx=b[0]*W-bw/2;ctx.fillRect(bx,base-bh+18,bw,bh+40);}
+    // 主教学楼（中间偏左）
+    var mx=W*.36,mw=W*.26,mh=H*.115,my=base-mh+18;
+    ctx.fillStyle='#080e1b';ctx.fillRect(mx,my,mw,mh+40);
+    ctx.beginPath();ctx.moveTo(mx-8,my);ctx.lineTo(mx+mw*.42,my-H*.048);ctx.lineTo(mx+mw*.42+12,my);ctx.closePath();ctx.fill();
+    ctx.beginPath();ctx.moveTo(mx+mw*.54,my);ctx.lineTo(mx+mw*.62,my-H*.026);ctx.lineTo(mx+mw*.7,my);ctx.closePath();ctx.fill();
+    ctx.fillStyle='rgba(255,214,140,.38)';
+    for(var r=0;r<3;r++){for(var c=0;c<7;c++){if(((r*7+c*3+1)%5)===0)continue;ctx.fillRect(mx+mw*.16+c*mw*.1,my+10+r*H*.026,Math.max(2,mw*.032),Math.max(2,H*.008));}}
+    ctx.restore();
+    // 地平线暖光
+    var hg=ctx.createLinearGradient(0,base-6,0,H);hg.addColorStop(0,'rgba(255,196,120,.14)');hg.addColorStop(1,'rgba(255,196,120,0)');ctx.fillStyle=hg;ctx.fillRect(0,base-6,W,H-base+6);
+  }
+  function drawSmoke(){
+    ctx.globalCompositeOperation='screen';
+    for(var i=smoke.length-1;i>=0;i--){var s=smoke[i];var k=s.life/s.max;if(k>=1){smoke.splice(i,1);continue}
+      s.x+=s.vx*W*.016;s.y+=s.vy*H*.016;s.r+=0.18;
+    var a=Math.sin(Math.min(1,k*3)*1.5708)*(1-k)*.038;
+      var g=ctx.createRadialGradient(s.x,s.y,0,s.x,s.y,s.r);
+      g.addColorStop(0,s.col);g.addColorStop(.22,s.col);g.addColorStop(1,'rgba(0,0,0,0)');
+      ctx.globalAlpha=a;ctx.fillStyle=g;ctx.beginPath();ctx.arc(s.x,s.y,s.r,0,6.283);ctx.fill();
+    }
+    ctx.globalAlpha=1;
+  }
+  function drawParticles(){
+    // 升空弹
+    for(var si=shells.length-1;si>=0;si--){
+      var sh=shells[si];var k=Math.min(1,(clock-sh.startT)/(sh.cue[0]-sh.startT));
+      if(k>=1){explode(sh.cue);shells.splice(si,1);continue}
+      var e=easeOut(k);var x=sh.x0+(sh.tx-sh.x0)*e;var y=sh.y0+(sh.ty-sh.y0)*e;
+      // 拖尾粒子
+      addP(x+rnd(-2,2),y+rnd(0,6),rnd(-14,14),rnd(18,60),{max:rnd(280,520),size:rnd(1,2),col:'#ffe4b0',g:20,drag:.4,fade:.85});
+      var grd=ctx.createRadialGradient(x,y,0,x,y,10);grd.addColorStop(0,'rgba(255,248,224,.95)');grd.addColorStop(.35,'rgba(255,210,130,.75)');grd.addColorStop(1,'rgba(255,170,60,0)');
+      ctx.globalCompositeOperation='lighter';ctx.globalAlpha=1;ctx.fillStyle=grd;ctx.beginPath();ctx.arc(x,y,10,0,6.283);ctx.fill();
+    }
+    ctx.globalCompositeOperation='lighter';
+    for(var i=parts.length-1;i>=0;i--){
+      var p=parts[i];var dt=p._dt||0.016;p.px=p.x;p.py=p.y;
+      p.x+=p.vx*dt;p.y+=p.vy*dt;p.vy+=p.g*dt;
+      p.vx*=Math.exp(-p.drag*dt);p.vy*=Math.exp(-p.drag*dt*.35);
+      p.life+=dt*1000;if(p.life>p.max){parts.splice(i,1);continue}
+      var k=p.life/p.max;var al=(1-k)*p.fade*.62;
+      if(p.strobe){var bl=Math.sin(p.life*.05+p.seed);if(bl<-.1){continue}else al*= (0.35+0.65*Math.random())}
+      if(p.tw){al*=.72+.28*Math.sin(p.life*.018+p.seed)}
+      ctx.globalAlpha=Math.max(0,Math.min(1,al));
+      if(p.tail&&(Math.abs(p.x-p.px)+Math.abs(p.y-p.py))>.6){
+        ctx.strokeStyle=p.col;ctx.lineWidth=Math.max(.6,p.size*.75*(1-k*.5));
+        ctx.beginPath();ctx.moveTo(p.px,p.py);ctx.lineTo(p.x,p.y);ctx.stroke();
+      }
+      ctx.fillStyle=p.col;ctx.beginPath();ctx.arc(p.x,p.y,Math.max(.4,p.size*(1-k*.55)),0,6.283);ctx.fill();
+    }
+    ctx.globalCompositeOperation='source-over';ctx.globalAlpha=1;
+  }
+  function drawFlashes(){
+    ctx.globalCompositeOperation='lighter';
+    for(var i=flashes.length-1;i>=0;i--){var f=flashes[i];var k=f.life/f.max;if(k>=1){flashes.splice(i,1);continue}
+      var r=f.r*(1+k*3.2),a=(1-k)*.22;
+      var g=ctx.createRadialGradient(f.x,f.y,0,f.x,f.y,r);g.addColorStop(0,f.col);g.addColorStop(.3,f.col);g.addColorStop(1,'rgba(0,0,0,0)');
+      ctx.globalAlpha=a;ctx.fillStyle=g;ctx.beginPath();ctx.arc(f.x,f.y,r,0,6.283);ctx.fill();
+    }
+    ctx.globalCompositeOperation='source-over';ctx.globalAlpha=1;
+  }
+  function tick(now){
+    if(!running)return;
+    var dt=Math.min(.05,(now-last)/1000||.016);last=now;
+    // 时钟：BGM 播放时跟音频 currentTime；否则性能时钟；BGM 循环/重播时重置卡点
+    var aT=-1;try{var bm=window.__BGM||document.getElementById('bgm');if(bm&&!bm.paused&&bm.readyState>=2)aT=bm.currentTime}catch(e){}
+    if(aT>=0){if(aT<clock-1.5||aT<.2&&clock>4){resetCycle()}clock=aT}
+    else {clock+=dt;if(clock>=212.2){clock-=212.2;resetCycle()}}
+    // 触发/升空
+    for(var i=0;i<cues.length;i++){
+      if(fired[i])continue;var c=cues[i];
+      if(clock>=c[0]){fired[i]=true;launched[i]=true;if(clock-c[0]<1.2)explode(c);continue}
+      if(c[1]!=='crackle'&&!launched[i]&&clock>=c[0]-c[6]){launched[i]=true;shells.push({cue:c,x0:c[2]*W+rnd(-18,18),y0:H+10,tx:c[2]*W,ty:c[3]*H,startT:c[0]-c[6]})}
+    }
+    // 更新
+    for(var j=smoke.length-1;j>=0;j--){smoke[j].life+=dt*1000}
+    for(var f=flashes.length-1;f>=0;f--){flashes[f].life+=dt*1000}
+    for(var q=0;q<parts.length;q++){parts[q]._dt=dt}
+    drawBackdrop();drawSmoke();drawFlashes();drawParticles();
+    // 彩带
+    ctx.globalCompositeOperation='source-over';
+    for(var c2=conf.length-1;c2>=0;c2--){var cf=conf[c2];cf.life+=dt*1000;if(cf.life>cf.max||cf.y>H+40){conf.splice(c2,1);continue}cf.ph+=dt*4;cf.x+=Math.sin(cf.ph)*cf.sw+cf.vx;cf.y+=cf.vy;cf.rot+=cf.vr;ctx.save();ctx.translate(cf.x,cf.y);ctx.rotate(cf.rot);ctx.globalAlpha=Math.min(1,(1-cf.life/cf.max)*3);ctx.fillStyle=cf.col;ctx.fillRect(-cf.w/2,-cf.h/2,cf.w,cf.h);ctx.restore()}
+    ctx.globalAlpha=1;
+    raf=requestAnimationFrame(tick);
+  }
+  function start(){
+    if(!ctx)return;resize();parts=[];shells=[];smoke=[];flashes=[];conf=[];clock=0;audioPrev=-1;resetCycle();last=performance.now();running=true;cancelAnimationFrame(raf);raf=requestAnimationFrame(tick);
+  }
+  function stop(){running=false;cancelAnimationFrame(raf);parts=[];shells=[];smoke=[];flashes=[];conf=[];try{ctx.clearRect(0,0,W,H)}catch(e){}}
+  return {start:start,stop:stop,cues:cues,_stat:function(){return {clock:clock,parts:parts.length,smoke:smoke.length,fired:fired.filter(Boolean).length,shells:shells.length,conf:conf.length}}};
+})();
+window.SHOW=SHOW;
+
 /* fireworks / confetti canvas */
 var FX=(function(){
   var canvas=$('fx'),ctx=canvas.getContext('2d'),W=0,H=0,DPR=1,mode='off',parts=[],conf=[],streamers=[],lastT=0,acc=0,crackAcc=0,run=false;
@@ -570,7 +766,7 @@ var FX=(function(){
   function firework(){burst(rnd(W*.16,W*.84),rnd(H*.16,H*.48),rnd(48,82),rnd(3.4,6.8));try{if(window.AUDIO)AUDIO.firework()}catch(e){}}
   function confetti(n){for(var i=0;i<n;i++){conf.push({x:rnd(-40,W+40),y:rnd(-60,-10),vx:rnd(-.8,.8),vy:rnd(1.2,3.6),w:rnd(5,11),h:rnd(2,5.5),rot:rnd(0,6.28),vr:rnd(-.08,.08),sw:rnd(.8,2.2),ph:rnd(0,6.28),color:colors[Math.floor(Math.random()*colors.length)],life:0,max:rnd(3400,7000)})}}
   function cracker(side){try{if(window.AUDIO)AUDIO.cracker()}catch(e){}var x=side<0?8:W-8,y=rnd(H*.46,H*.8);for(var i=0;i<15;i++){var a=(side<0?rnd(-1.1,-.1):rnd(-Math.PI+.1,-Math.PI+1.1));var s=rnd(2.4,7.5);parts.push({x:x,y:y,vx:Math.cos(a)*s,vy:Math.sin(a)*s,life:0,max:rnd(520,1100),size:rnd(1.4,3.4),color:['#ffd98a','#ff8e7a','#fff1ca'][Math.floor(Math.random()*3)],g:.035,fade:1})}}
-  function set(m){mode=m;if(m==='off'){parts=[];conf=[];ctx.clearRect(0,0,W,H);return}if(!run){run=true;lastT=0;requestAnimationFrame(loop)}if(m==='intro'){firework()}if(m==='finale'){firework();burst(W*.5,H*.38,90,7);confetti(35);cracker(-1);cracker(1)}}
+  function set(m){mode=m;if(m==='off'){run=false;parts=[];conf=[];streamers=[];ctx.clearRect(0,0,W,H);return}if(!run){run=true;lastT=0;requestAnimationFrame(loop)}if(m==='intro'){firework()}if(m==='finale'){firework();burst(W*.5,H*.38,90,7);confetti(35);cracker(-1);cracker(1)}}
   function loop(t){
     if(!run)return;var dt=t-lastT||16;lastT=t;ctx.clearRect(0,0,W,H);
     if(mode!=='off'){
