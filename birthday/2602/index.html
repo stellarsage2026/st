@@ -206,6 +206,8 @@ body.is-fs .exit-fs{display:inline-flex}
 body.is-fs .topbar,body.is-fs .film-top,body.is-fs .intro-hint,body.is-fs .loader-hint,body.is-fs .finale-hint,body.is-fs .finale-pub{display:none!important}
 body.is-fs .finale-shapes{opacity:.9}
 @media(max-width:680px){.intro-poem{font-size:11.5px;line-height:2.1}.finale-lines span{font-size:12.5px}.exit-fs{right:10px;top:10px;padding:6px 10px;font-size:10px}}
+
+.drive-btn.primary{background:linear-gradient(135deg,#ffe1a8,#ffbf6e)!important;color:#261b08!important;border-color:transparent!important;font-weight:800!important;box-shadow:0 6px 18px rgba(255,190,100,.22)}
 </style>
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png">
@@ -239,14 +241,14 @@ body.is-fs .finale-shapes{opacity:.9}
       <div class="drive-head"><span class="drive-dot" id="driveDot"></span><span id="driveStatus">等待连接班级电脑 D 盘</span></div>
       <div class="drive-bar" id="driveBar"><i id="driveBarFill"></i></div>
       <div class="drive-actions">
-        <button class="drive-btn" id="driveBtn" type="button">连接班级电脑 D 盘</button>
-        <button class="drive-btn" id="pickVideoBtn" type="button">选择本地 MP4 文件</button>
+        <button class="drive-btn primary" id="pickVideoBtn" type="button">选择本地 MP4 文件（推荐）</button>
+        <button class="drive-btn" id="driveBtn" type="button">连接 D 盘自动查找</button>
         <input id="pickVideo" type="file" accept="video/mp4,video/quicktime,video/webm,.mp4,.m4v,.mov,.webm" style="display:none">
       </div>
-      <div class="drive-tip" id="driveTip">播放优先读取本机 D 盘里的「12月」视频；D 盘没有时会自动补一份到本地，视频只保存在这台电脑。只有点击「暂用服务器原片」才会使用服务器视频。<button class="drive-link" id="serverFallbackBtn" type="button">暂用服务器原片</button></div>
+      <div class="drive-tip" id="driveTip">推荐直接点「选择本地 MP4 文件」，选中电脑里的「12月」视频即可本地播放，最快且不走服务器流量；也可以连接 D 盘自动查找。不会自动下载服务器视频，只有点击「暂用服务器原片」才会使用服务器视频。<button class="drive-link" id="serverFallbackBtn" type="button">暂用服务器原片</button></div>
     </div>
     <button class="start" id="startBtn" type="button" disabled>正在准备…</button>
-    <div class="loader-hint">点击后进入全屏网页播放 · 视频结束后自动退出全屏</div>
+    <div class="loader-hint">先选择本机「12月」视频，再点击全屏播放 · 视频结束后自动退出全屏</div>
   </div>
 </section>
 
@@ -352,6 +354,7 @@ function setScene(name){
 var VIDEO_URL='https://api.stsge.cn/api/media/md_a9d2ef35d3d34c2887dfa826efdf1613.mp4';
 var DRIVE_DB='xc-bday-fs', DRIVE_KEY='classD';
 var loadedPhotos=0, fileReady=false, localUrl=null, fallbackMode=false, driveBusy=false, addingVideo=false, driveDir=null;
+var scanDeadline=0, scanVisited=0;
 function fmtSize(n){n=Number(n)||0;if(n>=1073741824)return (n/1073741824).toFixed(2)+' GB';if(n>=1048576)return Math.round(n/1048576)+' MB';if(n>=1024)return Math.round(n/1024)+' KB';return n+' B'}
 function idbOpen(){return new Promise(function(res,rej){try{var r=indexedDB.open(DRIVE_DB,1);r.onupgradeneeded=function(){if(!r.result.objectStoreNames.contains('kv'))r.result.createObjectStore('kv')};r.onsuccess=function(){res(r.result)};r.onerror=function(){rej(r.error)}}catch(e){rej(e)}})}
 function idbGet(k){return idbOpen().then(function(db){return new Promise(function(res,rej){try{var q=db.transaction('kv','readonly').objectStore('kv').get(k);q.onsuccess=function(){res(q.result)};q.onerror=function(){rej(q.error)}}catch(e){rej(e)}})})}
@@ -366,6 +369,7 @@ function setDriveState(kind,text,pct,btnText){
 }
 function useServerVideo(reason){
   fallbackMode=true;fileReady=true;driveBusy=false;addingVideo=false;
+  if(localUrl){try{URL.revokeObjectURL(localUrl)}catch(e){}localUrl=null}
   try{video.src=VIDEO_URL;video.preload='auto';video.load()}catch(e){}
   setDriveState('warn','未使用 D 盘视频：'+(reason||'使用服务器原片'),null,'重新连接 D 盘');
   driveBtn.onclick=connectDrive;
@@ -374,12 +378,21 @@ function useServerVideo(reason){
 }
 function useLocalFile(file,path){
   if(localUrl){try{URL.revokeObjectURL(localUrl)}catch(e){}}
-  localUrl=URL.createObjectURL(file);fallbackMode=false;fileReady=true;driveBusy=false;
+  localUrl=URL.createObjectURL(file);fallbackMode=false;fileReady=false;driveBusy=false;addingVideo=false;
   try{video.src=localUrl;video.preload='auto';video.load()}catch(e){}
-  setDriveState('ok','已找到本地视频：'+(path||file.name)+' · '+fmtSize(file.size),null,null);
+  setDriveState('','正在读取本地视频：'+(path||file.name)+' · '+fmtSize(file.size),null,null);
   var fb=$('serverFallbackBtn');if(fb)fb.style.display='none';
-  $('driveTip').innerHTML='视频从这台电脑的本地磁盘读取，播放不经过服务器。<button class="drive-link" id="driveReconnectBtn" type="button">重新选择 D 盘</button>';
+  $('driveTip').innerHTML='视频从这台电脑的本地磁盘读取，播放不经过服务器。<button class="drive-link" id="driveReconnectBtn" type="button">重新选择本地视频</button> · <button class="drive-link" id="serverFallbackBtn2" type="button">暂用服务器原片</button>';
   var rc=$('driveReconnectBtn');if(rc)rc.onclick=function(){connectDrive()};
+  var fb2=$('serverFallbackBtn2');if(fb2)fb2.onclick=function(){useServerVideo('已选择使用服务器原片')};
+  try{clearTimeout(window.__localVidTimer)}catch(e){}
+  window.__localVidTimer=setTimeout(function(){
+    if(!fileReady&&localUrl){
+      setDriveState('warn','本地视频读取超时 · 请换一个 MP4 文件，或确认文件可正常播放',null,'重新选择本地视频');
+      driveBtn.onclick=connectDrive;
+      checkReady();
+    }
+  },8000);
   checkReady();
 }
 async function findVideo(dir,prefix,depth,insideMonth){
@@ -387,6 +400,8 @@ async function findVideo(dir,prefix,depth,insideMonth){
   var dirs=[];
   try{
     for await (var entry of dir.entries()){
+      scanVisited++;
+      if(scanVisited>1400||Date.now()>scanDeadline)return null;
       var name=entry[0],h=entry[1];
       if(name==='$RECYCLE.BIN'||name==='System Volume Information'||name==='Windows'||name==='Program Files'||name==='Program Files (x86)'||name==='ProgramData'||name==='.git'||name==='node_modules')continue;
       if(h.kind==='file'){
@@ -428,14 +443,18 @@ async function addVideoToDir(dir){
 }
 async function scanAndPrepare(dir){
   setDriveState('','正在 D 盘查找「12月」视频…',null,null);
+  scanDeadline=Date.now()+2800;scanVisited=0;
   var rootName=(dir.name||'D 盘');
   var found=await findVideo(dir,rootName+'\\',0,false);
   if(found){
     var f=await found.handle.getFile();
     useLocalFile(f,found.path);return;
   }
-  setDriveState('','D 盘没有找到「12月」，正在自动添加到 D 盘…',0,null);
-  await addVideoToDir(dir);
+  /* 不再自动下载 272MB 服务器视频到 D 盘（会长时间卡在加载）；找不到就引导直接选本地 MP4 */
+  driveBusy=false;addingVideo=false;
+  setDriveState('warn','D 盘里没找到「12月」视频 · 请直接选择本地 MP4 文件（推荐），或重新选择 D 盘',null,'重新连接 D 盘');
+  driveBtn.onclick=connectDrive;
+  checkReady();
 }
 async function connectDrive(){
   if(driveBusy||addingVideo)return;
@@ -472,7 +491,13 @@ async function restoreDrive(){
     var saved=await idbGet(DRIVE_KEY);
     if(!saved)return;
     var perm=await saved.queryPermission({mode:'readwrite'});
-    if(perm!=='granted')return;
+    if(perm!=='granted'){
+      driveBusy=false;
+      setDriveState('warn','上次的 D 盘授权已失效 · 可重新连接 D 盘，或直接选择本地 MP4 文件',null,'连接 D 盘自动查找');
+      driveBtn.onclick=connectDrive;
+      checkReady();
+      return;
+    }
     driveDir=saved;driveBusy=true;
     await scanAndPrepare(saved);
   }catch(e){
@@ -489,8 +514,8 @@ function checkReady(){
   if(loadedPhotos<PRELOAD_COUNT){if(fileReady)$('loadText').textContent='正在准备…';return}
   if(!fileReady){
     startBtn.disabled=true;startBtn.classList.remove('ready');
-    startBtn.textContent=driveBusy?'正在连接 D 盘…':'先连接班级电脑 D 盘';
-    $('loadText').textContent='一切就绪 · 等待本地视频';
+    startBtn.textContent=localUrl?'正在读取本地视频…':(driveBusy?'正在查找 D 盘…':'先选择本地视频');
+    $('loadText').textContent=localUrl?'正在读取本地视频…':'等待本地视频 · 选择本地 MP4 或连接 D 盘';
     return;
   }
   ready=true;startBtn.disabled=false;startBtn.textContent='全屏播放 · 开启邀请函';startBtn.classList.add('ready');$('loadText').textContent='一切就绪 · 点击进入全屏播放';try{$('loadBar').style.width='100%'}catch(e){}
@@ -536,7 +561,7 @@ if(pickVideoBtn&&pickVideoInput){
   };
 }
 var fbBtn=$('serverFallbackBtn');if(fbBtn)fbBtn.onclick=function(){fallbackMode=false;driveBusy=false;addingVideo=false;useServerVideo('已选择使用服务器原片')};
-setDriveState('','等待连接班级电脑 D 盘',null,'连接班级电脑 D 盘');
+setDriveState('','请选择本地 MP4 文件，或连接 D 盘自动查找',null,'连接 D 盘自动查找');
 
 /* intro */
 function startIntro(){
@@ -570,12 +595,30 @@ function showPhoto(i){
 }
 /* film */
 function startFilm(){
-  clearTimers();setScene('film');FX.set('off');try{SHOW.stop()}catch(e){}photoStage.innerHTML='';try{AUDIO.stopMusic(250)}catch(e){}
+  clearTimers();setScene('film');FX.set('off');try{SHOW.stop()}catch(e){}try{AUDIO.stopMusic(250)}catch(e){}
   filmError.classList.remove('show');filmPlay.classList.remove('show');filmBuffer.classList.add('show');
   try{video.currentTime=0}catch(e){}
   try{var p=video.play();if(p&&p.catch)p.catch(function(){filmBuffer.classList.remove('show');filmPlay.classList.add('show')})}
   catch(e){filmBuffer.classList.remove('show');filmPlay.classList.add('show')}
 }
+video.addEventListener('loadedmetadata',function(){
+  if(localUrl&&!fileReady){
+    fileReady=true;
+    try{clearTimeout(window.__localVidTimer)}catch(e){}
+    try{$('loadBar').style.width='100%'}catch(e){}
+    setDriveState('ok','本地视频已就绪 · 本地读取，不经过服务器',null,null);
+    checkReady();
+  }
+});
+video.addEventListener('error',function(){
+  if(localUrl&&!fileReady){
+    try{clearTimeout(window.__localVidTimer)}catch(e){}
+    var em=(video.error&&video.error.message)||'格式或编码不支持';
+    setDriveState('warn','本地视频无法播放：'+em+' · 请换一个 MP4 文件',null,'重新选择本地视频');
+    driveBtn.onclick=connectDrive;
+    checkReady();
+  }
+});
 video.addEventListener('playing',function(){filmBuffer.classList.remove('show');filmPlay.classList.remove('show');filmError.classList.remove('show')});
 video.addEventListener('waiting',function(){if(current==='film')filmBuffer.classList.add('show')});
 video.addEventListener('stalled',function(){if(current==='film'&&video.readyState<3)filmBuffer.classList.add('show')});
@@ -907,7 +950,7 @@ setScene('loader');
 if(debugScene){
   /* 场景预览不加载视频，也不再占用服务器视频流量 */
   setDriveState('','预览模式 · 视频不参与播放',null,null);
-}else{restoreDrive()}
+}else{restoreDrive();checkReady()}
 
 })();
 </script>
