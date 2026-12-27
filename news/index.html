@@ -423,6 +423,37 @@ body.has-post-dock{padding-bottom:100px}
   body.has-post-dock{padding-bottom:180px!important}
 }
 @media(max-width:900px){.dock-act#recBtn{display:none!important}.dock-actions{grid-template-columns:repeat(4,minmax(0,1fr))!important}}
+
+/* 头部头像按钮：蓝色；下滑后导航切回白底深色字 */
+.top-user .avatar{background:linear-gradient(135deg,#3778e5,#5b9eff)!important;color:#fff!important;border:2px solid rgba(255,255,255,.85);box-shadow:0 4px 16px rgba(47,124,246,.35);font-weight:800}
+.top-user .avatar img{width:100%;height:100%;object-fit:cover;display:block}
+body.home.scrolled .top{background:rgba(255,255,255,.96)!important;border-bottom:1px solid var(--line)!important;box-shadow:0 8px 28px rgba(18,48,84,.10)!important;backdrop-filter:blur(22px) saturate(170%)!important;-webkit-backdrop-filter:blur(22px) saturate(170%)!important;color:var(--ink)!important}
+body.home.scrolled .top .logo img{filter:none!important}
+body.home.scrolled .top .tabs a{color:var(--muted)!important}
+body.home.scrolled .top .tabs a.active,body.home.scrolled .top .tabs a:hover{background:#eef5ff!important;color:var(--deep)!important}
+body.home.scrolled .top .top-actions,body.home.scrolled .top .top-icon{color:var(--muted)!important}
+body.home.scrolled .top .top-icon:hover{background:#eef5ff!important;color:#1d5da9!important}
+body.home.scrolled .top .search{background:#fff!important;border-color:var(--line)!important;box-shadow:0 4px 14px rgba(18,48,84,.06)!important}
+body.home.scrolled .top .search input{color:var(--ink)!important}
+body.home.scrolled .top .search input::placeholder{color:#9aa9be!important}
+body.home.scrolled .top .search span,body.home.scrolled .top .search i{color:#8a9aab!important}
+body.home.scrolled .top .top-user-info b{color:var(--ink)!important}
+body.home.scrolled .top .top-user-info small{color:var(--muted)!important}
+body.home.scrolled .top #loginBtn{background:#fff!important;color:var(--ink)!important;border:1px solid var(--line)!important}
+/* 纯文字动态：不生成封面 */
+.home-top-card.no-cover .home-top-body{padding-top:13px}
+.home-top-card.no-cover .home-top-title{font-size:19px;margin-top:5px}
+.home-text-badges{display:flex;gap:6px;padding:12px 13px 0}.home-text-badges .home-badge{position:static;background:#eef5ff;color:#1d5da9;border:1px solid #dbe9fb}.home-text-badges .home-badge.rec{background:#fff7e8;color:#a2701f;border-color:#f2e2bf}
+.home-grid-card.no-cover{background:rgba(255,255,255,.9)!important;border:1px solid var(--line);padding:12px 11px;justify-content:center}
+.home-grid-card.no-cover .home-grid-body{padding:0;gap:7px}
+.home-grid-card.no-cover .home-grid-title{font-size:12.5px;min-height:0}
+.card.text-only{background:rgba(255,255,255,.92)!important;border:1px solid var(--line)!important;border-radius:14px!important;overflow:hidden;min-height:150px;justify-content:center}
+.card.text-only .card-body{padding:14px 13px!important;gap:7px}
+.card.text-only .title{font-size:14px!important;line-height:1.55!important}
+.card.text-only .excerpt{-webkit-line-clamp:2}
+.card-badges{display:flex;gap:5px;flex-wrap:wrap;margin-bottom:2px}.card-badges .badge{position:static}.card-badges .card-status{position:static}
+.side-rec.no-thumb{padding:8px 2px 8px 9px;border-left:2px solid #e3eef9;margin:3px 0;border-radius:0 6px 6px 0;background:#f8fbff}
+.side-rec.no-thumb:hover{border-left-color:#2f7cf6;background:#f1f7ff}
 </style>
 <script src="/media/manifest.js"></script><script src="../config.js?v=20261212"></script><link rel="stylesheet" href="../rich-text.css?v=20261227"><script src="../rich-text.js?v=20261227"></script><link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png">
@@ -553,11 +584,11 @@ function postCard(p){
     var u=thumb(p.media);
     cover='<div class="cover">'+(u?'<img src="'+esc(u)+'" alt="" loading="lazy" onerror="this.style.display=\'none\'">':'')+(p.kind==='video'?'<div class="play">▶</div>':'')+badge+statusChip+'</div>';
   }else{
-    cover='<div class="cover cover-text cv-'+variant+'">'+badge+statusChip+'<div class="cover-title">'+esc(title)+'</div><div class="cover-brand">STELLARSAGE</div></div>';
+    cover='';
   }
   var liked=Boolean(p.viewer&&p.viewer.liked);
   var rec=(p.viewer&&p.viewer.recommended)||REC_SET.has(p.id);
-  var h='<a class="card" data-post="'+esc(p.id)+'" href="#/post/'+encodeURIComponent(p.id)+'" target="_blank" rel="noopener">'+cover+'<div class="card-body"><div class="title">'+esc(title)+'</div>';
+  var h='<a class="card'+(hasImg?'':' text-only')+'" data-post="'+esc(p.id)+'" href="#/post/'+encodeURIComponent(p.id)+'" target="_blank" rel="noopener">'+cover+'<div class="card-body">'+((!hasImg&&(badge||statusChip))?'<div class="card-badges">'+badge+statusChip+'</div>':'')+'<div class="title">'+esc(title)+'</div>';
   var plainExcerpt=plainMd(p.excerpt||p.body||'');
   if(plainExcerpt&&plainExcerpt!==title)h+='<div class="excerpt">'+esc(plainExcerpt)+'</div>';
   h+='<div class="meta">'+av(author.avatar,author.nickname,'sm')+'<span class="name">'+esc(author.nickname||'星友')+'</span>'+vMini(author,p.channel&&p.channel.slug)+'<span class="stats"><span class="card-like'+(rec?' rec':'')+'" data-like="'+esc(p.id)+'" role="button" tabindex="0" title="点击点赞，长按推荐" aria-label="点赞或长按推荐"><i class="'+(liked?'fa-solid':'fa-regular')+' fa-heart"></i> '+((p.counts&&p.counts.likes)||0)+'</span><span class="card-cm"><i class="fa-regular fa-comment"></i> '+((p.counts&&p.counts.comments)||0)+'</span></span></div></div></a>';
@@ -719,7 +750,7 @@ function renderHome(){
     function coverHTML(p,large){
       var img=thumb(p.media);
       if(img)return '<img src="'+esc(img)+'" alt="" loading="lazy">';
-      return '<span class="hv-fallback">'+esc(titleOf(p))+'</span>';
+      return '';
     }
     function badgeHTML(p){return '<span class="home-badge">Top1</span><span class="home-badge rec">推荐</span>'}
     function paint(){
@@ -731,13 +762,16 @@ function renderHome(){
         var rc=(top.counts&&(top.counts.recommends!=null?top.counts.recommends:top.counts.recommended))||top.recommendCount||0;
         var title=titleOf(top);
         topEl.href='#/post/'+encodeURIComponent(top.id);topEl.target='_blank';
-        topEl.innerHTML='<div class="home-top-cover cv-'+cv(top.coverVariant)+'">'+coverHTML(top,true)+badgeHTML(top)+'</div><div class="home-top-body"><div class="home-top-title">'+esc(title.length>25?title.slice(0,25):title)+'</div><div class="home-top-meta"><span class="tag">#'+esc(firstTag)+'</span><span class="author">'+esc((top.author&&top.author.nickname)||'星友')+'</span><span class="recs">'+esc(rc)+' 人推荐</span></div></div>';
+        var tc=coverHTML(top,true);
+        topEl.classList.toggle('no-cover',!tc);
+        topEl.innerHTML=(tc?'<div class="home-top-cover cv-'+cv(top.coverVariant)+'">'+tc+badgeHTML(top)+'</div>':'<div class="home-text-badges">'+badgeHTML(top)+'</div>')+'<div class="home-top-body"><div class="home-top-title">'+esc(title.length>25?title.slice(0,25):title)+'</div><div class="home-top-meta"><span class="tag">#'+esc(firstTag)+'</span><span class="author">'+esc((top.author&&top.author.nickname)||'星友')+'</span><span class="recs">'+esc(rc)+' 人推荐</span></div></div>';
       }
       var gridEl=document.getElementById('homeSideGrid');
       if(gridEl){
         gridEl.innerHTML=grid.map(function(p){
           var t=titleOf(p);
-          return '<a class="home-grid-card" href="#/post/'+encodeURIComponent(p.id)+'" target="_blank" rel="noopener"><div class="home-grid-cover cv-'+cv(p.coverVariant)+'">'+coverHTML(p)+'</div><div class="home-grid-body"><div class="home-grid-title">'+esc(t.length>26?t.slice(0,26):t)+'</div><div class="home-grid-meta"><span>'+esc((p.author&&p.author.nickname)||'星友')+'</span><span>'+((p.counts&&p.counts.likes)||0)+' 赞</span></div></div></a>';
+          var gc=coverHTML(p);
+          return '<a class="home-grid-card'+(gc?'':' no-cover')+'" href="#/post/'+encodeURIComponent(p.id)+'" target="_blank" rel="noopener">'+(gc?'<div class="home-grid-cover cv-'+cv(p.coverVariant)+'">'+gc+'</div>':'')+'<div class="home-grid-body"><div class="home-grid-title">'+esc(t.length>26?t.slice(0,26):t)+'</div><div class="home-grid-meta"><span>'+esc((p.author&&p.author.nickname)||'星友')+'</span><span>'+((p.counts&&p.counts.likes)||0)+' 赞</span></div></div></a>';
         }).join('');
       }
       var nav=document.getElementById('homePager');
@@ -1376,8 +1410,8 @@ function commentHTML(c){
 }
 function sideRecHTML(p){
   var t=thumb(p.media);var variant=cv(p.coverVariant);
-  var th=t?'<span class="sr-thumb"><img src="'+esc(t)+'" alt="" loading="lazy"></span>':'<span class="sr-thumb cv-'+variant+'">'+esc((p.channel&&p.channel.name)||'作品')+'</span>';
-  return '<a class="side-rec" href="#/post/'+encodeURIComponent(p.id)+'" target="_blank" rel="noopener">'+th+'<span class="ell">'+esc(titleOf(p))+'</span></a>';
+  var th=t?'<span class="sr-thumb"><img src="'+esc(t)+'" alt="" loading="lazy"></span>':'';
+  return '<a class="side-rec'+(t?'':' no-thumb')+'" href="#/post/'+encodeURIComponent(p.id)+'" target="_blank" rel="noopener">'+th+'<span class="ell">'+esc(titleOf(p))+'</span></a>';
 }
 function buildToc(bodyEl){
   var hs=$all('h1,h2,h3',bodyEl);var toc=$('#toc');if(!toc)return;
