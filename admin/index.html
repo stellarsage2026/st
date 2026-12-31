@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
-<title>管理平台 · 星创学社</title>
+<title>星创学社工作网</title>
 <script src="../config.js"></script>
 <style>
 :root{
@@ -459,15 +459,15 @@ input:focus,textarea:focus,select:focus{outline:none!important;border-color:#5b9
 <!-- ══════════ 登录 ══════════ -->
 <div id="loginView" class="login-wrap">
   <div class="login-card">
-<div class="login-brand"><img src="../stsg/logo-xingchuangxueshe-2.webp" alt=""><div><span>STELLAR SAGE · 管理平台</span></div></div>
-    <h1>登录管理平台</h1>
-    <p class="sub">管理员与审核员使用星创社账号登录；普通成员无法进入。</p>
+<div class="login-brand"><img src="../stsg/logo-xingchuangxueshe-2.webp" alt=""><div><span>STELLAR SAGE · 工作网</span></div></div>
+    <h1>登录星创学社工作网</h1>
+    <p class="sub">学社成员与员工使用星创学社账号登录；未获授权账号无法进入。</p>
     <div class="tabs">
       <button type="button" data-ltab="password" class="on">密码登录</button>
       <button type="button" data-ltab="email">邮箱验证码</button>
     </div>
     <div id="lPassword">
-      <div class="field"><label>账号 / 邮箱</label><input id="lIdInput" autocomplete="username" placeholder="例如 xingchuang 或 admin@stsge.cn"></div>
+      <div class="field"><label>账号 / 邮箱</label><input id="lIdInput" autocomplete="username" placeholder="例如 2409970184@qq.com"></div>
       <div class="field"><label>密码</label><input id="lPassInput" type="password" autocomplete="current-password" placeholder="输入登录密码"></div>
       <button class="login-btn" id="lPassLogin" type="button">登录</button>
     </div>
@@ -478,7 +478,7 @@ input:focus,textarea:focus,select:focus{outline:none!important;border-color:#5b9
     </div>
     <div class="msg" id="lMsg"></div>
     <p class="login-note">仅管理员 / 审核员可进入。登录状态保存在本机浏览器，公共设备使用后请及时退出。</p>
-    <div class="login-foot"><a href="../">← 返回官网</a><a href="../inbox/" target="_blank" rel="noopener">投稿箱 ↗</a></div>
+    <div class="login-foot"><a href="https://stsge.cn/news/#/me" target="_blank" rel="noopener">个人主页</a><a href="../">← 返回官网</a><a href="../inbox/" target="_blank" rel="noopener">投稿箱 ↗</a></div>
   </div>
 </div>
 
@@ -488,7 +488,7 @@ input:focus,textarea:focus,select:focus{outline:none!important;border-color:#5b9
   <aside class="side" id="side">
     <a class="brand" href="../" target="_blank" rel="noopener">
       <img src="../stsg/logo-xingchuangxueshe-2.webp" alt="">
-      <div><span>管理平台 · ADMIN</span></div>
+      <div><span>星创学社工作网</span></div>
     </a>
     <nav class="nav" id="nav">
       <button type="button" data-tab="overview" class="on"><span class="ico">▦</span>总览</button>
@@ -505,6 +505,7 @@ input:focus,textarea:focus,select:focus{outline:none!important;border-color:#5b9
     <div class="side-foot">
       <div class="me"><span class="av av-big" id="whoAvatar">星</span><div><b id="whoName">—</b><span id="whoRole">—</span></div></div>
       <button class="side-btn" id="logoutBtn" type="button">退出登录</button>
+      <a class="side-link" href="https://stsge.cn/news/#/me" target="_blank" rel="noopener">个人主页 ↗</a>
       <a class="side-link" href="../" target="_blank" rel="noopener">返回官网 ↗</a>
     </div>
   </aside>
@@ -512,7 +513,7 @@ input:focus,textarea:focus,select:focus{outline:none!important;border-color:#5b9
   <div class="main">
     <header class="topbar">
       <button class="menu-btn" id="menuBtn" type="button" aria-label="打开菜单">☰</button>
-      <div><h1 id="pageTitle">总览</h1><div class="sub" id="pageSub">管理平台运行概览与待办</div></div>
+      <div><h1 id="pageTitle">总览</h1><div class="sub" id="pageSub">工作网运行概览与待办</div></div>
       <div class="top-actions">
         <span class="top-time" id="topTime"></span>
         <button class="btn ghost btn-xs" id="refreshBtn" type="button">↻ 刷新</button>
@@ -673,7 +674,7 @@ input:focus,textarea:focus,select:focus{outline:none!important;border-color:#5b9
       </section>
 
     </main>
-    <footer class="footer">星创学社管理平台 · 仅授权管理员与审核员使用 · <a href="../" target="_blank" rel="noopener">官网</a> · <a href="../inbox/" target="_blank" rel="noopener">投稿箱</a></footer>
+    <footer class="footer">星创学社工作网 · 仅授权成员与员工使用 · <a href="../" target="_blank" rel="noopener">官网</a> · <a href="../inbox/" target="_blank" rel="noopener">投稿箱</a></footer>
   </div>
 
   <!-- 图片选择器 -->
@@ -713,7 +714,7 @@ input:focus,textarea:focus,select:focus{outline:none!important;border-color:#5b9
 
   var TABS = ['overview', 'posts', 'users', 'review', 'work', 'inbox', 'mail', 'works', 'members', 'site'];
   var TAB_META = {
-    overview: { title: '总览', sub: '管理平台运行概览与待办' },
+    overview: { title: '总览', sub: '工作网运行概览与待办' },
     posts: { title: '动态管理', sub: '检索、筛选、复制链接与处理动态' },
     users: { title: '成员与管理员', sub: '新增、角色、状态与删除（白名单受保护）' },
     review: { title: '审核中心', sub: '动态、留言、举报、生日会、音乐、认证、问卷与 AI 复审' },

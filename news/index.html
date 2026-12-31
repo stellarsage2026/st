@@ -567,6 +567,53 @@ body.home .home-top-card{background:rgba(255,255,255,.9)!important}
 #composeBtn{width:44px!important;height:44px!important;min-width:44px!important;max-width:44px!important;min-height:44px!important;padding:0!important;border-radius:12px!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;flex:none!important;font-size:12.5px!important;font-weight:800!important;line-height:1.1!important;letter-spacing:0!important;text-align:center;box-sizing:border-box!important}
 body.home .top #composeBtn{width:44px!important;height:44px!important;min-width:44px!important;padding:0!important;border-radius:12px!important}
 @media(max-width:760px){#composeBtn,body.home .top #composeBtn{width:38px!important;height:38px!important;min-width:38px!important;max-width:38px!important;min-height:38px!important;border-radius:11px!important;font-size:11px!important}}
+
+/* ===== 2026-12-28 手写反馈与 10 条设计规则 ===== */
+/* 滚动条 */
+*{scrollbar-width:thin;scrollbar-color:#b9d1ea transparent}
+::-webkit-scrollbar{width:8px;height:8px}
+::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-thumb{background:#c1d6ec;border-radius:99px;border:2px solid transparent;background-clip:content-box}
+::-webkit-scrollbar-thumb:hover{background:#86b8e8;background-clip:content-box}
+::-webkit-scrollbar-corner{background:transparent}
+/* 顶部搜索：搜索按钮独立显眼；投稿改为图标按钮（恢复原圆润样式） */
+.top .search{padding:3px 4px 3px 12px!important;gap:5px!important}
+.top .search input{flex:1;min-width:0;background:transparent;border:0;outline:none}
+.search-submit{width:30px;height:30px;border-radius:50%;border:0;background:#2f7cf6;color:#fff;display:grid;place-items:center;font-size:12px;cursor:pointer;flex:none;transition:background .2s,transform .2s}
+.search-submit:hover{background:#1f66d6;transform:scale(1.04)}
+#composeBtn{width:38px!important;height:38px!important;min-width:38px!important;max-width:38px!important;min-height:38px!important;border-radius:50%!important;padding:0!important;background:#2f7cf6!important;color:#fff!important;font-size:14px!important;display:inline-flex!important;align-items:center;justify-content:center!important;flex:none!important;box-shadow:none!important;border:0!important}
+#composeBtn:hover{background:#1f66d6!important}
+body.home .top #composeBtn{background:#2f7cf6!important;box-shadow:none!important}
+/* 页尾：去白色底板，透明单行 */
+.news-footer{background:transparent!important;border:0!important;border-top:1px solid rgba(37,80,130,.12)!important;box-shadow:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;border-radius:0!important;padding:14px 4px 26px!important;max-width:1180px!important;color:#5c7289!important}
+.news-footer a{color:#435a73!important}.news-footer a:hover{color:#2f7cf6!important}
+/* 少用光晕与渐变：主要交互组件改纯色 */
+.top-user .avatar{background:#2f7cf6!important;box-shadow:none!important}
+.profile-avatar,.cc-avatar,.member-av{box-shadow:none!important}
+.btn.blue,.btn.blue:hover,.btn.green,.btn.green:hover{background:#2f7cf6!important;background-image:none!important;box-shadow:none!important}
+.dock-follow,.dock-follow:hover{background:#2f7cf6!important;background-image:none!important;box-shadow:none!important}
+.dock-follow.on{background:#f2f7fc!important;color:#53677b!important}
+.home-badge.rec{background:#2f7cf6!important;color:#fff!important;background-image:none!important}
+.cc-hero{background:#2f7cf6!important;box-shadow:none!important;background-image:none!important}
+.cc-tabs button.on,.home-pager button.on,.cc-cert-badge{background:#2f7cf6!important;box-shadow:none!important;background-image:none!important}
+.cc-eyebrow,.home-recommend-label span{display:none!important}
+.cc-head h1,.home-recommend-label b{letter-spacing:0}
+.home-badge,.cc-stat,.cc-panel,.home-grid-card,.home-top-card{text-shadow:none}
+/* 一键三连 / 评论动效反馈 */
+.triple-hit{animation:tripleHit .55s cubic-bezier(.34,1.56,.64,1)}
+@keyframes tripleHit{0%{transform:scale(1)}35%{transform:scale(1.28)}70%{transform:scale(.94)}100%{transform:scale(1)}}
+.triple-fx,.comment-fx{position:fixed;left:50%;bottom:104px;transform:translateX(-50%);z-index:2000;display:flex;align-items:center;gap:7px;background:#12233a;color:#fff;border-radius:999px;padding:9px 16px;font-size:12px;font-weight:700;box-shadow:0 8px 24px rgba(10,25,45,.22);animation:fxRise 1.4s cubic-bezier(.22,1,.36,1) forwards;pointer-events:none}
+.triple-fx i{font-size:12px;color:#8fc4ff}.triple-fx i:nth-child(2){color:#5b9eff}.triple-fx i:nth-child(3){color:#ffe6a8}.triple-fx i:nth-child(4){color:#8fc4ff}
+.triple-fx span,.comment-fx span{margin-left:2px}
+.comment-fx{bottom:112px;background:#2f7cf6}
+@keyframes fxRise{0%{opacity:0;transform:translate(-50%,14px) scale(.9)}18%{opacity:1;transform:translate(-50%,0) scale(1)}75%{opacity:1}100%{opacity:0;transform:translate(-50%,-16px) scale(.98)}}
+#newComment.sent{animation:inputPop .45s cubic-bezier(.34,1.56,.64,1)}
+@keyframes inputPop{0%{box-shadow:0 0 0 0 rgba(47,124,246,.35)}100%{box-shadow:0 0 0 10px rgba(47,124,246,0)}}
+/* 图墙 */
+#wallFeed .card{background:#fff}
+/* 去掉任何假在线绿点 */
+.online-dot,.status-online,.fake-online{display:none!important}
+@media(max-width:900px){.triple-fx,.comment-fx{bottom:150px}}
 </style>
 <script src="/media/manifest.js"></script><script src="../config.js?v=20261212"></script><link rel="stylesheet" href="../rich-text.css?v=20261227"><script src="../rich-text.js?v=20261227"></script><link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png">
@@ -580,8 +627,8 @@ body.home .top #composeBtn{width:44px!important;height:44px!important;min-width:
 <header class="top"><div class="top-inner">
 <a class="logo" href="#/home"><img src="../stsg/logo-xingchuangxueshe-2.webp" alt="星创学社"></a>
 <nav class="tabs" id="tabs"><a href="#/home">首页</a><a href="#/feed">动态</a><a href="#/birthday">活动</a><a href="#/messages">消息</a><a href="#/me">我的</a></nav>
-<div class="top-actions"><a class="top-icon" href="#/me" title="收藏"><i class="fa-regular fa-star"></i></a><a class="top-icon" href="#/me" title="历史"><i class="fa-solid fa-clock-rotate-left"></i></a><a class="top-icon" href="#/me" title="草稿"><i class="fa-regular fa-file-lines"></i></a></div><form class="search" id="searchForm"><i class="fa-solid fa-magnifying-glass" style="font-size:12px"></i><input id="q" placeholder="搜索作品、同学、月度生日会…" autocomplete="off"></form>
-<button class="btn blue" id="composeBtn">投稿</button>
+<div class="top-actions"><a class="top-icon" href="#/me/favorites" title="我的收藏" aria-label="我的收藏"><i class="fa-regular fa-star"></i></a><a class="top-icon" href="#/me/history" title="浏览历史" aria-label="浏览历史"><i class="fa-solid fa-clock-rotate-left"></i></a><a class="top-icon" href="#/creator" title="草稿与创作中心" aria-label="草稿与创作中心"><i class="fa-regular fa-file-lines"></i></a></div><form class="search" id="searchForm"><input id="q" placeholder="搜索作品、同学、月度生日会…" autocomplete="off" aria-label="搜索作品、同学、月度生日会"><button class="search-submit" type="submit" aria-label="搜索" title="搜索"><i class="fa-solid fa-magnifying-glass"></i></button></form>
+<button class="btn blue" id="composeBtn" type="button" aria-label="投稿作品" title="投稿作品"><i class="fa-solid fa-pen-nib"></i></button>
 <button class="btn ghost" id="loginBtn">登录</button>
 <div class="top-user" id="topUser"><div class="avatar" id="meAvatar" style="cursor:pointer"></div><span class="top-user-info"><b id="topUserName"></b><small id="topUserUid"></small></span></div>
 </div>
@@ -589,7 +636,7 @@ body.home .top #composeBtn{width:44px!important;height:44px!important;min-width:
 </header>
 <main class="wrap" id="app"><div class="empty">正在加载…</div></main>
 <footer class="news-footer"><span>© 2026 星创学社 STSG</span><span><a href="https://space.bilibili.com/3493087561124092" target="_blank" rel="noopener">B站</a><a href="https://www.douyin.com/user/MS4wLjABAAAALPgF8nI750s51crxkJ5Fpy1XaCi67Ti_FAz3LdKk0mv3cL-bUkEqbgV_4VBm2VW9" target="_blank" rel="noopener">抖音</a><a href="https://stsge.cn/inbox/">投稿箱</a><a href="https://stsge.cn/">官网</a><a href="https://stsge.cn/nav/">网站导航</a><a href="https://stsge.cn/policies/">学社政策</a></span></footer>
-<div class="mask" id="modal"><div class="modal" id="modalBox"><button class="x" id="modalClose">✕</button><div id="modalBody"></div></div></div>
+<div class="mask" id="modal"><div class="modal" id="modalBox"><button class="x" id="modalClose" aria-label="关闭"><i class="fa-solid fa-xmark"></i></button><div id="modalBody"></div></div></div>
 <div class="toast" id="toast"></div>
 <script>
 (function(){
@@ -630,7 +677,7 @@ function loadRecSet(force){
 function applyRecSet(root){$all('[data-like]',root||app).forEach(function(b){if(REC_SET.has(b.getAttribute('data-like')))b.classList.add('rec')})}
 function vBadge(u){
   if(!u)return '';
-  if(u.bot||Number(u.bot)===1)return '<span class="vbadge bot"><i class="fa-solid fa-cat"></i> 喵bot</span>';
+  if(u.bot||Number(u.bot)===1)return '';
   var vt=u.verificationType||u.verification_type||'none';
   var name=u.verificationName||u.verification_name||'';
   if(vt==='green'||vt==='blue'||u.role==='admin')return '<span class="vbadge blue" title="官方号"><i class="fa-solid fa-circle-check"></i> '+esc(name||'官方号')+'</span>';
@@ -704,7 +751,7 @@ function postCard(p){
   var h='<a class="card'+(hasImg?'':' text-only')+'" data-post="'+esc(p.id)+'" href="#/post/'+encodeURIComponent(p.id)+'" target="_blank" rel="noopener">'+cover+'<div class="card-body">'+((!hasImg&&(badge||statusChip))?'<div class="card-badges">'+badge+statusChip+'</div>':'')+'<div class="title">'+esc(title)+'</div>';
   var plainExcerpt=plainMd(p.excerpt||p.body||'');
   if(plainExcerpt&&plainExcerpt!==title)h+='<div class="excerpt">'+esc(plainExcerpt)+'</div>';
-  h+='<div class="meta">'+av(author.avatar,author.nickname,'sm')+'<span class="name">'+esc(author.nickname||'星友')+'</span>'+vMini(author,p.channel&&p.channel.slug)+'<span class="stats"><span class="card-like'+(rec?' rec':'')+'" data-like="'+esc(p.id)+'" role="button" tabindex="0" title="点击点赞，长按推荐" aria-label="点赞或长按推荐"><i class="'+(liked?'fa-solid':'fa-regular')+' fa-heart"></i> '+((p.counts&&p.counts.likes)||0)+'</span><span class="card-cm"><i class="fa-regular fa-comment"></i> '+((p.counts&&p.counts.comments)||0)+'</span></span></div></div></a>';
+  h+='<div class="meta">'+av(author.avatar,author.nickname,'sm')+'<span class="name">'+esc(author.nickname||'星友')+'</span>'+vMini(author,p.channel&&p.channel.slug)+'<span class="stats"><span class="card-like'+(rec?' rec':'')+'" data-like="'+esc(p.id)+'" role="button" tabindex="0" title="点赞（长按一键三连并推荐）" aria-label="点赞或长按推荐"><i class="'+(liked?'fa-solid':'fa-regular')+' fa-heart"></i> '+((p.counts&&p.counts.likes)||0)+'</span><span class="card-cm"><i class="fa-regular fa-comment"></i> '+((p.counts&&p.counts.comments)||0)+'</span></span></div></div></a>';
   return h;
 }
 function feedGrid(list){return list.length?list.map(postCard).join(''):'<div class="empty">还没有内容</div>'}
@@ -728,7 +775,7 @@ function bindLike(el){
   function downFn(ev){
     if(ev.type==='mousedown'&&ev.button!==0)return;
     down=true;long=false;sx=ev.clientX||0;sy=ev.clientY||0;
-    clear();timer=setTimeout(function(){timer=null;if(!down)return;long=true;el.classList.add('pressing');toggleRecommend(id,el)},600);
+    clear();timer=setTimeout(function(){timer=null;if(!down)return;long=true;el.classList.add('pressing');tripleAction(id,el)},600);
   }
   function moveFn(ev){if(!down||!timer)return;if(Math.abs((ev.clientX||0)-sx)>10||Math.abs((ev.clientY||0)-sy)>10)clear()}
   function upFn(ev){
@@ -761,6 +808,58 @@ function toggleLike(id,el){
     setLikeUI(id,active,j.count);
     toast(active?'已点赞':'已取消点赞');
   }).catch(function(e){if(handleErr(e))return;toast(e.message)});
+}
+function tripleFX(el){
+  if(el){el.classList.remove('triple-hit');void el.offsetWidth;el.classList.add('triple-hit')}
+  var old=document.getElementById('tripleFx');if(old)old.remove();
+  var t=document.createElement('div');t.id='tripleFx';t.className='triple-fx';
+  t.innerHTML='<i class="fa-solid fa-heart"></i><i class="fa-solid fa-square"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-thumbs-up"></i><span>一键三连 · 已推荐</span>';
+  document.body.appendChild(t);setTimeout(function(){if(t.parentNode)t.remove()},1500);
+}
+function commentFX(){
+  var old=document.getElementById('commentFx');if(old)old.remove();
+  var t=document.createElement('div');t.id='commentFx';t.className='comment-fx';t.innerHTML='<i class="fa-solid fa-comment-dots"></i><span>评论已发送</span>';
+  document.body.appendChild(t);setTimeout(function(){if(t.parentNode)t.remove()},1400);
+}
+/* 长按点赞：一键三连 + 推荐（已点过的不重复点掉） */
+function tripleAction(id,el,post){
+  if(!TOKEN)return needLogin();
+  if(el&&el.__tripling)return;if(el)el.__tripling=true;
+  function done(){if(el){el.__tripling=false;el.classList.remove('pressing')}}
+  function run(p){
+    var v=p.viewer||{};var tasks=[],coinRes=null,favRes=null,likeRes=null;
+    var needLike=!v.liked,needCoin=!v.coined,needFav=!(v.favorited||v.favorite),needRec=!(v.recommended||REC_SET.has(id));
+    if(needLike)tasks.push(api('/api/posts/'+encodeURIComponent(id)+'/like',{method:'POST'}).then(function(j){likeRes=j}));
+    if(needCoin)tasks.push(api('/api/posts/'+encodeURIComponent(id)+'/coin',{method:'POST'}).then(function(j){coinRes=j}));
+    if(needFav)tasks.push(api('/api/posts/'+encodeURIComponent(id)+'/favorite',{method:'POST'}).then(function(j){favRes=j}));
+    if(needRec)tasks.push(api('/api/posts/'+encodeURIComponent(id)+'/recommend',{method:'POST'}).then(function(j){if(j.active!==false)REC_SET.add(id)}));
+    return Promise.all(tasks).then(function(){
+      setLikeUI(id,true,likeRes&&likeRes.count);
+      var lb0=$('#like');if(CURRENT.page==='post'&&lb0){lb0.classList.add('on');var li0=lb0.querySelector('i');if(li0)li0.className='fa-solid fa-heart';if(likeRes&&likeRes.count!==undefined&&$('#likeCount'))$('#likeCount').textContent=likeRes.count;}
+      $all('[data-like="'+id+'"]').forEach(function(b){b.classList.add('rec')});
+      if(CURRENT.page==='post'&&$('#like')){
+        var cb=$('#coin');if(cb&&needCoin){cb.classList.add('on');if(coinRes&&coinRes.count!==undefined&&$('#coinCount'))$('#coinCount').textContent=coinRes.count}
+        var fb=$('#fav');if(fb&&needFav){fb.classList.add('on');var ic=fb.querySelector('i');if(ic)ic.className='fa-solid fa-star';if(favRes&&favRes.count!==undefined&&$('#favCount'))$('#favCount').textContent=favRes.count}
+        var rb=$('#recBtn');if(rb){rb.classList.add('on');var rt=$('#recBtnText');if(rt)rt.textContent='已推荐'}
+      }
+      tripleFX($('#like')||el);
+      var names=[];if(needLike)names.push('点赞');if(needCoin)names.push('投块');if(needFav)names.push('收藏');if(needRec)names.push('推荐');
+      toast(names.length?'已一键三连：'+names.join('、'):'已点赞、投块、收藏并推荐');
+    });
+  }
+  var start=post?Promise.resolve(post):api('/api/posts/'+encodeURIComponent(id)).then(function(j){return j.post||j});
+  start.then(run).catch(function(e){done();if(handleErr(e))return;toast(e.message||'操作失败')});
+}
+function renderWall(){
+  app.innerHTML='<div class="page-head"><div><h2>图墙</h2><p>同学们公开上传的图片与作品 · 发布后自动同步为动态，也可被推荐登上首页 Top</p></div><button class="btn blue" id="wallUpload"><i class="fa-solid fa-plus"></i> 上传图墙作品</button></div><div id="wallFeed" class="feed"><div class="empty">正在加载图墙…</div></div>';
+  var ub=$('#wallUpload');if(ub)ub.onclick=function(){location.hash='#/compose?wall=1'};
+  api('/api/search?q='+encodeURIComponent('图墙')).then(function(j){
+    var posts=(j.posts||j.results||[]).filter(function(p){return p&&p.id});
+    if(!posts.length)posts=(j.users?[]:[]);
+    var el=$('#wallFeed');if(!el)return;
+    if(!posts.length){el.innerHTML='<div class="empty">图墙还没有作品。点「上传图墙作品」发布第一篇，并在标签里加上 图墙。</div>';return}
+    el.innerHTML=posts.map(postCard).join('');bindPostCards(el);
+  }).catch(function(){var el=$('#wallFeed');if(el)el.innerHTML='<div class="empty">图墙加载失败，请稍后再试。</div>'});
 }
 function toggleRecommend(id,el){
   if(!TOKEN)return needLogin();
@@ -796,6 +895,7 @@ function route(){
   if(page==='home')return renderHome();
   if(page==='feed')return renderFeed(parts[1]||'');
   if(page==='forum')return parts[1]?renderCircle(parts[1]):renderForum();
+  if(page==='wall')return renderWall();
   if(page==='messages')return renderMessages();
   if(page==='creator')return renderCreatorCenter();
   if(page==='me')return renderProfile(null,parts[1]||'works');
@@ -811,7 +911,7 @@ function route(){
   location.hash='#/home';
 }
 
-/* ================= 首页（每日最多 10 条推荐，含喵bot） ================= */
+/* ================= 首页（推荐 / Top1–Top5） ================= */
 function quickStripHTML(){
   return '<div class="bili-quick">'
     +'<a href="#/feed"><b><i class="fa-solid fa-house"></i></b>动态</a>'
@@ -846,9 +946,10 @@ function localDailyPick(posts,home){
 }
 var HOME_CATS=['首页','动态','校园','摄影','绘画','音乐站','生日会','留言墙','图墙'];
 function homeCatLink(c){
-  var map={'首页':'#/home','动态':'#/feed','校园':'#/search/校园','摄影':'#/search/摄影','绘画':'#/search/绘画','音乐站':'#/music','生日会':'#/birthday','留言墙':'#/forum','图墙':'/gallery/'};
-  var href=map[c]||'#/search/'+encodeURIComponent(c);
-  return '<a href="'+href+'"'+(c==='图墙'?' target="_blank" rel="noopener"':'')+'>'+esc(c)+'</a>';
+  var map={'首页':'#/home','动态':'#/feed','校园':'/jianchen/','摄影':'/gallery/','绘画':'/gallery/','音乐站':'#/music','生日会':'#/birthday','留言墙':'#/forum','图墙':'#/wall'};
+  var href=map[c]||'#/home';
+  var ext=/^\/(?!news)/.test(href);
+  return '<a href="'+href+'"'+(ext?' target="_blank" rel="noopener"':'')+'>'+esc(c)+'</a>';
 }
 function renderHome(){
   app.innerHTML='<div class="empty">正在加载首页…</div>';
@@ -870,7 +971,7 @@ function renderHome(){
     var pool=[],pseen={};topPosts.forEach(function(p){pseen[p.id]=1});
     function addPool(arr){ (arr||[]).forEach(function(p){if(p&&p.id&&!pseen[p.id]){pseen[p.id]=1;pool.push(p)}}) }
     addPool(recs.slice(5));addPool(hot);addPool(homePosts);
-    if(!pool.length)addPool(recs);
+    if(!pool.length){pool=recs.slice()}
     var topIdx=0,rightOffset=0,rightSize=6;
     function coverHTML(p){
       var img=thumb(p.media);
@@ -1259,7 +1360,7 @@ function renderCreatorCenter(){
       function overviewHTML(){
         var recent=posts.slice().sort(function(a,b){return String(b.createdAt||'').localeCompare(String(a.createdAt||''))}).slice(0,5);
         var hot=published.slice().sort(function(a,b){return ((b.counts&&b.counts.likes)||0)-((a.counts&&a.counts.likes)||0)}).slice(0,3);
-        var h='<div class="cc-stats">'+statCard('fa-file-lines','已发布作品',totals.posts,'审核中 '+(pending.length)+' 篇')+statCard('fa-heart','累计获赞',totals.likes,'')+statCard('fa-star','累计收藏',totals.favorites,'')+statCard('fa-coins','累计投币',totals.coins,'')+statCard('fa-comment','收到评论',totals.comments,'')+statCard('fa-thumbs-up','被推荐',totals.recommends,'')+'</div>';
+        var h='<div class="cc-stats">'+statCard('fa-file-lines','已发布作品',totals.posts,'审核中 '+(pending.length)+' 篇')+statCard('fa-heart','累计获赞',totals.likes,'')+statCard('fa-star','累计收藏',totals.favorites,'')+statCard('fa-coins','累计投块',totals.coins,'')+statCard('fa-comment','收到评论',totals.comments,'')+statCard('fa-thumbs-up','被推荐',totals.recommends,'')+'</div>';
         h+='<div class="cc-two"><div class="cc-panel"><div class="cc-panel-head"><h2>最近作品</h2><button class="cc-link" data-cctab="works">全部作品 →</button></div>'+(recent.length?recent.map(rowHTML).join(''):'<div class="empty">还没有作品，发布第一篇吧。</div>')+'</div><div class="cc-col">';
         h+='<div class="cc-panel"><div class="cc-panel-head"><h2>创作待办</h2></div><div class="cc-todo"><div><i class="fa-solid fa-hourglass-half"></i><span>待审核作品</span><b>'+pending.length+'</b></div><div><i class="fa-solid fa-pen-ruler"></i><span>本机草稿</span><b>'+draftsLocal.length+'</b></div><div><i class="fa-solid fa-shield-halved"></i><span>认证申请</span><b>'+(qd?(qd.status==='pending'?'审核中':qd.status==='approved'?'已通过':'未通过'):'未申请')+'</b></div><div><i class="fa-solid fa-users"></i><span>关注者</span><b>'+totals.followers+'</b></div></div></div>';
         h+='<div class="cc-panel"><div class="cc-panel-head"><h2>热门作品</h2></div>'+(hot.length?'<div class="cc-hot-list">'+hot.map(function(p,i){return '<a href="#/post/'+encodeURIComponent(p.id)+'" target="_blank" rel="noopener"><span class="cc-rank">'+(i+1)+'</span><span class="ell">'+esc(titleOf(p))+'</span><em>'+((p.counts&&p.counts.likes)||0)+' 赞</em></a>'}).join('')+'</div>':'<div class="hint-line">发布作品后这里会显示最受欢迎的内容。</div>')+'</div>';
@@ -1283,7 +1384,7 @@ function renderCreatorCenter(){
         var h='<div class="cc-stats">'+statCard('fa-file-lines','公开作品',published.length,'')+statCard('fa-heart','平均获赞',published.length?((totals.likes/published.length).toFixed(1)):'0','每篇平均')+statCard('fa-star','平均收藏',published.length?((totals.favorites/published.length).toFixed(1)):'0','每篇平均')+statCard('fa-fire','最高单篇获赞',top.length?((top[0].counts&&top[0].counts.likes)||0):0,'')+'</div>';
         h+='<div class="cc-two"><div class="cc-panel"><div class="cc-panel-head"><h2>作品互动排行</h2><small>按获赞数排序</small></div>'+(top.length?'<div class="cc-bars">'+top.map(function(p,i){var l=(p.counts&&p.counts.likes)||0;return '<div class="cc-bar-row"><span class="cc-rank">'+(i+1)+'</span><a class="cc-bar-title ell" href="#/post/'+encodeURIComponent(p.id)+'" target="_blank" rel="noopener">'+esc(titleOf(p))+'</a><span class="cc-bar-track"><i style="width:'+Math.max(4,Math.round(l/max*100))+'%"></i></span><b>'+l+'</b></div>'}).join('')+'</div>':'<div class="empty">发布作品后开始统计。</div>')+'</div>';
         h+='<div class="cc-col"><div class="cc-panel"><div class="cc-panel-head"><h2>内容分布</h2><small>按频道/首个标签</small></div>'+(catArr.length?'<div class="cc-bars">'+catArr.map(function(x){return '<div class="cc-bar-row"><span class="cc-bar-title">'+esc(x[0])+'</span><span class="cc-bar-track"><i style="width:'+Math.max(6,Math.round(x[1]/maxCat*100))+'%"></i></span><b>'+x[1]+'</b></div>'}).join('')+'</div>':'<div class="empty">暂无数据。</div>')+'</div>';
-        h+='<div class="cc-panel"><div class="cc-panel-head"><h2>数据说明</h2></div><div class="hint-line" style="line-height:1.9">这里只统计你的公开作品的互动数据：点赞、收藏、评论、投币、推荐；不展示浏览量/播放量。数据由学社服务器实时计算，随页面刷新更新。</div></div></div></div>';
+        h+='<div class="cc-panel"><div class="cc-panel-head"><h2>数据说明</h2></div><div class="hint-line" style="line-height:1.9">这里只统计你的公开作品的互动数据：点赞、收藏、评论、投块、推荐；不展示浏览量/播放量。数据由学社服务器实时计算，随页面刷新更新。</div></div></div></div>';
         return h;
       }
       function certHTML(){
@@ -1780,8 +1881,8 @@ function renderPost(id){
     if(author.handle)h+='<button id="follow" class="dock-follow" type="button">关注</button>';
     h+='<div class="dock-comment"><input id="newComment" maxlength="500" placeholder="'+(TOKEN?'发送评论或表态…':'登录后发送评论或表态…')+'"><button class="btn blue" id="sendComment" type="button" aria-label="发送评论" title="发送"><i class="fa-solid fa-arrow-up"></i></button></div>';
     h+='<div class="dock-actions">';
-    h+='<button id="like" class="dock-act '+((p.viewer&&p.viewer.liked)?'on':'')+'" data-post="'+esc(p.id)+'" title="点击点赞，长按推荐"><i class="'+((p.viewer&&p.viewer.liked)?'fa-solid':'fa-regular')+' fa-heart"></i><span id="likeCount">'+((p.counts&&p.counts.likes)||0)+'</span></button>';
-    h+='<button id="coin" class="dock-act '+((p.viewer&&p.viewer.coined)?'on':'')+'" title="投币"><i class="fa-solid fa-coins"></i><span id="coinCount">'+((p.counts&&p.counts.coins)||0)+'</span></button>';
+    h+='<button id="like" class="dock-act '+((p.viewer&&p.viewer.liked)?'on':'')+'" data-post="'+esc(p.id)+'" title="点赞（长按一键三连并推荐）"><i class="'+((p.viewer&&p.viewer.liked)?'fa-solid':'fa-regular')+' fa-heart"></i><span id="likeCount">'+((p.counts&&p.counts.likes)||0)+'</span></button>';
+    h+='<button id="coin" class="dock-act '+((p.viewer&&p.viewer.coined)?'on':'')+'" title="投出星能块"><i class="fa-solid fa-square"></i><span id="coinCount">'+((p.counts&&p.counts.coins)||0)+'</span></button>';
     h+='<button id="fav" class="dock-act '+((p.viewer&&p.viewer.favorited)?'on':'')+'" title="收藏"><i class="'+((p.viewer&&p.viewer.favorited)?'fa-solid':'fa-regular')+' fa-star"></i><span id="favCount">'+((p.counts&&p.counts.favorites)||0)+'</span></button>';
     h+='<button id="recBtn" class="dock-act '+((p.viewer&&p.viewer.recommended)?'on':'')+'" data-post="'+esc(p.id)+'" title="推荐"><i class="fa-solid fa-thumbs-up"></i><span id="recBtnText">'+((p.viewer&&p.viewer.recommended)?'已推荐':'推荐')+'</span></button>';
     h+='<button id="copyLink" class="dock-act" title="分享 / 复制链接"><i class="fa-solid fa-share-nodes"></i><span>分享</span></button>';
@@ -1804,7 +1905,7 @@ function bindDetail(p){
     likeBtn.addEventListener('pointerdown',function(ev){
       if(ev.button&&ev.button!==0)return;
       down=true;long=false;sx=ev.clientX;sy=ev.clientY;clr();
-      timer=setTimeout(function(){timer=null;if(!down)return;long=true;toggleRecommend(p.id,likeBtn)},600);
+      timer=setTimeout(function(){timer=null;if(!down)return;long=true;tripleAction(p.id,likeBtn,p)},600);
     });
     likeBtn.addEventListener('pointermove',function(ev){if(down&&timer&&(Math.abs(ev.clientX-sx)>10||Math.abs(ev.clientY-sy)>10))clr()});
     likeBtn.addEventListener('pointerup',function(ev){
@@ -1833,7 +1934,7 @@ function bindDetail(p){
     api('/api/posts/'+encodeURIComponent(p.id)+'/coin',{method:'POST'}).then(function(j){
       coinBtn.classList.add('on');
       if($('#coinCount'))$('#coinCount').textContent=j.count!==undefined?j.count:Number($('#coinCount').textContent||0)+1;
-      toast('投币成功');
+      toast('已投出 1 颗星能块');
     }).catch(function(e){if(handleErr(e))return;toast(e.message)});
   };
   var recBtn=$('#recBtn');
@@ -1861,7 +1962,7 @@ function bindDetail(p){
   if(sendComment)sendComment.onclick=function(){
     var input=$('#newComment');var v=input.value.trim();if(!v){toast('先写点评论吧');return}
     sendComment.disabled=true;
-    api('/api/posts/'+encodeURIComponent(p.id)+'/comments',{method:'POST',body:{body:v}}).then(function(){toast('评论已发送');renderPost(p.id)}).catch(function(e){sendComment.disabled=false;if(handleErr(e))return;toast(e.message)});
+    api('/api/posts/'+encodeURIComponent(p.id)+'/comments',{method:'POST',body:{body:v}}).then(function(){commentFX();toast('评论已发送');setTimeout(function(){renderPost(p.id)},520)}).catch(function(e){sendComment.disabled=false;if(handleErr(e))return;toast(e.message)});
   };
   if(replyTarget)replyTarget.addEventListener('keydown',function(ev){if(ev.key==='Enter'&&!ev.shiftKey){ev.preventDefault();if(sendComment)sendComment.click()}});
   if(p.author&&p.author.handle&&TOKEN){
@@ -1916,7 +2017,7 @@ function renderCompose(){
     var draft=draftId?getDrafts().filter(function(d){return d.id===draftId})[0]||null:null;
     var st={
       id:(draft&&draft.id)||('d_'+Date.now().toString(36)),
-      title:(draft&&draft.title)||'',body:(draft&&draft.body)||'',tags:(draft&&draft.tags)||'',
+      title:(draft&&draft.title)||'',body:(draft&&draft.body)||'',tags:(draft&&draft.tags)||((CURRENT.query.get('wall')==='1')?'图墙':''),
       kind:(draft&&draft.kind)||'post',channelSlug:(draft&&draft.channelSlug)||channels[0].slug,
       coverVariant:(draft&&draft.coverVariant)||'',customCoverId:(draft&&draft.customCoverId)||null,
       customCoverUrl:(draft&&draft.customCoverUrl)||null,videoMediaId:(draft&&draft.videoMediaId)||null,

@@ -2,731 +2,124 @@
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<title>校园全景 · 建宸高级中学</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>建宸全景 · 建宸高级中学校园全景</title>
+<meta name="description" content="建宸高级中学校园全景：旋转查看俯视校园、宿舍、教学区、食堂等六个场景。学生二创项目。">
+<link rel="stylesheet" href="../jianchen/ui.css">
 <style>
-/* ============================================================
-   全局变量（参考星创学社）
-   ============================================================ */
-:root{
-  --bg:#FFFFFF;
-  --bg-soft:#F4F6FA;
-  --text:#0A0A0A;
-  --text-2:#4A5568;
-  --muted:#9AA4B2;
-  --blue:#3778e5;
-  --blue-light:#5B9EFF;
-  --blue-soft:rgba(55,120,229,.08);
-  --blue-line:rgba(55,120,229,.25);
+:root{--jc-panel-w:320px;--jc-dark:rgba(11,20,36,.55);--header-h:64px}
+html,body{width:100%;height:100%;overflow:hidden;background:#0b1424}
+body{height:100dvh}
+#viewer{position:fixed;inset:0;z-index:1;background:#0b1424}
+#canvas{display:block;width:100%;height:100%;touch-action:none;cursor:grab}
+#canvas:active{cursor:grabbing}
 
-  --glass-bg:rgba(255,255,255,.72);
-  --glass-bg-strong:rgba(255,255,255,.88);
-  --glass-border:rgba(0,0,0,.08);
+/* 顶部栏：与建宸校园共用页头组件；全屏时去掉白色底板 */
+.jc-header{position:fixed;top:0;left:0;right:0}
+.jc-header .brand{flex:none}
+.jc-actions{margin-left:auto;display:flex;align-items:center;gap:8px;flex:none}
+.jc-link{text-decoration:none}
+.jc-actions .btn.on{background:var(--blue-soft);border-color:var(--blue-line);color:var(--blue)}
+body.is-fullscreen .jc-header,:fullscreen .jc-header{background:transparent;border-bottom-color:transparent}
+body.is-fullscreen .brand,:fullscreen .brand{color:#fff;background:rgba(11,20,36,.5);padding:4px 12px 4px 8px;border-radius:999px}
+body.is-fullscreen .jc-link,:fullscreen .jc-link{color:#fff}
+body.is-fullscreen .jc-link:hover,:fullscreen .jc-link:hover{color:#bfe0ff}
+body.is-fullscreen .jc-actions .btn,:fullscreen .jc-actions .btn{background:rgba(11,20,36,.5);border-color:rgba(255,255,255,.3);color:#fff}
+body.is-fullscreen .jc-actions .btn:hover,:fullscreen .jc-actions .btn:hover{background:rgba(11,20,36,.68);border-color:rgba(255,255,255,.5)}
+body.is-fullscreen .jc-actions .btn.primary,:fullscreen .jc-actions .btn.primary{background:var(--blue);border-color:var(--blue);color:#fff}
+body.is-fullscreen .jc-actions .btn.primary:hover,:fullscreen .jc-actions .btn.primary:hover{background:var(--blue-hover);border-color:var(--blue-hover)}
+body.is-fullscreen .jc-actions .btn.on,:fullscreen .jc-actions .btn.on{background:var(--blue);border-color:var(--blue);color:#fff}
 
-  --nav-h:76px;
-  --sidebar-w:340px;
-  --ease:cubic-bezier(.22,.8,.22,1);
-  --ease-silk:cubic-bezier(.16,1,.3,1);
-  --ease-drawer:cubic-bezier(.16,1,.3,1);
-  --sans:"HarmonyOS Sans SC","PingFang SC","Source Han Sans SC","Microsoft YaHei",system-ui,-apple-system,sans-serif;
-  --mono:"JetBrains Mono","SF Mono",ui-monospace,Consolas,monospace;
-}
-*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;border-radius:0;}
-html,body{
-  width:100%;height:100%;
-  overflow:hidden;
-  background:#0a0a0a;
-  font-family:var(--sans);
-  font-size:16px;line-height:1.6;
-  color:var(--text);
-  -webkit-font-smoothing:antialiased;
-}
-body{height:100dvh;}
-a{color:inherit;text-decoration:none;}
-img{max-width:100%;display:block;}
-button{font-family:inherit;border:0;background:none;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent;}
-::selection{background:var(--blue);color:#fff;}
-::-webkit-scrollbar{display:none;}
+/* 场景侧栏 */
+.sidebar{position:fixed;top:var(--header-h);right:0;bottom:0;width:var(--jc-panel-w);max-width:92vw;z-index:25;display:flex;flex-direction:column;background:var(--paper);border-left:1px solid var(--line);transition:transform .22s ease}
+.sidebar.closed{transform:translateX(100%);pointer-events:none}
+.sidebar-handle{display:none;flex:none;padding:9px 0 3px;justify-content:center;align-items:center;cursor:grab;touch-action:none}
+.sidebar-handle span{display:block;width:40px;height:4px;border-radius:999px;background:#cbd9e7}
+.sidebar-header{flex:none;display:flex;align-items:flex-start;justify-content:space-between;gap:12px;padding:18px 18px 12px;border-bottom:1px solid var(--line)}
+.sidebar-header h2{font-size:var(--fs-lg);line-height:1.4}
+.sidebar-count{margin-top:2px;font-size:var(--fs-xs);color:var(--muted)}
+.sidebar-count .current{color:var(--blue);font-weight:700}
+.scene-list{flex:1;min-height:0;overflow-y:auto;padding:10px;display:flex;flex-direction:column;gap:4px}
+.scene-item{display:grid;grid-template-columns:26px minmax(0,1fr) 16px;align-items:center;gap:8px;width:100%;padding:11px 10px;border:1px solid transparent;border-radius:10px;background:transparent;text-align:left;color:var(--ink);transition:background-color .18s ease,border-color .18s ease}
+.scene-item:hover{background:var(--blue-soft)}
+.scene-item.active{background:var(--blue-soft);border-color:var(--blue-line)}
+.scene-item .num{font-size:var(--fs-xs);font-weight:700;color:var(--blue);font-variant-numeric:tabular-nums}
+.scene-item .name{display:block;font-size:var(--fs-sm);font-weight:600;line-height:1.45}
+.scene-item .date{display:block;margin-top:2px;font-size:var(--fs-xs);color:var(--muted);font-variant-numeric:tabular-nums}
+.scene-item .arrow{width:14px;height:14px;color:var(--muted);justify-self:end}
+.scene-item.active .arrow{color:var(--blue)}
+.sidebar-footer{flex:none;padding:14px 18px calc(16px + env(safe-area-inset-bottom,0px));border-top:1px solid var(--line)}
+.side-links{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:var(--fs-xs)}
+.side-links a{color:var(--blue-deep)}
+.side-links a:hover{color:var(--blue)}
+.side-copy{margin-top:8px;font-size:var(--fs-xs);color:var(--muted);line-height:1.7}
 
-/* ============================================================
-   全景容器
-   ============================================================ */
-#viewer{
-  position:fixed;inset:0;z-index:1;background:#0a0a0a;
-}
-#canvas{
-  display:block;width:100%;height:100%;
-  touch-action:none;cursor:grab;
-}
-#canvas:active{cursor:grabbing;}
+/* 侧栏开关与手机遮罩 */
+.sidebar-toggle{position:fixed;top:calc(var(--header-h) + 14px);right:16px;z-index:26;display:none;align-items:center;gap:6px;min-height:36px;padding:0 12px;border:1px solid var(--line);border-radius:8px;background:var(--paper);color:var(--blue-deep);font-size:var(--fs-xs);font-weight:600}
+.sidebar-toggle:hover{border-color:#b9d4ea;background:#f8fbff}
+.sidebar-toggle.show{display:inline-flex}
+.sidebar-toggle svg{width:14px;height:14px}
+body.is-fullscreen .sidebar-toggle{background:rgba(11,20,36,.5);border-color:rgba(255,255,255,.3);color:#fff}
+.sidebar-overlay{display:none;position:fixed;inset:0;z-index:24;background:rgba(11,20,36,.35);opacity:0;pointer-events:none;transition:opacity .2s ease}
+.sidebar-overlay.show{opacity:1;pointer-events:auto}
 
-/* ============================================================
-   顶部栏（半透明）
-   ============================================================ */
-.topbar{
-  position:fixed;top:0;left:0;right:0;z-index:30;
-  height:calc(var(--nav-h) + env(safe-area-inset-top, 0px));
-  padding:env(safe-area-inset-top, 0px) 24px 0;
-  display:flex;align-items:center;justify-content:space-between;gap:12px;
-  background:var(--glass-bg-strong);
-  -webkit-backdrop-filter:blur(24px) saturate(180%);
-  backdrop-filter:blur(24px) saturate(180%);
-  border-bottom:1px solid var(--glass-border);
-  pointer-events:none;
-}
-.topbar::before{
-  content:"";position:absolute;inset:0;pointer-events:none;
-  background-image:
-    linear-gradient(rgba(55,120,229,.04) 1px,transparent 1px),
-    linear-gradient(90deg,rgba(55,120,229,.04) 1px,transparent 1px);
-  background-size:48px 48px;
-  opacity:.5;
-}
+/* 操作提示 */
+.hint{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:22;display:flex;align-items:center;gap:12px;padding:8px 16px;border-radius:999px;background:rgba(11,20,36,.68);color:#fff;font-size:var(--fs-xs);line-height:1.4;opacity:0;pointer-events:none;transition:opacity .3s ease;max-width:calc(100vw - 24px);white-space:nowrap}
+.hint.show{opacity:1}
+.mobile-only{display:none}
 
-.topbar-brand{
-  pointer-events:auto;
-  display:flex;align-items:center;gap:14px;
-  position:relative;z-index:1;
-  min-width:0;
-}
-.topbar-brand .brand-line{
-  width:2px;height:26px;background:rgba(0,0,0,.22);flex:none;
-}
-.topbar-brand img{
-  height:44px;width:auto;display:block;
-  transition:transform .3s var(--ease);
-  flex-shrink:0;
-}
-.topbar-brand:hover img{transform:scale(1.04);}
-.topbar-brand .brand-text{
-  display:flex;flex-direction:column;line-height:1.15;min-width:0;
-}
-.topbar-brand .brand-title{
-  font-size:15px;font-weight:800;letter-spacing:.02em;color:var(--text);
-  white-space:nowrap;
-}
-.topbar-brand .brand-title .hl{color:var(--blue);}
-.topbar-brand .brand-sub{
-  font-family:var(--mono);font-size:9.5px;font-weight:400;
-  letter-spacing:.24em;color:var(--muted);
-  text-transform:uppercase;margin-top:2px;
-  white-space:nowrap;
-}
+/* 页尾信息（手机放在侧栏页尾） */
+.jc-credit{position:fixed;left:18px;bottom:18px;z-index:22;display:flex;align-items:center;flex-wrap:wrap;gap:6px 12px;max-width:420px;padding:7px 12px;border-radius:999px;background:rgba(11,20,36,.58);color:#fff;font-size:var(--fs-xs);line-height:1.5}
+.jc-credit a{color:#fff}
+.jc-credit a:hover{color:#bfe0ff}
+body.is-fullscreen .jc-credit{background:rgba(11,20,36,.58)}
 
-.topbar-actions{
-  pointer-events:auto;
-  display:flex;align-items:center;gap:8px;flex-wrap:wrap;
-  position:relative;z-index:1;
-  flex-shrink:0;
-}
+/* 加载 */
+.loading{position:fixed;inset:0;z-index:60;display:flex;align-items:center;justify-content:center;padding:20px;background:var(--jc-dark);opacity:0;pointer-events:none;transition:opacity .2s ease}
+.loading.show{opacity:1;pointer-events:auto}
+.loading-card{width:min(360px,100%);background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:22px 22px 18px;text-align:center}
+.loading-title{font-size:var(--fs-md);font-weight:700;line-height:1.5}
+.loading-scene{margin-top:3px;font-size:var(--fs-xs);color:var(--muted)}
+.loading-track{height:4px;margin-top:14px;border-radius:999px;background:var(--blue-soft);overflow:hidden}
+.loading-bar{height:100%;width:0;border-radius:999px;background:var(--blue);transition:width .2s linear}
+.loading-bar.indeterminate{width:40%;animation:loadingSlide 1.2s ease-in-out infinite}
+@keyframes loadingSlide{0%{transform:translateX(-110%)}100%{transform:translateX(260%)}}
+.loading-text{margin-top:8px;min-height:20px;font-size:var(--fs-xs);color:var(--muted)}
 
-.tb-btn{
-  position:relative;
-  display:inline-flex;align-items:center;gap:7px;
-  padding:9px 16px;
-  background:rgba(255,255,255,.55);
-  border:1px solid var(--glass-border);
-  color:var(--text-2);
-  font-family:var(--sans);
-  font-size:12.5px;font-weight:600;letter-spacing:.02em;
-  line-height:1;
-  cursor:pointer;
-  overflow:hidden;
-  white-space:nowrap;
-  -webkit-backdrop-filter:blur(10px);
-  backdrop-filter:blur(10px);
-  transition:color .3s var(--ease),border-color .3s var(--ease),background .3s var(--ease),transform .3s var(--ease);
-}
-.tb-btn::before{
-  content:"";position:absolute;inset:0;
-  background:var(--blue);
-  z-index:0;
-  transform:translateX(-100%);
-  transition:transform .45s var(--ease-silk);
-  pointer-events:none;
-}
-.tb-btn > *{position:relative;z-index:1;}
-.tb-btn:hover{color:#fff;border-color:var(--blue);transform:translateY(-1px);}
-.tb-btn:hover::before{transform:translateX(0);}
-.tb-btn:active{transform:translateY(0) scale(.98);}
-.tb-btn.on{background:var(--blue);border-color:var(--blue);color:#fff;}
-.tb-btn svg{width:14px;height:14px;flex:none;}
+/* 错误提示 */
+.error-toast{position:fixed;left:50%;bottom:84px;transform:translateX(-50%);z-index:70;display:none;flex-direction:column;align-items:center;gap:10px;width:min(420px,calc(100vw - 28px));padding:18px;background:var(--paper);border:1px solid var(--line);border-radius:14px;color:var(--ink);text-align:center}
+.error-toast.show{display:flex}
+.err-icon{display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:var(--blue-soft);color:var(--blue);flex:none}
+.err-icon svg{width:18px;height:18px}
+.err-msg{font-size:var(--fs-sm);line-height:1.6}
+.err-msg .err-hl{color:var(--blue);font-weight:700}
 
-.tb-btn.tb-stellar{
-  background:var(--blue);
-  border-color:var(--blue);
-  color:#fff;
-}
-.tb-btn.tb-stellar::before{background:var(--text);}
-.tb-btn.tb-stellar:hover{border-color:var(--text);}
-
-/* ============================================================
-   侧边抽拉栏
-   ============================================================ */
-.sidebar{
-  position:fixed;
-  top:calc(var(--nav-h) + env(safe-area-inset-top, 0px));
-  right:0;
-  bottom:0;
-  width:var(--sidebar-w);
-  max-width:92vw;
-  z-index:25;
-  background:var(--glass-bg-strong);
-  -webkit-backdrop-filter:blur(28px) saturate(180%);
-  backdrop-filter:blur(28px) saturate(180%);
-  border-left:1px solid var(--glass-border);
-  display:flex;flex-direction:column;
-  transform:translateX(0);
-  transition:transform .6s var(--ease-drawer);
-  will-change:transform;
-}
-.sidebar::before{
-  content:"";position:absolute;inset:0;pointer-events:none;
-  background-image:
-    linear-gradient(rgba(55,120,229,.05) 1px,transparent 1px),
-    linear-gradient(90deg,rgba(55,120,229,.05) 1px,transparent 1px);
-  background-size:48px 48px;
-  -webkit-mask-image:radial-gradient(ellipse 80% 60% at 50% 40%,#000 20%,transparent 100%);
-  mask-image:radial-gradient(ellipse 80% 60% at 50% 40%,#000 20%,transparent 100%);
-}
-.sidebar.closed{
-  transform:translateX(100%);
-  pointer-events:none;
-}
-
-.sidebar-handle{
-  display:none;
-  flex-shrink:0;
-  padding:10px 0 4px;
-  justify-content:center;
-  align-items:center;
-  cursor:grab;
-  touch-action:none;
-  -webkit-tap-highlight-color:transparent;
-}
-.sidebar-handle:active{cursor:grabbing;}
-.sidebar-handle span{
-  display:block;
-  width:40px;height:4px;
-  background:rgba(0,0,0,.18);
-  border-radius:2px;
-}
-
-.sidebar-header{
-  position:relative;z-index:1;
-  flex:none;
-  padding:22px 22px 18px;
-  border-bottom:1px solid var(--glass-border);
-  display:flex;align-items:flex-start;justify-content:space-between;gap:12px;
-}
-.sidebar-header .sh-titles{min-width:0;}
-.sidebar-header .sh-eyebrow{
-  font-family:var(--mono);font-size:10px;letter-spacing:.32em;
-  color:var(--blue);margin-bottom:6px;text-transform:uppercase;
-}
-.sidebar-header h2{
-  font-size:20px;font-weight:800;letter-spacing:-.02em;
-  color:var(--text);line-height:1.2;
-}
-.sidebar-header .sh-count{
-  font-family:var(--mono);font-size:11px;letter-spacing:.14em;
-  color:var(--muted);margin-top:6px;
-}
-.sidebar-header .sh-count .current{color:var(--blue);font-weight:700;}
-.sidebar-close{
-  flex:none;
-  width:36px;height:36px;
-  display:grid;place-items:center;
-  border:1px solid var(--glass-border);
-  background:rgba(255,255,255,.4);
-  color:var(--text-2);
-  cursor:pointer;
-  transition:color .3s var(--ease),border-color .3s var(--ease),transform .35s var(--ease);
-}
-.sidebar-close:hover{color:var(--blue);border-color:var(--blue-line);transform:rotate(90deg);}
-.sidebar-close svg{width:14px;height:14px;}
-
-.sidebar-list{
-  position:relative;z-index:1;
-  flex:1;min-height:0;
-  overflow-y:auto;
-  padding:10px 0 8px;
-  list-style:none;
-  -webkit-overflow-scrolling:touch;
-}
-.sidebar-list li{
-  opacity:0;
-  transform:translateX(20px);
-  animation:sidebarItemIn .5s var(--ease-silk) forwards;
-}
-.sidebar-list li:nth-child(1){animation-delay:.06s;}
-.sidebar-list li:nth-child(2){animation-delay:.12s;}
-.sidebar-list li:nth-child(3){animation-delay:.18s;}
-.sidebar-list li:nth-child(4){animation-delay:.24s;}
-.sidebar-list li:nth-child(5){animation-delay:.30s;}
-.sidebar-list li:nth-child(6){animation-delay:.36s;}
-@keyframes sidebarItemIn{to{opacity:1;transform:translateX(0);}}
-
-.scene-item{
-  position:relative;
-  width:100%;
-  display:grid;
-  grid-template-columns:auto 1fr auto;
-  align-items:center;
-  gap:14px;
-  padding:16px 22px;
-  background:transparent;
-  border:0;
-  border-left:3px solid transparent;
-  color:var(--text-2);
-  font-family:var(--sans);
-  text-align:left;
-  cursor:pointer;
-  overflow:hidden;
-  isolation:isolate;
-  transition:color .3s var(--ease),padding-left .35s var(--ease),border-color .3s var(--ease);
-}
-.scene-item::before{
-  content:"";position:absolute;inset:0;
-  background:var(--blue-soft);
-  transform:translateX(-100%);
-  transition:transform .5s var(--ease-silk);
-  z-index:0;pointer-events:none;
-}
-.scene-item:hover::before{transform:translateX(0);}
-.scene-item > *{position:relative;z-index:1;}
-
-.scene-item .scene-num{
-  font-family:var(--mono);font-size:11px;font-weight:700;
-  letter-spacing:.06em;color:var(--blue);flex:none;
-  padding-top:2px;
-}
-.scene-item .scene-info{min-width:0;}
-.scene-item .scene-name{
-  display:block;
-  font-size:13.5px;font-weight:700;color:var(--text);
-  line-height:1.35;letter-spacing:.005em;
-  overflow-wrap:break-word;
-}
-.scene-item .scene-date{
-  display:block;
-  font-family:var(--mono);font-size:10px;letter-spacing:.14em;
-  color:var(--muted);margin-top:4px;text-transform:uppercase;
-}
-.scene-item .scene-arrow{
-  width:16px;height:16px;flex:none;
-  color:var(--muted);
-  opacity:0;
-  transform:translateX(-6px);
-  transition:opacity .3s var(--ease),transform .3s var(--ease),color .3s var(--ease);
-}
-.scene-item:hover .scene-arrow{opacity:1;transform:translateX(0);color:var(--blue);}
-.scene-item.active{
-  border-left-color:var(--blue);
-  color:var(--text);
-  padding-left:26px;
-}
-.scene-item.active .scene-name{color:var(--blue);}
-.scene-item.active .scene-arrow{opacity:1;transform:translateX(0);color:var(--blue);}
-
-.sidebar-footer{
-  position:relative;z-index:1;
-  flex:none;
-  padding:16px 22px calc(20px + env(safe-area-inset-bottom, 0px));
-  border-top:1px solid var(--glass-border);
-  background:transparent;
-}
-.stellar-link{
-  position:relative;
-  display:flex;align-items:center;justify-content:space-between;gap:10px;
-  width:100%;
-  padding:13px 16px;
-  background:rgba(55,120,229,.15);
-  border:1px solid var(--blue-line);
-  color:var(--blue);
-  font-family:var(--sans);
-  font-size:13px;font-weight:700;letter-spacing:.02em;
-  overflow:hidden;
-  isolation:isolate;
-  cursor:pointer;
-  -webkit-backdrop-filter:blur(10px);
-  backdrop-filter:blur(10px);
-  transition:color .35s var(--ease),border-color .35s var(--ease),transform .3s var(--ease);
-}
-.stellar-link::before{
-  content:"";position:absolute;inset:0;background:var(--blue);
-  transform:translateX(-100%);z-index:0;pointer-events:none;
-  transition:transform .5s var(--ease-silk);
-}
-.stellar-link > *{position:relative;z-index:1;}
-.stellar-link:hover{color:#fff;border-color:var(--blue);transform:translateY(-2px);}
-.stellar-link:hover::before{transform:translateX(0);}
-.stellar-link:active{transform:translateY(0) scale(.98);}
-.stellar-link .sl-text{display:flex;flex-direction:column;gap:2px;min-width:0;}
-.stellar-link .sl-title{font-size:13px;font-weight:800;letter-spacing:.01em;}
-.stellar-link .sl-en{
-  font-family:var(--mono);font-size:9.5px;font-weight:400;
-  letter-spacing:.24em;opacity:.7;text-transform:uppercase;
-}
-.stellar-link svg{width:15px;height:15px;flex:none;}
-
-/* ============================================================
-   侧栏遮罩
-   ============================================================ */
-.sidebar-overlay{
-  display:none;
-  position:fixed;
-  inset:0;
-  background:rgba(0,0,0,.35);
-  z-index:24;
-  opacity:0;
-  pointer-events:none;
-  transition:opacity .4s var(--ease-silk);
-  -webkit-backdrop-filter:blur(3px);
-  backdrop-filter:blur(3px);
-}
-
-/* ============================================================
-   抽屉开关按钮
-   ============================================================ */
-.sidebar-toggle{
-  position:fixed;
-  top:calc(var(--nav-h) + env(safe-area-inset-top, 0px) + 16px);
-  right:16px;
-  z-index:26;
-  width:48px;height:48px;
-  display:none;
-  align-items:center;justify-content:center;
-  background:var(--glass-bg-strong);
-  -webkit-backdrop-filter:blur(18px) saturate(180%);
-  backdrop-filter:blur(18px) saturate(180%);
-  border:1px solid var(--glass-border);
-  color:var(--text);
-  cursor:pointer;
-  box-shadow:0 8px 28px rgba(10,10,10,.12);
-  transition:color .3s var(--ease),border-color .3s var(--ease),transform .35s var(--ease),box-shadow .3s var(--ease);
-}
-.sidebar-toggle.show{display:flex;}
-.sidebar-toggle:hover{
-  color:var(--blue);border-color:var(--blue-line);
-  transform:translateY(-2px);
-  box-shadow:0 12px 32px rgba(55,120,229,.2);
-}
-.sidebar-toggle svg{width:18px;height:18px;}
-
-/* ============================================================
-   底部提示条
-   ============================================================ */
-.hint{
-  position:fixed;
-  left:50%;
-  bottom:calc(28px + env(safe-area-inset-bottom, 0px));
-  transform:translateX(-50%) translateY(12px);
-  z-index:22;
-  display:inline-flex;align-items:center;gap:10px;
-  padding:9px 18px;
-  background:var(--glass-bg-strong);
-  -webkit-backdrop-filter:blur(20px) saturate(180%);
-  backdrop-filter:blur(20px) saturate(180%);
-  border:1px solid var(--glass-border);
-  color:var(--text-2);
-  font-family:var(--mono);font-size:11px;font-weight:500;
-  letter-spacing:.1em;
-  opacity:0;
-  pointer-events:none;
-  transition:opacity .6s var(--ease-silk),transform .6s var(--ease-silk);
-  white-space:nowrap;
-  max-width:90vw;
-  overflow:hidden;
-  text-overflow:ellipsis;
-}
-.hint.show{opacity:1;transform:translateX(-50%) translateY(0);}
-.hint .key{
-  display:inline-flex;align-items:center;justify-content:center;
-  padding:2px 8px;
-  background:var(--blue-soft);
-  border:1px solid var(--blue-line);
-  color:var(--blue);
-  font-size:10px;font-weight:700;letter-spacing:.06em;
-}
-.hint .sep{color:var(--muted);opacity:.5;}
-
-/* ============================================================
-   加载遮罩
-   ============================================================ */
-.loading{
-  position:fixed;inset:0;z-index:40;
-  display:flex;flex-direction:column;
-  align-items:center;justify-content:center;
-  padding:24px;
-  background:rgba(10,10,10,.72);
-  -webkit-backdrop-filter:blur(12px);
-  backdrop-filter:blur(12px);
-  opacity:0;pointer-events:none;
-  transition:opacity .4s var(--ease-silk);
-  text-align:center;
-}
-.loading.show{opacity:1;pointer-events:auto;}
-.loading-scene{
-  font-size:15px;font-weight:700;letter-spacing:.02em;
-  color:#fff;margin-bottom:8px;
-}
-.loading-scene .hl{color:var(--blue-light);}
-.loading-row{
-  display:flex;align-items:center;gap:14px;margin-bottom:12px;
-}
-.loading-spinner{
-  width:28px;height:28px;flex:none;
-  border:2px solid rgba(255,255,255,.15);
-  border-top-color:var(--blue-light);
-  border-radius:50%;
-  animation:spin .9s linear infinite;
-}
-@keyframes spin{to{transform:rotate(360deg);}}
-.loading-text{
-  font-family:var(--mono);font-size:13px;font-weight:600;
-  letter-spacing:.06em;color:rgba(255,255,255,.85);
-  min-width:56px;text-align:left;
-}
-.loading-note{
-  font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;
-  color:rgba(255,255,255,.4);text-transform:uppercase;
-}
-.loading-note .hl{color:var(--blue-light);font-weight:600;}
-
-/* ============================================================
-   伪进度条
-   ============================================================ */
-.fake-progress{
-  position:fixed;
-  top:0;left:0;right:0;
-  height:2px;
-  z-index:50;
-  background:transparent;
-  pointer-events:none;
-  opacity:0;
-  transition:opacity .3s var(--ease);
-}
-.fake-progress.show{opacity:1;}
-.fake-progress-bar{
-  height:100%;
-  width:0%;
-  background:linear-gradient(90deg,var(--blue),var(--blue-light));
-  transition:width .35s linear;
-  box-shadow:0 0 12px rgba(55,120,229,.6);
-}
-
-/* ============================================================
-   黑场过渡
-   ============================================================ */
-.transition-overlay{
-  position:fixed;inset:0;z-index:20;
-  background:#000;
-  opacity:0;pointer-events:none;
-  transition:opacity .35s var(--ease-silk);
-}
-.transition-overlay.active{opacity:1;pointer-events:auto;}
-
-/* ============================================================
-   错误提示
-   ============================================================ */
-.error-toast{
-  position:fixed;
-  left:50%;
-  bottom:calc(90px + env(safe-area-inset-bottom, 0px));
-  transform:translateX(-50%) translateY(16px);
-  z-index:45;
-  display:flex;flex-direction:column;align-items:center;gap:10px;
-  padding:16px 22px;
-  max-width:92vw;
-  background:var(--glass-bg-strong);
-  -webkit-backdrop-filter:blur(24px) saturate(180%);
-  backdrop-filter:blur(24px) saturate(180%);
-  border:1px solid var(--glass-border);
-  box-shadow:0 20px 60px rgba(10,10,10,.18);
-  color:var(--text);
-  font-family:var(--sans);font-size:13px;font-weight:600;
-  letter-spacing:.01em;line-height:1.6;
-  opacity:0;pointer-events:none;
-  transition:opacity .35s var(--ease-silk),transform .35s var(--ease-silk);
-  text-align:center;
-}
-.error-toast.show{opacity:1;transform:translateX(-50%) translateY(0);pointer-events:auto;}
-.error-toast .err-icon{
-  width:40px;height:40px;flex:none;
-  display:grid;place-items:center;
-  background:var(--blue-soft);
-  border:1px solid var(--blue-line);
-  color:var(--blue);
-}
-.error-toast .err-icon svg{width:20px;height:20px;}
-.error-toast .err-msg{min-width:0;}
-.error-toast .err-msg .err-hl{color:var(--blue);font-weight:800;}
-.error-toast .retry-btn{
-  display:inline-flex;align-items:center;gap:8px;
-  padding:9px 22px;
-  background:var(--blue);
-  border:1px solid var(--blue);
-  color:#fff;
-  font-family:var(--sans);font-size:12.5px;font-weight:700;
-  letter-spacing:.02em;
-  cursor:pointer;
-  transition:background .3s var(--ease),transform .3s var(--ease),box-shadow .3s var(--ease);
-}
-.error-toast .retry-btn:hover{
-  background:var(--blue-light);
-  transform:translateY(-2px);
-  box-shadow:0 10px 26px rgba(55,120,229,.28);
-}
-.error-toast .retry-btn:active{transform:translateY(0) scale(.97);}
-.error-toast .retry-btn svg{width:14px;height:14px;}
-
-/* ============================================================
-   响应式：平板
-   ============================================================ */
 @media (max-width:1024px){
-  :root{--nav-h:64px;--sidebar-w:320px;}
-  .topbar{padding:env(safe-area-inset-top, 0px) 16px 0;}
-  .topbar-brand img{height:38px;}
-  .topbar-brand .brand-title{font-size:14px;}
-  .topbar-brand .brand-sub{font-size:9px;}
-  .tb-btn{padding:8px 13px;font-size:12px;}
-  .sidebar-header{padding:18px 18px 14px;}
-  .sidebar-header h2{font-size:18px;}
-  .scene-item{padding:14px 18px;gap:12px;}
-  .scene-item.active{padding-left:22px;}
-  .sidebar-footer{padding:14px 18px calc(16px + env(safe-area-inset-bottom, 0px));}
+  .jc-credit{display:none}
 }
-
-/* ============================================================
-   响应式：手机（底部抽屉）
-   ============================================================ */
+@media (max-width:900px){
+  .jc-link{display:none}
+}
 @media (max-width:680px){
-  :root{--nav-h:54px;}
-
-  .topbar{
-    padding:env(safe-area-inset-top, 0px) 12px 0;
-    gap:8px;
-  }
-  .topbar-brand{gap:8px;}
-  .topbar-brand .brand-line{height:20px;}
-  .topbar-brand img{height:32px;}
-  .topbar-brand .brand-title{font-size:13px;}
-  .topbar-brand .brand-sub{font-size:8.5px;letter-spacing:.2em;display:none;}
-  .topbar-actions{gap:6px;}
-  .tb-btn{padding:7px 11px;font-size:11px;gap:5px;}
-  .tb-btn svg{width:12px;height:12px;}
-  .tb-btn .tb-label{display:none;}
-  .desktop-only{display:none !important;}
-
-  .sidebar{
-    top:auto;
-    left:0;
-    right:0;
-    bottom:0;
-    width:100%;
-    max-width:100%;
-    height:auto;
-    max-height:68vh;
-    border-left:0;
-    border-top:1px solid var(--glass-border);
-    border-radius:16px 16px 0 0;
-    transform:translateY(0);
-    box-shadow:0 -12px 44px rgba(10,10,10,.2);
-    overflow:hidden;
-  }
-  .sidebar.closed{
-    transform:translateY(100%);
-    pointer-events:none;
-  }
-
-  .sidebar-handle{display:flex;}
-
-  .sidebar-header{
-    padding:6px 18px 12px;
-    border-bottom:1px solid var(--glass-border);
-  }
-  .sidebar-header .sh-eyebrow{font-size:9px;letter-spacing:.28em;}
-  .sidebar-header h2{font-size:16px;}
-  .sidebar-header .sh-count{font-size:10px;}
-  .sidebar-close{width:32px;height:32px;}
-  .sidebar-close svg{width:12px;height:12px;}
-
-  .sidebar-list{
-    padding:4px 0;
-    max-height:calc(68vh - 200px);
-  }
-  .scene-item{padding:13px 18px;gap:12px;}
-  .scene-item.active{padding-left:22px;}
-  .scene-item .scene-num{font-size:10px;}
-  .scene-item .scene-name{font-size:13px;}
-  .scene-item .scene-date{font-size:9px;}
-  .scene-item .scene-arrow{width:14px;height:14px;}
-
-  .sidebar-footer{
-    padding:10px 18px calc(14px + env(safe-area-inset-bottom, 0px));
-  }
-  .stellar-link{padding:11px 14px;font-size:12.5px;}
-  .stellar-link .sl-en{font-size:8.5px;}
-  .stellar-link svg{width:14px;height:14px;}
-
-  .sidebar-overlay{
-    display:block;
-    top:calc(var(--nav-h) + env(safe-area-inset-top, 0px));
-  }
-  .sidebar-overlay.show{
-    opacity:1;
-    pointer-events:auto;
-  }
-
-  .sidebar-toggle{
-    top:auto;
-    right:12px;
-    bottom:calc(20px + env(safe-area-inset-bottom, 0px));
-    width:46px;height:46px;
-  }
-  .sidebar-toggle svg{width:16px;height:16px;}
-
-  .hint{
-    top:calc(var(--nav-h) + env(safe-area-inset-top, 0px) + 12px);
-    bottom:auto;
-    padding:7px 14px;
-    font-size:9.5px;letter-spacing:.06em;
-    max-width:calc(100vw - 24px);
-    transform:translateX(-50%) translateY(-10px);
-  }
-  .hint.show{transform:translateX(-50%) translateY(0);}
-  .hint .key{padding:1px 6px;font-size:9px;}
-  .hint .hide-mobile{display:none;}
-
-  .loading-scene{font-size:13.5px;}
-  .loading-text{font-size:11.5px;}
-  .loading-note{font-size:9px;letter-spacing:.12em;}
-  .loading-spinner{width:24px;height:24px;}
-
-  .error-toast{
-    top:50%;
-    bottom:auto;
-    padding:14px 18px;
-    gap:8px;
-    transform:translate(-50%,-50%) scale(.94);
-  }
-  .error-toast.show{transform:translate(-50%,-50%) scale(1);}
-  .error-toast .err-icon{width:36px;height:36px;}
-  .error-toast .err-icon svg{width:18px;height:18px;}
-  .error-toast .retry-btn{padding:8px 18px;font-size:12px;}
+  :root{--jc-panel-w:100%;--header-h:56px}
+  .jc-actions{gap:6px}
+  .jc-actions .btn{width:36px;min-height:36px;padding:0}
+  .jc-actions .btn .btn-label{display:none}
+  .brand img{height:30px}
+  .sidebar{top:var(--header-h);left:0;right:0;bottom:0;width:100%;max-width:100%;border-left:0;border-top:1px solid var(--line);border-radius:16px 16px 0 0;transform:translateY(0);max-height:76vh;height:76vh;top:auto}
+  .sidebar.closed{transform:translateY(100%)}
+  .sidebar-handle{display:flex}
+  .sidebar-overlay{display:block}
+  .sidebar-header{padding:6px 18px 12px}
+  .sidebar-footer{padding:12px 18px calc(14px + env(safe-area-inset-bottom,0px))}
+  .sidebar-toggle{top:auto;right:12px;bottom:calc(18px + env(safe-area-inset-bottom,0px))}
+  .hint{bottom:calc(72px + env(safe-area-inset-bottom,0px));gap:8px;padding:7px 13px}
+  .desktop-only{display:none}
+  .mobile-only{display:inline}
+  .error-toast{bottom:calc(72px + env(safe-area-inset-bottom,0px))}
 }
-
-@media (max-width:400px){
-  :root{--nav-h:50px;}
-  .topbar-brand img{height:28px;}
-  .topbar-brand .brand-title{font-size:12px;}
-  .tb-btn{padding:6px 9px;font-size:10.5px;}
-  .sidebar{max-height:72vh;}
-  .sidebar-header h2{font-size:15px;}
-  .scene-item{padding:12px 16px;}
-  .scene-item .scene-name{font-size:12.5px;}
-  .sidebar-list{max-height:calc(72vh - 190px);}
+@media (max-width:380px){
+  .brand-name{display:none}
 }
 </style>
 <link rel="icon" href="/favicon.ico" sizes="any">
@@ -739,741 +132,541 @@ button{font-family:inherit;border:0;background:none;color:inherit;cursor:pointer
 </head>
 <body>
 
-<div id="viewer">
-  <canvas id="canvas"></canvas>
-</div>
+<div id="viewer"><canvas id="canvas" aria-label="建宸高中校园全景，拖动旋转，滚轮或双指缩放"></canvas></div>
 
-<div class="fake-progress" id="fakeProgress">
-  <div class="fake-progress-bar" id="fakeProgressBar"></div>
-</div>
-
-<header class="topbar">
-  <div class="topbar-brand">
-    <span class="brand-line"></span>
-    <img src="https://stsge.cn/stsg/logo-xingchuangxueshe-2.webp" alt="星创学社 Stellar Sage">
-    <div class="brand-text">
-      <span class="brand-title">校园<span class="hl">全景</span></span>
-      <span class="brand-sub">Jian Chen High School</span>
-    </div>
-  </div>
-  <div class="topbar-actions">
-    <a class="tb-btn tb-stellar" href="https://stsge.cn/" target="_blank" rel="noopener" aria-label="前往星创学社">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
-      <span class="tb-label">星创学社</span>
+<header class="site-header jc-header" id="topbar">
+  <div class="site-header-inner">
+    <a class="brand" href="./" aria-label="建宸全景首页">
+      <img src="../stsg/jianchen-logo.png" alt="建宸高级中学校徽">
+      <span class="brand-name">建宸全景</span>
     </a>
-    <button class="tb-btn" id="btnAuto" type="button" aria-label="自动旋转">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10"/><path d="M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg>
-      <span class="tb-label">自动旋转</span>
-    </button>
-    <button class="tb-btn" id="btnReset" type="button" aria-label="重置视角">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
-      <span class="tb-label">重置</span>
-    </button>
-    <button class="tb-btn" id="btnFull" type="button" aria-label="全屏">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/></svg>
-      <span class="tb-label">全屏</span>
-    </button>
+    <div class="jc-actions">
+      <a class="header-link jc-link" href="../jianchen/">建宸校园</a>
+      <a class="header-link jc-link" href="../nav/">网站导航</a>
+      <button class="btn" id="btnAuto" type="button" aria-pressed="false" aria-label="自动旋转" title="自动旋转">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10"/><path d="M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg>
+        <span class="btn-label">自动旋转</span>
+      </button>
+      <button class="btn" id="btnReset" type="button" aria-label="重置视角" title="重置视角">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
+        <span class="btn-label">重置视角</span>
+      </button>
+      <button class="btn primary" id="btnFull" type="button" aria-label="进入全屏" title="进入全屏">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/></svg>
+        <span class="btn-label">全屏</span>
+      </button>
+    </div>
   </div>
 </header>
 
 <div class="sidebar-overlay" id="sidebarOverlay"></div>
 
-<aside class="sidebar" id="sidebar">
-  <div class="sidebar-handle" id="sidebarHandle" aria-hidden="true">
-    <span></span>
-  </div>
-
+<aside class="sidebar" id="sidebar" aria-label="全景场景列表">
+  <div class="sidebar-handle" id="sidebarHandle" aria-hidden="true"><span></span></div>
   <div class="sidebar-header">
-    <div class="sh-titles">
-      <div class="sh-eyebrow">Scenes · 场景导航</div>
+    <div>
       <h2>校园全景</h2>
-      <div class="sh-count"><span class="current" id="sceneCurrent">01</span> / <span id="sceneTotal">06</span> · 点击切换</div>
+      <p class="sidebar-count"><span class="current" id="sceneCurrent">01</span> / <span id="sceneTotal">06</span> 个场景</p>
     </div>
-    <button class="sidebar-close" id="sidebarClose" type="button" aria-label="收起">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+    <button class="icon-btn" id="sidebarClose" type="button" aria-label="收起场景列表" title="收起场景列表">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg>
     </button>
   </div>
-
-  <ul class="sidebar-list" id="sidebarList"></ul>
-
+  <ul class="scene-list" id="sidebarList"></ul>
   <div class="sidebar-footer">
-    <a class="stellar-link" href="https://stsge.cn/" target="_blank" rel="noopener">
-      <div class="sl-text">
-        <span class="sl-title">前往星创学社</span>
-        <span class="sl-en">Stellar Sage</span>
-      </div>
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
-    </a>
+    <div class="side-links">
+      <a href="../jianchen/">建宸校园</a>
+      <a href="../nav/">网站导航</a>
+      <a href="../">星创学社官网</a>
+    </div>
+    <p class="side-copy">建宸全景 · 学生二创项目<br>© 2026 星创学社</p>
   </div>
 </aside>
 
 <button class="sidebar-toggle" id="sidebarToggle" type="button" aria-label="展开场景列表">
-  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+  <span>场景列表</span>
 </button>
 
-<div class="hint" id="hint">
-  <span class="key">拖动</span>
-  <span class="hide-mobile">旋转</span>
-  <span class="sep">/</span>
-  <span class="key">滚轮</span>
-  <span class="hide-mobile">缩放</span>
-  <span class="sep">/</span>
-  <span class="key">抽屉</span>
-  <span class="hide-mobile">切换场景</span>
+<div class="hint" id="hint" role="status">
+  <span>拖动旋转</span>
+  <span class="desktop-only">滚轮缩放</span>
+  <span class="mobile-only">双指缩放</span>
+  <span>场景列表切换</span>
 </div>
 
-<div class="loading" id="loading">
-  <div class="loading-scene"><span class="hl">校园全景</span> · 加载中</div>
-  <div class="loading-row">
-    <div class="loading-spinner"></div>
-    <span class="loading-text" id="loadingText">0%</span>
+<footer class="jc-credit">
+  <span>建宸全景 · 学生二创项目 · © 2026 星创学社</span>
+  <a href="../jianchen/">建宸校园</a>
+  <a href="../nav/">网站导航</a>
+</footer>
+
+<div class="loading" id="loading" role="status" aria-live="polite">
+  <div class="loading-card">
+    <p class="loading-title" id="loadingTitle">正在加载校园全景</p>
+    <p class="loading-scene" id="loadingScene"></p>
+    <div class="loading-track" id="loadingTrack"><div class="loading-bar indeterminate" id="loadingBar"></div></div>
+    <p class="loading-text" id="loadingText">加载中</p>
   </div>
-  <div class="loading-note" id="loadingNote">正在从 <span class="hl">CDN</span> 加载</div>
 </div>
 
-<div class="transition-overlay" id="transitionOverlay"></div>
-
-<div class="error-toast" id="errorToast">
+<div class="error-toast" id="errorToast" role="alert">
   <div class="err-icon">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
   </div>
-  <div class="err-msg" id="errMsg">全景图加载失败，可能网络不稳定</div>
-  <button class="retry-btn" id="retryBtn" type="button">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10"/><path d="M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg>
-    点击重试
-  </button>
+  <div class="err-msg" id="errMsg">全景图加载失败，可能网络不稳定。</div>
+  <button class="btn primary" id="retryBtn" type="button">重新加载</button>
 </div>
 
-<script src="https://stsge.cn/jc/three.min.js"></script>
+<script src="three.min.js"></script>
 <script>
 (function(){
 'use strict';
 
-/* ============================================================
-   场景数据
-   加载顺序：CDN 优先（速度快、国内访问稳）
-   raw.githubusercontent 作为备用
-   ============================================================ */
-var SCENES = [
-  {
-    name: '俯视校园全景',
-    date: '2025.11.29',
-    urls: [
-      'https://stsge.cn/jc/pano-01.webp',
-      'https://stsge.cn/jc/pano-01.jpg'
-    ]
-  },
-  {
-    name: '宿舍-雅苑-儒苑',
-    date: '2026.09.26',
-    urls: [
-      'https://stsge.cn/jc/pano-02.webp',
-      'https://stsge.cn/jc/pano-02.jpg'
-    ]
-  },
-  {
-    name: '教学区-博雅楼-秋实楼',
-    date: '2026.09.26',
-    urls: [
-      'https://stsge.cn/jc/pano-03.webp',
-      'https://stsge.cn/jc/pano-03.jpg'
-    ]
-  },
-  {
-    name: '教学区-秋实楼-春华楼',
-    date: '2026.09.26',
-    urls: [
-      'https://stsge.cn/jc/pano-04.webp',
-      'https://stsge.cn/jc/pano-04.jpg'
-    ]
-  },
-  {
-    name: '校园全景',
-    date: '2026.09.26',
-    urls: [
-      'https://stsge.cn/jc/pano-05.webp',
-      'https://stsge.cn/jc/pano-05.jpg'
-    ]
-  },
-  {
-    name: '食堂-思源楼',
-    date: '2026.09.26',
-    urls: [
-      'https://stsge.cn/jc/pano-06.webp',
-      'https://stsge.cn/jc/pano-06.jpg'
-    ]
-  }
+var SCENES=[
+  {name:'俯视校园全景',date:'2025.11.29',urls:['pano-01.webp','pano-01.jpg']},
+  {name:'宿舍-雅苑-儒苑',date:'2026.09.26',urls:['pano-02.webp','pano-02.jpg']},
+  {name:'教学区-博雅楼-秋实楼',date:'2026.09.26',urls:['pano-03.webp','pano-03.jpg']},
+  {name:'教学区-秋实楼-春华楼',date:'2026.09.26',urls:['pano-04.webp','pano-04.jpg']},
+  {name:'校园全景',date:'2026.09.26',urls:['pano-05.webp','pano-05.jpg']},
+  {name:'食堂-思源楼',date:'2026.09.26',urls:['pano-06.webp','pano-06.jpg']}
 ];
 
-if (typeof THREE === 'undefined') {
-  document.getElementById('loadingText').textContent = '—';
-  document.getElementById('loadingNote').innerHTML = '<span class="hl">Three.js</span> 加载失败 · 请检查网络后刷新';
-  document.getElementById('loading').classList.add('show');
-  return;
-}
+var canvas=document.getElementById('canvas');
+var loadingEl=document.getElementById('loading');
+var loadingTitle=document.getElementById('loadingTitle');
+var loadingScene=document.getElementById('loadingScene');
+var loadingTrack=document.getElementById('loadingTrack');
+var loadingBar=document.getElementById('loadingBar');
+var loadingText=document.getElementById('loadingText');
+var hintEl=document.getElementById('hint');
+var errorToast=document.getElementById('errorToast');
+var errMsg=document.getElementById('errMsg');
+var retryBtn=document.getElementById('retryBtn');
+var sidebar=document.getElementById('sidebar');
+var sidebarList=document.getElementById('sidebarList');
+var sidebarClose=document.getElementById('sidebarClose');
+var sidebarToggle=document.getElementById('sidebarToggle');
+var sidebarOverlay=document.getElementById('sidebarOverlay');
+var sidebarHandle=document.getElementById('sidebarHandle');
+var sceneCurrentEl=document.getElementById('sceneCurrent');
+var sceneTotalEl=document.getElementById('sceneTotal');
+var btnAuto=document.getElementById('btnAuto');
+var btnReset=document.getElementById('btnReset');
+var btnFull=document.getElementById('btnFull');
 
-var canvas = document.getElementById('canvas');
-var loadingEl = document.getElementById('loading');
-var loadingText = document.getElementById('loadingText');
-var loadingNote = document.getElementById('loadingNote');
-var hintEl = document.getElementById('hint');
-var errorToast = document.getElementById('errorToast');
-var errMsg = document.getElementById('errMsg');
-var retryBtn = document.getElementById('retryBtn');
-var sidebar = document.getElementById('sidebar');
-var sidebarList = document.getElementById('sidebarList');
-var sidebarClose = document.getElementById('sidebarClose');
-var sidebarToggle = document.getElementById('sidebarToggle');
-var sidebarOverlay = document.getElementById('sidebarOverlay');
-var sidebarHandle = document.getElementById('sidebarHandle');
-var transitionOverlay = document.getElementById('transitionOverlay');
-var sceneCurrentEl = document.getElementById('sceneCurrent');
-var sceneTotalEl = document.getElementById('sceneTotal');
-var fakeProgressEl = document.getElementById('fakeProgress');
-var fakeProgressBar = document.getElementById('fakeProgressBar');
+var scene,camera,renderer,sphere,texture;
+var currentSceneIndex=0;
+var isLoadingScene=false;
+var loadSeq=0;
+var attemptSeq=0;
+var lon=180,lat=0;
+var fov=75,targetFov=75;
+var velocityLon=0,velocityLat=0;
+var autoRotate=false;
+var isUserInteracting=false;
+var hasImage=false;
+var pointers=new Map();
+var downX=0,downY=0,downLon=180,downLat=0,lastMoveTime=0,lastPinchDist=0;
+var MAX_VELOCITY=1.2;
+var VELOCITY_SAMPLE_MIN_DT=16;
 
-var scene, camera, renderer, sphere, texture;
-var currentSceneIndex = 0;
-var isLoadingScene = false;
-var lon = 180, lat = 0;
-var fov = 75, targetFov = 75;
-var velocityLon = 0, velocityLat = 0;
-var autoRotate = false;
-var isUserInteracting = false;
-var hasImage = false;
+function isMobile(){return window.innerWidth<=680}
 
-var pointers = new Map();
-var downX = 0, downY = 0;
-var downLon = 180, downLat = 0;
-var lastMoveTime = 0;
-var lastPinchDist = 0;
-
-var fakeProgressValue = 0;
-var fakeProgressTimer = null;
-var fakeProgressMax = 88;
-
-function fakeProgressStart(){
-  fakeProgressValue = 0;
-  fakeProgressBar.style.width = '0%';
-  fakeProgressEl.classList.add('show');
-  if (fakeProgressTimer) clearInterval(fakeProgressTimer);
-  fakeProgressTimer = setInterval(function(){
-    if (fakeProgressValue >= fakeProgressMax) {
-      clearInterval(fakeProgressTimer);
-      fakeProgressTimer = null;
-      return;
-    }
-    var remaining = fakeProgressMax - fakeProgressValue;
-    var step = Math.max(0.4, remaining * 0.06);
-    fakeProgressValue = Math.min(fakeProgressMax, fakeProgressValue + step);
-    fakeProgressBar.style.width = fakeProgressValue.toFixed(1) + '%';
-  }, 120);
-}
-
-function fakeProgressFinish(callback){
-  if (fakeProgressTimer) {
-    clearInterval(fakeProgressTimer);
-    fakeProgressTimer = null;
-  }
-  fakeProgressBar.style.width = '100%';
-  setTimeout(function(){
-    fakeProgressEl.classList.remove('show');
-    setTimeout(function(){
-      fakeProgressBar.style.width = '0%';
-      fakeProgressValue = 0;
-      if (callback) callback();
-    }, 350);
-  }, 260);
-}
-
-function fakeProgressAbort(){
-  if (fakeProgressTimer) {
-    clearInterval(fakeProgressTimer);
-    fakeProgressTimer = null;
-  }
-  fakeProgressBar.style.width = '0%';
-  fakeProgressValue = 0;
-  fakeProgressEl.classList.remove('show');
-}
-
-function init(){
-  renderer = new THREE.WebGLRenderer({
-    canvas: canvas,
-    antialias: true,
-    alpha: false,
-    powerPreference: 'high-performance'
-  });
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
-  renderer.setSize(window.innerWidth, window.innerHeight);
-  renderer.outputEncoding = THREE.sRGBEncoding;
-  renderer.setClearColor(0x0a0a0a, 1);
-
-  scene = new THREE.Scene();
-  camera = new THREE.PerspectiveCamera(fov, window.innerWidth / window.innerHeight, 0.1, 1100);
-
-  var geometry = new THREE.SphereGeometry(500, 64, 40);
-  geometry.scale(-1, 1, 1);
-  var material = new THREE.MeshBasicMaterial({ color: 0x0a0a0a });
-  sphere = new THREE.Mesh(geometry, material);
-  scene.add(sphere);
-}
-
+/* ---------- 侧栏 ---------- */
 function renderSidebar(){
-  sidebarList.innerHTML = SCENES.map(function(s, i){
-    var active = i === currentSceneIndex ? 'active' : '';
-    return '<li>' +
-      '<button type="button" class="scene-item ' + active + '" data-index="' + i + '">' +
-        '<span class="scene-num">' + String(i + 1).padStart(2, '0') + '</span>' +
-        '<span class="scene-info">' +
-          '<span class="scene-name">' + s.name + '</span>' +
-          '<span class="scene-date">' + s.date + '</span>' +
-        '</span>' +
-        '<svg class="scene-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>' +
-      '</button>' +
-    '</li>';
+  sidebarList.innerHTML=SCENES.map(function(s,i){
+    return '<li><button type="button" class="scene-item'+(i===currentSceneIndex?' active':'')+'" data-index="'+i+'"'+(i===currentSceneIndex?' aria-current="true"':'')+'>'+
+      '<span class="num">'+String(i+1).padStart(2,'0')+'</span>'+
+      '<span><span class="name">'+s.name+'</span><span class="date">'+s.date+'</span></span>'+
+      '<svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg>'+
+      '</button></li>';
   }).join('');
-
-  sidebarList.querySelectorAll('.scene-item').forEach(function(btn){
-    btn.addEventListener('click', function(){
-      var idx = parseInt(this.dataset.index, 10);
-      if (idx === currentSceneIndex || isLoadingScene) return;
+  Array.prototype.forEach.call(sidebarList.querySelectorAll('.scene-item'),function(btn){
+    btn.addEventListener('click',function(){
+      var idx=parseInt(btn.getAttribute('data-index'),10);
+      if(idx===currentSceneIndex||isLoadingScene)return;
       switchScene(idx);
     });
   });
-
-  sceneTotalEl.textContent = String(SCENES.length).padStart(2, '0');
+  sceneTotalEl.textContent=String(SCENES.length).padStart(2,'0');
   updateCurrentIndicator();
 }
-
 function updateCurrentIndicator(){
-  sceneCurrentEl.textContent = String(currentSceneIndex + 1).padStart(2, '0');
-  sidebarList.querySelectorAll('.scene-item').forEach(function(btn){
-    var idx = parseInt(btn.dataset.index, 10);
-    btn.classList.toggle('active', idx === currentSceneIndex);
+  sceneCurrentEl.textContent=String(currentSceneIndex+1).padStart(2,'0');
+  Array.prototype.forEach.call(sidebarList.querySelectorAll('.scene-item'),function(btn){
+    var idx=parseInt(btn.getAttribute('data-index'),10);
+    var active=idx===currentSceneIndex;
+    btn.classList.toggle('active',active);
+    if(active)btn.setAttribute('aria-current','true');else btn.removeAttribute('aria-current');
   });
 }
-
-function isMobile(){
-  return window.innerWidth <= 680;
-}
-
 function closeSidebar(){
   sidebar.classList.add('closed');
   sidebarToggle.classList.add('show');
-  if (isMobile()) sidebarOverlay.classList.remove('show');
+  sidebarOverlay.classList.remove('show');
 }
 function openSidebar(){
   sidebar.classList.remove('closed');
   sidebarToggle.classList.remove('show');
-  if (isMobile()) sidebarOverlay.classList.add('show');
+  if(isMobile())sidebarOverlay.classList.add('show');
 }
-sidebarClose.addEventListener('click', closeSidebar);
-sidebarToggle.addEventListener('click', openSidebar);
-sidebarOverlay.addEventListener('click', closeSidebar);
+sidebarClose.addEventListener('click',closeSidebar);
+sidebarToggle.addEventListener('click',openSidebar);
+sidebarOverlay.addEventListener('click',closeSidebar);
 
 (function initHandleDrag(){
-  var startY = 0;
-  var currentY = 0;
-  var dragging = false;
-  var activeId = null;
-
+  var startY=0,currentY=0,dragging=false,activeId=null;
   function onDown(e){
-    if (!isMobile()) return;
-    if (sidebar.classList.contains('closed')) return;
-    dragging = true;
-    startY = e.clientY;
-    currentY = startY;
-    activeId = e.pointerId;
-    sidebar.style.transition = 'none';
-    try { sidebarHandle.setPointerCapture(e.pointerId); } catch(err){}
+    if(!isMobile()||sidebar.classList.contains('closed'))return;
+    dragging=true;startY=e.clientY;currentY=startY;activeId=e.pointerId;
+    sidebar.style.transition='none';
+    try{sidebarHandle.setPointerCapture(e.pointerId)}catch(err){}
     e.preventDefault();
   }
-
   function onMove(e){
-    if (!dragging || e.pointerId !== activeId) return;
-    currentY = e.clientY;
-    var dy = Math.max(0, currentY - startY);
-    sidebar.style.transform = 'translateY(' + dy + 'px)';
+    if(!dragging||e.pointerId!==activeId)return;
+    currentY=e.clientY;
+    var dy=Math.max(0,currentY-startY);
+    sidebar.style.transform='translateY('+dy+'px)';
   }
-
   function onUp(e){
-    if (!dragging || e.pointerId !== activeId) return;
-    dragging = false;
-    activeId = null;
-    sidebar.style.transition = '';
-    sidebar.style.transform = '';
-    var dy = currentY - startY;
-    if (dy > 80) {
-      closeSidebar();
-    }
+    if(!dragging||e.pointerId!==activeId)return;
+    dragging=false;activeId=null;
+    sidebar.style.transition='';sidebar.style.transform='';
+    if(currentY-startY>80)closeSidebar();
   }
-
-  sidebarHandle.addEventListener('pointerdown', onDown);
-  sidebarHandle.addEventListener('pointermove', onMove);
-  sidebarHandle.addEventListener('pointerup', onUp);
-  sidebarHandle.addEventListener('pointercancel', onUp);
+  sidebarHandle.addEventListener('pointerdown',onDown);
+  sidebarHandle.addEventListener('pointermove',onMove);
+  sidebarHandle.addEventListener('pointerup',onUp);
+  sidebarHandle.addEventListener('pointercancel',onUp);
 })();
 
-function showLoading(){ loadingEl.classList.add('show'); }
-function hideLoading(){ loadingEl.classList.remove('show'); }
-
-function showError(msg){
-  errMsg.innerHTML = msg;
-  errorToast.classList.add('show');
+/* ---------- 加载提示 ---------- */
+var hintTimer=null;
+function showHintOnce(){
+  hintEl.classList.add('show');
+  clearTimeout(hintTimer);
+  hintTimer=setTimeout(function(){hintEl.classList.remove('show')},6500);
 }
-function hideError(){ errorToast.classList.remove('show'); }
+function showError(html){errMsg.innerHTML=html;errorToast.classList.add('show')}
+function hideError(){errorToast.classList.remove('show')}
+function beginLoading(sceneName){
+  loadingTitle.textContent='正在加载校园全景';
+  loadingScene.textContent=sceneName||'';
+  loadingTrack.style.display='';
+  loadingBar.classList.add('indeterminate');
+  loadingBar.style.width='';
+  loadingText.textContent='加载中';
+  loadingEl.classList.add('show');
+}
+function endLoading(){loadingEl.classList.remove('show')}
+function fatal(message){
+  loadingTitle.textContent='无法打开校园全景';
+  loadingScene.textContent='';
+  loadingTrack.style.display='none';
+  loadingText.textContent=message;
+  loadingEl.classList.add('show');
+}
 
-retryBtn.addEventListener('click', function(){
+/* ---------- 初始化 Three.js ---------- */
+function init(){
+  renderer=new THREE.WebGLRenderer({canvas:canvas,antialias:true,alpha:false,powerPreference:'high-performance'});
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,2));
+  renderer.setSize(window.innerWidth,window.innerHeight);
+  if(THREE.sRGBEncoding!==undefined)renderer.outputEncoding=THREE.sRGBEncoding;
+  renderer.setClearColor(0x0b1424,1);
+  scene=new THREE.Scene();
+  camera=new THREE.PerspectiveCamera(fov,window.innerWidth/window.innerHeight,0.1,1100);
+  var geometry=new THREE.SphereGeometry(500,64,40);
+  geometry.scale(-1,1,1);
+  sphere=new THREE.Mesh(geometry,new THREE.MeshBasicMaterial({color:0x0b1424}));
+  scene.add(sphere);
+}
+
+/* ---------- 加载全景 ---------- */
+function loadScene(index,done){
+  var seq=++loadSeq;
+  var sc=SCENES[index];
+  var urls=sc.urls;
+  var idx=0;
+  isLoadingScene=true;
+  beginLoading(sc.name);
   hideError();
-  loadScene(currentSceneIndex, function(ok){
-    if (ok) showHintOnce();
-  });
-});
 
-function loadScene(index, callback){
-  var urls = SCENES[index].urls;
-  var urlIdx = 0;
-  var finished = false;
-  var attemptTimeout = null;
-  var fakeProgressFinished = false;
-
-  fakeProgressStart();
-
-  function cleanup(){
-    finished = true;
-    if (attemptTimeout){
-      clearTimeout(attemptTimeout);
-      attemptTimeout = null;
-    }
+  function end(ok){
+    if(seq!==loadSeq)return;
+    isLoadingScene=false;
+    endLoading();
+    if(done)done(ok);
   }
-
-  function finishProgressThenDone(){
-    if (fakeProgressFinished) return;
-    fakeProgressFinished = true;
-    fakeProgressFinish(function(){
-      hideLoading();
-      if (callback) callback(true);
-    });
-  }
-
   function tryNext(){
-    if (finished) return;
-    if (urlIdx >= urls.length){
-      cleanup();
-      fakeProgressAbort();
-      hideLoading();
-      showError('全景图加载失败，可能网络不稳定。<br><span class="err-hl">请点击下方按钮重试</span>');
-      if (callback) callback(false);
+    if(seq!==loadSeq)return;
+    if(idx>=urls.length){
+      showError('全景图加载失败，可能网络不稳定。<br><span class="err-hl">请点击下方按钮重新加载</span>');
+      end(false);
       return;
     }
+    var url=urls[idx];
+    var my=++attemptSeq;
+    var timer=setTimeout(function(){
+      if(seq!==loadSeq||my!==attemptSeq)return;
+      console.warn('全景图加载超时：',url);
+      idx++;
+      tryNext();
+    },20000);
 
-    var url = urls[urlIdx];
-    var isCDN = url.indexOf('jsdelivr') !== -1;
-    var sourceLabel = isCDN ? 'CDN 加速' : '原始线路';
-
-    loadingNote.innerHTML = '正在从 <span class="hl">' + sourceLabel + '</span> 加载（已启用 3072px 轻量全景）';
-    loadingText.textContent = '0%';
-
-    var loader = new THREE.TextureLoader();
+    var loader=new THREE.TextureLoader();
     loader.setCrossOrigin('anonymous');
-
-    attemptTimeout = setTimeout(function(){
-      if (!finished){
-        console.warn('超时，切换下一线路：', url);
-        urlIdx++;
-        tryNext();
+    loader.load(url,function(tex){
+      if(seq!==loadSeq||my!==attemptSeq){
+        if(tex&&tex.dispose)tex.dispose();
+        return;
       }
-    }, 25000);
-
-    loader.load(
-      url,
-      function(tex){
-        if (finished) return;
-        cleanup();
-
-        tex.encoding = THREE.sRGBEncoding;
-        if (texture) texture.dispose();
-        texture = tex;
-
-        sphere.material.map = tex;
-        sphere.material.color.set(0xffffff);
-        sphere.material.needsUpdate = true;
-
-        hasImage = true;
-        loadingText.textContent = '100%';
-
-        lon = 180; lat = 0;
-        targetFov = 75; fov = 75;
-        velocityLon = 0; velocityLat = 0;
-
-        finishProgressThenDone();
-      },
-      function(xhr){
-        if (finished) return;
-        if (xhr && xhr.total){
-          var pct = Math.round((xhr.loaded / xhr.total) * 100);
-          loadingText.textContent = Math.min(pct, 99) + '%';
-          if (pct > fakeProgressValue && fakeProgressValue < fakeProgressMax){
-            fakeProgressValue = Math.min(fakeProgressMax, Math.max(fakeProgressValue, pct * 0.88));
-            fakeProgressBar.style.width = fakeProgressValue.toFixed(1) + '%';
-          }
+      clearTimeout(timer);
+      if(THREE.sRGBEncoding!==undefined)tex.encoding=THREE.sRGBEncoding;
+      if(texture&&texture.dispose)texture.dispose();
+      texture=tex;
+      sphere.material.map=tex;
+      sphere.material.color.set(0xffffff);
+      sphere.material.needsUpdate=true;
+      hasImage=true;
+      loadingBar.classList.remove('indeterminate');
+      loadingBar.style.width='100%';
+      loadingText.textContent='100%';
+      setTimeout(function(){if(seq===loadSeq)end(true)},180);
+    },function(xhr){
+      if(seq!==loadSeq||my!==attemptSeq)return;
+      if(xhr&&xhr.total){
+        var pct=Math.max(0,Math.min(99,Math.round(xhr.loaded/xhr.total*100)));
+        if(pct>0){
+          loadingBar.classList.remove('indeterminate');
+          loadingBar.style.width=pct+'%';
+          loadingText.textContent=pct+'%';
         }
-      },
-      function(err){
-        if (finished) return;
-        cleanup();
-        console.warn('地址加载失败：', url, err);
-        urlIdx++;
-        tryNext();
       }
-    );
+    },function(err){
+      if(seq!==loadSeq||my!==attemptSeq)return;
+      clearTimeout(timer);
+      console.warn('全景图加载失败：',url,err);
+      idx++;
+      tryNext();
+    });
   }
-
-  showLoading();
   tryNext();
 }
 
 function switchScene(index){
-  if (isLoadingScene || index === currentSceneIndex) return;
-  isLoadingScene = true;
-
-  transitionOverlay.classList.add('active');
-
-  setTimeout(function(){
-    currentSceneIndex = index;
-    updateCurrentIndicator();
-
-    loadScene(index, function(ok){
-      setTimeout(function(){
-        transitionOverlay.classList.remove('active');
-        isLoadingScene = false;
-        if (ok) showHintOnce();
-      }, 200);
-    });
-  }, 400);
+  if(isLoadingScene||index===currentSceneIndex)return;
+  currentSceneIndex=index;
+  updateCurrentIndicator();
+  loadScene(index,function(ok){
+    if(ok){
+      showHintOnce();
+      if(isMobile())closeSidebar();
+    }
+  });
 }
+retryBtn.addEventListener('click',function(){
+  hideError();
+  loadScene(currentSceneIndex,function(ok){if(ok)showHintOnce()});
+});
 
-function showHintOnce(){
-  hintEl.classList.add('show');
-  clearTimeout(hintEl._timer);
-  hintEl._timer = setTimeout(function(){
-    hintEl.classList.remove('show');
-  }, 6500);
-}
-
-var lastFrameTime = performance.now();
+/* ---------- 渲染循环 ---------- */
+var lastFrameTime=performance.now();
 function animate(){
   requestAnimationFrame(animate);
-
-  var now = performance.now();
-  var dt = Math.min((now - lastFrameTime) / 1000, 0.1);
-  lastFrameTime = now;
-
-  if (!isUserInteracting && !isLoadingScene){
-    if (Math.abs(velocityLon) > 0.05 || Math.abs(velocityLat) > 0.05){
-      lon += velocityLon;
-      lat += velocityLat;
-      velocityLon *= 0.88;
-      velocityLat *= 0.88;
-    } else {
-      velocityLon = 0;
-      velocityLat = 0;
-      if (autoRotate && hasImage){
-        lon += 4 * dt;
-      }
+  var now=performance.now();
+  var dt=Math.min((now-lastFrameTime)/1000,0.1);
+  lastFrameTime=now;
+  if(!isUserInteracting&&!isLoadingScene){
+    if(Math.abs(velocityLon)>0.05||Math.abs(velocityLat)>0.05){
+      lon+=velocityLon;lat+=velocityLat;
+      velocityLon*=0.88;velocityLat*=0.88;
+    }else{
+      velocityLon=0;velocityLat=0;
+      if(autoRotate&&hasImage)lon+=4*dt;
     }
   }
-
-  if (lat > 85) lat = 85;
-  if (lat < -85) lat = -85;
-  if (lon > 180) lon -= 360;
-  if (lon < -180) lon += 360;
-
-  var phi = THREE.MathUtils.degToRad(90 - lat);
-  var theta = THREE.MathUtils.degToRad(lon);
-  var targetX = 500 * Math.sin(phi) * Math.cos(theta);
-  var targetY = 500 * Math.cos(phi);
-  var targetZ = 500 * Math.sin(phi) * Math.sin(theta);
-  camera.lookAt(targetX, targetY, targetZ);
-
-  if (Math.abs(camera.fov - targetFov) > 0.05){
-    camera.fov += (targetFov - camera.fov) * 0.15;
+  if(lat>85)lat=85;
+  if(lat<-85)lat=-85;
+  if(lon>180)lon-=360;
+  if(lon<-180)lon+=360;
+  var phi=THREE.MathUtils.degToRad(90-lat);
+  var theta=THREE.MathUtils.degToRad(lon);
+  var targetX=500*Math.sin(phi)*Math.cos(theta);
+  var targetY=500*Math.cos(phi);
+  var targetZ=500*Math.sin(phi)*Math.sin(theta);
+  camera.lookAt(targetX,targetY,targetZ);
+  if(Math.abs(camera.fov-targetFov)>0.05){
+    camera.fov+=(targetFov-camera.fov)*0.15;
     camera.updateProjectionMatrix();
   }
-
-  renderer.render(scene, camera);
+  renderer.render(scene,camera);
 }
-
-var MAX_VELOCITY = 1.2;
-var VELOCITY_SAMPLE_MIN_DT = 16;
 
 function clampVelocity(v){
-  if (v > MAX_VELOCITY) return MAX_VELOCITY;
-  if (v < -MAX_VELOCITY) return -MAX_VELOCITY;
+  if(v>MAX_VELOCITY)return MAX_VELOCITY;
+  if(v<-MAX_VELOCITY)return -MAX_VELOCITY;
   return v;
 }
-
 function getPinchDistance(){
-  var pts = Array.from(pointers.values());
-  if (pts.length < 2) return 0;
-  var dx = pts[0].x - pts[1].x;
-  var dy = pts[0].y - pts[1].y;
-  return Math.sqrt(dx * dx + dy * dy);
+  var pts=Array.from(pointers.values());
+  if(pts.length<2)return 0;
+  var dx=pts[0].x-pts[1].x,dy=pts[0].y-pts[1].y;
+  return Math.sqrt(dx*dx+dy*dy);
 }
-
-canvas.addEventListener('pointerdown', function(e){
-  if (e.button === 2) return;
+canvas.addEventListener('pointerdown',function(e){
+  if(e.button===2)return;
   e.preventDefault();
-  canvas.setPointerCapture(e.pointerId);
-  pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
-
-  if (pointers.size === 1){
-    isUserInteracting = true;
-    downX = e.clientX;
-    downY = e.clientY;
-    downLon = lon;
-    downLat = lat;
-    velocityLon = 0;
-    velocityLat = 0;
-    lastMoveTime = performance.now();
-  } else if (pointers.size === 2){
-    lastPinchDist = getPinchDistance();
+  try{canvas.setPointerCapture(e.pointerId)}catch(err){}
+  pointers.set(e.pointerId,{x:e.clientX,y:e.clientY});
+  if(pointers.size===1){
+    isUserInteracting=true;
+    downX=e.clientX;downY=e.clientY;downLon=lon;downLat=lat;
+    velocityLon=0;velocityLat=0;lastMoveTime=performance.now();
+  }else if(pointers.size===2){
+    lastPinchDist=getPinchDistance();
   }
 });
-
-canvas.addEventListener('pointermove', function(e){
-  if (!pointers.has(e.pointerId)) return;
-  pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
-
-  if (pointers.size === 1 && isUserInteracting){
-    var dx = e.clientX - downX;
-    var dy = e.clientY - downY;
-    var newLon = downLon - dx * 0.1;
-    var newLat = downLat + dy * 0.1;
-
-    var now = performance.now();
-    if (now - lastMoveTime >= VELOCITY_SAMPLE_MIN_DT){
-      var elapsed = Math.max(now - lastMoveTime, VELOCITY_SAMPLE_MIN_DT);
-      var vLon = (newLon - lon) / elapsed * 16;
-      var vLat = (newLat - lat) / elapsed * 16;
-      velocityLon = clampVelocity(vLon);
-      velocityLat = clampVelocity(vLat);
-      lastMoveTime = now;
+canvas.addEventListener('pointermove',function(e){
+  if(!pointers.has(e.pointerId))return;
+  pointers.set(e.pointerId,{x:e.clientX,y:e.clientY});
+  if(pointers.size===1&&isUserInteracting){
+    var dx=e.clientX-downX,dy=e.clientY-downY;
+    var newLon=downLon-dx*0.1,newLat=downLat+dy*0.1;
+    var now=performance.now();
+    if(now-lastMoveTime>=VELOCITY_SAMPLE_MIN_DT){
+      var elapsed=Math.max(now-lastMoveTime,VELOCITY_SAMPLE_MIN_DT);
+      velocityLon=clampVelocity((newLon-lon)/elapsed*16);
+      velocityLat=clampVelocity((newLat-lat)/elapsed*16);
+      lastMoveTime=now;
     }
-
-    lon = newLon;
-    lat = newLat;
-  } else if (pointers.size === 2){
-    var dist = getPinchDistance();
-    if (lastPinchDist > 0 && dist > 0){
-      var scale = lastPinchDist / dist;
-      targetFov = Math.max(30, Math.min(100, targetFov * scale));
-    }
-    lastPinchDist = dist;
+    lon=newLon;lat=newLat;
+  }else if(pointers.size===2){
+    var dist=getPinchDistance();
+    if(lastPinchDist>0&&dist>0)targetFov=Math.max(30,Math.min(100,targetFov*(lastPinchDist/dist)));
+    lastPinchDist=dist;
   }
 });
-
 function endPointer(e){
   pointers.delete(e.pointerId);
-  if (pointers.size === 0){
-    isUserInteracting = false;
-    velocityLon = clampVelocity(velocityLon) * 0.7;
-    velocityLat = clampVelocity(velocityLat) * 0.7;
-  } else if (pointers.size === 1){
-    var p = pointers.values().next().value;
-    downX = p.x;
-    downY = p.y;
-    downLon = lon;
-    downLat = lat;
-    lastPinchDist = 0;
-    lastMoveTime = performance.now();
-    velocityLon = 0;
-    velocityLat = 0;
+  if(pointers.size===0){
+    isUserInteracting=false;
+    velocityLon=clampVelocity(velocityLon)*0.7;
+    velocityLat=clampVelocity(velocityLat)*0.7;
+  }else if(pointers.size===1){
+    var p=pointers.values().next().value;
+    downX=p.x;downY=p.y;downLon=lon;downLat=lat;
+    lastPinchDist=0;lastMoveTime=performance.now();
+    velocityLon=0;velocityLat=0;
   }
 }
-
-canvas.addEventListener('pointerup', endPointer);
-canvas.addEventListener('pointercancel', endPointer);
-
-canvas.addEventListener('pointerleave', function(e){
-  if (pointers.has(e.pointerId)){
+canvas.addEventListener('pointerup',endPointer);
+canvas.addEventListener('pointercancel',endPointer);
+canvas.addEventListener('pointerleave',function(e){
+  if(pointers.has(e.pointerId)){
     pointers.delete(e.pointerId);
-    if (pointers.size === 0){
-      isUserInteracting = false;
-      velocityLon = clampVelocity(velocityLon) * 0.5;
-      velocityLat = clampVelocity(velocityLat) * 0.5;
+    if(pointers.size===0){
+      isUserInteracting=false;
+      velocityLon=clampVelocity(velocityLon)*0.5;
+      velocityLat=clampVelocity(velocityLat)*0.5;
     }
   }
 });
-
-canvas.addEventListener('wheel', function(e){
+canvas.addEventListener('wheel',function(e){
   e.preventDefault();
-  targetFov = Math.max(30, Math.min(100, targetFov + e.deltaY * 0.05));
-}, { passive: false });
+  targetFov=Math.max(30,Math.min(100,targetFov+e.deltaY*0.05));
+},{passive:false});
 
-window.addEventListener('resize', function(){
-  if (!renderer || !camera) return;
-  camera.aspect = window.innerWidth / window.innerHeight;
+window.addEventListener('resize',function(){
+  if(!renderer||!camera)return;
+  camera.aspect=window.innerWidth/window.innerHeight;
   camera.updateProjectionMatrix();
-  renderer.setSize(window.innerWidth, window.innerHeight);
-  if (isMobile() && !sidebar.classList.contains('closed')){
-    sidebarOverlay.classList.add('show');
-  } else {
-    sidebarOverlay.classList.remove('show');
-  }
+  renderer.setSize(window.innerWidth,window.innerHeight);
+  if(isMobile()&&!sidebar.classList.contains('closed'))sidebarOverlay.classList.add('show');
+  else sidebarOverlay.classList.remove('show');
 });
 
-var btnAuto = document.getElementById('btnAuto');
-btnAuto.addEventListener('click', function(){
-  autoRotate = !autoRotate;
-  btnAuto.classList.toggle('on', autoRotate);
-});
-
-document.getElementById('btnReset').addEventListener('click', function(){
-  lon = 180;
-  lat = 0;
-  targetFov = 75;
-  velocityLon = 0;
-  velocityLat = 0;
-});
-
-document.getElementById('btnFull').addEventListener('click', function(){
-  var el = document.documentElement;
-  if (!document.fullscreenElement && !document.webkitFullscreenElement){
-    if (el.requestFullscreen) el.requestFullscreen();
-    else if (el.webkitRequestFullscreen) el.webkitRequestFullscreen();
-  } else {
-    if (document.exitFullscreen) document.exitFullscreen();
-    else if (document.webkitExitFullscreen) document.webkitExitFullscreen();
-  }
-});
-
-document.addEventListener('keydown', function(e){
-  if (e.key === 'Escape'){
-    if (document.fullscreenElement) document.exitFullscreen();
-    if (!sidebar.classList.contains('closed')) closeSidebar();
-    hideError();
-  }
-  if (e.key === 'r' || e.key === 'R'){
-    lon = 180;
-    lat = 0;
-    targetFov = 75;
-    velocityLon = 0;
-    velocityLat = 0;
-  }
-});
-
-init();
-renderSidebar();
-animate();
-
-if (isMobile()){
-  sidebarOverlay.classList.add('show');
+/* ---------- 按钮 ---------- */
+function syncAutoBtn(){
+  btnAuto.classList.toggle('on',autoRotate);
+  btnAuto.setAttribute('aria-pressed',autoRotate?'true':'false');
+  btnAuto.querySelector('.btn-label').textContent=autoRotate?'停止旋转':'自动旋转';
+  btnAuto.title=autoRotate?'停止自动旋转':'自动旋转';
+  btnAuto.setAttribute('aria-label',btnAuto.title);
 }
-
-loadScene(0, function(ok){
-  if (ok) showHintOnce();
+btnAuto.addEventListener('click',function(){
+  autoRotate=!autoRotate;
+  syncAutoBtn();
 });
+btnReset.addEventListener('click',function(){
+  lon=180;lat=0;targetFov=75;
+  velocityLon=0;velocityLat=0;
+});
+function fullscreenElement(){return document.fullscreenElement||document.webkitFullscreenElement||null}
+function syncFullBtn(){
+  var active=!!fullscreenElement();
+  document.body.classList.toggle('is-fullscreen',active);
+  btnFull.querySelector('.btn-label').textContent=active?'退出全屏':'全屏';
+  btnFull.title=active?'退出全屏':'进入全屏';
+  btnFull.setAttribute('aria-label',btnFull.title);
+  btnFull.setAttribute('aria-pressed',active?'true':'false');
+}
+btnFull.addEventListener('click',function(){
+  var el=document.documentElement;
+  if(fullscreenElement()){
+    var exit=document.exitFullscreen||document.webkitExitFullscreen;
+    if(exit){try{var ep=exit.call(document);if(ep&&ep.catch)ep.catch(function(){})}catch(e){}}
+    return;
+  }
+  var enter=el.requestFullscreen||el.webkitRequestFullscreen;
+  if(!enter){showError('当前浏览器不支持全屏显示。');return}
+  try{
+    var p=enter.call(el);
+    if(p&&p.catch)p.catch(function(){showError('无法进入全屏，请检查浏览器权限后重试。')});
+  }catch(e){
+    showError('无法进入全屏，请检查浏览器权限后重试。');
+  }
+});
+document.addEventListener('fullscreenchange',syncFullBtn);
+document.addEventListener('webkitfullscreenchange',syncFullBtn);
+
+document.addEventListener('keydown',function(e){
+  if(e.key==='Escape'){
+    if(errorToast.classList.contains('show'))hideError();
+    if(!sidebar.classList.contains('closed'))closeSidebar();
+  }
+  if(e.key==='r'||e.key==='R'){
+    lon=180;lat=0;targetFov=75;velocityLon=0;velocityLat=0;
+  }
+});
+
+/* ---------- 启动 ---------- */
+if(isMobile()){
+  sidebar.classList.add('closed');
+  sidebarToggle.classList.add('show');
+}else{
+  sidebar.classList.remove('closed');
+  sidebarToggle.classList.remove('show');
+}
+renderSidebar();
+
+if(typeof THREE==='undefined'){
+  fatal('Three.js 加载失败，请检查网络后刷新页面。');
+  return;
+}
+try{
+  init();
+}catch(err){
+  console.error(err);
+  fatal('当前浏览器无法启用 WebGL，请更换浏览器或开启硬件加速后重试。');
+  return;
+}
+syncAutoBtn();
+syncFullBtn();
+animate();
+loadScene(0,function(ok){if(ok)showHintOnce()});
 
 })();
 </script>
