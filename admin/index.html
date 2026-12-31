@@ -446,6 +446,17 @@ input:focus,textarea:focus,select:focus{outline:none!important;border-color:#5b9
 .member-form textarea.ctl{resize:vertical;min-height:66px}
 .member-form-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}
 @media(max-width:640px){.member-row{align-items:flex-start;flex-wrap:wrap}.member-ops{margin-left:auto}.member-form-grid{grid-template-columns:1fr}}
+
+/* 评论审核 */
+.cm-row{border:1px solid #e3edf8;border-radius:12px;background:rgba(255,255,255,.86);padding:11px 13px;margin-top:8px}
+.cm-head{display:flex;align-items:center;gap:7px;flex-wrap:wrap;font-size:11.5px}.cm-head b{color:#12233a}
+.cm-status{font-size:9.5px;font-weight:700;border-radius:999px;padding:2px 8px;border:1px solid transparent}
+.cm-status.ok{background:#eaf9f1;color:#167a52;border-color:#bdebd6}
+.cm-status.warn{background:#fff6e6;color:#9b6a10;border-color:#f3e2be}
+.cm-status.bad{background:#fff0f0;color:#b43b3b;border-color:#f3cccc}
+.cm-status.ai{background:#eef6ff;color:#2368c4;border-color:#d7e8fb}
+.cm-body{font-size:12px;line-height:1.7;color:#2d4055;margin:7px 0 8px;white-space:pre-wrap;word-break:break-word}
+.cm-ops{display:flex;gap:5px;flex-wrap:wrap}
 </style>
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png">
@@ -495,6 +506,7 @@ input:focus,textarea:focus,select:focus{outline:none!important;border-color:#5b9
       <button type="button" data-tab="posts"><span class="ico">▤</span>动态管理</button>
       <button type="button" data-tab="users"><span class="ico">◉</span>成员与管理员</button>
       <button type="button" data-tab="review"><span class="ico">✓</span>审核中心<span class="badge"></span></button>
+      <button type="button" data-tab="comments"><span class="ico">☰</span>评论审核</button>
       <button type="button" data-tab="work"><span class="ico">◷</span>工作 / 计划</button>
       <button type="button" data-tab="inbox"><span class="ico">✉</span>投稿箱<span class="badge"></span></button>
       <button type="button" data-tab="mail"><span class="ico">➤</span>官方邮件</button>
@@ -655,6 +667,15 @@ input:focus,textarea:focus,select:focus{outline:none!important;border-color:#5b9
 
       <!-- 站点信息 -->
       <!-- 学社成员 -->
+      <!-- 评论审核 -->
+      <section data-pane="comments" hidden>
+        <div class="panel">
+          <div class="panel-head"><div><h2>评论审核</h2><p class="hint">查看每条评论的审核状态：AI审核中 / 通过 / 人工复审中 / 未通过；可人工通过、转入人工复审或驳回。</p></div><button class="btn ghost btn-xs" id="cmRefresh" type="button">刷新列表</button></div>
+          <div class="subtabs" id="cmTabs"></div>
+          <div id="cmList"><div class="empty">加载中…</div></div>
+        </div>
+      </section>
+
       <section data-pane="members" hidden>
         <div class="panel">
           <div class="panel-head"><div><h2>学社成员档案</h2><p class="hint">管理官网首页「学社信息」展示的成员；可新增、编辑、删除，保存后刷新官网即可看到最新成员。</p></div></div>
@@ -712,12 +733,13 @@ input:focus,textarea:focus,select:focus{outline:none!important;border-color:#5b9
   var CHANNEL_LABEL = { email: '官方邮件', site: '站内信', both: '邮件 + 站内信' };
   var AUDIENCE_LABEL = { all: '全部活跃成员', members: '普通成员', reviewers: '审核员 + 管理员', admins: '管理员', selected: '指定用户' };
 
-  var TABS = ['overview', 'posts', 'users', 'review', 'work', 'inbox', 'mail', 'works', 'members', 'site'];
+  var TABS = ['overview', 'posts', 'users', 'review', 'comments', 'work', 'inbox', 'mail', 'works', 'members', 'site'];
   var TAB_META = {
     overview: { title: '总览', sub: '工作网运行概览与待办' },
     posts: { title: '动态管理', sub: '检索、筛选、复制链接与处理动态' },
     users: { title: '成员与管理员', sub: '新增、角色、状态与删除（白名单受保护）' },
     review: { title: '审核中心', sub: '动态、留言、举报、生日会、音乐、认证、问卷与 AI 复审' },
+    comments: { title: '评论审核', sub: '评论审核状态：AI审核中 / 通过 / 人工复审中 / 未通过' },
     work: { title: '工作 / 学习计划', sub: '计划表与进展；公开接口 /api/work-plans' },
     inbox: { title: '投稿箱', sub: '直达工作人员的投稿，非动态、不过审' },
     mail: { title: '官方邮件', sub: 'SMTP 群发 / 按用户发送与发送记录' },
@@ -1095,7 +1117,8 @@ input:focus,textarea:focus,select:focus{outline:none!important;border-color:#5b9
     else if (tab === 'work') loadWork();
     else if (tab === 'inbox') loadInbox();
     else if (tab === 'mail') loadMail();
-    else if (tab === 'works' || tab === 'site' || tab === 'members') { if (!state.contentLoaded) loadContent(); else if (tab === 'members') renderMembers(); }
+    else if (tab === 'comments') { loadCommentReview(); }
+  else if (tab === 'works' || tab === 'site' || tab === 'members') { if (!state.contentLoaded) loadContent(); else if (tab === 'members') renderMembers(); }
   }
   function refreshSummary() {
     return api('/api/admin/summary').then(function (j) {
@@ -1396,6 +1419,56 @@ input:focus,textarea:focus,select:focus{outline:none!important;border-color:#5b9
         renderMembers();
         return saveAll($('#membersMsg'), isNew ? '成员已新增并保存' : '成员已保存');
       }
+    });
+  }
+  /* ───────── 评论审核 ───────── */
+  var CM_STATE = { filter: 'all', data: null };
+  var CM_LABEL = { all: '全部', ai_review: 'AI审核中', approved: '通过', manual: '人工复审中', rejected: '未通过' };
+  function cmStatusClass(k) { return k === 'approved' ? 'ok' : k === 'rejected' ? 'bad' : k === 'manual' ? 'warn' : 'ai'; }
+  function loadCommentReview() {
+    var pane = $('[data-pane="comments"]'); if (!pane) return;
+    api('/api/admin/comments?limit=200').then(function (j) {
+      CM_STATE.data = j.comments || [];
+      renderCommentReview();
+    }).catch(function (e) {
+      var l = $('#cmList'); if (l) l.innerHTML = '<div class="empty">加载失败：' + esc(e.message) + '</div>';
+    });
+    var rb = $('#cmRefresh'); if (rb) rb.onclick = function () { CM_STATE.data = null; $('#cmList').innerHTML = '<div class="empty">加载中…</div>'; loadCommentReview(); };
+  }
+  function renderCommentReview() {
+    var all = CM_STATE.data || [];
+    var counts = { all: all.length };
+    all.forEach(function (c) { counts[c.reviewStatus] = (counts[c.reviewStatus] || 0) + 1; });
+    var tabs = $('#cmTabs'); if (tabs) {
+      tabs.innerHTML = ['all','ai_review','manual','approved','rejected'].map(function (k) {
+        return '<button type="button" data-cmfilter="' + k + '" class="' + (CM_STATE.filter === k ? 'on' : '') + '">' + CM_LABEL[k] + '<span class="badge">' + (counts[k] || 0) + '</span></button>';
+      }).join('');
+      $$('[data-cmfilter]', tabs).forEach(function (b) { b.onclick = function () { CM_STATE.filter = b.getAttribute('data-cmfilter'); renderCommentReview(); }; });
+    }
+    var list = $('#cmList'); if (!list) return;
+    var rows = all.filter(function (c) { return CM_STATE.filter === 'all' || c.reviewStatus === CM_STATE.filter; });
+    if (!rows.length) { list.innerHTML = '<div class="empty">这个状态下没有评论。</div>'; return; }
+    list.innerHTML = rows.map(function (c) {
+      var st = c.reviewStatus || 'ai_review';
+      return '<div class="cm-row">' +
+        '<div class="cm-head"><span class="cm-status ' + cmStatusClass(st) + '">' + CM_LABEL[st] + '</span>' +
+        '<b>' + esc((c.author && c.author.nickname) || '成员') + '</b>' +
+        '<span class="hint">评论了《' + esc(c.postTitle || '作品') + '》 · ' + esc((c.createdAt || '').slice(0, 16).replace('T', ' ')) + '</span></div>' +
+        '<div class="cm-body">' + esc(c.body) + '</div>' +
+        '<div class="cm-ops">' +
+          (st !== 'approved' ? '<button class="btn green btn-xs" type="button" data-cmaction="approve" data-cmid="' + esc(c.id) + '">通过</button>' : '') +
+          (st !== 'manual' ? '<button class="btn gray btn-xs" type="button" data-cmaction="manual" data-cmid="' + esc(c.id) + '">转人工复审</button>' : '') +
+          (st !== 'rejected' ? '<button class="btn danger-outline btn-xs" type="button" data-cmaction="reject" data-cmid="' + esc(c.id) + '">不通过</button>' : '') +
+        '</div></div>';
+    }).join('');
+    $$('[data-cmaction]', list).forEach(function (b) {
+      b.onclick = function () {
+        var id = b.getAttribute('data-cmid'), action = b.getAttribute('data-cmaction');
+        b.disabled = true;
+        api('/api/admin/comments/' + encodeURIComponent(id) + '/review', { method: 'POST', body: { action: action } }).then(function (j) {
+          toast(j.message || '已处理', 'ok'); loadCommentReview();
+        }).catch(function (e) { b.disabled = false; reportError(e); });
+      };
     });
   }
   function initReviewTabs() {

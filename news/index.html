@@ -614,6 +614,8 @@ body.home .top #composeBtn{background:#2f7cf6!important;box-shadow:none!importan
 /* 去掉任何假在线绿点 */
 .online-dot,.status-online,.fake-online{display:none!important}
 @media(max-width:900px){.triple-fx,.comment-fx{bottom:150px}}
+
+.cc-daily{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}.cc-daily>div{display:flex;align-items:center;gap:6px;border:1px solid #e3edf8;border-radius:9px;padding:8px 10px;font-size:11px;color:#40566e;background:#f8fbff}.cc-daily i{color:#9fb3c8;font-size:11px}.cc-daily .done{border-color:#c8ecdc;background:#f0fbf6;color:#1b7a58}.cc-daily .done i{color:#1b9a70}.cc-daily em{margin-left:auto;font-style:normal;font-family:var(--mono);font-size:9.5px;color:#2368c4}.cc-daily .done em{color:#1b9a70}
 </style>
 <script src="/media/manifest.js"></script><script src="../config.js?v=20261212"></script><link rel="stylesheet" href="../rich-text.css?v=20261227"><script src="../rich-text.js?v=20261227"></script><link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png">
@@ -1339,8 +1341,8 @@ function renderCreatorCenter(){
   api('/api/auth/me').then(function(j){
     me=j.user;ME_INFO=j;updateMe();
     var hd=encodeURIComponent(me.handle||'');
-    return Promise.all([api('/api/posts?author='+hd+'&limit=100').catch(function(){return {posts:[]}}),api('/api/questionnaire').catch(function(){return null}),api('/api/users/'+hd).catch(function(){return null})]).then(function(r){
-      var posts=r[0].posts||[],qd=(r[1]&&r[1].questionnaire)||null,profile=(r[2]&&r[2].user)||null,pstats=(profile&&profile.stats)||{};
+    return Promise.all([api('/api/posts?author='+hd+'&limit=100').catch(function(){return {posts:[]}}),api('/api/questionnaire').catch(function(){return null}),api('/api/users/'+hd).catch(function(){return null}),api('/api/daily').catch(function(){return null})]).then(function(r){
+      var posts=r[0].posts||[],qd=(r[1]&&r[1].questionnaire)||null,profile=(r[2]&&r[2].user)||null,pstats=(profile&&profile.stats)||{},daily=(r[3]&&r[3].daily)||null;
       mergeProfileExtras(me);
       var ccTab='overview',wfilter='all';
       function sum(k){return posts.reduce(function(a,p){return a+Number((p.counts&&p.counts[k])||0)},0)}
@@ -1365,6 +1367,7 @@ function renderCreatorCenter(){
         h+='<div class="cc-panel"><div class="cc-panel-head"><h2>创作待办</h2></div><div class="cc-todo"><div><i class="fa-solid fa-hourglass-half"></i><span>待审核作品</span><b>'+pending.length+'</b></div><div><i class="fa-solid fa-pen-ruler"></i><span>本机草稿</span><b>'+draftsLocal.length+'</b></div><div><i class="fa-solid fa-shield-halved"></i><span>认证申请</span><b>'+(qd?(qd.status==='pending'?'审核中':qd.status==='approved'?'已通过':'未通过'):'未申请')+'</b></div><div><i class="fa-solid fa-users"></i><span>关注者</span><b>'+totals.followers+'</b></div></div></div>';
         h+='<div class="cc-panel"><div class="cc-panel-head"><h2>热门作品</h2></div>'+(hot.length?'<div class="cc-hot-list">'+hot.map(function(p,i){return '<a href="#/post/'+encodeURIComponent(p.id)+'" target="_blank" rel="noopener"><span class="cc-rank">'+(i+1)+'</span><span class="ell">'+esc(titleOf(p))+'</span><em>'+((p.counts&&p.counts.likes)||0)+' 赞</em></a>'}).join('')+'</div>':'<div class="hint-line">发布作品后这里会显示最受欢迎的内容。</div>')+'</div>';
         h+='</div></div>';
+        if(daily&&daily.tasks){h+='<div class="cc-panel"><div class="cc-panel-head"><h2>今日任务</h2><small>每日 0 点刷新 · 登录自动发放 2 颗星能块</small></div><div class="cc-daily">'+daily.tasks.map(function(t){return '<div class="'+(t.done?'done':'')+'"><i class="fa-solid '+(t.done?'fa-circle-check':'fa-circle')+'"></i><span>'+esc(t.label)+'</span><em>+'+esc(t.xp)+' 经验</em></div>'}).join('')+'</div></div>'}
         h+='<div class="cc-panel cc-quick"><div class="cc-panel-head"><h2>快速开始</h2></div><div class="cc-quick-grid"><button data-ccgo="compose"><i class="fa-solid fa-pen-nib"></i><b>发布作品</b><span>文章 / 动态 / 视频</span></button><button data-ccgo="edit"><i class="fa-solid fa-id-card"></i><b>编辑资料</b><span>头像、背景、兴趣标签</span></button><button data-ccgo="cert"><i class="fa-solid fa-circle-check"></i><b>创作者认证</b><span>15 题认证问卷</span></button><button data-ccgo="tools"><i class="fa-solid fa-toolbox"></i><b>创作工具</b><span>草稿箱与账号设置</span></button></div></div>';
         return h;
       }
@@ -1423,7 +1426,7 @@ function renderCreatorCenter(){
         var body=t==='works'?worksHTML():t==='analytics'?analyticsHTML():t==='cert'?certHTML():t==='tools'?toolsHTML():overviewHTML();
         var h='<div class="cc-wrap"><div class="cc-head"><div><div class="cc-eyebrow">CREATOR CENTER · 星创学社</div><h1>创作者中心</h1><p>管理作品、查看数据、申请认证，让每一份创作被看见。</p></div><div class="cc-head-actions"><a class="btn line" href="#/me">个人主页</a><button class="btn blue" id="ccNew">＋ 发布作品</button></div></div>';
         h+='<div class="cc-hero"><div class="cc-me"><div class="avatar cc-avatar">'+(me.avatar?'<img src="'+esc(mediaThumbUrl(me.avatar))+'" alt="">':esc((me.nickname||'星').slice(0,1)))+'</div><div><div class="cc-me-name"><b>'+esc(me.nickname||'创作者')+'</b>'+vBadge(me)+'</div><div class="cc-me-meta"><span>通行号 '+(me.uid!=null?me.uid:me.handle)+'</span><span>'+(me.levelName||'LV0')+'</span><span>'+(me.verificationType==='official'?'官方号':me.creator?'创作者':'普通成员')+'</span></div><div class="cc-me-bio">'+esc(me.bio||'写一句简介，让大家认识你。')+'</div></div></div>';
-        h+='<div class="cc-hero-stats"><div><b>'+totals.posts+'</b><span>已发布</span></div><div><b>'+totals.likes+'</b><span>获赞</span></div><div><b>'+totals.followers+'</b><span>关注者</span></div></div></div>';
+        h+='<div class="cc-hero-stats"><div><b>'+totals.posts+'</b><span>已发布</span></div><div><b>'+totals.likes+'</b><span>获赞</span></div><div><b>'+totals.followers+'</b><span>关注者</span></div><div><b>'+(me.coins||0)+'</b><span>星能块</span></div><div><b>'+(me.xp||0)+'</b><span>经验</span></div></div></div>';
         h+='<div class="cc-tabs">'+[['overview','fa-chart-pie','总览'],['works','fa-file-lines','作品管理'],['analytics','fa-chart-simple','数据分析'],['cert','fa-circle-check','认证与权益'],['tools','fa-toolbox','创作工具']].map(function(x){return '<button type="button" data-cctab="'+x[0]+'" class="'+(ccTab===x[0]?'on':'')+'"><i class="fa-solid '+x[1]+'"></i> '+x[2]+'</button>'}).join('')+'</div>';
         h+='<div id="ccPanel">'+body+'</div></div>';
         app.innerHTML=h;
