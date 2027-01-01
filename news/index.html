@@ -624,6 +624,69 @@ body.home .top #composeBtn{background:#2f7cf6!important;box-shadow:none!importan
 .pd-pic-count{font-size:10.5px;color:#8a9aaa;margin:0 0 12px 2px}
 .ug-card .ug-multi-badge{position:absolute;right:8px;top:8px;background:rgba(8,16,30,.7);color:#fff;border-radius:999px;padding:2px 7px;font-size:9.5px;display:inline-flex;align-items:center;gap:3px}
 @media(max-width:640px){.ug-row{grid-template-columns:1fr}.pd-gallery.multi{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* ================= 专属栏目页：摄影 / 绘画 / 图墙 / 留言墙 ================= */
+.ug-page{--ug:#2f7cf6;--ug-soft:#eef5fe;max-width:1180px;margin:0 auto;padding:6px 2px 24px}
+.ug-page.ug-photo{--ug:#245f9e;--ug-soft:#edf4fa}
+.ug-page.ug-paint{--ug:#3f57b8;--ug-soft:#eef0fb}
+.ug-page.ug-wall{--ug:#2f7cf6;--ug-soft:#eef5fe}
+.ug-page.ug-msgwall{--ug:#2368c4;--ug-soft:#eef5fe}
+.ug-head{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;background:#fff;border:1px solid #e1ebf5;border-left:5px solid var(--ug);border-radius:16px;padding:20px 22px;margin-bottom:12px}
+.ug-head-main{display:flex;align-items:center;gap:14px;min-width:0}.ug-icon{width:50px;height:50px;border-radius:14px;background:var(--ug-soft);color:var(--ug);display:grid;place-items:center;font-size:19px;flex:none}
+.ug-head h1{margin:0 0 3px;font-size:26px;font-weight:800;color:#12233a;letter-spacing:.01em}.ug-head p{margin:0;font-size:12px;line-height:1.7;color:#65788a;max-width:700px}
+.ug-upload{flex:none;background:var(--ug)!important;border-radius:10px!important;padding:10px 16px!important;font-size:12px!important}
+.ug-bar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 2px 12px;flex-wrap:wrap}
+.ug-tabs{display:flex;gap:5px;flex-wrap:wrap}.ug-tabs button{border:1px solid #dbe7f5;background:#fff;color:#53677b;border-radius:999px;padding:6px 14px;font-size:11.5px;font-weight:700;cursor:pointer}
+.ug-tabs button.on{background:var(--ug);border-color:var(--ug);color:#fff}
+.ug-count{font-size:11px;color:#8a9aaa}
+.ug-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.ug-wall .ug-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.ug-card{display:flex;flex-direction:column;background:#fff;border:1px solid #e1ebf5;border-radius:14px;overflow:hidden;text-decoration:none;color:inherit;min-width:0;transition:border-color .2s,transform .25s cubic-bezier(.22,1,.36,1)}
+.ug-card:hover{border-color:var(--ug);transform:translateY(-2px)}
+.ug-cover{aspect-ratio:4/3;background:#edf3fa;overflow:hidden;display:flex;align-items:center;justify-content:center}.ug-cover img{width:100%;height:100%;object-fit:cover;display:block}
+.ug-page.ug-photo .ug-cover{aspect-ratio:3/2}.ug-page.ug-paint .ug-cover{aspect-ratio:1/1}
+.ug-body{padding:10px 12px 11px;display:flex;flex-direction:column;gap:7px}
+.ug-title{font-size:13px;font-weight:700;line-height:1.5;color:#1b2e43;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:2.9em}
+.ug-meta{display:flex;align-items:center;justify-content:space-between;gap:6px;font-size:10.5px;color:#7d8fa3}.ug-who{display:inline-flex;align-items:center;gap:5px;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.ug-who .avatar{width:20px;height:20px;font-size:9px;flex:none}.ug-likes{display:inline-flex;align-items:center;gap:3px;flex:none}
+.ug-card.ug-text{background:var(--ug-soft);border-color:transparent}.ug-card.ug-text:hover{border-color:var(--ug);background:#fff}
+.ug-text-body{padding:15px 14px 4px;min-height:126px;display:flex;flex-direction:column;gap:8px}.ug-quote-mark{color:var(--ug);opacity:.55;font-size:14px}.ug-text-main{font-size:12.5px;line-height:1.8;color:#31465d;display:-webkit-box;-webkit-line-clamp:5;-webkit-box-orient:vertical;overflow:hidden}
+.ug-empty{grid-column:1/-1;display:flex;flex-direction:column;align-items:center;gap:7px;padding:48px 16px;border:1px dashed #cfdcea;border-radius:16px;background:#fbfdff;text-align:center}
+.ug-empty i{font-size:24px;color:var(--ug);opacity:.7}.ug-empty b{font-size:15px;color:#1b2e43}.ug-empty p{margin:0 0 6px;font-size:11.5px;color:#7d8fa3;line-height:1.8;max-width:420px}
+/* 上传弹窗 */
+.ug-modal{padding:22px 24px}.ug-modal h2{margin:0 0 4px;font-size:19px;color:#12233a}.ug-mhint{margin:0 0 14px;font-size:11.5px;line-height:1.75;color:#7d8fa3}
+.ug-field{margin-bottom:11px}.ug-field>label{display:block;font-size:11.5px;font-weight:700;color:#40566e;margin-bottom:5px}.ug-field label small{font-weight:400;color:#93a3b5;margin-left:4px}
+.ug-field input,.ug-field select,.ug-field textarea{width:100%;border:1px solid #dbe7f5;border-radius:10px;padding:9px 11px;font-size:12.5px;font-family:inherit;color:#1b2e43;background:#fff;outline:none}
+.ug-field input:focus,.ug-field select:focus,.ug-field textarea:focus{border-color:#5b9eff}.ug-field textarea{min-height:76px;resize:vertical}
+.ug-pick{display:flex;align-items:center;justify-content:center;gap:7px;min-height:74px;border:1px dashed #b9d0e8;border-radius:12px;background:#f8fbff;color:#2368c4;font-size:12px;font-weight:700;cursor:pointer;padding:10px;text-align:center}
+.ug-pick:hover{background:#f0f7ff;border-color:#5b9eff}.ug-pick i{font-size:16px}
+.ug-preview{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:6px}.ug-preview span{width:56px;height:56px;border-radius:8px;overflow:hidden;border:1px solid #e1ebf5;display:block}.ug-preview img{width:100%;height:100%;object-fit:cover;display:block}
+.ug-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:13px;padding-top:12px;border-top:1px solid #edf3fa}.ug-msg{font-size:11px;color:#53637a}.ug-msg.err{color:#b42335}.ug-msg.ok{color:#167a52}
+/* 留言墙 */
+.mw-grid{columns:3;column-gap:11px}.mw-card{break-inside:avoid;margin:0 0 11px;border-radius:14px;border:1px solid #e1ebf5;background:#fff;padding:14px 15px 12px;display:flex;flex-direction:column;gap:12px}
+.mw-card.c-blue{background:#f2f8ff}.mw-card.c-mint{background:#f1faf6}.mw-card.c-amber{background:#fffaef}.mw-card.c-rose{background:#fff5f5}.mw-card.c-ink{background:#f4f6f9}
+.mw-content{font-size:13px;line-height:1.85;color:#243a51;word-break:break-word}.mw-foot{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:10px;color:#8a9aaa}
+.mw-composer{margin-top:12px;background:#fff;border:1px solid #dbe7f5;border-radius:14px;padding:13px 14px}.mw-composer textarea{width:100%;min-height:64px;border:1px solid #e1ebf5;border-radius:10px;padding:9px 11px;font-size:12.5px;font-family:inherit;resize:vertical;outline:none}
+.mw-composer-foot{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:9px}.mw-colors{display:flex;gap:5px}.mw-colors button{width:18px;height:18px;border-radius:50%;border:2px solid #fff;outline:1px solid #dbe7f5;cursor:pointer;padding:0}.mw-colors button[data-c="blue"]{background:#cfe4ff}.mw-colors button[data-c="mint"]{background:#cfeee0}.mw-colors button[data-c="amber"]{background:#ffe9b8}.mw-colors button[data-c="rose"]{background:#ffd4d4}.mw-colors button[data-c="ink"]{background:#d9e0e8}.mw-colors button.on{outline:2px solid #2f7cf6}
+.mw-composer-foot .ug-msg{margin-right:auto}
+@media(max-width:1000px){.ug-wall .ug-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.mw-grid{columns:2}}
+@media(max-width:760px){.ug-head{padding:15px 14px}.ug-head h1{font-size:22px}.ug-icon{width:42px;height:42px;font-size:16px}.ug-grid,.ug-wall .ug-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.ug-wall .ug-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.mw-grid{columns:1}.ug-title{font-size:12px}.ug-page.ug-photo .ug-cover{aspect-ratio:4/3}.ug-modal{padding:18px 15px}.ug-head p{font-size:11.5px}}
+
+/* 上传进度条（苹果风格：白底、细轨道、纯蓝填充、平滑进度） */
+.up-prog{position:fixed;right:20px;bottom:22px;z-index:3000;width:260px;background:rgba(255,255,255,.94);border:1px solid rgba(220,233,246,.95);border-radius:16px;padding:12px 14px 13px;box-shadow:0 14px 36px rgba(18,48,84,.14);opacity:0;transform:translateY(10px) scale(.97);pointer-events:none;transition:opacity .28s ease,transform .35s cubic-bezier(.22,1,.36,1);backdrop-filter:blur(20px) saturate(170%)}
+.up-prog.show{opacity:1;transform:none}
+.up-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px;font-size:11px;font-weight:700;color:#1b2e43}.up-head b{font-family:var(--mono);font-size:10.5px;color:#2f7cf6;font-weight:700}
+.up-track{height:6px;border-radius:99px;background:#eaf1f9;overflow:hidden}.up-track i{display:block;height:100%;width:0;border-radius:99px;background:#2f7cf6;transition:width .18s ease-out}
+@media(max-width:640px){.up-prog{left:12px;right:12px;bottom:12px;width:auto}}
+/* 视频播放按钮：统一图标，不用符号/表情 */
+.play{display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:rgba(10,18,32,.62);color:#fff;border:1px solid rgba(255,255,255,.35);backdrop-filter:blur(10px);font-size:13px}
+.play i{margin-left:2px}
+.ug-cover{position:relative}.ug-play{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:40px;height:40px;border-radius:50%;background:rgba(8,15,28,.66);color:#fff;display:grid;place-items:center;font-size:13px;border:1px solid rgba(255,255,255,.35);backdrop-filter:blur(10px);pointer-events:none}.ug-play i{margin-left:2px}
+/* 专属页苹果式细节：统一缓动、间距与卡片手感 */
+.ug-card{transition:transform .4s cubic-bezier(.22,1,.36,1),border-color .25s ease,box-shadow .35s ease}
+.ug-card:hover{transform:translateY(-3px);box-shadow:0 10px 26px rgba(20,55,100,.08)}
+.ug-upload,.ug-tabs button,.mw-card{transition:transform .3s cubic-bezier(.34,1.56,.64,1),background .2s,border-color .2s,color .2s}
+.ug-upload:active{transform:scale(.96)}
+.ug-tabs button:active{transform:scale(.96)}
 </style>
 <script src="/media/manifest.js"></script><script src="../config.js?v=20261212"></script><link rel="stylesheet" href="../rich-text.css?v=20261227"><script src="../rich-text.js?v=20261227"></script><link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png">
@@ -703,9 +766,31 @@ function vMini(a,channelSlug){
   return '';
 }
 function av(a,name,cls){var n=esc((name||'星').slice(0,1));return '<div class="avatar '+(cls||'')+'">'+(a?'<img src="'+esc(mediaThumbUrl(a))+'" alt="" loading="lazy" onerror="this.style.display=\'none\'">':n)+'</div>'}
-function thumb(m){if(!m)return '';if(m.kind==='video'){var u=m.thumbUrl||m.url;if(u)return mediaThumbUrl(u);return ''}if(m.kind==='audio')return '';return mediaThumbUrl(m.thumbUrl||m.url)}
+function thumb(m){if(!m)return '';if(m.kind==='video'){var u=m.thumbUrl;if(u)return mediaThumbUrl(u);return '/stsg/video-cover.jpg'}if(m.kind==='audio')return '';return mediaThumbUrl(m.thumbUrl||m.url)}
+function upProgShow(pct,label){
+  var el=document.getElementById('upProg');
+  if(!el){el=document.createElement('div');el.id='upProg';el.className='up-prog';el.innerHTML='<div class="up-head"><span id="upLabel">正在上传…</span><b id="upPct">0%</b></div><div class="up-track"><i id="upBar"></i></div>';document.body.appendChild(el)}
+  el.classList.add('show');var pct2=Math.max(0,Math.min(100,Math.round(pct||0)));var b=document.getElementById('upBar'),t=document.getElementById('upPct'),l=document.getElementById('upLabel');if(b)b.style.width=pct2+'%';if(t)t.textContent=pct2+'%';if(l&&label)l.textContent=label;
+}
+function upProgHide(ms){setTimeout(function(){var el=document.getElementById('upProg');if(el)el.classList.remove('show')},ms||600)}
+function uploadForm(path,opt){
+  return new Promise(function(resolve,reject){
+    var xhr=new XMLHttpRequest();xhr.open('POST',API+path);
+    xhr.setRequestHeader('Accept','application/json');xhr.setRequestHeader('X-Client-Mode','native');if(TOKEN)xhr.setRequestHeader('Authorization','Bearer '+TOKEN);
+    xhr.upload.onprogress=function(e){if(e.lengthComputable){upProgShow(e.loaded/e.total*100,'正在上传…')}};
+    xhr.onload=function(){
+      var j={};try{j=JSON.parse(xhr.responseText||'{}')}catch(e){}
+      if(xhr.status>=200&&xhr.status<300){upProgShow(100,'上传完成');upProgHide(650);resolve(j||{})}
+      else{upProgHide(300);var err=new Error((j.error&&j.error.message)||('HTTP '+xhr.status));err.code=(j.error&&j.error.code)||'';err.status=xhr.status;err.data=j;reject(err)}
+    };
+    xhr.onerror=function(){upProgHide(300);var e=new Error('网络错误，上传失败');e.status=0;reject(e)};
+    upProgShow(0,'正在上传…');xhr.send(opt.body);
+  });
+}
 function api(path,opt){
-  opt=opt||{};var h=opt.headers||{};
+  opt=opt||{};
+  if(typeof FormData!=='undefined'&&opt.body instanceof FormData)return uploadForm(path,opt);
+  var h=opt.headers||{};
   h['Accept']='application/json';h['X-Client-Mode']='native';
   if(TOKEN)h['Authorization']='Bearer '+TOKEN;
   if(opt.body&&!(opt.body instanceof FormData)){h['Content-Type']='application/json';opt.body=JSON.stringify(opt.body)}
@@ -752,7 +837,7 @@ function postCard(p){
   var cover='';
   if(hasImg){
     var u=thumb(p.media);
-    cover='<div class="cover">'+(u?'<img src="'+esc(u)+'" alt="" loading="lazy" onerror="this.style.display=\'none\'">':'')+(p.kind==='video'?'<div class="play">▶</div>':'')+badge+statusChip+'</div>';
+    cover='<div class="cover">'+(u?'<img src="'+esc(u)+'" alt="" loading="lazy" onerror="this.style.display=\'none\'">':'')+(p.kind==='video'?'<div class="play"><i class="fa-solid fa-play"></i></div>':'')+badge+statusChip+'</div>';
   }else{
     cover='';
   }
@@ -871,7 +956,8 @@ function ugCard(p,kind){
   var t=titleOf(p);var th=thumb(p.media);var a=p.author||{};var c=p.counts||{};
   var av=a.avatar?'<img src="'+esc(mediaThumbUrl(a.avatar))+'" alt="">':esc((a.nickname||'星').slice(0,1));
   var meta='<div class="ug-meta"><span class="ug-who"><span class="avatar">'+av+'</span>'+esc(ugAuthor(p))+'</span><span class="ug-likes"><i class="fa-regular fa-heart"></i> '+((c.likes)||0)+'</span></div>';
-  if(th)return '<a class="ug-card" href="#/post/'+encodeURIComponent(p.id)+'" target="_blank" rel="noopener"><div class="ug-cover"><img src="'+esc(th)+'" alt="'+esc(t)+'" loading="lazy"></div><div class="ug-body"><div class="ug-title">'+esc(t.length>26?t.slice(0,26):t)+'</div>'+meta+'</div></a>';
+  var isVid=p.media&&p.media.kind==='video';
+  if(th)return '<a class="ug-card" href="#/post/'+encodeURIComponent(p.id)+'" target="_blank" rel="noopener"><div class="ug-cover"><img src="'+esc(th)+'" alt="'+esc(t)+'" loading="lazy">'+(isVid?'<span class="ug-play"><i class="fa-solid fa-play"></i></span>':'')+'</div><div class="ug-body"><div class="ug-title">'+esc(t.length>26?t.slice(0,26):t)+'</div>'+meta+'</div></a>';
   var txt=plainMd(p.excerpt||p.body||'').slice(0,90);
   return '<a class="ug-card ug-text" href="#/post/'+encodeURIComponent(p.id)+'" target="_blank" rel="noopener"><div class="ug-text-body"><div class="ug-quote-mark"><i class="fa-solid fa-quote-left"></i></div><div class="ug-text-main">'+esc(txt||t)+'</div></div><div class="ug-body"><div class="ug-title">'+esc(t.length>26?t.slice(0,26):t)+'</div>'+meta+'</div></a>';
 }
@@ -881,6 +967,7 @@ function ugCompressImage(file){
     img.onload=function(){
       try{
         var w=img.naturalWidth||img.width,h=img.naturalHeight||img.height;
+        if(w<=1920&&h<=1080){URL.revokeObjectURL(url);return resolve(file)}
         var k=Math.min(1,1920/w,1080/h);var cw=Math.max(1,Math.round(w*k)),ch=Math.max(1,Math.round(h*k));
         var cv=document.createElement('canvas');cv.width=cw;cv.height=ch;var cx=cv.getContext('2d');cx.fillStyle='#fff';cx.fillRect(0,0,cw,ch);cx.drawImage(img,0,0,cw,ch);
         cv.toBlob(function(b){URL.revokeObjectURL(url);if(!b)return reject(new Error('图片压缩失败'));resolve(new File([b],(file.name||'image').replace(/\.[^.]+$/,'')+'.jpg',{type:'image/jpeg'}))},'image/jpeg',.82);
@@ -916,7 +1003,7 @@ function renderUserGallery(kind){
     var isWall=kind==='wall';
     var html='<div class="ug-modal"><h2>'+k.upload+'</h2><p class="ug-mhint">'+(isWall?'支持上传壁纸、图片或纯文字动态；发布后自动同步为动态并公开显示，优质内容可被推荐登上首页 Top。':k.sub)+'</p>'
       +'<div class="ug-field"><label>选择图片 <small>'+(k.needImg?'必选':'选择“动态”时可不选，可多选')+'</small></label><label class="ug-pick" for="ugFiles"><i class="fa-solid fa-image"></i><span id="ugPickText">点击选择图片（JPG / PNG / WebP，可多选）</span></label><input id="ugFiles" type="file" accept="image/*" multiple hidden></div>'
-      +(isWall?'<div class="ug-field"><label>类型</label><select id="ugType"><option value="图片">图片</option><option value="壁纸">壁纸</option><option value="动态">动态（可纯文字）</option></select></div>':'')+'<div class="ug-row"><div class="ug-field"><label>图片画质</label><select id="ugQuality"><option value="1080" selected>压缩到 1080p（推荐，省流量）</option><option value="orig">上传原图</option></select></div><div class="ug-field"><label>多图发布方式</label><select id="ugDist"><option value="multi">多图合并为一条动态</option><option value="split">每张各自发一条动态</option></select></div></div>'
+      +(isWall?'<div class="ug-field"><label>类型</label><select id="ugType"><option value="图片">图片</option><option value="壁纸">壁纸</option><option value="动态">动态（可纯文字）</option></select></div>':'')+'<div class="ug-field"><label>多图发布方式</label><select id="ugDist"><option value="multi">多图合并为一条动态</option><option value="split">每张各自发一条动态</option></select></div>'
       +'<div class="ug-field"><label>标题 <small>不填时用文件名</small></label><input id="ugTitle" maxlength="40" placeholder="给作品起个名字"></div>'
       +'<div class="ug-field"><label>说明 / 正文</label><textarea id="ugBody" maxlength="500" placeholder="写点说明、拍摄地点或创作想法；纯文字动态可直接在这里写内容"></textarea></div>'
       +'<div class="ug-preview" id="ugPreview"></div>'
@@ -927,7 +1014,7 @@ function renderUserGallery(kind){
     $('#ugFiles').onchange=function(){files=Array.prototype.slice.call(this.files||[]);$('#ugPickText').textContent=files.length?files.map(function(f){return f.name}).join('、'):'点击选择图片（JPG / PNG / WebP，可多选）';var pv=$('#ugPreview');pv.innerHTML=files.slice(0,6).map(function(f){return '<span><img src="'+URL.createObjectURL(f)+'" alt=""></span>'}).join('')};
     $('#ugPublish').onclick=function(){
       var btn=this,msg=$('#ugMsg'),title=$('#ugTitle').value.trim(),body=$('#ugBody').value.trim(),type=isWall?$('#ugType').value:'';
-      var quality=$('#ugQuality')?$('#ugQuality').value:'1080';var dist=$('#ugDist')?$('#ugDist').value:'multi';
+      var dist=$('#ugDist')?$('#ugDist').value:'multi';
       function err(t){msg.className='ug-msg err';msg.textContent=t}
       if(!files.length&&!(isWall&&type==='动态'&&body)){return err(k.needImg?'请选择要上传的图片':(type==='动态'?'写点内容，或选择一张图片':'请选择要上传的图片'))}
       if(!files.length&&!body){return err('写点内容吧')}
@@ -935,7 +1022,8 @@ function renderUserGallery(kind){
       var okCount=0,pendCount=0;
       async function uploadOne(f){
         var useFile=f;
-        if(f&&quality==='1080'){msg.textContent='正在压缩 '+(f.name||'图片')+' 到 1080p…';try{useFile=await ugCompressImage(f)}catch(e){useFile=f}}
+        if(f){msg.textContent='正在处理 '+(f.name||'图片')+'…';try{useFile=await ugCompressImage(f)}catch(e){useFile=f}}
+        msg.textContent='正在上传 '+(f&&f.name||'图片')+'…';
         var fd=new FormData();fd.append('file',useFile);
         var mj=await api('/api/media',{method:'POST',body:fd});var mid=mj.media&&mj.media.id;if(!mid)throw new Error('图片上传失败');return mid;
       }
@@ -2494,7 +2582,7 @@ function loadBirthday(sel,all){
     root.innerHTML=s.map(function(x){
       var m=x.media;var kind=(m&&m.kind)||x.mediaKind||x.kind||'video';var url=m&&m.url?abs(m.url):(x.videoUrl||'');
       var cover=url&&kind!=='video'?'<img src="'+esc(mediaThumbUrl(url))+'" alt="" loading="lazy">':'';
-      var bd='<div class="card" data-bday="'+esc(x.id)+'"><div class="cover">'+cover+'<div class="play">▶</div><span class="badge">'+(kind==='text'?'文字':kind==='music'?'音乐':'生日会')+'</span></div><div class="card-body"><div class="title">'+esc(x.title||'生日会投稿')+'</div><div class="excerpt">'+esc(x.body||'')+'</div><div class="meta"><span class="name">'+esc(x.studentName||x.className||'星友')+'</span><span class="stats">'+(x.cycle?'<span>'+esc(x.cycle)+'</span>':'')+'</span></div></div></div>';
+      var bd='<div class="card" data-bday="'+esc(x.id)+'"><div class="cover">'+cover+'<div class="play"><i class="fa-solid fa-play"></i></div><span class="badge">'+(kind==='text'?'文字':kind==='music'?'音乐':'生日会')+'</span></div><div class="card-body"><div class="title">'+esc(x.title||'生日会投稿')+'</div><div class="excerpt">'+esc(x.body||'')+'</div><div class="meta"><span class="name">'+esc(x.studentName||x.className||'星友')+'</span><span class="stats">'+(x.cycle?'<span>'+esc(x.cycle)+'</span>':'')+'</span></div></div></div>';
       return bd;
     }).join('');
     $all('[data-bday]',root).forEach(function(e){
