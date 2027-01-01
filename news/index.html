@@ -687,6 +687,8 @@ body.home .top #composeBtn{background:#2f7cf6!important;box-shadow:none!importan
 .ug-upload,.ug-tabs button,.mw-card{transition:transform .3s cubic-bezier(.34,1.56,.64,1),background .2s,border-color .2s,color .2s}
 .ug-upload:active{transform:scale(.96)}
 .ug-tabs button:active{transform:scale(.96)}
+
+.ug-pick.drag{border-color:#2f7cf6;background:#eaf3ff;color:#1d5da9}
 </style>
 <script src="/media/manifest.js"></script><script src="../config.js?v=20261212"></script><link rel="stylesheet" href="../rich-text.css?v=20261227"><script src="../rich-text.js?v=20261227"></script><link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png">
@@ -1002,7 +1004,7 @@ function renderUserGallery(kind){
     if(!TOKEN)return needLogin();
     var isWall=kind==='wall';
     var html='<div class="ug-modal"><h2>'+k.upload+'</h2><p class="ug-mhint">'+(isWall?'支持上传壁纸、图片或纯文字动态；发布后自动同步为动态并公开显示，优质内容可被推荐登上首页 Top。':k.sub)+'</p>'
-      +'<div class="ug-field"><label>选择图片 <small>'+(k.needImg?'必选':'选择“动态”时可不选，可多选')+'</small></label><label class="ug-pick" for="ugFiles"><i class="fa-solid fa-image"></i><span id="ugPickText">点击选择图片（JPG / PNG / WebP，可多选）</span></label><input id="ugFiles" type="file" accept="image/*" multiple hidden></div>'
+      +'<div class="ug-field"><label>选择图片 <small>'+(k.needImg?'必选':'选择“动态”时可不选')+' · 可多选 · 超过 1080p 自动压缩到 1080p，小于 1080p 保持原图</small></label><label class="ug-pick" for="ugFiles"><i class="fa-solid fa-image"></i><span id="ugPickText">点击选择图片，或把图片拖到这里（JPG / PNG / WebP）</span></label><input id="ugFiles" type="file" accept="image/*" multiple hidden></div>'
       +(isWall?'<div class="ug-field"><label>类型</label><select id="ugType"><option value="图片">图片</option><option value="壁纸">壁纸</option><option value="动态">动态（可纯文字）</option></select></div>':'')+'<div class="ug-field"><label>多图发布方式</label><select id="ugDist"><option value="multi">多图合并为一条动态</option><option value="split">每张各自发一条动态</option></select></div>'
       +'<div class="ug-field"><label>标题 <small>不填时用文件名</small></label><input id="ugTitle" maxlength="40" placeholder="给作品起个名字"></div>'
       +'<div class="ug-field"><label>说明 / 正文</label><textarea id="ugBody" maxlength="500" placeholder="写点说明、拍摄地点或创作想法；纯文字动态可直接在这里写内容"></textarea></div>'
@@ -1012,6 +1014,7 @@ function renderUserGallery(kind){
     var files=[];
     $('#ugCancel').onclick=closeModal;
     $('#ugFiles').onchange=function(){files=Array.prototype.slice.call(this.files||[]);$('#ugPickText').textContent=files.length?files.map(function(f){return f.name}).join('、'):'点击选择图片（JPG / PNG / WebP，可多选）';var pv=$('#ugPreview');pv.innerHTML=files.slice(0,6).map(function(f){return '<span><img src="'+URL.createObjectURL(f)+'" alt=""></span>'}).join('')};
+    (function(){var pick=document.querySelector('.ug-modal .ug-pick');if(!pick)return;['dragenter','dragover'].forEach(function(ev){pick.addEventListener(ev,function(e){e.preventDefault();e.stopPropagation();pick.classList.add('drag')})});['dragleave','drop'].forEach(function(ev){pick.addEventListener(ev,function(e){e.preventDefault();e.stopPropagation();pick.classList.remove('drag')})});pick.addEventListener('drop',function(e){var fs=Array.prototype.slice.call((e.dataTransfer&&e.dataTransfer.files)||[]).filter(function(f){return /^image\//.test(f.type||'')});if(!fs.length)return;var inp=$('#ugFiles');try{var dt=new DataTransfer();fs.forEach(function(f){dt.items.add(f)});inp.files=dt.files;inp.dispatchEvent(new Event('change'))}catch(err){files=fs;var pv=$('#ugPreview');$('#ugPickText').textContent=fs.map(function(f){return f.name}).join('、');pv.innerHTML=fs.slice(0,6).map(function(f){return '<span><img src="'+URL.createObjectURL(f)+'" alt=""></span>'}).join('')}})})();
     $('#ugPublish').onclick=function(){
       var btn=this,msg=$('#ugMsg'),title=$('#ugTitle').value.trim(),body=$('#ugBody').value.trim(),type=isWall?$('#ugType').value:'';
       var dist=$('#ugDist')?$('#ugDist').value:'multi';
