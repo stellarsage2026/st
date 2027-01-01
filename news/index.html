@@ -616,6 +616,14 @@ body.home .top #composeBtn{background:#2f7cf6!important;box-shadow:none!importan
 @media(max-width:900px){.triple-fx,.comment-fx{bottom:150px}}
 
 .cc-daily{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}.cc-daily>div{display:flex;align-items:center;gap:6px;border:1px solid #e3edf8;border-radius:9px;padding:8px 10px;font-size:11px;color:#40566e;background:#f8fbff}.cc-daily i{color:#9fb3c8;font-size:11px}.cc-daily .done{border-color:#c8ecdc;background:#f0fbf6;color:#1b7a58}.cc-daily .done i{color:#1b9a70}.cc-daily em{margin-left:auto;font-style:normal;font-family:var(--mono);font-size:9.5px;color:#2368c4}.cc-daily .done em{color:#1b9a70}
+
+.ug-row{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}
+.pd-gallery.multi{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;background:transparent;padding:0;margin:14px 0 4px}
+.pd-gallery.multi img{border-radius:10px;aspect-ratio:4/3;object-fit:cover;width:100%;max-height:none;display:block;background:#eef3f9}
+.pd-gallery.multi img:first-child{grid-column:1/-1;aspect-ratio:16/10;max-height:62vh;object-fit:contain}
+.pd-pic-count{font-size:10.5px;color:#8a9aaa;margin:0 0 12px 2px}
+.ug-card .ug-multi-badge{position:absolute;right:8px;top:8px;background:rgba(8,16,30,.7);color:#fff;border-radius:999px;padding:2px 7px;font-size:9.5px;display:inline-flex;align-items:center;gap:3px}
+@media(max-width:640px){.ug-row{grid-template-columns:1fr}.pd-gallery.multi{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
 <script src="/media/manifest.js"></script><script src="../config.js?v=20261212"></script><link rel="stylesheet" href="../rich-text.css?v=20261227"><script src="../rich-text.js?v=20261227"></script><link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png">
@@ -867,6 +875,21 @@ function ugCard(p,kind){
   var txt=plainMd(p.excerpt||p.body||'').slice(0,90);
   return '<a class="ug-card ug-text" href="#/post/'+encodeURIComponent(p.id)+'" target="_blank" rel="noopener"><div class="ug-text-body"><div class="ug-quote-mark"><i class="fa-solid fa-quote-left"></i></div><div class="ug-text-main">'+esc(txt||t)+'</div></div><div class="ug-body"><div class="ug-title">'+esc(t.length>26?t.slice(0,26):t)+'</div>'+meta+'</div></a>';
 }
+function ugCompressImage(file){
+  return new Promise(function(resolve,reject){
+    var url=URL.createObjectURL(file),img=new Image();
+    img.onload=function(){
+      try{
+        var w=img.naturalWidth||img.width,h=img.naturalHeight||img.height;
+        var k=Math.min(1,1920/w,1080/h);var cw=Math.max(1,Math.round(w*k)),ch=Math.max(1,Math.round(h*k));
+        var cv=document.createElement('canvas');cv.width=cw;cv.height=ch;var cx=cv.getContext('2d');cx.fillStyle='#fff';cx.fillRect(0,0,cw,ch);cx.drawImage(img,0,0,cw,ch);
+        cv.toBlob(function(b){URL.revokeObjectURL(url);if(!b)return reject(new Error('图片压缩失败'));resolve(new File([b],(file.name||'image').replace(/\.[^.]+$/,'')+'.jpg',{type:'image/jpeg'}))},'image/jpeg',.82);
+      }catch(e){URL.revokeObjectURL(url);reject(e)}
+    };
+    img.onerror=function(){URL.revokeObjectURL(url);reject(new Error('图片读取失败：'+(file.name||'')))};
+    img.src=url;
+  });
+}
 function renderUserGallery(kind){
   var k=GALLERY_KINDS[kind]||GALLERY_KINDS.wall;
   var st={sort:'latest',type:'all'};
@@ -893,7 +916,7 @@ function renderUserGallery(kind){
     var isWall=kind==='wall';
     var html='<div class="ug-modal"><h2>'+k.upload+'</h2><p class="ug-mhint">'+(isWall?'支持上传壁纸、图片或纯文字动态；发布后自动同步为动态并公开显示，优质内容可被推荐登上首页 Top。':k.sub)+'</p>'
       +'<div class="ug-field"><label>选择图片 <small>'+(k.needImg?'必选':'选择“动态”时可不选，可多选')+'</small></label><label class="ug-pick" for="ugFiles"><i class="fa-solid fa-image"></i><span id="ugPickText">点击选择图片（JPG / PNG / WebP，可多选）</span></label><input id="ugFiles" type="file" accept="image/*" multiple hidden></div>'
-      +(isWall?'<div class="ug-field"><label>类型</label><select id="ugType"><option value="图片">图片</option><option value="壁纸">壁纸</option><option value="动态">动态（可纯文字）</option></select></div>':'')
+      +(isWall?'<div class="ug-field"><label>类型</label><select id="ugType"><option value="图片">图片</option><option value="壁纸">壁纸</option><option value="动态">动态（可纯文字）</option></select></div>':'')+'<div class="ug-row"><div class="ug-field"><label>图片画质</label><select id="ugQuality"><option value="1080" selected>压缩到 1080p（推荐，省流量）</option><option value="orig">上传原图</option></select></div><div class="ug-field"><label>多图发布方式</label><select id="ugDist"><option value="multi">多图合并为一条动态</option><option value="split">每张各自发一条动态</option></select></div></div>'
       +'<div class="ug-field"><label>标题 <small>不填时用文件名</small></label><input id="ugTitle" maxlength="40" placeholder="给作品起个名字"></div>'
       +'<div class="ug-field"><label>说明 / 正文</label><textarea id="ugBody" maxlength="500" placeholder="写点说明、拍摄地点或创作想法；纯文字动态可直接在这里写内容"></textarea></div>'
       +'<div class="ug-preview" id="ugPreview"></div>'
@@ -904,26 +927,45 @@ function renderUserGallery(kind){
     $('#ugFiles').onchange=function(){files=Array.prototype.slice.call(this.files||[]);$('#ugPickText').textContent=files.length?files.map(function(f){return f.name}).join('、'):'点击选择图片（JPG / PNG / WebP，可多选）';var pv=$('#ugPreview');pv.innerHTML=files.slice(0,6).map(function(f){return '<span><img src="'+URL.createObjectURL(f)+'" alt=""></span>'}).join('')};
     $('#ugPublish').onclick=function(){
       var btn=this,msg=$('#ugMsg'),title=$('#ugTitle').value.trim(),body=$('#ugBody').value.trim(),type=isWall?$('#ugType').value:'';
+      var quality=$('#ugQuality')?$('#ugQuality').value:'1080';var dist=$('#ugDist')?$('#ugDist').value:'multi';
       function err(t){msg.className='ug-msg err';msg.textContent=t}
       if(!files.length&&!(isWall&&type==='动态'&&body)){return err(k.needImg?'请选择要上传的图片':(type==='动态'?'写点内容，或选择一张图片':'请选择要上传的图片'))}
       if(!files.length&&!body){return err('写点内容吧')}
-      btn.disabled=true;msg.className='ug-msg';msg.textContent='正在上传…';
+      btn.disabled=true;msg.className='ug-msg';msg.textContent='准备上传…';
       var okCount=0,pendCount=0;
+      async function uploadOne(f){
+        var useFile=f;
+        if(f&&quality==='1080'){msg.textContent='正在压缩 '+(f.name||'图片')+' 到 1080p…';try{useFile=await ugCompressImage(f)}catch(e){useFile=f}}
+        var fd=new FormData();fd.append('file',useFile);
+        var mj=await api('/api/media',{method:'POST',body:fd});var mid=mj.media&&mj.media.id;if(!mid)throw new Error('图片上传失败');return mid;
+      }
       (async function(){
-        var list=files.length?files:[null];
-        for(var i=0;i<list.length;i++){
-          var f=list[i];var mid=null;
-          if(f){var fd=new FormData();fd.append('file',f);msg.textContent='正在上传第 '+(i+1)+' / '+list.length+' 张图片…';var mj=await api('/api/media',{method:'POST',body:fd});mid=mj.media&&mj.media.id;if(!mid)throw new Error('图片上传失败')}
-          var t=title||(f?f.name.replace(/\.[^.]+$/,''):(body.slice(0,16)||k.title+'动态'));
-          var tags=[k.tag];if(isWall&&type)tags.push(type);
-          var b=body||('分享一张'+k.tag+'作品');
-          msg.textContent='正在发布 '+(i+1)+' / '+list.length+'…';
-          var pj=await api('/api/posts',{method:'POST',body:{title:t,body:b,kind:'post',channelSlug:'create',tags:tags,mediaId:mid||undefined,coverVariant:''}});
+        if(!files.length){
+          var t=title||(body.slice(0,16)||k.title+'动态');var tags=[k.tag];if(isWall&&type)tags.push(type);
+          msg.textContent='正在发布…';var pj=await api('/api/posts',{method:'POST',body:{title:t,body:body||('分享一条'+k.tag+'动态'),kind:'post',channelSlug:'create',tags:tags,coverVariant:''}});
           var ps=pj.post&&pj.post.status;if(ps==='published')okCount++;else if(ps==='pending')pendCount++;
+        }else if(files.length>1&&dist==='multi'&&type!=='动态'){
+          var ids=[];
+          for(var i=0;i<files.length;i++){msg.textContent='正在上传 '+(i+1)+' / '+files.length+' 张图片…';ids.push(await uploadOne(files[i]))}
+          var t=title||(k.title+' · '+files.length+' 张图');var tags=[k.tag];if(isWall&&type)tags.push(type);
+          msg.textContent='正在合并发布为一条多图动态…';
+          var pj=await api('/api/posts',{method:'POST',body:{title:t,body:body||('分享 '+files.length+' 张'+k.tag+'图片'),kind:'post',channelSlug:'create',tags:tags,mediaId:ids[0],extraMediaIds:ids.slice(1),coverVariant:''}});
+          var ps=pj.post&&pj.post.status;if(ps==='published')okCount++;else if(ps==='pending')pendCount++;
+        }else{
+          for(var i=0;i<files.length;i++){
+            msg.textContent='正在上传第 '+(i+1)+' / '+files.length+' 张图片…';
+            var mid=await uploadOne(files[i]);
+            var base=title||files[i].name.replace(/\.[^.]+$/,'')||k.title+'作品';
+            var tt=files.length>1?(base+'（'+(i+1)+'/'+files.length+'）'):base;
+            var tags=[k.tag];if(isWall&&type)tags.push(type);
+            msg.textContent='正在发布第 '+(i+1)+' / '+files.length+' 条动态…';
+            var pj=await api('/api/posts',{method:'POST',body:{title:tt,body:body||('分享一张'+k.tag+'作品'),kind:'post',channelSlug:'create',tags:tags,mediaId:mid,coverVariant:''}});
+            var ps=pj.post&&pj.post.status;if(ps==='published')okCount++;else if(ps==='pending')pendCount++;
+          }
         }
         closeModal();
-        if(okCount)toast('已发布 '+okCount+' 件，已自动同步为动态');
-        if(pendCount)toast(pendCount+' 件进入审核，审核通过后展示');
+        if(okCount)toast('已发布 '+okCount+(files.length>1&&dist==='multi'?' 条多图动态':' 条动态')+'，已自动同步为动态');
+        if(pendCount)toast(pendCount+' 条进入审核，审核通过后展示');
         renderUserGallery(kind);
       })().catch(function(e){btn.disabled=false;err(e.message||'发布失败')});
     };
@@ -1962,7 +2004,11 @@ function renderPost(id){
     h+='</div>';
     if(p.tags&&p.tags.length)h+='<div class="detail-tags">'+p.tags.map(function(t){return '<span class="detail-tag">#'+esc(t)+'</span>'}).join('')+'</div>';
     if(p.media&&p.media.kind==='image'){
-      h+='<div class="media pd-media"><img src="'+esc(mediaThumbUrl(p.media.url))+'" alt="" loading="lazy"></div>';
+      var pics=[];
+      if(p.media.url)pics.push(p.media.url);
+      (p.extraMedia||[]).forEach(function(x){if(typeof x==='string')pics.push('/api/media/'+x);else if(x&&x.url)pics.push(x.url)});
+      h+='<div class="media pd-media pd-gallery'+(pics.length>1?' multi':'')+'">'+pics.map(function(u,i){return '<img src="'+esc(pics.length>1?abs(u):mediaThumbUrl(u))+'" alt="图片 '+(i+1)+'" loading="lazy">'}).join('')+'</div>';
+      if(pics.length>1)h+='<div class="pd-pic-count">共 '+pics.length+' 张图片</div>';
     }else if(p.media&&p.media.kind==='video'){
       var pv='';if(p.media.thumbUrl){var tu=mediaThumbUrl(p.media.thumbUrl);if(tu.indexOf('variant=thumb')>=0||tu.indexOf('/media/')>=0)pv=tu}
       h+='<div class="media pd-media"><video controls preload="metadata" playsinline'+(pv?' poster="'+esc(pv)+'"':'')+' src="'+esc(abs(p.media.url))+'" style="width:100%;max-height:62vh;display:block"></video></div>';
