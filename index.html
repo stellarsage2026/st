@@ -4073,40 +4073,6 @@ document.addEventListener('click', function (e) {
     .catch(function (err) { alert('下载失败：' + err.message + '\n请在新窗口打开：' + href); window.open(href, '_blank'); });
 });
 </script><script>/* 页面兜底：CDN 或脚本加载失败时仍显示内容 */setTimeout(function(){if(!document.querySelector("[data-anim].anim-in")){document.querySelectorAll("[data-anim]").forEach(function(el){el.classList.add("anim-in")});}},2600);</script><script src="site-auth.js?v=20261220b"></script>
-<div class="bday-invite" id="bdayInvite" role="dialog" aria-modal="true" aria-labelledby="biTitle" aria-hidden="true">
-  <div class="bi-card">
-    <button class="bi-close" id="biClose" type="button" aria-label="关闭邀请函">×</button>
-    <div class="bi-inner">
-      <img class="bi-logo" src="/stsg/logo-xingchuangxueshe-2.webp" alt="星创学社">
-      <div class="bi-eye">STELLARSAGE · CLASS 2602</div>
-      <div class="bi-num">2602</div>
-      <h3 class="bi-title" id="biTitle">有一封生日会邀请函<br>想交给你</h3>
-      <p class="bi-desc">2026 年的冬天，我们把这一年的光，折成了一份礼物。<br>文字、照片、烟花，还有一句想对你说的话。</p>
-      <div class="bi-actions"><a class="bi-open" id="biOpen" href="/birthday/2602/" target="_blank" rel="noopener">开启邀请函 <span>→</span></a><button class="bi-later" id="biLater" type="button">稍后再看</button></div>
-      <div class="bi-foot">星创学社 STSG · 2026.12.26</div>
-    </div>
-  </div>
-</div>
-<script>
-(function(){
-  var el=document.getElementById('bdayInvite'); if(!el) return;
-  var KEY='xc_invite_2602';
-  try{ if(sessionStorage.getItem(KEY)) return; }catch(e){}
-  if(new URLSearchParams(location.search).get('noinvite')==='1') return;
-  if(location.hash && location.hash!=='#home') return;
-  function seen(){try{sessionStorage.setItem(KEY,'1')}catch(e){}}
-  function close(){el.classList.remove('show');el.setAttribute('aria-hidden','true');seen();document.removeEventListener('keydown',onKey)}
-  function onKey(e){if(e.key==='Escape') close()}
-  setTimeout(function(){
-    if(location.hash && location.hash!=='#home') return;
-    el.classList.add('show');el.setAttribute('aria-hidden','false');document.addEventListener('keydown',onKey);
-  },1300);
-  document.getElementById('biClose').onclick=close;
-  document.getElementById('biLater').onclick=close;
-  var open=document.getElementById('biOpen'); if(open) open.addEventListener('click',seen);
-  el.addEventListener('click',function(e){if(e.target===el) close()});
-})();
-</script>
 <script>if("serviceWorker" in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("/sw-v2.js?v=2").catch(function(){})})}</script>
 </body>
 </html>

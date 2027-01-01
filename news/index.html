@@ -630,7 +630,7 @@ body.home .top #composeBtn{background:#2f7cf6!important;box-shadow:none!importan
 <a class="logo" href="#/home"><img src="../stsg/logo-xingchuangxueshe-2.webp" alt="星创学社"></a>
 <nav class="tabs" id="tabs"><a href="#/home">首页</a><a href="#/feed">动态</a><a href="#/birthday">活动</a><a href="#/messages">消息</a><a href="#/me">我的</a></nav>
 <div class="top-actions"><a class="top-icon" href="#/me/favorites" title="我的收藏" aria-label="我的收藏"><i class="fa-regular fa-star"></i></a><a class="top-icon" href="#/me/history" title="浏览历史" aria-label="浏览历史"><i class="fa-solid fa-clock-rotate-left"></i></a><a class="top-icon" href="#/creator" title="草稿与创作中心" aria-label="草稿与创作中心"><i class="fa-regular fa-file-lines"></i></a></div><form class="search" id="searchForm"><input id="q" placeholder="搜索作品、同学、月度生日会…" autocomplete="off" aria-label="搜索作品、同学、月度生日会"><button class="search-submit" type="submit" aria-label="搜索" title="搜索"><i class="fa-solid fa-magnifying-glass"></i></button></form>
-<button class="btn blue" id="composeBtn" type="button" aria-label="投稿作品" title="投稿作品"><i class="fa-solid fa-pen-nib"></i></button>
+<button class="btn blue" id="composeBtn" type="button" aria-label="投稿作品" title="投稿作品"><i class="fa-solid fa-arrow-up-from-bracket"></i></button>
 <button class="btn ghost" id="loginBtn">登录</button>
 <div class="top-user" id="topUser"><div class="avatar" id="meAvatar" style="cursor:pointer"></div><span class="top-user-info"><b id="topUserName"></b><small id="topUserUid"></small></span></div>
 </div>
@@ -852,16 +852,114 @@ function tripleAction(id,el,post){
   var start=post?Promise.resolve(post):api('/api/posts/'+encodeURIComponent(id)).then(function(j){return j.post||j});
   start.then(run).catch(function(e){done();if(handleErr(e))return;toast(e.message||'操作失败')});
 }
-function renderWall(){
-  app.innerHTML='<div class="page-head"><div><h2>图墙</h2><p>同学们公开上传的图片与作品 · 发布后自动同步为动态，也可被推荐登上首页 Top</p></div><button class="btn blue" id="wallUpload"><i class="fa-solid fa-plus"></i> 上传图墙作品</button></div><div id="wallFeed" class="feed"><div class="empty">正在加载图墙…</div></div>';
-  var ub=$('#wallUpload');if(ub)ub.onclick=function(){location.hash='#/compose?wall=1'};
-  api('/api/search?q='+encodeURIComponent('图墙')).then(function(j){
-    var posts=(j.posts||j.results||[]).filter(function(p){return p&&p.id});
-    if(!posts.length)posts=(j.users?[]:[]);
-    var el=$('#wallFeed');if(!el)return;
-    if(!posts.length){el.innerHTML='<div class="empty">图墙还没有作品。点「上传图墙作品」发布第一篇，并在标签里加上 图墙。</div>';return}
-    el.innerHTML=posts.map(postCard).join('');bindPostCards(el);
-  }).catch(function(){var el=$('#wallFeed');if(el)el.innerHTML='<div class="empty">图墙加载失败，请稍后再试。</div>'});
+/* ================= 专属栏目页：摄影 / 绘画 / 图墙 / 留言墙 ================= */
+var GALLERY_KINDS={
+  photography:{tag:'摄影',title:'摄影',sub:'校园里的光与影。拍下你看见的瞬间，公开分享，也自动成为一条动态。',icon:'fa-camera',cls:'ug-photo',upload:'上传摄影作品',needImg:true,sort:true},
+  painting:{tag:'绘画',title:'绘画',sub:'手绘、板绘、涂鸦与插画。把脑海里的画面放到这里，让更多人看见。',icon:'fa-pen-ruler',cls:'ug-paint',upload:'上传绘画作品',needImg:true,sort:true},
+  wall:{tag:'图墙',title:'图墙',sub:'同学们上传的壁纸、图片与日常动态。公开分享，自动同步到动态站，也可以被推荐登上首页 Top。',icon:'fa-images',cls:'ug-wall',upload:'上传到图墙',needImg:false,sort:false}
+};
+function ugAuthor(p){var a=p.author||{};return (a.nickname||'星友')}
+function ugCard(p,kind){
+  var t=titleOf(p);var th=thumb(p.media);var a=p.author||{};var c=p.counts||{};
+  var av=a.avatar?'<img src="'+esc(mediaThumbUrl(a.avatar))+'" alt="">':esc((a.nickname||'星').slice(0,1));
+  var meta='<div class="ug-meta"><span class="ug-who"><span class="avatar">'+av+'</span>'+esc(ugAuthor(p))+'</span><span class="ug-likes"><i class="fa-regular fa-heart"></i> '+((c.likes)||0)+'</span></div>';
+  if(th)return '<a class="ug-card" href="#/post/'+encodeURIComponent(p.id)+'" target="_blank" rel="noopener"><div class="ug-cover"><img src="'+esc(th)+'" alt="'+esc(t)+'" loading="lazy"></div><div class="ug-body"><div class="ug-title">'+esc(t.length>26?t.slice(0,26):t)+'</div>'+meta+'</div></a>';
+  var txt=plainMd(p.excerpt||p.body||'').slice(0,90);
+  return '<a class="ug-card ug-text" href="#/post/'+encodeURIComponent(p.id)+'" target="_blank" rel="noopener"><div class="ug-text-body"><div class="ug-quote-mark"><i class="fa-solid fa-quote-left"></i></div><div class="ug-text-main">'+esc(txt||t)+'</div></div><div class="ug-body"><div class="ug-title">'+esc(t.length>26?t.slice(0,26):t)+'</div>'+meta+'</div></a>';
+}
+function renderUserGallery(kind){
+  var k=GALLERY_KINDS[kind]||GALLERY_KINDS.wall;
+  var st={sort:'latest',type:'all'};
+  app.innerHTML='<div class="ug-page '+k.cls+'"><div class="ug-head"><div class="ug-head-main"><span class="ug-icon"><i class="fa-solid '+k.icon+'"></i></span><div><h1>'+k.title+'</h1><p>'+k.sub+'</p></div></div><button class="btn blue ug-upload" id="ugUpload" type="button"><i class="fa-solid fa-cloud-arrow-up"></i> '+k.upload+'</button></div><div class="ug-bar" id="ugBar"></div><div class="ug-grid" id="ugGrid"><div class="empty">正在加载…</div></div></div>';
+  function load(){
+    var bar=$('#ugBar');
+    if(bar){
+      var tabs=kind==='wall'?[['all','全部'],['壁纸','壁纸'],['图片','图片'],['动态','动态']]:null;
+      bar.innerHTML=(tabs?'<div class="ug-tabs">'+tabs.map(function(x){return '<button type="button" data-ugtype="'+x[0]+'" class="'+(st.type===x[0]?'on':'')+'">'+x[1]+'</button>'}).join('')+'</div>':'<div class="ug-tabs"><button type="button" data-ugsort="latest" class="'+(st.sort==='latest'?'on':'')+'">最新</button><button type="button" data-ugsort="hot" class="'+(st.sort==='hot'?'on':'')+'">热门</button></div>')+'<span class="ug-count" id="ugCount"></span>';
+      $all('[data-ugtype]',bar).forEach(function(b){b.onclick=function(){st.type=b.getAttribute('data-ugtype');load()}});
+      $all('[data-ugsort]',bar).forEach(function(b){b.onclick=function(){st.sort=b.getAttribute('data-ugsort');load()}});
+    }
+    api('/api/posts?tag='+encodeURIComponent(k.tag)+'&sort='+encodeURIComponent(st.sort)+'&limit=60').then(function(j){
+      var posts=(j.posts||[]);
+      if(kind==='wall'&&st.type!=='all')posts=posts.filter(function(p){return (p.tags||[]).indexOf(st.type)>=0 || (st.type==='动态'&&!(p.media&&(p.media.kind==='image'||p.media.kind==='video')))});
+      var cnt=$('#ugCount');if(cnt)cnt.textContent=posts.length+' 件作品';
+      var g=$('#ugGrid');if(!g)return;
+      if(!posts.length){g.innerHTML='<div class="ug-empty"><i class="fa-solid '+k.icon+'"></i><b>这里还没有'+k.title+'作品</b><p>来做第一个分享的人吧。'+k.upload+'，发布后自动同步动态并公开展示。</p><button class="btn blue" id="ugEmptyBtn" type="button">'+k.upload+'</button></div>';var eb=$('#ugEmptyBtn');if(eb)eb.onclick=openUpload;return}
+      g.innerHTML=posts.map(function(p){return ugCard(p,kind)}).join('');
+    }).catch(function(e){var g=$('#ugGrid');if(g)g.innerHTML='<div class="empty">加载失败：'+esc(e.message)+'</div>'});
+  }
+  function openUpload(){
+    if(!TOKEN)return needLogin();
+    var isWall=kind==='wall';
+    var html='<div class="ug-modal"><h2>'+k.upload+'</h2><p class="ug-mhint">'+(isWall?'支持上传壁纸、图片或纯文字动态；发布后自动同步为动态并公开显示，优质内容可被推荐登上首页 Top。':k.sub)+'</p>'
+      +'<div class="ug-field"><label>选择图片 <small>'+(k.needImg?'必选':'选择“动态”时可不选，可多选')+'</small></label><label class="ug-pick" for="ugFiles"><i class="fa-solid fa-image"></i><span id="ugPickText">点击选择图片（JPG / PNG / WebP，可多选）</span></label><input id="ugFiles" type="file" accept="image/*" multiple hidden></div>'
+      +(isWall?'<div class="ug-field"><label>类型</label><select id="ugType"><option value="图片">图片</option><option value="壁纸">壁纸</option><option value="动态">动态（可纯文字）</option></select></div>':'')
+      +'<div class="ug-field"><label>标题 <small>不填时用文件名</small></label><input id="ugTitle" maxlength="40" placeholder="给作品起个名字"></div>'
+      +'<div class="ug-field"><label>说明 / 正文</label><textarea id="ugBody" maxlength="500" placeholder="写点说明、拍摄地点或创作想法；纯文字动态可直接在这里写内容"></textarea></div>'
+      +'<div class="ug-preview" id="ugPreview"></div>'
+      +'<div class="ug-actions"><button class="btn blue" id="ugPublish" type="button"><i class="fa-solid fa-cloud-arrow-up"></i> 发布到'+k.title+'</button><button class="btn line" id="ugCancel" type="button">取消</button><span class="ug-msg" id="ugMsg"></span></div></div>';
+    openModal(html,false);
+    var files=[];
+    $('#ugCancel').onclick=closeModal;
+    $('#ugFiles').onchange=function(){files=Array.prototype.slice.call(this.files||[]);$('#ugPickText').textContent=files.length?files.map(function(f){return f.name}).join('、'):'点击选择图片（JPG / PNG / WebP，可多选）';var pv=$('#ugPreview');pv.innerHTML=files.slice(0,6).map(function(f){return '<span><img src="'+URL.createObjectURL(f)+'" alt=""></span>'}).join('')};
+    $('#ugPublish').onclick=function(){
+      var btn=this,msg=$('#ugMsg'),title=$('#ugTitle').value.trim(),body=$('#ugBody').value.trim(),type=isWall?$('#ugType').value:'';
+      function err(t){msg.className='ug-msg err';msg.textContent=t}
+      if(!files.length&&!(isWall&&type==='动态'&&body)){return err(k.needImg?'请选择要上传的图片':(type==='动态'?'写点内容，或选择一张图片':'请选择要上传的图片'))}
+      if(!files.length&&!body){return err('写点内容吧')}
+      btn.disabled=true;msg.className='ug-msg';msg.textContent='正在上传…';
+      var okCount=0,pendCount=0;
+      (async function(){
+        var list=files.length?files:[null];
+        for(var i=0;i<list.length;i++){
+          var f=list[i];var mid=null;
+          if(f){var fd=new FormData();fd.append('file',f);msg.textContent='正在上传第 '+(i+1)+' / '+list.length+' 张图片…';var mj=await api('/api/media',{method:'POST',body:fd});mid=mj.media&&mj.media.id;if(!mid)throw new Error('图片上传失败')}
+          var t=title||(f?f.name.replace(/\.[^.]+$/,''):(body.slice(0,16)||k.title+'动态'));
+          var tags=[k.tag];if(isWall&&type)tags.push(type);
+          var b=body||('分享一张'+k.tag+'作品');
+          msg.textContent='正在发布 '+(i+1)+' / '+list.length+'…';
+          var pj=await api('/api/posts',{method:'POST',body:{title:t,body:b,kind:'post',channelSlug:'create',tags:tags,mediaId:mid||undefined,coverVariant:''}});
+          var ps=pj.post&&pj.post.status;if(ps==='published')okCount++;else if(ps==='pending')pendCount++;
+        }
+        closeModal();
+        if(okCount)toast('已发布 '+okCount+' 件，已自动同步为动态');
+        if(pendCount)toast(pendCount+' 件进入审核，审核通过后展示');
+        renderUserGallery(kind);
+      })().catch(function(e){btn.disabled=false;err(e.message||'发布失败')});
+    };
+  }
+  var ub=$('#ugUpload');if(ub)ub.onclick=openUpload;
+  load();
+}
+/* 留言墙专属页 */
+function renderMessageWall(){
+  app.innerHTML='<div class="ug-page ug-msgwall"><div class="ug-head"><div class="ug-head-main"><span class="ug-icon"><i class="fa-solid fa-comment-dots"></i></span><div><h1>留言墙</h1><p>写一句想留下的话，贴在墙上。审核通过后公开展示（最多 80 字）。</p></div></div><button class="btn blue" id="mwWrite" type="button"><i class="fa-solid fa-pen-nib"></i> 写一条留言</button></div><div class="mw-grid" id="mwGrid"><div class="empty">正在加载留言…</div></div><div id="mwComposer" class="mw-composer" hidden><textarea id="mwInput" maxlength="80" placeholder="写一句想留下的话…（最多 80 字）"></textarea><div class="mw-composer-foot"><div class="mw-colors" id="mwColors"><button type="button" data-c="blue" class="on" title="蓝色"></button><button type="button" data-c="mint" title="薄荷"></button><button type="button" data-c="amber" title="暖黄"></button><button type="button" data-c="rose" title="浅红"></button><button type="button" data-c="ink" title="墨色"></button></div><span class="ug-msg" id="mwMsg"></span><button class="btn blue" id="mwSend" type="button">发布留言</button></div></div></div>';
+  var color='blue';
+  $all('#mwColors button').forEach(function(b){b.onclick=function(){color=b.getAttribute('data-c');$all('#mwColors button').forEach(function(x){x.classList.toggle('on',x===b)})}});
+  function load(){
+    api('/api/wall').then(function(j){
+      var ms=j.messages||[];var g=$('#mwGrid');if(!g)return;
+      if(!ms.length){g.innerHTML='<div class="empty">留言墙还是空的，来贴第一张吧。</div>';return}
+      g.innerHTML=ms.map(function(m){
+        var a=m.author||{};var av=a.avatar?'<img src="'+esc(mediaThumbUrl(a.avatar))+'" alt="">':esc((a.nickname||'星').slice(0,1));
+        return '<div class="mw-card c-'+esc(m.color||'blue')+'"><div class="mw-content">'+esc(m.content)+'</div><div class="mw-foot"><span class="ug-who"><span class="avatar">'+av+'</span>'+esc(a.nickname||'星友')+'</span><span>'+esc((m.createdAt||'').slice(0,10))+'</span></div></div>';
+      }).join('');
+    }).catch(function(e){var g=$('#mwGrid');if(g)g.innerHTML='<div class="empty">加载失败：'+esc(e.message)+'</div>'});
+  }
+  var w=$('#mwWrite');if(w)w.onclick=function(){
+    if(!TOKEN)return needLogin();
+    var c=$('#mwComposer');c.hidden=false;c.scrollIntoView({behavior:'smooth',block:'center'});$('#mwInput').focus();
+  };
+  var send=$('#mwSend');if(send)send.onclick=function(){
+    if(!TOKEN)return needLogin();
+    var v=$('#mwInput').value.trim(),msg=$('#mwMsg');if(!v){msg.className='ug-msg err';msg.textContent='先写一句想留下的话。';return}
+    send.disabled=true;msg.className='ug-msg';msg.textContent='发布中…';
+    api('/api/wall',{method:'POST',body:{content:v,color:color}}).then(function(j){
+      send.disabled=false;$('#mwInput').value='';msg.className='ug-msg ok';msg.textContent=j.message||'已发布';
+      if(j.status==='published'){toast('留言已贴上墙');load()}
+    }).catch(function(e){send.disabled=false;msg.className='ug-msg err';msg.textContent=e.message});
+  };
+  load();
 }
 function toggleRecommend(id,el){
   if(!TOKEN)return needLogin();
@@ -897,7 +995,10 @@ function route(){
   if(page==='home')return renderHome();
   if(page==='feed')return renderFeed(parts[1]||'');
   if(page==='forum')return parts[1]?renderCircle(parts[1]):renderForum();
-  if(page==='wall')return renderWall();
+  if(page==='wall')return renderUserGallery('wall');
+  if(page==='photography')return renderUserGallery('photography');
+  if(page==='painting')return renderUserGallery('painting');
+  if(page==='message-wall')return renderMessageWall();
   if(page==='messages')return renderMessages();
   if(page==='creator')return renderCreatorCenter();
   if(page==='me')return renderProfile(null,parts[1]||'works');
@@ -948,7 +1049,7 @@ function localDailyPick(posts,home){
 }
 var HOME_CATS=['首页','动态','校园','摄影','绘画','音乐站','生日会','留言墙','图墙'];
 function homeCatLink(c){
-  var map={'首页':'#/home','动态':'#/feed','校园':'/jianchen/','摄影':'/gallery/','绘画':'/gallery/','音乐站':'#/music','生日会':'#/birthday','留言墙':'#/forum','图墙':'#/wall'};
+  var map={'首页':'#/home','动态':'#/feed','校园':'/jianchen/','摄影':'#/photography','绘画':'#/painting','音乐站':'#/music','生日会':'/birthday/','留言墙':'#/message-wall','图墙':'#/wall'};
   var href=map[c]||'#/home';
   var ext=/^\/(?!news)/.test(href);
   return '<a href="'+href+'"'+(ext?' target="_blank" rel="noopener"':'')+'>'+esc(c)+'</a>';
@@ -1010,7 +1111,7 @@ function renderHome(){
         return '<a class="home-grid-card'+(gc?'':' no-cover')+'" href="#/post/'+encodeURIComponent(p.id)+'" target="_blank" rel="noopener">'+(gc?'<div class="home-grid-cover cv-'+cv(p.coverVariant)+'">'+gc+'</div>':'')+'<div class="home-grid-body"><div class="home-grid-title">'+esc(t.length>26?t.slice(0,26):t)+'</div><div class="home-grid-meta"><span>'+esc((p.author&&p.author.nickname)||'星友')+'</span><span>'+((p.counts&&p.counts.likes)||0)+' 赞</span></div></div></a>';
       }).join('');
     }
-    function catsHTML(){return '<div class="home-cats"><b>你可能感兴趣</b>'+HOME_CATS.map(homeCatLink).join('')+'<span class="bili-cats-right"><a href="#/feed">专栏</a><a href="#/birthday">活动</a><a href="#/forum">论坛</a><a href="/jianchen/" target="_blank" rel="noopener">校园网</a><a href="/jc/" target="_blank" rel="noopener">全景</a><a href="/gallery/" target="_blank" rel="noopener">图库</a></span></div>'}
+    function catsHTML(){return '<div class="home-cats"><b>你可能感兴趣</b>'+HOME_CATS.map(homeCatLink).join('')+'<span class="bili-cats-right"><a href="#/feed">专栏</a><a href="/birthday/" target="_blank" rel="noopener">活动</a><a href="#/forum">论坛</a><a href="/jianchen/" target="_blank" rel="noopener">校园网</a><a href="/jc/" target="_blank" rel="noopener">全景</a><a href="#/wall">图墙</a></span></div>'}
     var h='<div class="bili-banner"><div class="bili-banner-inner"><div class="bili-banner-brand"><b>星创学社</b><small>STELLARSAGE · 让我们创造自己的世界</small></div></div></div>';
     h+='<div id="homeCatsWrap">'+catsHTML()+'</div>';
     h+='<div class="home-main"><div class="home-left"><div class="home-recommend-label"><b>推荐</b><span>每日精选 · Top1 — Top5</span></div><a class="home-top-card" id="homeTopCard" href="#/home" target="_blank" rel="noopener"></a><div class="home-pager" id="homePager"></div></div><div class="home-right"><div class="home-right-head"><div><b>推荐内容</b><small>换一换，看看其他作品</small></div><button type="button" id="homeShuffle"><i class="fa-solid fa-rotate"></i> 换一换</button></div><div class="home-side-grid" id="homeSideGrid"></div></div></div>';
