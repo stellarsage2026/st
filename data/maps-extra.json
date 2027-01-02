@@ -19,7 +19,7 @@
     "isPano": false,
     "isVideo": false,
     "downloads": [
-      {"name": "星创启动器 安装程序（Windows x64，约 0.7 MB）", "url": "https://stsge.cn/library/launcher/XingChuangInstaller.exe", "save": "XingChuangLauncher-Setup.exe"}
+      {"name": "Windows 安装程序（约 0.7 MB）", "url": "https://stsge.cn/library/launcher/XingChuangInstaller.exe", "save": "XingChuangLauncher-Setup.exe"}
     ],
     "labels": ["app"],
     "group": "",
@@ -46,8 +46,8 @@
     "isPano": false,
     "isVideo": false,
     "downloads": [
-      {"name": "末班房客 Android 版（APK）", "url": "https://stsge.cn/library/games/last-guest/android/TheLastGuest.apk", "save": "TheLastGuest-android.apk"},
-      {"name": "星创启动器 Windows 安装程序（电脑端从启动器安装游戏）", "url": "https://stsge.cn/library/launcher/XingChuangInstaller.exe", "save": "XingChuangLauncher-Setup.exe"}
+      {"name": "Android 版 APK（约 0.5 MB）", "url": "https://stsge.cn/library/games/last-guest/android/TheLastGuest.apk", "save": "TheLastGuest-android.apk"},
+      {"name": "Windows 启动器（从启动器安装游戏）", "url": "https://stsge.cn/library/launcher/XingChuangInstaller.exe", "save": "XingChuangLauncher-Setup.exe"}
     ],
     "labels": ["map", "app", "game"],
     "group": "",
