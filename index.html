@@ -1394,7 +1394,7 @@ body.is-home .page-indicator,.page-indicator.is-last{opacity:0;pointer-events:no
     // 新发布、尚未录入管理平台的客户端作品放在 data/maps-extra.json，由 GitHub Pages 随仓库发布；
     // 这里按 id 去重后置顶合并，管理平台之后补录同 id 作品时不会出现重复卡片。
     var base = (window.XC_CONFIG && window.XC_CONFIG.API_BASE) || 'https://api.stsge.cn';
-    var extraP = loadLocalData('maps-extra.json').then(function(x) { return Array.isArray(x) ? x : []; }).catch(function() { return []; });
+    var extraP = loadLocalData('maps-extra.json?v=20270102').then(function(x) { return Array.isArray(x) ? x : []; }).catch(function() { return []; });
     function mergeWorks(list, extra) {
       list = Array.isArray(list) ? list.filter(function(w) { return w && !w.__stsgMembers; }) : [];
       extra = Array.isArray(extra) ? extra.filter(function(w) { return w && w.id != null; }) : [];
