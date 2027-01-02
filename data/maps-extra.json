@@ -1,0 +1,57 @@
+[
+  {
+    "id": 130,
+    "title": "星创启动器",
+    "desc": "星创学社出版的游戏与应用下载、安装和启动中心：从 GitHub 获取正式包并校验，自动检测游戏更新，一键卸载游戏并清理快捷方式与注册表，安装后自动创建桌面和开始菜单快捷方式。",
+    "author": "星创学社",
+    "cat": "PC APP",
+    "year": "2027",
+    "date": "2027-01-02",
+    "tags": ["启动器", "电脑端", "作品中心"],
+    "cover": "https://stsge.cn/library/launcher/cover.jpg",
+    "pano": "",
+    "link": "https://stsge.cn/library/launcher/",
+    "linkText": "查看与下载",
+    "copyText": "",
+    "badge": "PC 端",
+    "badgeStyle": "blue",
+    "grad": "linear-gradient(135deg,#142a4d,#2f6ad9 55%,#79b3ff)",
+    "isPano": false,
+    "isVideo": false,
+    "downloads": [
+      {"name": "星创启动器 安装程序（Windows x64，约 0.7 MB）", "url": "https://stsge.cn/library/launcher/XingChuangInstaller.exe", "save": "XingChuangLauncher-Setup.exe"}
+    ],
+    "labels": ["app"],
+    "group": "",
+    "bvid": "",
+    "biliEmbed": ""
+  },
+  {
+    "id": 131,
+    "title": "末班房客",
+    "desc": "白榆公寓 23:48。四楼只有三间房，但今晚 404 号房的客人还没有退房。第一人称中文重恐互动 DEMO：夜班前台、401—404 的异常、鬼打墙、鬼穿墙与两段追逐，约 30 分钟。电脑端通过星创启动器安装；手机端下载 Android APK。",
+    "author": "星创学社",
+    "cat": "GAME",
+    "year": "2027",
+    "date": "2027-01-02",
+    "tags": ["重恐", "第一人称", "3D", "剧情解谜"],
+    "cover": "https://stsge.cn/library/games/last-guest/cover.jpg",
+    "pano": "",
+    "link": "https://stsge.cn/library/games/last-guest/",
+    "linkText": "开始游玩",
+    "copyText": "",
+    "badge": "重恐 DEMO",
+    "badgeStyle": "blue",
+    "grad": "linear-gradient(135deg,#1c0d0b,#5a1d19 55%,#a6422d)",
+    "isPano": false,
+    "isVideo": false,
+    "downloads": [
+      {"name": "末班房客 Android 版（APK）", "url": "https://stsge.cn/library/games/last-guest/android/TheLastGuest.apk", "save": "TheLastGuest-android.apk"},
+      {"name": "星创启动器 Windows 安装程序（电脑端从启动器安装游戏）", "url": "https://stsge.cn/library/launcher/XingChuangInstaller.exe", "save": "XingChuangLauncher-Setup.exe"}
+    ],
+    "labels": ["map", "app", "game"],
+    "group": "",
+    "bvid": "",
+    "biliEmbed": ""
+  }
+]

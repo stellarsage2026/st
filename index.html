@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8">
@@ -1390,17 +1390,35 @@ body.is-home .page-indicator,.page-indicator.is-last{opacity:0;pointer-events:no
   };
   global.SS.loadNews = function() { return loadLocalData('news.json'); };
   global.SS.loadMaps = function() {
-    // 官网学社作品以管理平台保存的 /api/site-content 为准；接口失败或为空才回退静态 maps.json
+    // 官网学社作品以管理平台保存的 /api/site-content 为准；接口失败或为空才回退静态 maps.json。
+    // 新发布、尚未录入管理平台的客户端作品放在 data/maps-extra.json，由 GitHub Pages 随仓库发布；
+    // 这里按 id 去重后置顶合并，管理平台之后补录同 id 作品时不会出现重复卡片。
     var base = (window.XC_CONFIG && window.XC_CONFIG.API_BASE) || 'https://api.stsge.cn';
+    var extraP = loadLocalData('maps-extra.json').then(function(x) { return Array.isArray(x) ? x : []; }).catch(function() { return []; });
+    function mergeWorks(list, extra) {
+      list = Array.isArray(list) ? list.filter(function(w) { return w && !w.__stsgMembers; }) : [];
+      extra = Array.isArray(extra) ? extra.filter(function(w) { return w && w.id != null; }) : [];
+      var seen = {};
+      var head = extra.filter(function(w) { var k = String(w.id); if (seen[k]) return false; seen[k] = true; return true; });
+      var tail = list.filter(function(w) { if (w.id == null) return true; var k = String(w.id); if (seen[k]) return false; seen[k] = true; return true; });
+      return head.concat(tail);
+    }
     return fetch(base + '/api/site-content?ts=' + Date.now(), { cache: 'no-store' })
       .then(function(res) { if (!res.ok) throw new Error('site-content'); return res.json(); })
       .then(function(j) {
         var list = j && (j.works || (j.site && j.site.works));
-        if (Array.isArray(list)) list = list.filter(function(w) { return w && !w.__stsgMembers; });
-        if (Array.isArray(list) && list.length) return list;
-        return loadLocalData('maps.json');
+        if (Array.isArray(list) && list.length) {
+          return extraP.then(function(extra) { return mergeWorks(list, extra); });
+        }
+        return loadLocalData('maps.json').then(function(local) {
+          return extraP.then(function(extra) { return mergeWorks(local, extra); });
+        }).catch(function() { return extraP; });
       })
-      .catch(function() { return loadLocalData('maps.json'); });
+      .catch(function() {
+        return loadLocalData('maps.json').then(function(local) {
+          return extraP.then(function(extra) { return mergeWorks(local, extra); });
+        }).catch(function() { return extraP; });
+      });
   };
 })(window);
 
