@@ -1,0 +1,7 @@
+# 星创游戏库发布物：这些分片/安装包按字节原样发布，禁止 Git 换行转换，否则 SHA-256 会失效。
+library/**/*.bin binary
+library/**/*.zip binary
+library/**/*.apk binary
+library/**/*.exe binary
+library/**/*.png binary
+library/**/*.jpg binary

@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#050606">
+<title>末班房客 THE LAST GUEST</title>
+<style>
+  :root { color-scheme: dark; }
+  html, body { margin: 0; width: 100%; height: 100%; background: #050606; color: #e7dfd2; overflow: hidden; font-family: "Noto Sans SC", "Microsoft YaHei", "PingFang SC", sans-serif; -webkit-user-select: none; user-select: none; }
+  #wrap { position: fixed; inset: 0; display: flex; align-items: center; justify-content: center; padding: 24px; box-sizing: border-box; background: radial-gradient(ellipse at 35% 30%, #17110c 0%, #050606 58%, #000 100%); }
+  .card { width: min(460px, 90vw); text-align: left; border-left: 2px solid #9c2323; padding: 8px 0 8px 24px; }
+  .kicker { font-size: 11px; letter-spacing: .32em; color: #8f3b33; margin-bottom: 12px; }
+  h1 { font-size: clamp(38px, 8vw, 64px); font-weight: 700; letter-spacing: .12em; margin: 0 0 5px; line-height: 1.05; color: #eee6d9; }
+  .en { font-size: 12px; letter-spacing: .42em; color: #ab2c28; margin-bottom: 28px; }
+  .bar { height: 3px; background: rgba(255,255,255,.11); overflow: hidden; margin: 14px 0 12px; }
+  .bar i { display: block; height: 100%; width: 4%; background: linear-gradient(90deg, #7d1b1b, #d24c42); transition: width .22s ease; }
+  #label { min-height: 20px; font-size: 12px; letter-spacing: .12em; color: #928a7c; line-height: 1.7; }
+  #hint { margin-top: 22px; color: #655e54; font-size: 10px; letter-spacing: .14em; line-height: 1.9; }
+  #err { display: none; margin-top: 18px; padding: 12px 14px; border: 1px solid rgba(190,64,55,.5); background: rgba(70,15,13,.3); color: #e0b1a7; font-size: 12px; line-height: 1.8; word-break: break-word; }
+  button { margin-top: 14px; padding: 10px 20px; color: #f0e1d4; background: #7b1d1b; border: 1px solid rgba(255,180,160,.4); font: inherit; font-size: 13px; letter-spacing: .18em; cursor: pointer; }
+  button:hover { background: #a42a26; }
+</style>
+</head>
+<body>
+<div id="wrap"><div class="card">
+  <div class="kicker">星创学社 · 夜间值班记录</div>
+  <h1>末班房客</h1>
+  <div class="en">THE LAST GUEST</div>
+  <div class="bar"><i id="bar"></i></div>
+  <div id="label">正在读取白榆公寓的门禁……</div>
+  <div id="err"></div>
+  <button id="retry" type="button" style="display:none">重新读取</button>
+  <div id="hint">首次载入需要约 49 MB 资源。请保持网络连接；加载完成后由本机浏览器运行游戏。</div>
+</div></div>
+<script>
+(function () {
+  'use strict';
+  var bar = document.getElementById('bar');
+  var label = document.getElementById('label');
+  var err = document.getElementById('err');
+  var retry = document.getElementById('retry');
+  function setProgress(p) { bar.style.width = Math.max(4, Math.min(100, Math.round(p))) + '%'; }
+  function showError(e) {
+    err.style.display = 'block';
+    err.textContent = '资源读取失败：' + (e && e.message ? e.message : String(e)) + '。如果是直接双击本地文件打开，请改用星创启动器或官网入口；否则请检查网络后重试。';
+    retry.style.display = 'inline-block';
+    label.textContent = '门没有打开。';
+  }
+  function sha256(bytes) {
+    if (!window.crypto || !window.crypto.subtle) return Promise.resolve(null);
+    return window.crypto.subtle.digest('SHA-256', bytes).then(function (hash) {
+      var a = new Uint8Array(hash), s = '';
+      for (var i = 0; i < a.length; i++) s += ('0' + a[i].toString(16)).slice(-2);
+      return s;
+    }).catch(function () { return null; });
+  }
+  async function load() {
+    err.style.display = 'none'; retry.style.display = 'none';
+    setProgress(3);
+    try {
+      if (!window.fetch || !window.Blob) throw new Error('浏览器版本过旧，不支持分片加载');
+      var base = new URL('payload/', location.href).href;
+      var manifestRes = await fetch(base + 'manifest.json?ts=' + Date.now(), { cache: 'no-store' });
+      if (!manifestRes.ok) throw new Error('manifest ' + manifestRes.status);
+      var manifest = await manifestRes.json();
+      if (!manifest || !Array.isArray(manifest.parts) || !manifest.parts.length) throw new Error('资源清单为空');
+      var parts = [];
+      var totalBytes = manifest.parts.reduce(function (n, p) { return n + (Number(p.size) || 0); }, 0);
+      var gotBytes = 0;
+      for (var i = 0; i < manifest.parts.length; i++) {
+        var p = manifest.parts[i];
+        label.textContent = '正在读取资源分片 ' + (i + 1) + ' / ' + manifest.parts.length + '……';
+        var res = await fetch(base + p.file + '?ts=' + Date.now(), { cache: 'no-store' });
+        if (!res.ok) throw new Error(p.file + ' ' + res.status);
+        var buf = await res.arrayBuffer();
+        if (p.size && buf.byteLength !== Number(p.size)) throw new Error(p.file + ' 大小不符');
+        if (p.sha256) {
+          var digest = await sha256(buf);
+          if (digest && digest !== String(p.sha256).toLowerCase()) throw new Error(p.file + ' 校验失败');
+        }
+        parts.push(new Blob([buf], { type: 'application/octet-stream' }));
+        gotBytes += buf.byteLength;
+        setProgress(8 + (totalBytes ? gotBytes / totalBytes : ((i + 1) / manifest.parts.length)) * 84);
+        await new Promise(function (r) { setTimeout(r, 20); });
+      }
+      label.textContent = '正在打开 404 号房的门……';
+      var pageBlob = new Blob(parts, { type: 'text/html;charset=utf-8' });
+      var url = URL.createObjectURL(pageBlob);
+      setProgress(100);
+      window.setTimeout(function () { location.replace(url); }, 120);
+    } catch (e) {
+      showError(e);
+    }
+  }
+  retry.addEventListener('click', load);
+  load();
+})();
+</script>
+</body>
+</html>

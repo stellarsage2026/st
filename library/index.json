@@ -1,0 +1,117 @@
+{
+  "schemaVersion": 1,
+  "updatedAt": "2027-01-02T15:14:50.926Z",
+  "library": {
+    "id": "xingchuang",
+    "name": "星创启动器",
+    "publisher": "星创学社",
+    "website": "https://stsge.cn/"
+  },
+  "launcher": {
+    "id": "xingchuang-launcher",
+    "name": "星创启动器",
+    "publisher": "星创学社",
+    "version": "1.0.0",
+    "catalogUrl": "https://stsge.cn/library/index.json",
+    "worksUrl": "https://stsge.cn/#works",
+    "githubUrl": "https://github.com/stellarsage2026/st",
+    "updateCheckMinutes": 20,
+    "uninstall": {
+      "registry": true,
+      "removeShortcuts": true,
+      "removePlayerData": true
+    },
+    "installer": {
+      "url": "https://stsge.cn/library/launcher/XingChuangInstaller.exe",
+      "size": 708096,
+      "sha256": "d1ed0547fb4b8f7a3ef6263b3031780147e7cc4a50016addb494b2ec51c69864"
+    }
+  },
+  "apps": [
+    {
+      "id": "the-last-guest",
+      "title": "末班房客",
+      "subtitle": "THE LAST GUEST",
+      "kind": "game",
+      "cat": "GAME",
+      "publisher": "星创学社",
+      "author": "星创学社",
+      "version": "2027.01.02",
+      "date": "2027.01.02",
+      "tags": [
+        "重恐",
+        "第一人称",
+        "3D",
+        "剧情解谜"
+      ],
+      "summary": "白榆公寓 23:48。四楼只有三间房，但今晚 404 的客人还没有退房。",
+      "description": "第一人称中文重恐互动 DEMO：夜班前台、四楼 401—404 的异常、鬼打墙、鬼穿墙与两段追逐。约 30 分钟流程，支持触屏手机版与电脑全屏版。",
+      "releaseNotes": "2027-01-02：新增触屏操作、全屏与退出、鬼打墙/鬼穿墙、黑绿 3D 女鬼与全屏图片突脸、真实 PBR 材质、第二段追逐公平性修复。",
+      "cover": "https://stsge.cn/library/games/last-guest/cover.jpg",
+      "icon": "https://stsge.cn/library/games/last-guest/icon.png",
+      "badge": "重恐 DEMO",
+      "badgeStyle": "blue",
+      "windows": {
+        "version": "2027.01.02",
+        "size": 51627265,
+        "requirements": "Windows 10/11 x64 + Microsoft Edge WebView2 Runtime（系统一般已自带）",
+        "files": [
+          {
+            "url": "https://stsge.cn/library/games/last-guest/windows/runtime.zip",
+            "size": 450276,
+            "sha256": "c05742d19439643792c872ef765236f1b17dbf667e65fa9997b4815d20ec70ac",
+            "extract": "zip"
+          },
+          {
+            "url": "https://stsge.cn/library/games/last-guest/payload/manifest.json",
+            "size": 611,
+            "sha256": "532ab3ba5083725bfb661ec0684c952509cf4cd7b5fc0c2d0c8ed5ba6316de45",
+            "to": "payload/manifest.json"
+          },
+          {
+            "url": "https://stsge.cn/library/games/last-guest/payload/app-part-01.bin",
+            "size": 17058793,
+            "sha256": "6d05a28dc562205d612fd921d684d00dd8eda026378e5899a9da981ae2223946",
+            "to": "payload/app-part-01.bin"
+          },
+          {
+            "url": "https://stsge.cn/library/games/last-guest/payload/app-part-02.bin",
+            "size": 17058793,
+            "sha256": "b81f20ae705be45b79697280a00ec98042823b58ba854f940c4bb7b12f4315da",
+            "to": "payload/app-part-02.bin"
+          },
+          {
+            "url": "https://stsge.cn/library/games/last-guest/payload/app-part-03.bin",
+            "size": 17058792,
+            "sha256": "4f53a825fb4a59e5e623f9a60bd98870d95220688d109546c21c331da58b81c1",
+            "to": "payload/app-part-03.bin"
+          }
+        ],
+        "launch": {
+          "executable": "TheLastGuest.exe",
+          "arguments": [
+            "--profile",
+            "the-last-guest",
+            "--title",
+            "末班房客"
+          ],
+          "workingDirectory": "."
+        },
+        "shortcut": {
+          "name": "末班房客",
+          "desktop": true,
+          "startMenu": true,
+          "icon": "TheLastGuest.exe"
+        }
+      },
+      "android": {
+        "version": "2027.01.02",
+        "packageUrl": "https://stsge.cn/library/games/last-guest/android/TheLastGuest.apk",
+        "size": 500198,
+        "sha256": "fbff770e40710337ef23fc679933cda02c4c1b580064103ee1c871f0677084a0",
+        "minSdk": 23,
+        "note": "请从官网“学社作品”下载 APK"
+      }
+    }
+  ]
+}

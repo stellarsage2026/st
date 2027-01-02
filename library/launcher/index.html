@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>星创启动器 · 星创学社</title>
+<style>
+  :root{--blue:#3778e5;--blue2:#2159b8;--ink:#101827;--text:#35465e;--muted:#71829a;--line:#e3ebf6;--bg:#f6f9fe;--card:#fff}
+  *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:"Noto Sans SC","Microsoft YaHei UI","Microsoft YaHei","PingFang SC",sans-serif;-webkit-font-smoothing:antialiased}
+  a{color:inherit}.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+  header{padding:26px 0;display:flex;align-items:center;justify-content:space-between;gap:20px}
+  .brand{display:flex;align-items:center;gap:12px;text-decoration:none}.brand img{width:42px;height:42px;border-radius:11px;box-shadow:0 5px 14px rgba(20,45,90,.18)}
+  .brand strong{font-size:17px;color:var(--ink);letter-spacing:.06em}.brand span{display:block;font-size:9px;letter-spacing:.2em;color:#8a9ab0;margin-top:2px}
+  header nav{display:flex;gap:20px;font-size:13px}header nav a{text-decoration:none;color:#5e7090}header nav a:hover{color:var(--blue)}
+  .hero{position:relative;overflow:hidden;border-radius:22px;border:1px solid #dce8f9;background:radial-gradient(ellipse at 92% 10%,rgba(91,158,255,.28),transparent 46%),linear-gradient(120deg,#f1f7ff,#e5efff 56%,#edf5ff);padding:44px 46px;display:flex;align-items:center;justify-content:space-between;gap:30px;margin-top:14px}
+  .hero-copy{max-width:620px;position:relative;z-index:1}.eyebrow{font-size:11px;letter-spacing:.25em;font-weight:800;color:var(--blue);margin-bottom:13px}
+  h1{margin:0 0 16px;color:#10203a;font-size:clamp(32px,4.7vw,52px);line-height:1.2;letter-spacing:.02em}
+  .hero p{margin:0 0 26px;font-size:14px;line-height:1.95;color:#586b87}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:13px 24px;border-radius:10px;text-decoration:none;font-weight:800;font-size:14px;letter-spacing:.04em;border:1px solid var(--line);background:#fff;color:var(--ink);transition:.18s}
+  .btn:hover{transform:translateY(-1px);box-shadow:0 10px 24px rgba(35,79,145,.12)}
+  .btn.primary{background:linear-gradient(135deg,#3778e5,#255fca);border-color:#2c66d2;color:#fff;box-shadow:0 12px 28px rgba(55,120,229,.26)}
+  .btn.ghost{background:rgba(255,255,255,.65);color:#3f5f8e}
+  .hero-art{position:relative;z-index:1;flex:none}.hero-art img{width:220px;height:220px;border-radius:48px;box-shadow:0 28px 60px rgba(17,37,69,.28);background:#000}
+  .hero-art::before{content:"";position:absolute;inset:-35px;border-radius:50%;border:1px solid rgba(55,120,229,.18);z-index:-1}
+  .notice{margin-top:16px;padding:14px 18px;border:1px solid #f0d7aa;background:#fff8ea;border-radius:12px;color:#7b551d;font-size:12.5px;line-height:1.8}
+  .notice a{color:#2b67cf;font-weight:700;text-decoration:none}
+  section.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:22px}
+  .feat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 18px 17px;box-shadow:0 5px 20px rgba(33,69,125,.04)}
+  .feat b{display:block;color:var(--ink);font-size:13.5px;margin-bottom:7px;letter-spacing:.02em}.feat span{display:block;font-size:11.5px;color:#74869e;line-height:1.8}
+  .panel{margin-top:24px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:22px 24px;box-shadow:0 8px 28px rgba(33,69,125,.05)}
+  .panel h2{margin:0 0 8px;font-size:18px;color:var(--ink)}.panel p{margin:0;color:#6b7d95;font-size:12.5px;line-height:1.9}
+  .shot{margin-top:24px;border-radius:16px;border:1px solid var(--line);overflow:hidden;box-shadow:0 15px 40px rgba(28,65,125,.12);background:#fff}
+  .shot img{display:block;width:100%;height:auto}
+  .steps{display:grid;grid-template-columns:1fr 1fr;gap:18px 30px;margin-top:18px}.step b{display:block;color:var(--ink);font-size:13px;margin-bottom:5px}.step span{font-size:12px;color:#71829a;line-height:1.85}
+  footer{margin:36px 0 42px;padding-top:20px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;font-size:11px;color:#8999ad;line-height:1.8}
+  footer a{color:#487bd0;text-decoration:none}
+  @media(max-width:900px){.hero{padding:30px 26px;flex-direction:column;align-items:flex-start}.hero-art img{width:170px;height:170px;border-radius:38px}section.grid{grid-template-columns:1fr 1fr}.steps{grid-template-columns:1fr}.hero-copy{max-width:none}}
+  @media(max-width:520px){.grid{grid-template-columns:1fr}header nav{display:none}.hero-art{align-self:center}h1{font-size:34px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <a class="brand" href="https://stsge.cn/"><img src="icon.png" alt="星创启动器"><div><strong>星创启动器</strong><span>XINGCHUANG LAUNCHER</span></div></a>
+    <nav><a href="https://stsge.cn/#works">学社作品</a><a href="https://stsge.cn/">返回官网</a><a href="https://github.com/stellarsage2026/st" target="_blank" rel="noopener">GitHub</a></nav>
+  </header>
+  <main>
+    <div class="hero">
+      <div class="hero-copy">
+        <div class="eyebrow">星创学社 · 作品中心</div>
+        <h1>把发布的作品，<br>交到你手上。</h1>
+        <p>星创启动器是星创学社出版的游戏与应用的下载、安装和启动中心。它从 GitHub 获取正式发布包，自动检测更新，并在安装后创建桌面与开始菜单快捷方式——快捷方式可以独立启动，也可以随时回到启动器管理。</p>
+        <a class="btn primary" href="XingChuangInstaller.exe" download>下载 Windows 安装程序</a>
+        <a class="btn ghost" href="https://stsge.cn/#works" style="margin-left:8px">去学社作品看全部</a>
+      </div>
+      <div class="hero-art"><img src="icon.png" alt="星创启动器图标（圆角）"></div>
+    </div>
+    <div class="notice">星创启动器仅支持 <b>Windows 10/11 x64</b> 电脑。手机请前往官网 <a href="https://stsge.cn/#works">学社作品</a>，在《末班房客》作品里下载 Android APK，不需要也不应该安装本启动器。</div>
+    <section class="grid">
+      <div class="feat"><b>从 GitHub 获取</b><span>启动器读取公开的游戏库目录索引，从 GitHub Pages 下载运行包和分片，逐文件校验 SHA-256。</span></div>
+      <div class="feat"><b>自动检测更新</b><span>按目录索引中的版本号对比已安装版本；有更新时卡片会显示“有更新”，可逐个或一键更新。</span></div>
+      <div class="feat"><b>一键卸载</b><span>删除游戏文件、桌面与开始菜单快捷方式、玩家设置和 HKCU 注册表中的卸载项；Windows“已安装的应用”中也能卸载。</span></div>
+      <div class="feat"><b>快捷方式直启</b><span>安装游戏时自动创建快捷方式，直接启动全屏播放器，不必先打开启动器。</span></div>
+    </section>
+    <div class="panel">
+      <h2>安装前须知</h2>
+      <p>安装程序约 0.7 MB，按当前用户安装，不需要管理员权限。启动器本身需要 Windows 自带的 Microsoft Edge WebView2 Runtime（Windows 10/11 通常已自带）。每次下载的游戏文件都小于 25 MB，其中《末班房客》由三个约 16.3 MB 的分片与一个加载器组成；启动器会先校验再安装。<br>游戏包含重恐、突然巨响、全屏鬼脸、闪烁与追逐，请阅读各作品说明后再游玩。</p>
+    </div>
+    <div class="shot"><img src="launcher-ui.png" alt="星创启动器界面预览"></div>
+    <div class="panel" style="margin-top:24px">
+      <h2>使用步骤</h2>
+      <div class="steps">
+        <div class="step"><b>01 · 安装启动器</b><span>下载并运行安装程序，选择是否创建桌面/开始菜单快捷方式；卸载程序会一起安装到本机。</span></div>
+        <div class="step"><b>02 · 安装作品</b><span>打开星创启动器，在《末班房客》卡片上点击“安装”；启动器自动下载并校验运行包与 3 个游戏分片。</span></div>
+        <div class="step"><b>03 · 启动</b><span>点击“启动”或桌面快捷方式进入全屏游戏；在游戏内按 Esc（手机为“暂停”）打开设置，最下方可退出游戏。</span></div>
+        <div class="step"><b>04 · 更新与卸载</b><span>启动器会自动检查更新。需要移除时点“卸载”，文件、快捷方式和注册表卸载信息会一次清理。</span></div>
+      </div>
+    </div>
+    <footer>
+      <div>星创学社 · 星创启动器 v1.0.0 · 安装包 0.7 MB · 每个文件均小于 25 MB</div>
+      <div>索引：<a href="../index.json">library/index.json</a> · 安装程序：<a href="XingChuangInstaller.exe">XingChuangInstaller.exe</a></div>
+    </footer>
+  </main>
+</div>
+</body>
+</html>

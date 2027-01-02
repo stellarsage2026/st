@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "appId": "the-last-guest",
+  "title": "末班房客",
+  "version": "2027.01.02",
+  "sourceBytes": 51176378,
+  "parts": [
+    {
+      "file": "app-part-01.bin",
+      "size": 17058793,
+      "sha256": "6d05a28dc562205d612fd921d684d00dd8eda026378e5899a9da981ae2223946"
+    },
+    {
+      "file": "app-part-02.bin",
+      "size": 17058793,
+      "sha256": "b81f20ae705be45b79697280a00ec98042823b58ba854f940c4bb7b12f4315da"
+    },
+    {
+      "file": "app-part-03.bin",
+      "size": 17058792,
+      "sha256": "4f53a825fb4a59e5e623f9a60bd98870d95220688d109546c21c331da58b81c1"
+    }
+  ]
+}
